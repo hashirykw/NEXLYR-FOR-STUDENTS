@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /portal
+Disallow: /report
+Sitemap: https://students.nexlyr.solutions/sitemap.xml

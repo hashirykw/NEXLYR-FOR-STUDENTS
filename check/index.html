@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!-- nx:head -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a1220">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="preload" href="/assets/fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/tokens.css">
+<link rel="stylesheet" href="/assets/css/base.css">
+<!-- /nx:head -->
+<title>AI checker · Nexlyr for Students</title>
+<meta name="description" content="Mark an O Level or A Level answer with the Nexlyr AI examiner: marks, margin notes, mark breakdown and a model answer.">
+<link rel="canonical" href="https://students.nexlyr.solutions/check">
+<link rel="stylesheet" href="/assets/css/report.css">
+<link rel="stylesheet" href="/assets/css/check.css">
+</head>
+<body data-page="check">
+<!-- nx:nav -->
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav wrap">
+  <div class="nav-pill">
+    <a class="brand" href="/" aria-label="Nexlyr for Students, home"><img src="/assets/img/nexlyr-logo.svg" alt="Nexlyr Solutions" width="24" height="38"><span>for Students <b>· O &amp; A Level</b></span></a>
+    <ul class="nav-links">
+      <li><a href="/check" data-nav="check">AI checker</a></li>
+      <li><a href="/notes" data-nav="notes">Notes</a></li>
+      <li><a href="/teachers" data-nav="teachers">Teachers</a></li>
+      <li><a href="/plans" data-nav="plans">Plans</a></li>
+    </ul>
+    <div class="nav-actions">
+      <a class="btn btn-ghost" href="/portal" data-nav="portal" data-auth-out>Sign in</a>
+      <a class="btn btn-ghost" href="/portal" data-nav="portal" data-auth-in hidden>My portal</a>
+      <a class="btn btn-primary" href="/check"><span>Check<span class="hide-xs"> an answer</span></span></a>
+      <button class="btn btn-line btn-icon nav-toggle" type="button" aria-expanded="false" aria-controls="menu" aria-label="Open menu">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
+      </button>
+    </div>
+  </div>
+  <nav class="menu-sheet" id="menu" aria-label="Menu">
+    <a href="/check" data-nav="check">AI checker</a>
+    <a href="/notes" data-nav="notes">Notes</a>
+    <a href="/teachers" data-nav="teachers">Teachers</a>
+    <a href="/plans" data-nav="plans">Plans</a>
+    <a href="/join?as=teacher" data-nav="teach">Teach with us</a>
+    <a href="/portal" data-nav="portal" data-auth-out>Sign in</a>
+    <a href="/portal" data-nav="portal" data-auth-in hidden>My portal</a>
+  </nav>
+</header>
+<!-- /nx:nav -->
+
+<main id="main" class="wrap check">
+  <div class="check-top">
+    <div>
+      <h1>Mark an answer.</h1>
+      <p class="muted">One question per check, up to a full essay.</p>
+    </div>
+    <div class="quota" id="quota" aria-live="polite">
+      <div class="quota-row"><span id="quotaText">Checking your plan…</span><a class="link" href="/plans" id="quotaUp" hidden>Get more</a></div>
+      <div class="meter"><i id="quotaBar"></i></div>
+    </div>
+  </div>
+
+  <div class="check-grid">
+    <form class="panel form check-form" id="checkForm" novalidate>
+      <div class="field">
+        <span class="label" id="lvlLabel">Level</span>
+        <div class="seg" role="radiogroup" aria-labelledby="lvlLabel">
+          <label><input type="radio" name="level" value="O" checked><span>O Level</span></label>
+          <label><input type="radio" name="level" value="A"><span>AS &amp; A Level</span></label>
+        </div>
+      </div>
+      <div class="grid-2">
+        <div class="field"><label for="subject">Subject</label>
+          <select class="select" id="subject" name="subject" required><option value="">Loading subjects…</option></select>
+          <span class="err">Choose the subject.</span></div>
+        <div class="field"><label for="paper">Paper</label>
+          <select class="select" id="paper" name="paper"><option value="">Choose a subject first</option></select></div>
+      </div>
+      <div class="grid-2">
+        <div class="field"><label for="qlabel">Question number <small>(optional)</small></label>
+          <input class="input" id="qlabel" name="question_label" placeholder="3(b)" maxlength="20" autocomplete="off"></div>
+        <div class="field"><label for="marks">Total marks for this question</label>
+          <input class="input num" id="marks" name="max_marks" type="number" inputmode="numeric" min="1" max="100" placeholder="5" required>
+          <span class="err">Enter the marks shown on the paper, from 1 to 100.</span></div>
+      </div>
+      <div class="field"><label for="question">Question</label>
+        <textarea class="textarea" id="question" name="question" rows="4" placeholder="Paste or type the question exactly as it is on the paper, including any data or extract it refers to."></textarea>
+        <span class="err">Add the question, or a photo of it.</span>
+        <details class="mini-drop" id="qPhotoBox"><summary>Add a photo of the question instead</summary>
+          <label class="drop" data-multi="2"><input type="file" accept="image/*" multiple><span class="drop-ico">↑</span><span class="drop-text"><b>Photo of the question</b><span>Up to 2 images · Student and Pro plans</span></span></label>
+          <div class="thumbs" id="qThumbs"></div>
+        </details>
+      </div>
+      <details class="scheme">
+        <summary><span>Mark scheme</span> <span class="tag tag-accent">Recommended</span></summary>
+        <div class="field"><label for="scheme" class="sr">Mark scheme</label>
+          <textarea class="textarea" id="scheme" name="mark_scheme" rows="5" placeholder="Paste the mark scheme for this question. With it, the examiner marks point by point exactly as Cambridge does."></textarea></div>
+      </details>
+      <div class="field">
+        <span class="label" id="ansLabel">Your answer</span>
+        <div class="seg ans-tabs" role="tablist" aria-labelledby="ansLabel">
+          <label><input type="radio" name="ansMode" value="type" checked><span>Type it</span></label>
+          <label><input type="radio" name="ansMode" value="photo"><span>Photos of my pages</span></label>
+        </div>
+        <div id="ansType"><textarea class="textarea answer" id="answer" name="answer" rows="10" placeholder="Write your answer as you would in the exam."></textarea>
+          <p class="hint"><span id="wc" class="num">0</span> words · saved on this device while you write</p></div>
+        <div id="ansPhoto" hidden>
+          <label class="drop" data-multi="4"><input type="file" accept="image/*" multiple><span class="drop-ico">↑</span><span class="drop-text"><b>Photograph each page, in order</b><span>Up to 4 pages · good light, page flat · Student and Pro plans</span></span></label>
+          <div class="thumbs" id="aThumbs"></div>
+        </div>
+        <span class="err" id="ansErr">Write your answer, or add photos of it.</span>
+      </div>
+      <button class="btn btn-primary btn-lg" type="submit" id="go">Mark my answer</button>
+      <p class="hint center">The answer is marked by AI in the style of a Cambridge examiner. Your teacher can review any mark.</p>
+    </form>
+
+    <section class="result" id="result" aria-live="polite" aria-label="Result">
+      <div class="result-empty" id="resEmpty">
+        <h2>Your report appears here.</h2>
+        <p class="muted">Marks, the examiner's notes on your own words, a breakdown by part, what you missed and a model answer.</p>
+        <a class="link" href="/report?id=sample">See a sample report first →</a>
+      </div>
+      <div class="result-wait" id="resWait" hidden>
+        <ol class="steps-live">
+          <li>Reading the question</li><li>Matching the mark scheme</li><li>Marking each line</li><li>Writing the examiner's report</li>
+        </ol>
+        <p class="muted">Usually under a minute. Keep this page open.</p>
+      </div>
+      <div class="note note-bad result-err" id="resErr" hidden></div>
+      <div id="resReport"></div>
+      <div class="row result-actions no-print" id="resActions" hidden>
+        <button class="btn btn-line" type="button" id="printBtn">Print or save as PDF</button>
+        <a class="btn btn-ghost" id="openBtn" href="/portal#checks">All my reports</a>
+        <button class="btn btn-ghost" type="button" id="againBtn">Mark another answer</button>
+      </div>
+    </section>
+  </div>
+</main>
+
+<div class="modal" id="signinModal" aria-hidden="true" role="dialog" aria-labelledby="siH">
+  <div class="modal-card">
+    <div class="modal-head"><div><h2 id="siH" class="modal-title">Sign in to mark it</h2><p class="muted">Your answer stays on this page while you sign in.</p></div><button class="btn btn-ghost btn-icon modal-x" data-close aria-label="Close">✕</button></div>
+    <form class="form" id="signinForm">
+      <div class="field"><label for="siEmail">Email</label><input class="input" id="siEmail" type="email" autocomplete="email" required></div>
+      <div class="field"><label for="siPass">Password</label><input class="input" id="siPass" type="password" autocomplete="current-password" required></div>
+      <p class="note note-bad" id="siErr" hidden>That email and password don't match. Try again or reset your password in the portal.</p>
+      <button class="btn btn-primary" type="submit">Sign in and mark</button>
+      <p class="hint center">New here? <a class="link" href="/join">Create a free account</a> · 3 free checks a month.</p>
+    </form>
+  </div>
+</div>
+
+<!-- nx:foot -->
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <img class="foot-logo" src="/assets/img/nexlyr-logo.svg" alt="Nexlyr Solutions" width="57" height="92" loading="lazy">
+        <p class="foot-statement">Write the answer. <em>Get it marked tonight.</em></p>
+      </div>
+      <div class="foot-contact">
+        <p class="muted">A Nexlyr Solutions program for O Level and A Level students, wherever they study.</p>
+        <a data-wa="Hi Nexlyr, I have a question about Nexlyr for Students." href="https://wa.me/923053687680">WhatsApp · +92 305 3687680</a>
+        <a href="mailto:nexlyr.solutions@gmail.com">nexlyr.solutions@gmail.com</a>
+        <a href="https://www.instagram.com/nexlyrsolutions/" rel="noopener" target="_blank">Instagram · @nexlyrsolutions</a>
+        <a href="https://www.linkedin.com/in/nexlyr-solutions/" rel="noopener" target="_blank">LinkedIn · Nexlyr Solutions</a>
+      </div>
+    </div>
+    <div class="foot-base">
+      <span>© <span data-year>2026</span> Nexlyr Solutions · Not affiliated with Cambridge University Press &amp; Assessment.</span>
+      <nav aria-label="Footer">
+        <a href="/check">AI checker</a><a href="/notes">Notes</a><a href="/teachers">Teachers</a><a href="/plans">Plans</a><a href="/join?as=teacher">Teach with us</a><a href="https://nexlyr.solutions" rel="noopener">nexlyr.solutions</a>
+      </nav>
+    </div>
+  </div>
+</footer>
+<!-- /nx:foot -->
+<!-- nx:scripts -->
+<script defer src="/assets/js/config.js"></script>
+<script defer src="/assets/js/vendor/supabase.js"></script>
+<script defer src="/assets/js/demo-data.js"></script>
+<script defer src="/assets/js/cards.js"></script>
+<script defer src="/assets/js/core.js"></script>
+<!-- /nx:scripts -->
+<script defer src="/assets/js/report.js"></script>
+<script defer src="/assets/js/check.js"></script>
+</body>
+</html>

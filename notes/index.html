@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!-- nx:head -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a1220">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="preload" href="/assets/fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/tokens.css">
+<link rel="stylesheet" href="/assets/css/base.css">
+<!-- /nx:head -->
+<title>Free O Level and A Level notes from teachers · Nexlyr for Students</title>
+<meta name="description" content="Read free O Level and A Level notes published by teachers on Nexlyr, by subject and syllabus code.">
+<link rel="canonical" href="https://students.nexlyr.solutions/notes">
+<link rel="stylesheet" href="/assets/css/notes.css">
+</head>
+<body data-page="notes">
+<!-- nx:nav -->
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav wrap">
+  <div class="nav-pill">
+    <a class="brand" href="/" aria-label="Nexlyr for Students, home"><img src="/assets/img/nexlyr-logo.svg" alt="Nexlyr Solutions" width="24" height="38"><span>for Students <b>· O &amp; A Level</b></span></a>
+    <ul class="nav-links">
+      <li><a href="/check" data-nav="check">AI checker</a></li>
+      <li><a href="/notes" data-nav="notes">Notes</a></li>
+      <li><a href="/teachers" data-nav="teachers">Teachers</a></li>
+      <li><a href="/plans" data-nav="plans">Plans</a></li>
+    </ul>
+    <div class="nav-actions">
+      <a class="btn btn-ghost" href="/portal" data-nav="portal" data-auth-out>Sign in</a>
+      <a class="btn btn-ghost" href="/portal" data-nav="portal" data-auth-in hidden>My portal</a>
+      <a class="btn btn-primary" href="/check"><span>Check<span class="hide-xs"> an answer</span></span></a>
+      <button class="btn btn-line btn-icon nav-toggle" type="button" aria-expanded="false" aria-controls="menu" aria-label="Open menu">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
+      </button>
+    </div>
+  </div>
+  <nav class="menu-sheet" id="menu" aria-label="Menu">
+    <a href="/check" data-nav="check">AI checker</a>
+    <a href="/notes" data-nav="notes">Notes</a>
+    <a href="/teachers" data-nav="teachers">Teachers</a>
+    <a href="/plans" data-nav="plans">Plans</a>
+    <a href="/join?as=teacher" data-nav="teach">Teach with us</a>
+    <a href="/portal" data-nav="portal" data-auth-out>Sign in</a>
+    <a href="/portal" data-nav="portal" data-auth-in hidden>My portal</a>
+  </nav>
+</header>
+<!-- /nx:nav -->
+<main id="main" class="wrap">
+  <header class="page-head">
+    <h1>Notes from teachers.</h1>
+    <p>Every teacher on Nexlyr publishes notes here. Free ones open for everyone; members-only sets open on a paid plan or in your teacher's class.</p>
+  </header>
+
+  <form class="filters" id="filters" role="search">
+    <div class="field f-q"><label for="q" class="sr">Search notes</label><input class="input" id="q" name="q" type="search" placeholder="Search a topic, e.g. electrolysis" autocomplete="off"></div>
+    <div class="seg" role="radiogroup" aria-label="Level">
+      <label><input type="radio" name="level" value="" checked><span>All</span></label>
+      <label><input type="radio" name="level" value="O"><span>O Level</span></label>
+      <label><input type="radio" name="level" value="A"><span>A Level</span></label>
+    </div>
+    <div class="field"><label for="fSubject" class="sr">Subject</label><select class="select" id="fSubject" name="subject"><option value="">Every subject</option></select></div>
+    <div class="field"><label for="fTeacher" class="sr">Teacher</label><select class="select" id="fTeacher" name="teacher"><option value="">Every teacher</option></select></div>
+  </form>
+
+  <p class="count muted" id="count" aria-live="polite"></p>
+  <ol class="note-rows" id="list"><li class="skel" style="height:64px"></li><li class="skel" style="height:64px"></li><li class="skel" style="height:64px"></li><li class="skel" style="height:64px"></li></ol>
+</main>
+
+<div class="modal reader" id="reader" aria-hidden="true" role="dialog" aria-labelledby="rdTitle">
+  <div class="modal-card reader-card">
+    <div class="reader-head">
+      <div style="min-width:0"><h2 id="rdTitle">Note</h2><p class="muted" id="rdMeta"></p></div>
+      <div class="row"><a class="btn btn-line btn-sm" id="rdTeacher" href="#">Teacher's page</a><button class="btn btn-ghost btn-icon modal-x" data-close aria-label="Close">✕</button></div>
+    </div>
+    <div class="reader-body" id="rdBody"></div>
+  </div>
+</div>
+
+<!-- nx:foot -->
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <img class="foot-logo" src="/assets/img/nexlyr-logo.svg" alt="Nexlyr Solutions" width="57" height="92" loading="lazy">
+        <p class="foot-statement">Write the answer. <em>Get it marked tonight.</em></p>
+      </div>
+      <div class="foot-contact">
+        <p class="muted">A Nexlyr Solutions program for O Level and A Level students, wherever they study.</p>
+        <a data-wa="Hi Nexlyr, I have a question about Nexlyr for Students." href="https://wa.me/923053687680">WhatsApp · +92 305 3687680</a>
+        <a href="mailto:nexlyr.solutions@gmail.com">nexlyr.solutions@gmail.com</a>
+        <a href="https://www.instagram.com/nexlyrsolutions/" rel="noopener" target="_blank">Instagram · @nexlyrsolutions</a>
+        <a href="https://www.linkedin.com/in/nexlyr-solutions/" rel="noopener" target="_blank">LinkedIn · Nexlyr Solutions</a>
+      </div>
+    </div>
+    <div class="foot-base">
+      <span>© <span data-year>2026</span> Nexlyr Solutions · Not affiliated with Cambridge University Press &amp; Assessment.</span>
+      <nav aria-label="Footer">
+        <a href="/check">AI checker</a><a href="/notes">Notes</a><a href="/teachers">Teachers</a><a href="/plans">Plans</a><a href="/join?as=teacher">Teach with us</a><a href="https://nexlyr.solutions" rel="noopener">nexlyr.solutions</a>
+      </nav>
+    </div>
+  </div>
+</footer>
+<!-- /nx:foot -->
+<!-- nx:scripts -->
+<script defer src="/assets/js/config.js"></script>
+<script defer src="/assets/js/vendor/supabase.js"></script>
+<script defer src="/assets/js/demo-data.js"></script>
+<script defer src="/assets/js/cards.js"></script>
+<script defer src="/assets/js/core.js"></script>
+<!-- /nx:scripts -->
+<script defer src="/assets/js/notes.js"></script>
+</body>
+</html>

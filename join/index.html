@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!-- nx:head -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a1220">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="preload" href="/assets/fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/tokens.css">
+<link rel="stylesheet" href="/assets/css/base.css">
+<!-- /nx:head -->
+<title>Create your account · Nexlyr for Students</title>
+<meta name="description" content="Create a free Nexlyr for Students account, or apply to teach.">
+<link rel="canonical" href="https://students.nexlyr.solutions/join">
+<link rel="stylesheet" href="/assets/css/plans.css">
+<link rel="stylesheet" href="/assets/css/join.css">
+</head>
+<body data-page="join">
+<!-- nx:nav -->
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav wrap">
+  <div class="nav-pill">
+    <a class="brand" href="/" aria-label="Nexlyr for Students, home"><img src="/assets/img/nexlyr-logo.svg" alt="Nexlyr Solutions" width="24" height="38"><span>for Students <b>· O &amp; A Level</b></span></a>
+    <ul class="nav-links">
+      <li><a href="/check" data-nav="check">AI checker</a></li>
+      <li><a href="/notes" data-nav="notes">Notes</a></li>
+      <li><a href="/teachers" data-nav="teachers">Teachers</a></li>
+      <li><a href="/plans" data-nav="plans">Plans</a></li>
+    </ul>
+    <div class="nav-actions">
+      <a class="btn btn-ghost" href="/portal" data-nav="portal" data-auth-out>Sign in</a>
+      <a class="btn btn-ghost" href="/portal" data-nav="portal" data-auth-in hidden>My portal</a>
+      <a class="btn btn-primary" href="/check"><span>Check<span class="hide-xs"> an answer</span></span></a>
+      <button class="btn btn-line btn-icon nav-toggle" type="button" aria-expanded="false" aria-controls="menu" aria-label="Open menu">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
+      </button>
+    </div>
+  </div>
+  <nav class="menu-sheet" id="menu" aria-label="Menu">
+    <a href="/check" data-nav="check">AI checker</a>
+    <a href="/notes" data-nav="notes">Notes</a>
+    <a href="/teachers" data-nav="teachers">Teachers</a>
+    <a href="/plans" data-nav="plans">Plans</a>
+    <a href="/join?as=teacher" data-nav="teach">Teach with us</a>
+    <a href="/portal" data-nav="portal" data-auth-out>Sign in</a>
+    <a href="/portal" data-nav="portal" data-auth-in hidden>My portal</a>
+  </nav>
+</header>
+<!-- /nx:nav -->
+<main id="main" class="wrap-narrow join">
+  <div class="seg who" role="tablist" aria-label="I am">
+    <label><input type="radio" name="who" value="student" checked><span>I'm a student</span></label>
+    <label><input type="radio" name="who" value="teacher"><span>I'm a teacher</span></label>
+  </div>
+
+  <!-- student -->
+  <form class="panel steps" id="studentForm" novalidate>
+    <div class="steps-head">
+      <h1 class="steps-title">Create your account.</h1>
+      <p class="muted">Free to start. Takes a minute.</p>
+      <div class="progress" aria-hidden="true"><i></i></div>
+      <ol class="step-names" aria-label="Steps"></ol>
+    </div>
+    <input type="text" name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <input type="hidden" name="kind" value="student">
+
+    <fieldset class="step" data-title="You">
+      <legend class="sr">About you</legend>
+      <div class="field"><label for="sName">Full name</label><input class="input" id="sName" name="name" autocomplete="name" required minlength="2"><span class="err">Enter your name.</span></div>
+      <div class="grid-2">
+        <div class="field"><label for="sEmail">Email</label><input class="input" id="sEmail" name="email" type="email" autocomplete="email" inputmode="email" required><span class="err">Enter a valid email, like name@gmail.com.</span></div>
+        <div class="field"><label for="sPhone">WhatsApp number</label><input class="input" id="sPhone" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="+92 300 1234567" required data-phone><span class="err">Enter a number we can WhatsApp.</span></div>
+      </div>
+      <div class="grid-2">
+        <div class="field"><label for="sCountry">Country</label><select class="select" id="sCountry" name="country" data-countries></select></div>
+        <div class="field"><label for="sPass">Password <small>(8+ characters)</small></label>
+          <div class="pw"><input class="input" id="sPass" name="password" type="password" autocomplete="new-password" required minlength="8"><button class="link pw-show" type="button" aria-controls="sPass">Show</button></div>
+          <span class="err">Use at least 8 characters.</span></div>
+      </div>
+    </fieldset>
+
+    <fieldset class="step" data-title="Study" hidden>
+      <legend class="sr">What you study</legend>
+      <div class="field"><span class="label" id="lvL">Level</span>
+        <div class="seg" role="radiogroup" aria-labelledby="lvL"><label><input type="radio" name="level" value="O" checked><span>O Level</span></label><label><input type="radio" name="level" value="A"><span>A Level</span></label><label><input type="radio" name="level" value="Both"><span>Both</span></label></div></div>
+      <div class="field"><label for="sSchool">School or academy <small>(optional)</small></label><input class="input" id="sSchool" name="school" autocomplete="organization"></div>
+      <div class="field"><label for="sCode">Teacher's class code <small>(optional)</small></label><input class="input mono" id="sCode" name="class_code" maxlength="8" autocapitalize="characters" spellcheck="false" placeholder="e.g. PHY7Q2" pattern="[A-Za-z0-9]{6,8}"><span class="err">Class codes are 6 letters and numbers.</span><small>If your teacher uses Nexlyr, they give you this code. You join their class and get Academy checks.</small></div>
+    </fieldset>
+
+    <fieldset class="step" data-title="Plan" hidden>
+      <legend class="sr">Choose a plan</legend>
+      <div class="plan-pick" id="planPick"></div>
+      <div class="field" id="monthsBox" hidden><label for="sMonths">Pay for</label>
+        <select class="select" id="sMonths" name="months"><option value="1">1 month</option><option value="3">3 months</option><option value="6">6 months</option><option value="12">12 months</option></select></div>
+      <p class="hint" id="planTotal"></p>
+    </fieldset>
+
+    <fieldset class="step" data-title="Payment" data-paid hidden>
+      <legend class="sr">Payment</legend>
+      <p class="muted">Send <b id="payAmount">the amount</b> to one of these, then upload the slip. You can use the Free plan straight away while we confirm it.</p>
+      <div class="accounts" id="accounts"></div>
+      <div class="grid-2">
+        <div class="field"><label for="sMethod">Paid by</label><select class="select" id="sMethod" name="method"><option>Bank transfer</option><option>JazzCash</option><option>Easypaisa</option><option>Raast</option><option>Card / abroad</option></select></div>
+        <div class="field"><label for="sRef">Transaction ID <small>(optional)</small></label><input class="input mono" id="sRef" name="reference" maxlength="60" autocomplete="off"></div>
+      </div>
+      <div class="field" id="slipField"><span class="label">Payment slip or screenshot</span>
+        <label class="drop"><input type="file" name="proof" accept="image/*,application/pdf"><span class="drop-ico">↑</span><span class="drop-text"><b>Choose the slip</b><span>Photo, screenshot or PDF</span></span></label>
+        <span class="err">Add the slip, or type the transaction ID.</span></div>
+      <div class="field"><label for="sNote">Note for Nexlyr <small>(optional)</small></label><input class="input" id="sNote" name="note" maxlength="300"></div>
+    </fieldset>
+
+    <p class="note note-bad" id="sErr" hidden></p>
+    <div class="steps-nav"><button class="btn btn-ghost" type="button" data-back hidden>Back</button><button class="btn btn-primary btn-lg" type="submit" data-next>Next</button></div>
+    <p class="hint center">Already have an account? <a class="link" href="/portal">Sign in</a></p>
+  </form>
+
+  <!-- teacher -->
+  <form class="panel steps" id="teacherForm" novalidate hidden>
+    <div class="steps-head">
+      <h1 class="steps-title">Apply to teach on Nexlyr.</h1>
+      <p class="muted">Nexlyr reviews every application and replies on WhatsApp. Rs 500 per student a month, billed once a month.</p>
+      <div class="progress" aria-hidden="true"><i></i></div>
+      <ol class="step-names" aria-label="Steps"></ol>
+    </div>
+    <input type="text" name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <input type="hidden" name="kind" value="teacher">
+    <fieldset class="step" data-title="You">
+      <legend class="sr">About you</legend>
+      <div class="field"><label for="tName">Name as students know you</label><input class="input" id="tName" name="name" placeholder="Sir Ahmed Khan" required minlength="2"><span class="err">Enter your name.</span></div>
+      <div class="grid-2">
+        <div class="field"><label for="tEmail">Email</label><input class="input" id="tEmail" name="email" type="email" autocomplete="email" required><span class="err">Enter a valid email.</span></div>
+        <div class="field"><label for="tPhone">WhatsApp number</label><input class="input" id="tPhone" name="phone" type="tel" autocomplete="tel" required data-phone><span class="err">Enter a number we can WhatsApp.</span></div>
+      </div>
+      <div class="grid-2">
+        <div class="field"><label for="tCity">City</label><input class="input" id="tCity" name="city" autocomplete="address-level2"></div>
+        <div class="field"><label for="tCountry">Country</label><select class="select" id="tCountry" name="country" data-countries></select></div>
+      </div>
+    </fieldset>
+    <fieldset class="step" data-title="Teaching" hidden>
+      <legend class="sr">What you teach</legend>
+      <div class="field"><span class="label">Levels</span><div class="chips"><label class="chip"><input type="checkbox" name="lv" value="O" checked><span>O Level</span></label><label class="chip"><input type="checkbox" name="lv" value="A"><span>A Level</span></label></div></div>
+      <div class="field" id="tSubField"><span class="label">Subjects</span><div class="chips sub-chips" id="tSubjects"></div><span class="err">Pick at least one subject.</span></div>
+      <div class="grid-2">
+        <div class="field"><label for="tExp">Teaching experience</label><input class="input" id="tExp" name="experience" placeholder="8 years, 3 schools"></div>
+        <div class="field"><label for="tStudents">Students you'd bring</label><select class="select" id="tStudents" name="students"><option>Under 20</option><option>20–50</option><option>50–150</option><option>150+</option></select></div>
+      </div>
+      <div class="field"><label for="tLinks">Links <small>(optional: notes, YouTube, Instagram)</small></label><input class="input" id="tLinks" name="links"></div>
+      <div class="field"><label for="tNote">Anything else <small>(optional)</small></label><textarea class="textarea" id="tNote" name="note" rows="3"></textarea></div>
+    </fieldset>
+    <p class="note note-bad" id="tErr" hidden></p>
+    <div class="steps-nav"><button class="btn btn-ghost" type="button" data-back hidden>Back</button><button class="btn btn-primary btn-lg" type="submit" data-next>Next</button></div>
+  </form>
+
+  <section class="panel done" id="done" hidden aria-live="polite">
+    <svg class="done-tick" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="24"/><path d="M15 27l7 7 15-16"/></svg>
+    <h1 class="steps-title" id="doneH">You're in.</h1>
+    <div id="doneBody" class="stack"></div>
+    <div class="row" id="doneCta"></div>
+  </section>
+</main>
+<!-- nx:foot -->
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <img class="foot-logo" src="/assets/img/nexlyr-logo.svg" alt="Nexlyr Solutions" width="57" height="92" loading="lazy">
+        <p class="foot-statement">Write the answer. <em>Get it marked tonight.</em></p>
+      </div>
+      <div class="foot-contact">
+        <p class="muted">A Nexlyr Solutions program for O Level and A Level students, wherever they study.</p>
+        <a data-wa="Hi Nexlyr, I have a question about Nexlyr for Students." href="https://wa.me/923053687680">WhatsApp · +92 305 3687680</a>
+        <a href="mailto:nexlyr.solutions@gmail.com">nexlyr.solutions@gmail.com</a>
+        <a href="https://www.instagram.com/nexlyrsolutions/" rel="noopener" target="_blank">Instagram · @nexlyrsolutions</a>
+        <a href="https://www.linkedin.com/in/nexlyr-solutions/" rel="noopener" target="_blank">LinkedIn · Nexlyr Solutions</a>
+      </div>
+    </div>
+    <div class="foot-base">
+      <span>© <span data-year>2026</span> Nexlyr Solutions · Not affiliated with Cambridge University Press &amp; Assessment.</span>
+      <nav aria-label="Footer">
+        <a href="/check">AI checker</a><a href="/notes">Notes</a><a href="/teachers">Teachers</a><a href="/plans">Plans</a><a href="/join?as=teacher">Teach with us</a><a href="https://nexlyr.solutions" rel="noopener">nexlyr.solutions</a>
+      </nav>
+    </div>
+  </div>
+</footer>
+<!-- /nx:foot -->
+<!-- nx:scripts -->
+<script defer src="/assets/js/config.js"></script>
+<script defer src="/assets/js/vendor/supabase.js"></script>
+<script defer src="/assets/js/demo-data.js"></script>
+<script defer src="/assets/js/cards.js"></script>
+<script defer src="/assets/js/core.js"></script>
+<!-- /nx:scripts -->
+<script defer src="/assets/js/accounts.js"></script>
+<script defer src="/assets/js/steps.js"></script>
+<script defer src="/assets/js/join.js"></script>
+</body>
+</html>
