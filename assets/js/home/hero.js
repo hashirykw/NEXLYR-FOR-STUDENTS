@@ -19,7 +19,10 @@ const mat = (tone = 0, base = PAP, map = null, dir = .7) => new T.ShaderMaterial
   void main(){vec3 N=normalize(n);if(!gl_FrontFacing)N=-N;float l=dot(N,normalize(vec3(-.55,.75,.7)));float d=clamp(.42-l*.62+tone*.62+(1.-abs(N.z))*.16,0.,1.);
   vec2 p=gl_FragCoord.xy/px;float s=(p.x*cos(dir)+p.y*sin(dir)+N.x*17.-N.y*13.)/5.2,c=(p.x*cos(dir+1.25)+p.y*sin(dir+1.25)-N.x*12.+N.y*15.)/5.6;
   float k=max(ln(s,smoothstep(.2,1.,d)*1.12),ln(c,smoothstep(.62,1.15,d)*.9));if(tone>.9)k=max(k,smoothstep(.52,.62,d));
-  vec3 b=use>.5?texture2D(map,u).rgb:base;gl_FragColor=vec4(mix(b,ink,use>.5?k*.75:k),1.);}` });
+  vec3 b=use>.5?texture2D(map,u).rgb:base;vec3 col=mix(b*(1.-.2*smoothstep(.15,1.,d)),ink,use>.5?k*.75:k);
+  float sp=pow(max(dot(N,normalize(vec3(-.42,.6,1.1))),0.),tone>.9?38.:70.),rim=pow(1.-abs(N.z),2.)*max(dot(N,normalize(vec3(.85,-.35,.25))),0.);
+  if(use<.5){col=mix(col,vec3(1.),smoothstep(.42,.6,sp)*(tone>.9?.94:.75));col=mix(col,vec3(.094,.784,.941),smoothstep(.2,.34,rim)*(tone>.9?.95:tone>.2?.7:0.));}
+  gl_FragColor=vec4(col,1.);}` });
 const line = new T.ShaderMaterial({ side: T.BackSide, uniforms: { ink: { value: INK }, w: { value: .035 } }, vertexShader: 'uniform float w;void main(){vec4 p=modelViewMatrix*vec4(position,1.);vec3 n=normalize(normalMatrix*normal);p.xyz+=n*w;gl_Position=projectionMatrix*p;}', fragmentShader: 'uniform vec3 ink;void main(){gl_FragColor=vec4(ink,1.);}' });
 
 // black objects swap to a pale outline in the dark theme, so they stay readable
@@ -65,7 +68,10 @@ const SET = [
   ['calc', [.12, -.3, .075], [.36, -.1, .034], [-.35, -.4, .22], .9],
   ['square', [-.21, .015, .068], [-.36, .3, .045], [.3, .35, .3], .6],
   ['pencil', [.42, -.2, .085], [-.1, .325, .05], [.2, .2, -.55], 1.1]];
-const L = SET.map(([k, d, m, r, v], i) => { const g = make[k](), h = new T.Group(); h.add(g); scene.add(h); return { k, d, m, r, v, i, g, h, s: 0 }; });
+// a drawn shadow under everything, so the objects sit in front of the page
+const shade = new T.ShaderMaterial({ transparent: true, depthWrite: false, uniforms: { ink: { value: INK }, px: DPR }, vertexShader: 'varying vec2 u;void main(){u=uv*2.-1.;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
+  fragmentShader: 'uniform vec3 ink;uniform float px;varying vec2 u;void main(){float r=length(u),a=1.-smoothstep(.25,1.,r);vec2 p=gl_FragCoord.xy/px;float s=(p.x*.75+p.y*.66)/5.,f=abs(fract(s)-.5)*2.,w=a*.8,e=max(fwidth(s)*2.,.05);gl_FragColor=vec4(ink,(1.-smoothstep(w-e,w+e,f))*step(.02,a)*.5);}' });
+const L = SET.map(([k, d, m, r, v], i) => { const g = make[k](), h = new T.Group(); h.add(g); scene.add(h); const sh = new T.Mesh(new T.PlaneGeometry(2.7, 2.7), shade); sh.renderOrder = -1; scene.add(sh); return { sh, k, d, m, r, v, i, g, h, s: 0 }; });
 
 let vw = 1, vh = 1; const size = () => { vw = cv.clientWidth; vh = cv.clientHeight; const dp = Math.min(devicePixelRatio || 1, vw < 760 ? 1.75 : 2); DPR.value = dp; R.setPixelRatio(dp); R.setSize(vw, vh, false); cam.aspect = vw / vh; cam.updateProjectionMatrix(); line.uniforms.w.value = 2.1 * H / vh; };
 let mx = 0, my = 0, sx = 0, sy = 0, dx = 0, spin = 0, vel = 0, down = null;
@@ -77,8 +83,9 @@ function frame(now) {
   const t = (now - t0) / 1000, A = H * cam.aspect, ph = vw < 760, sc = Math.max(0, scrollY) / vh; sx += (mx - sx) * .06; sy += (my - sy) * .06; if (down === null) { dx += vel; vel *= .94; dx *= .985; }
   L.forEach(o => { const p = ph ? o.m : o.d, e = RM ? 1 : 1 - Math.pow(1 - Math.min(1, Math.max(0, (t - .15 - o.i * .09) / 1.1)), 4), u = Math.min(ph ? vh * .62 : vh, ph ? 9e9 : vw * .62) / vh, bob = RM ? 0 : Math.sin(t * .8 + o.i * 1.7);
     o.h.position.set(p[0] * A + sx * o.v * .35 + p[0] * sc * o.v * 9, p[1] * H + bob * .07 * (o.v + .3) + sy * o.v * .2 + (1 - e) * -6 + sc * (1 + o.v * 5), o.v * .5);
-    o.h.scale.setScalar(p[2] * H * u * (.6 + .4 * e)); const live = o.k === 'tick' || o.k === 'rub';
-    o.h.rotation.set(o.r[0] - sy * .12 + sc * o.v * 1.2, o.r[1] + sx * .25 + dx * (live ? .6 : 1) + (o.k === 'planet' && !RM ? t * .1 : 0), o.r[2] + bob * .03 + sc * o.v * (o.i % 2 ? 1 : -1));
+    const S = p[2] * H * u * (.6 + .4 * e); o.sh.position.set(o.h.position.x + S * (.62 - sx * .25), o.h.position.y - S * (.72 + sy * .2) - bob * .05, -2.2); o.sh.scale.setScalar(S * (1 - bob * .05)); o.sh.visible = e > .3;
+    o.h.scale.setScalar(S); const live = o.k === 'tick' || o.k === 'rub';
+    o.h.rotation.set(o.r[0] - sy * .24 + sc * o.v * 1.2, o.r[1] + sx * .5 + dx * (live ? .6 : 1) + (o.k === 'planet' && !RM ? t * .1 : 0), o.r[2] + bob * .03 + sc * o.v * (o.i % 2 ? 1 : -1));
     if (o.g.eyes) { const ex = (sx * A / 2 - o.h.position.x) * .12, ey = (sy * H / 2 - o.h.position.y) * .14, bl = !RM && (t + o.i) % 4.3 < .13 ? .1 : 1; o.g.eyes.forEach(q => { q.rotation.set(-Math.max(-.6, Math.min(.6, ey)), Math.max(-.7, Math.min(.7, ex)), 0); q.scale.y = bl; }); }
   });
   R.render(scene, cam);

@@ -23,6 +23,10 @@
   menu.onkeydown = (e) => { const L = [...menu.children], i = L.indexOf(document.activeElement); if (/Arrow/.test(e.key)) { e.preventDefault(); L[(i + (/Right|Down/.test(e.key) ? 1 : -1) + L.length) % L.length].focus(); } };
   bs.onclick = () => { on = !on; put("nx-sound", on ? "on" : "off"); paint(); if (on) play("on"); };
   document.addEventListener("pointerdown", (e) => { if (!d.contains(e.target)) shut(); }); document.addEventListener("keydown", (e) => { if (e.key === "Escape") shut(); }); paint();
+  // ── depth: panels lean towards the cursor, their artwork floats a little in front
+  if (matchMedia("(hover:hover) and (pointer:fine)").matches && !RM) { let cur = null; const PICK = ".page-head,.dk article,.sg2 a,.plan,.t-card,.pph,.gate,.lsec,.cta,.tf,.ef,.sheet";
+    const flat = (n) => { n.style.transition = "transform .7s cubic-bezier(.16,1,.3,1)"; n.style.transform = ""; n.style.setProperty("--ax", "0px"); n.style.setProperty("--ay", "0px"); };
+    document.addEventListener("pointermove", (e) => { const n = e.target.closest && e.target.closest(PICK); if (cur && cur !== n) flat(cur); cur = n; if (!n) return; const r = n.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5, k = r.width > 700 ? 2.4 : 6; n.style.transition = "transform .18s linear"; n.style.transform = `perspective(1300px) rotateX(${-y * k}deg) rotateY(${x * k}deg)`; n.style.setProperty("--ax", x * -22 + "px"); n.style.setProperty("--ay", y * -16 + "px"); }, { passive: true }); }
   // ── the ink cursor
   if (matchMedia("(hover:hover) and (pointer:fine)").matches && !RM) { const n = document.createElement("i"); n.className = "nib"; document.body.append(n); let x = 0, y = 0, a = 0, b = 0, go = 0;
     const step = () => { a += (x - a) * .22; b += (y - b) * .22; n.style.transform = `translate(${a}px,${b}px)`; go = Math.abs(x - a) + Math.abs(y - b) > .3 ? requestAnimationFrame(step) : 0; };
