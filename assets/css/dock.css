@@ -17,3 +17,6 @@
 /* keep the hero buttons clear of the dock */
 @media(min-width:761px){.hx{padding-bottom:58px}}@media(max-width:760px){.hx{padding-bottom:62px}}
 body>footer.foot,.foot{padding-bottom:84px}
+
+/* thin scrollbar on every page */
+::-webkit-scrollbar{width:5px!important;height:5px!important}::-webkit-scrollbar-track{background:transparent!important}::-webkit-scrollbar-thumb{border:0!important;border-radius:5px!important;background:var(--color-ink,var(--ink))!important}::-webkit-scrollbar-thumb:hover{background:var(--cy)!important}

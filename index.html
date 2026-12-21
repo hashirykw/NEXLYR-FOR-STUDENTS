@@ -17,7 +17,7 @@
 <link rel="preload" href="/assets/fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
 <script>(function(){var r=document.documentElement,s;try{s=localStorage.getItem('nx-mode')}catch(e){}
 try{var n=localStorage.getItem('nx-tone');if(n&&s)r.dataset.tone=n}catch(e){}
-r.dataset.mode=s||r.dataset.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')})()</script>
+r.dataset.mode=s||'light'})()</script>
 <style>
 @font-face{font-family:"Dela Gothic One";src:url(/assets/fonts/dela.woff2) format("woff2");font-display:swap}
 @font-face{font-family:"Instrument Sans";font-weight:400 700;src:url(/assets/fonts/instrument-sans.woff2) format("woff2");font-display:swap}
@@ -49,7 +49,7 @@ h1,h2,h3{font-family:var(--disp);font-weight:400;line-height:1;margin:0;text-wra
 @media(hover:hover){:is(a,button,article):hover>.dr path,.icb:hover .dr path{animation:draw .9s var(--ease) both}}@keyframes draw{from{stroke-dashoffset:1}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}</style>
-<link rel="stylesheet" href="/assets/css/dock.css">
+<link rel="stylesheet" href="/assets/css/dock.css?v=9ecee73f">
 </head>
 <body>
 
@@ -155,7 +155,7 @@ h1,h2,h3{font-family:var(--disp);font-weight:400;line-height:1;margin:0;text-wra
 .ef{display:grid;gap:15px;padding:clamp(18px,2.6vw,34px);border-radius:26px;background:#F3F4F1;color:#07090D;--ink:#07090D;--paper:#F3F4F1;--paper2:#fff;--mute:#565C63;--line:rgba(7,9,13,.2);box-shadow:12px 12px 0 var(--cy)}.ef label,.ef .lb2{display:grid;gap:7px;font-weight:700}.ef textarea.fi{min-height:118px}.ef .two2{display:grid;grid-template-columns:1fr 1fr;gap:12px}.ef .sg{border-color:#07090D;grid-template-columns:repeat(3,1fr)}.ef .sg::before{inset:5px auto 5px 5px;width:calc((100% - 10px)/3);transform:translateX(calc(var(--k,0)*100%))}.ef .sg button{padding:0 6px}.ef .er{color:#B3261E;font-weight:700;min-height:1.4em;margin:0}.ef .btn{justify-content:space-between}
 @media(max-width:900px){.enq .wrap{grid-template-columns:minmax(0,1fr)}.enq .side img{max-height:240px;object-fit:contain;object-position:0 100%}}@media(max-width:460px){.ef .two2{grid-template-columns:minmax(0,1fr)}}
 </style>
-<section class="ofr" id="offer"><div class="wrap"><div class="hd"><h2>What you get.</h2><p class="lead">Nine tools that share one record. Tap any of them to try it.</p></div><div class="og" id="og"></div></div></section>
+<section class="ofr" id="offer"><div class="wrap"><div class="hd"><h2>What you get.</h2><p class="lead">Practise, get it marked, stay on track. Everything shares one record, so nothing has to be typed twice.</p></div><div class="dk" id="og"></div></div></section>
 
 <section class="try" id="try"><div class="wrap"><div class="l1"><h2>Go on. Answer this.</h2><p class="lead">Write your answer here and it goes straight into the checker with the question and mark scheme filled in.</p><div class="rw2"><a class="btn alt" href="/example" data-b>Watch a paper get checked</a></div></div>
 <form class="tf" id="tf" novalidate><div class="dd" id="tsb" data-label="Question"></div><p class="tq" id="tqq"></p><label class="sr-only" for="ta">Your answer</label><textarea class="fi" id="ta" placeholder="Write it as you would in the exam."></textarea><p class="er" id="te" role="alert"></p><div class="rw2"><button class="btn" type="submit" data-b>Send to the checker</button><a class="btn alt" href="/practice" data-b>More questions</a></div></form></div></section>
@@ -259,6 +259,20 @@ input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:44px
 /* short screens: nothing is pinned, so nothing can be cut off */
 @media(max-height:700px) and (max-width:860px),(max-height:599px){.mark{height:auto}.pin{position:static;height:auto;min-height:0;padding-bottom:70px}}
 @media(max-height:560px){.card{position:relative;top:0;height:auto;min-height:440px;margin-bottom:18px}.art{transform:none}.card.under{transform:none}.hero{height:620px}}
+/* thin scrollbar */
+::-webkit-scrollbar{width:5px!important;height:5px!important}::-webkit-scrollbar-track{background:transparent!important}::-webkit-scrollbar-thumb{border:0!important;border-radius:5px!important;background:var(--ink)!important}::-webkit-scrollbar-thumb:hover{background:var(--cy)!important}
+/* what you get: three desks */
+.dk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}.dk article{--b:#07090D;--f:#F3F4F1;position:relative;display:flex;flex-direction:column;border-radius:26px;overflow:hidden;background:var(--b);color:var(--f);box-shadow:0 0 0 2px var(--ink);transition:transform .7s var(--ease)}.dk article:nth-child(2){--b:#18C8F0;--f:#07090D}.dk article:nth-child(1){--b:#fff;--f:#07090D}
+.dk h3{font:400 clamp(1.8rem,2.7vw,2.7rem)/1 var(--disp);padding:26px 24px 8px}.dk article>p{padding:0 24px 14px;line-height:1.45;font-weight:500}.dk a{position:relative;isolation:isolate;display:grid;grid-template-columns:22px minmax(0,1fr) 18px;gap:13px;align-items:center;min-height:56px;margin:0 24px;border-top:1.5px solid color-mix(in srgb,var(--f) 26%,transparent);font-weight:700;font-size:1.06rem;text-decoration:none;transition:padding .45s var(--ease)}.dk a svg{width:22px;stroke-width:1.8}.dk a svg:last-child{width:18px;transition:transform .45s var(--ease)}.dk a::before{content:"";position:absolute;z-index:-1;inset:0 -24px;background:var(--f);transform:scaleX(0);transform-origin:0 0;transition:transform .5s var(--ease)}
+.dk .im{margin-top:auto;aspect-ratio:1584/1064;overflow:hidden}.dk .im img{width:100%;height:100%;object-fit:cover;display:block;transform-origin:50% 100%;transition:transform .9s var(--ease)}.dk article:nth-child(3) .im img{mix-blend-mode:lighten}
+@media(hover:hover){.dk article:hover{transform:translateY(-8px)}.dk article:hover .im img{transform:scale(1.05)}.dk a:hover{color:var(--b)}.dk a:hover::before{transform:none}.dk a:hover svg:last-child{transform:translateX(5px)}.dk a:hover svg:first-child path{animation:drw .7s var(--ease)}}
+@media(max-width:900px){.dk{grid-template-columns:minmax(0,1fr);gap:14px}}
+/* student list: finer icons, a picture for every row, words never on top of the art */
+.rw{grid-template-columns:26px minmax(0,1fr) 20px!important;gap:18px!important;padding-block:18px!important}.rw>svg:first-child{width:26px!important;stroke-width:1.7}.rw>svg:last-child{width:20px;stroke-width:1.8}
+.pic{display:block}.pic img{top:auto!important;bottom:0!important;left:0!important;width:100%!important;height:calc(100% - 116px)!important;object-fit:contain;object-position:50% 100%;transform:translateY(30px) scale(.96)}.pic img.on{transform:none}.pic img[data-w]{object-fit:cover}
+@media(max-width:900px){.pic{position:sticky!important;top:82px!important;z-index:3;height:232px;aspect-ratio:auto!important;border-radius:20px!important}.pic p{left:18px!important;right:18px!important;top:15px!important;font-size:1.28rem!important}.pic img{height:172px!important}.rw.now::before{transform:none}.rw.now{color:var(--paper);padding-inline:12px 10px!important}.rw.now span span{color:inherit;opacity:.8}}
+/* gallery words fit their tiles */
+.tl:not(.big,.tall) .scr .xl{font-size:clamp(1.35rem,2.5vw,2.5rem)}
 </style>
 <dialog class="join" id="join" aria-labelledby="jh"><header><div class="stp" id="stp" aria-hidden="true"><b></b><b></b></div><button class="x icb" id="jx" type="button" aria-label="Close"><svg class="dr" viewBox="0 0 24 24"><path pathLength="1" d="M4 4l16 16"/><path pathLength="1" d="M20 4L4 20"/></svg></button></header>
 <div class="bd" id="jb"><h2 id="jh"></h2><p class="sub" id="js"></p>
@@ -267,15 +281,15 @@ input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:44px
 </div>
 <footer><button class="bk" id="jk" type="button">Back</button><button class="btn" id="jg" type="button">Next</button></footer></dialog>
 
-<script src="/assets/js/home/subjects.js"></script>
-<script src="/assets/js/home/slugs.js"></script>
-<script src="/assets/js/home/site.js"></script>
-<script src="/assets/js/practice-data.js"></script>
-<script src="/assets/js/home/sections.js"></script>
-<script src="/assets/js/config.js"></script>
-<script src="/assets/js/lead.js"></script>
-<script src="/assets/js/home/more.js"></script>
-<script defer src="/assets/js/dock.js"></script>
-<script type="module" src="/assets/js/home/hero.js"></script>
+<script src="/assets/js/home/subjects.js?v=358f37df"></script>
+<script src="/assets/js/home/slugs.js?v=39f4fd2f"></script>
+<script src="/assets/js/home/site.js?v=263dff0b"></script>
+<script src="/assets/js/practice-data.js?v=0d3e48dc"></script>
+<script src="/assets/js/home/sections.js?v=e1cfaf22"></script>
+<script src="/assets/js/config.js?v=a305367c"></script>
+<script src="/assets/js/lead.js?v=6a8f407a"></script>
+<script src="/assets/js/home/more.js?v=878a18a6"></script>
+<script defer src="/assets/js/dock.js?v=8e6da89d"></script>
+<script type="module" src="/assets/js/home/hero.js?v=471193eb"></script>
 </body>
 </html>

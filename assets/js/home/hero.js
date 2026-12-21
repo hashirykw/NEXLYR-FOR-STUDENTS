@@ -64,7 +64,7 @@ const SET = [
   ['pen', [-.13, -.255, .092], [.16, -.1, .036], [.25, .3, 1.02], .7],
   ['calc', [.12, -.3, .075], [.36, -.1, .034], [-.35, -.4, .22], .9],
   ['square', [-.21, .015, .068], [-.36, .3, .045], [.3, .35, .3], .6],
-  ['pencil', [.42, -.2, .085], [-.02, .16, .046], [.2, .2, -.55], 1.1]];
+  ['pencil', [.42, -.2, .085], [-.1, .325, .05], [.2, .2, -.55], 1.1]];
 const L = SET.map(([k, d, m, r, v], i) => { const g = make[k](), h = new T.Group(); h.add(g); scene.add(h); return { k, d, m, r, v, i, g, h, s: 0 }; });
 
 let vw = 1, vh = 1; const size = () => { vw = cv.clientWidth; vh = cv.clientHeight; const dp = Math.min(devicePixelRatio || 1, vw < 760 ? 1.75 : 2); DPR.value = dp; R.setPixelRatio(dp); R.setSize(vw, vh, false); cam.aspect = vw / vh; cam.updateProjectionMatrix(); line.uniforms.w.value = 2.1 * H / vh; };

@@ -39,6 +39,8 @@ const LOOK = { check: ['#07090D', '#F3F4F1'], parent: ['#07090D', '#F3F4F1'], pl
 $('#rows').innerHTML = ROWS.map(([t, d, h, a, c, i], k) => `<a class="rw" href="${h}" data-k="${k}">${ic(i)}<span><b>${t}</b><span>${d}</span></span>${GO}</a>`).join('');
 $('#pic').innerHTML = '<p></p>' + Object.keys(LOOK).map(k => `<img data-a="${k}" src="${IMG + k}.webp" alt="" width="1584" height="1064" loading="lazy">`).join('');
 const look = k => { const r = ROWS[k], p = $('#pic'); $('p', p).textContent = r[4]; p.style.setProperty('--b', LOOK[r[3]][0]); p.style.setProperty('--f', LOOK[r[3]][1]); $$('img', p).forEach(i => i.classList.toggle('on', i.dataset.a === r[3])); }; look(0);
+let act = 0; const rws = $$('.rw'), pickRow = k => { act = k; look(k); };
+if (matchMedia('(max-width:900px)').matches) { const near = () => { const m = innerHeight * .62; let b = 0, d = 1e9; rws.forEach((r, i) => { const x = r.getBoundingClientRect(), y = Math.abs(x.top + x.height / 2 - m); if (y < d) { d = y; b = i; } }); if (b !== act) pickRow(b); rws.forEach((r, i) => r.classList.toggle('now', i === act)); }; new IntersectionObserver(e => e[0].isIntersecting ? (addEventListener('scroll', near, { passive: true }), near()) : removeEventListener('scroll', near)).observe($('#rows')); }
 $$('.rw').forEach(r => ['pointerenter', 'focus'].forEach(n => r.addEventListener(n, () => look(+r.dataset.k))));
 
 // ── teacher panel sample: every tab and button answers

@@ -5,6 +5,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import vm from "node:vm";
+import crypto from "node:crypto";
 import { fileURLToPath } from "node:url";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -45,8 +46,10 @@ const pages = [];
 let changed = 0;
 for (const p of pages) {
   const before = read(p);
-  const after = before.replace(/<!-- nx:(\w+) -->[\s\S]*?<!-- \/nx:\1 -->/g, (m, name) =>
+  let after = before.replace(/<!-- nx:(\w+) -->[\s\S]*?<!-- \/nx:\1 -->/g, (m, name) =>
     name in blocks ? `<!-- nx:${name} -->\n${blocks[name]}\n<!-- /nx:${name} -->` : m);
+  // every css/js link carries a fingerprint of its file, so nobody is left with old styles after a push
+  after = after.replace(/((?:href|src)=")(\/assets\/(?:css|js)\/[^"?]+)(?:\?v=[a-z0-9]+)?"/g, (m, a, f) => { const q = path.join(root, f); return fs.existsSync(q) ? `${a}${f}?v=${crypto.createHash("sha1").update(fs.readFileSync(q)).digest("hex").slice(0, 8)}"` : m; });
   if (after !== before) { fs.writeFileSync(path.join(root, p), after); changed++; }
 }
 console.log(`build: ${pages.length} pages, ${changed} updated`);
