@@ -16,6 +16,7 @@
 <link rel="preload" href="/assets/fonts/dela.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
 <script>(function(){var r=document.documentElement,s;try{s=localStorage.getItem('nx-mode')}catch(e){}
+try{var n=localStorage.getItem('nx-tone');if(n&&s)r.dataset.tone=n}catch(e){}
 r.dataset.mode=s||r.dataset.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')})()</script>
 <style>
 @font-face{font-family:"Dela Gothic One";src:url(/assets/fonts/dela.woff2) format("woff2");font-display:swap}
@@ -48,6 +49,7 @@ h1,h2,h3{font-family:var(--disp);font-weight:400;line-height:1;margin:0;text-wra
 @media(hover:hover){:is(a,button,article):hover>.dr path,.icb:hover .dr path{animation:draw .9s var(--ease) both}}@keyframes draw{from{stroke-dashoffset:1}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}</style>
+<link rel="stylesheet" href="/assets/css/dock.css">
 </head>
 <body>
 
@@ -67,8 +69,8 @@ h1,h2,h3{font-family:var(--disp);font-weight:400;line-height:1;margin:0;text-wra
   <a class="brand" href="/" aria-label="Nexlyr for Students, home"><img src="/assets/img/nexlyr-logo.svg" alt="" width="27" height="43"><span>NEXLYR<small>for Students</small></span></a>
   <nav aria-label="Main">
     <div class="dd nd"><button type="button" aria-expanded="false">Students<svg class="dr" viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M6 9l6 6 6-6"/></svg></button><div class="dd-m" hidden><a href="/check"><svg class="dr" viewBox="0 0 24 24"><path pathLength="1" d="M4 13l5 6L20 5"/></svg><span>AI checker<small>Marks, notes and a model answer</small></span></a><a href="/practice"><svg class="dr" viewBox="0 0 24 24"><path pathLength="1" d="M4 20l4-1L20 7l-3-3L5 16zM14 7l3 3"/></svg><span>Practice<small>Questions with mark schemes</small></span></a><a href="/example"><svg class="dr" viewBox="0 0 24 24"><path pathLength="1" d="M6 3h12v18H6z"/><path pathLength="1" d="M9 9l2 2 4-4M9 16h6"/></svg><span>Sample paper<small>Watch it get checked</small></span></a><a href="/notes"><svg class="dr" viewBox="0 0 24 24"><path pathLength="1" d="M5 3h10l4 4v14H5z"/><path pathLength="1" d="M8 12h8M8 16h6"/></svg><span>Notes<small>From teachers, by syllabus</small></span></a><a href="#planner"><svg class="dr" viewBox="0 0 24 24"><path pathLength="1" d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4"/></svg><span>Planner<small>Try a sample week</small></span></a><a href="/portal"><svg class="dr" viewBox="0 0 24 24"><path pathLength="1" d="M10 4H5v16h5M14 8l5 4-5 4M19 12H9"/></svg><span>My portal<small>Reports, lectures and plan</small></span></a></div></div>
-    <div class="dd nd"><button type="button" aria-expanded="false">Teachers<svg class="dr" viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M6 9l6 6 6-6"/></svg></button><div class="dd-m" hidden><a href="#for-teachers"><svg class="dr" viewBox="0 0 24 24"><path pathLength="1" d="M3 5h18v12H3zM8 21h8M12 17v4"/></svg><span>The teacher panel<small>Click through a sample</small></span></a><a href="#teachers"><svg class="dr" viewBox="0 0 24 24"><path pathLength="1" d="M12 3l9 5-9 5-9-5zM3 13l9 5 9-5"/></svg><span>Themes<small>Your class, your look</small></span></a><a href="/teachers"><svg class="dr" viewBox="0 0 24 24"><path pathLength="1" d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21c0-5 4-6 8-6s8 1 8 6"/></svg><span>Find a teacher<small>The public directory</small></span></a><a href="/join?as=teacher"><svg class="dr" viewBox="0 0 24 24"><path pathLength="1" d="M12 5v14M5 12h14"/></svg><span>Apply to teach<small>Nexlyr reviews each one</small></span></a></div></div>
-    <a href="#offer">What you get</a><a href="#fees">Fees</a><a href="#questions">Questions</a><a href="/portal">Sign in</a></nav>
+    <div class="dd nd"><button type="button" aria-expanded="false">Teachers<svg class="dr" viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M6 9l6 6 6-6"/></svg></button><div class="dd-m" hidden><a href="#for-teachers"><svg class="dr" viewBox="0 0 24 24"><path pathLength="1" d="M3 5h18v12H3zM8 21h8M12 17v4"/></svg><span>The teacher panel<small>Click through a sample</small></span></a><a href="/for-teachers"><svg class="dr" viewBox="0 0 24 24"><path pathLength="1" d="M12 3l9 5-9 5-9-5zM3 13l9 5 9-5"/></svg><span>What teachers get<small>Services and fees</small></span></a><a href="/teachers"><svg class="dr" viewBox="0 0 24 24"><path pathLength="1" d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21c0-5 4-6 8-6s8 1 8 6"/></svg><span>Find a teacher<small>The public directory</small></span></a><a href="/join?as=teacher"><svg class="dr" viewBox="0 0 24 24"><path pathLength="1" d="M12 5v14M5 12h14"/></svg><span>Apply to teach<small>Nexlyr reviews each one</small></span></a></div></div>
+    <a href="/past-papers">Past papers</a><a href="/demo">Demo</a><a href="#fees">Fees</a><a href="#questions">Questions</a><a href="/portal">Sign in</a></nav>
   <button class="mode" id="mode" type="button" aria-label="Switch between paper and ink themes"><span>Paper</span><span>Ink</span></button>
   <a class="btn" href="/join" data-b data-join>Start free</a>
   <button class="burger icb" id="burger" type="button" aria-label="Menu" aria-expanded="false"><svg class="dr" viewBox="0 0 24 24"><path pathLength="1" d="M3 7h18"/><path pathLength="1" d="M3 13h12"/><path pathLength="1" d="M3 19h16"/></svg></button>
@@ -112,6 +114,17 @@ h1,h2,h3{font-family:var(--disp);font-weight:400;line-height:1;margin:0;text-wra
     <ul class="nts"><li><b>✓</b>Faster particles linked to kinetic energy.</li><li><b>✓</b>More frequent collisions with the walls.</li><li class="x"><b>✕</b>Particles don't expand. They move faster in the same volume.</li><li><b>✓</b>Greater force. For the fourth mark, say it acts on the same area.</li></ul>
     <p class="smp">Sample answer and marking, written for this page.</p></div>
 </div></section>
+
+<style>
+.gal{background:var(--ink);color:var(--paper);padding:clamp(80px,10vw,150px) 0 clamp(60px,8vw,110px);overflow:hidden}.gal .hd{display:grid;gap:18px}.gal .lead{color:inherit;opacity:.75}
+.ring{position:relative;height:clamp(400px,46vw,600px);perspective:1300px;margin-top:20px;touch-action:pan-y;cursor:grab;outline-offset:-6px}.ring:active{cursor:grabbing}
+.pn{position:absolute;left:50%;top:50%;width:clamp(210px,21vw,300px);height:clamp(300px,31vw,430px);margin:calc(clamp(300px,31vw,430px)/-2) 0 0 calc(clamp(210px,21vw,300px)/-2);border-radius:20px;overflow:hidden;padding:20px;display:grid;grid-template-rows:auto 1fr auto;background:var(--a);color:var(--b);transition:transform .8s var(--ease),filter .8s;backface-visibility:hidden}
+.pn h3{font:400 clamp(1.4rem,2.05vw,1.95rem)/1.1 var(--disp);white-space:nowrap}.pn .m{align-self:center;justify-self:center;width:78%}.pn .m svg{width:100%;display:block}.pn footer{display:flex;justify-content:space-between;font-weight:600;font-size:.92rem;border-top:1.5px solid;padding-top:12px}
+.ctl{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}.ctl p{max-width:58ch;opacity:.8}.ctl div{display:flex;gap:10px}.ctl button{width:54px;height:54px;border-radius:12px;border:2px solid;padding:13px}.ctl button:hover{background:var(--cy);color:#07090D;border-color:var(--cy)}
+</style>
+<section class="gal" id="subjects"><div class="wrap hd"><h2>Swipe to your subject.</h2><p class="lead">Every card opens that subject's past papers, with a timer, a topic checklist and the checker one tap away.</p></div>
+<div class="ring" id="ring" tabindex="0" role="group" aria-label="Subjects. Use the arrow keys to turn, Enter to open."></div>
+<div class="wrap ctl"><p>Drag, or use the arrows. <a href="/past-papers" style="font-weight:700">See all 46 subjects</a></p><div><button class="icb" id="pv" type="button" aria-label="Previous subject"><svg class="dr" viewBox="0 0 24 24"><path pathLength="1" d="M20 12H4m7-7-7 7 7 7"/></svg></button><button class="icb" id="nx" type="button" aria-label="Next subject"><svg class="dr" viewBox="0 0 24 24"><path pathLength="1" d="M4 12h16m-7-7 7 7-7 7"/></svg></button></div></div></section>
 
 <style>
 .stk{padding:clamp(80px,11vw,160px) 0 0}.stk .hd{display:grid;gap:18px;margin-bottom:60px}
@@ -180,16 +193,7 @@ h1,h2,h3{font-family:var(--disp);font-weight:400;line-height:1;margin:0;text-wra
 <section class="tch" id="for-teachers"><div class="wrap"><div class="hd"><div><h2 class="ttl">Nexlyr <em>for teachers</em></h2><p class="lead">One panel for your class. You see your own students and nobody else's. Click around: this is a sample.</p></div><a class="btn" href="/join?as=teacher" data-b>Apply to teach</a></div>
 <div class="pan"><aside role="tablist" aria-label="Sample teacher panel" id="pt"><p><img src="/assets/img/nexlyr-logo.svg" alt="" width="17" height="27">Sample class</p></aside><div class="pv" id="pw" role="tabpanel" tabindex="0"></div></div></div></section>
 
-<style>
-.gal{background:var(--ink);color:var(--paper);padding:clamp(80px,10vw,150px) 0 clamp(60px,8vw,110px);overflow:hidden}.gal .hd{display:grid;gap:18px}.gal .lead{color:inherit;opacity:.75}
-.ring{position:relative;height:clamp(400px,46vw,600px);perspective:1300px;margin-top:20px;touch-action:pan-y;cursor:grab;outline-offset:-6px}.ring:active{cursor:grabbing}
-.pn{position:absolute;left:50%;top:50%;width:clamp(210px,21vw,300px);height:clamp(300px,31vw,430px);margin:calc(clamp(300px,31vw,430px)/-2) 0 0 calc(clamp(210px,21vw,300px)/-2);border-radius:20px;overflow:hidden;padding:20px;display:grid;grid-template-rows:auto 1fr auto;background:var(--a);color:var(--b);transition:transform .8s var(--ease),filter .8s;backface-visibility:hidden}
-.pn h3{font:400 clamp(1.4rem,2.05vw,1.95rem)/1.1 var(--disp);white-space:nowrap}.pn .m{align-self:center;justify-self:center;width:78%}.pn .m svg{width:100%;display:block}.pn footer{display:flex;justify-content:space-between;font-weight:600;font-size:.92rem;border-top:1.5px solid;padding-top:12px}
-.ctl{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}.ctl p{max-width:58ch;opacity:.8}.ctl div{display:flex;gap:10px}.ctl button{width:54px;height:54px;border-radius:12px;border:2px solid;padding:13px}.ctl button:hover{background:var(--cy);color:#07090D;border-color:var(--cy)}
-</style>
-<section class="gal" id="teachers"><div class="wrap hd"><h2>Every teacher gets their own world.</h2><p class="lead">Own colours, own type, own address, own students. Notes, lectures, live classes, assignments, attendance and marks sit behind it in one private panel.</p></div>
-<div class="ring" id="ring" tabindex="0" role="group" aria-label="Theme samples. Use the arrow keys to turn."></div>
-<div class="wrap ctl"><p>These are sample themes, not real teachers. Drag to turn.</p><div><button class="icb" id="pv" type="button" aria-label="Previous theme"><svg class="dr" viewBox="0 0 24 24"><path pathLength="1" d="M20 12H4m7-7-7 7 7 7"/></svg></button><button class="icb" id="nx" type="button" aria-label="Next theme"><svg class="dr" viewBox="0 0 24 24"><path pathLength="1" d="M4 12h16m-7-7 7 7-7 7"/></svg></button></div></div></section>
+
 
 <section class="nts2" id="notes"><div class="wrap"><div class="hd"><h2>Notes worth printing.</h2><p class="lead">Teachers publish them by syllabus code. Public ones are free to read, with no account.</p></div><div class="fan" id="fan"></div><div class="ntf"><p>These five are samples of the layout. Real sets appear as teachers join.</p><a class="btn" href="/notes" data-b>Open the notes library</a></div></div></section>
 
@@ -229,8 +233,8 @@ input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:44px
 @media(max-width:900px){.faq .wrap{grid-template-columns:minmax(0,1fr)}.fq{position:static}.fq .tabs{grid-template-columns:1fr 1fr}.fq .tabs button{border-color:var(--line);padding:0 12px}.qa details p{padding-right:10px}}
 </style>
 <section class="faq" id="questions"><div class="wrap"><div class="fq"><h2>Ask us anything.</h2><input id="fqs" type="search" placeholder="Search the questions" aria-label="Search the questions" autocomplete="off"><div class="tabs" id="fqt"></div></div><div><div class="qa" id="qa"></div><p class="still">Not here? <a class="btn" href="https://wa.me/923053687680?text=Hi%20Nexlyr%2C%20I%20have%20a%20question%20about%20Nexlyr%20for%20Students." data-b>Ask on WhatsApp</a></p></div></div></section>
-<section class="enq" id="ask"><div class="wrap"><div class="side"><h2>Tell us what you need.</h2><p class="lead">Fill this in and WhatsApp opens with your message written. You read it, then you send it.</p><img src="/assets/img/home/parent.webp" alt="Tick and a parent looking at a report together" width="1584" height="1064" loading="lazy"></div>
-<form class="ef" id="ef" novalidate><div class="lb2"><span id="efw">I am a</span><div class="sg" id="ew" role="group" aria-labelledby="efw"><button type="button" aria-pressed="true">Student</button><button type="button" aria-pressed="false">Parent</button><button type="button" aria-pressed="false">Teacher</button></div></div><div class="two2"><label>Your name<input class="fi" id="en" autocomplete="name" maxlength="60"></label><div class="lb2"><span>Level</span><div class="dd" id="el" data-label="Level"></div></div></div><div class="lb2"><span>I want to talk about</span><div class="dd" id="et" data-label="I want to talk about"></div></div><label>Anything else<textarea class="fi" id="em" maxlength="600" placeholder="Subjects, class size, exam session"></textarea></label><p class="er" id="ee" role="alert"></p><button class="btn" type="submit" data-b>Open in WhatsApp</button></form></div></section>
+<section class="enq" id="ask"><div class="wrap"><div class="side"><h2>See it working.</h2><p class="lead">Three quick details and the demo opens: student, parent and teacher portals. A real person messages you on WhatsApp to help you start.</p><img src="/assets/img/home/parent.webp" alt="Tick and a parent looking at a report together" width="1584" height="1064" loading="lazy"></div>
+<form class="ef" id="ef" novalidate><div class="lb2"><span id="efw">I am a</span><div class="sg" role="group" aria-labelledby="efw"><button type="button" data-who="student">Student</button><button type="button" data-who="parent">Parent</button><button type="button" data-who="teacher">Teacher</button></div></div><label>Your name<input class="fi" name="name" autocomplete="name" maxlength="60"></label><label>WhatsApp number<input class="fi" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="24" placeholder="0300 1234567"></label><label><span><span data-extra></span> (optional)</span><input class="fi" name="extra" maxlength="200"></label><p class="er" data-err role="alert"></p><button class="btn" type="submit" data-b>Try the demo</button><p>We only use your number to contact you about Nexlyr.</p></form></div></section>
 </main>
 
 <style>
@@ -239,7 +243,7 @@ input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:44px
 </style>
 <footer class="foot"><div class="wrap top"><h2>Bring one answer. See what it's worth.</h2><a class="btn" href="/join" data-b data-join>Start free</a></div>
 <div class="wordmark" id="big" aria-hidden="true"><span class="o">NEXLYR</span><span class="f">NEXLYR</span></div>
-<div class="wrap end"><span>Nexlyr Solutions, Karachi</span><a href="/check">Checker</a><a href="/practice">Practice</a><a href="/example">Sample paper</a><a href="/notes">Notes</a><a href="/plans">Fees</a><a href="/join?as=teacher">Teach with us</a><a href="https://wa.me/923053687680">WhatsApp +92 305 3687680</a><a href="mailto:nexlyr.solutions@gmail.com">nexlyr.solutions@gmail.com</a><span>Not affiliated with Cambridge University Press &amp; Assessment</span></div></footer>
+<div class="wrap end"><span>Nexlyr Solutions, Karachi</span><a href="/past-papers">Past papers</a><a href="/for-students">For students</a><a href="/for-parents">For parents</a><a href="/for-teachers">For teachers</a><a href="/check">Checker</a><a href="/practice">Practice</a><a href="/example">Sample paper</a><a href="/notes">Notes</a><a href="/plans">Fees</a><a href="/join?as=teacher">Teach with us</a><a href="https://wa.me/923053687680">WhatsApp +92 305 3687680</a><a href="mailto:nexlyr.solutions@gmail.com">nexlyr.solutions@gmail.com</a><span>Not affiliated with Cambridge University Press &amp; Assessment</span></div></footer>
 <div class="ck-bar off" id="ckb" role="region" aria-label="Cookies"><span>We remember your theme and sign-in. Nothing is used for ads.</span><div><button type="button">Accept</button><button type="button">Only essential</button></div></div>
 
 
@@ -264,10 +268,14 @@ input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:44px
 <footer><button class="bk" id="jk" type="button">Back</button><button class="btn" id="jg" type="button">Next</button></footer></dialog>
 
 <script src="/assets/js/home/subjects.js"></script>
+<script src="/assets/js/home/slugs.js"></script>
 <script src="/assets/js/home/site.js"></script>
 <script src="/assets/js/practice-data.js"></script>
 <script src="/assets/js/home/sections.js"></script>
+<script src="/assets/js/config.js"></script>
+<script src="/assets/js/lead.js"></script>
 <script src="/assets/js/home/more.js"></script>
+<script defer src="/assets/js/dock.js"></script>
 <script type="module" src="/assets/js/home/hero.js"></script>
 </body>
 </html>

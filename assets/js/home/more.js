@@ -2,9 +2,9 @@
 {
 const { select, ic, soon, $, $$ } = window.NXH;
 const OF = [
+  ['Past papers', '46 subjects by year, with an exam timer and a tracker.', '/past-papers', 'M12 8v5l3 2|M12 21a8 8 0 1 0 0-16 8 8 0 0 0 0 16zM9 2h6'],
   ['Answer checker', 'Marks, margin notes and a model answer for any question.', '/check', 'M4 13l5 6L20 5'],
   ['Practice questions', 'Short questions with a timer and a mark scheme.', '/practice', 'M4 20l4-1L20 7l-3-3L5 16z|M14 7l3 3'],
-  ['Sample paper', 'See a full test marked line by line.', '/example', 'M6 3h12v18H6z|M9 9l2 2 4-4M9 16h6'],
   ['Notes library', 'By level, subject and syllabus code.', '/notes', 'M5 3h10l4 4v14H5z|M8 12h8M8 16h6'],
   ['Recorded lectures', "Your teacher's lessons, played inside your portal.", '/portal', 'M3 5h18v14H3z|M10 9l5 3-5 3z'],
   ['Teacher panel', 'Students, papers, notes and billing in one place.', '#for-teachers', 'M3 5h18v12H3z|M8 21h8M12 17v4'],
@@ -26,11 +26,6 @@ $('#tf').onsubmit = async e => { e.preventDefault(); if (ta.value.trim().length 
 // sample notes
 $('#fan').innerHTML = [['Forces and motion', 'O Level Physics 5054', '14 pages'], ['Directed writing', 'O Level English 1123', '6 pages'], ['Business objectives', 'O Level Business 7115', '11 pages'], ['Kinematics methods', 'A Level Physics 9702', '8 pages'], ['Circuits', 'O Level Physics 5054', '9 pages']].map(([t, s, p], i) => `<a class="sh" href="/notes" style="--n:${i}"><small>Sample</small><b>${t}</b><p>${s}<br>${p}</p></a>`).join('');
 
-// enquiry: builds a WhatsApp message, sends nothing by itself
-let who = 'student', lvl = 'O Level', top = 'Joining as a student'; const TOP = ['Joining as a student', 'Fees and payment', 'Bringing my class', "My child's progress", 'Something else'];
-const lv2 = () => select($('#el'), ['O Level', 'AS Level', 'A Level', 'IGCSE'].map(x => [x, x]), lvl, v => lvl = v), tp = () => select($('#et'), TOP.map(x => [x, x]), top, v => top = v); lv2(); tp();
-$$('#ew button').forEach((b, i) => b.onclick = () => { who = b.textContent.toLowerCase(); $('#ew').style.setProperty('--k', i); $$('#ew button').forEach(x => x.setAttribute('aria-pressed', x === b)); top = [TOP[0], TOP[3], TOP[2]][i]; tp(); });
-$('#en').oninput = () => $('#ee').textContent = '';
-$('#ef').onsubmit = e => { e.preventDefault(); const n = $('#en').value.trim(), m = $('#em').value.trim(); if (!n) { $('#ee').textContent = 'Add your name so we know who to reply to.'; return $('#en').focus(); }
-  open('https://wa.me/923053687680?text=' + encodeURIComponent(`Hi Nexlyr, I'm ${n}, a ${who}.\nLevel: ${lvl}\nAbout: ${top}${m ? '\n' + m : ''}`), '_blank', 'noopener'); };
+// details form: saved to the admin panel, then the demo opens
+window.NX_LEAD($('#ef'));
 }

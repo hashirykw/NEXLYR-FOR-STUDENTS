@@ -66,3 +66,11 @@ Designed and built by Nexlyr Solutions. Not affiliated with Cambridge University
 - `/example`: a sample paper marked line by line (`assets/js/example.js`), written by us and labelled as a sample.
 - Home: "What you get", "Go on. Answer this.", notes and the WhatsApp form live in `assets/js/home/more.js`.
 - `assets/css/ink.css` holds the shared look of every inner page. `assets/js/ink.js` turns each `<select class="select">` into the themed dropdown.
+
+## Past papers, demo and service pages
+
+- `node scripts/papers.mjs` writes `/past-papers`, one page per syllabus, `sitemap.xml` and `assets/js/home/slugs.js`. `node scripts/services.mjs` writes `/for-students`, `/for-parents`, `/for-teachers`. Run `node scripts/build.mjs` after either.
+- Papers are links to PapaCambridge. Nothing is copied or hosted here.
+- `/demo` is the three-portal demo on sample data. Its form, and the ones on the home and service pages, save to the admin panel's Leads list (`assets/js/lead.js`).
+- `assets/js/dock.js` + `assets/css/dock.css`: six themes, sounds and the ink cursor on every page.
+- `assets/js/config.js` holds the live Supabase address and publishable key.

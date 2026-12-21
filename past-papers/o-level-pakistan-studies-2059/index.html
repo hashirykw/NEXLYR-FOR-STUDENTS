@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#07090D">
-<script>(function(){var r=document.documentElement,s;try{s=localStorage.getItem("nx-mode")}catch(e){}r.dataset.mode=s||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")})()</script>
+<script>(function(){var r=document.documentElement,s;try{s=localStorage.getItem("nx-mode")}catch(e){}var n;try{n=localStorage.getItem("nx-tone")}catch(e){}if(n&&s)r.dataset.tone=n;r.dataset.mode=s||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")})()</script>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
 <link rel="manifest" href="/manifest.webmanifest">
@@ -14,6 +14,7 @@
 <link rel="stylesheet" href="/assets/css/tokens.css">
 <link rel="stylesheet" href="/assets/css/base.css">
 <link rel="stylesheet" href="/assets/css/ink.css">
+<link rel="stylesheet" href="/assets/css/dock.css">
 <!-- /nx:head -->
 <title>O Level Pakistan Studies 2059 Past Papers: Yearly, Topical and Timer | Nexlyr</title>
 <meta name="description" content="O Level Pakistan Studies 2059 past papers by year, 2018 to 2026, with mark schemes, a topical checklist, an exam timer and answer checking.">
@@ -30,15 +31,14 @@
   <div class="nav-pill">
     <a class="brand" href="/" aria-label="Nexlyr for Students, home"><img src="/assets/img/nexlyr-logo.svg" alt="" width="27" height="43"><span>NEXLYR<b>for Students</b></span></a>
     <ul class="nav-links">
+      <li><a href="/past-papers" data-nav="papers">Past papers</a></li>
       <li><a href="/check" data-nav="check">Checker</a></li>
       <li><a href="/practice" data-nav="practice">Practice</a></li>
-      <li><a href="/example" data-nav="example">Sample paper</a></li>
       <li><a href="/notes" data-nav="notes">Notes</a></li>
       <li><a href="/teachers" data-nav="teachers">Teachers</a></li>
       <li><a href="/plans" data-nav="plans">Fees</a></li>
     </ul>
     <div class="nav-actions">
-      <button class="mode" id="mode" type="button" aria-label="Switch between paper and ink themes"><span>Paper</span><span>Ink</span></button>
       <a class="btn btn-ghost" href="/portal" data-nav="portal" data-auth-out>Sign in</a>
       <a class="btn btn-ghost" href="/portal" data-nav="portal" data-auth-in hidden>My portal</a>
       <a class="btn btn-primary" href="/join">Start free</a>
@@ -48,6 +48,7 @@
     </div>
   </div>
   <nav class="menu-sheet" id="menu" aria-label="Menu">
+    <a href="/past-papers" data-nav="papers">Past papers</a>
     <a href="/check" data-nav="check">Checker</a>
     <a href="/practice" data-nav="practice">Practice</a>
     <a href="/example" data-nav="example">Sample paper</a>
@@ -55,6 +56,7 @@
     <a href="/teachers" data-nav="teachers">Teachers</a>
     <a href="/plans" data-nav="plans">Fees</a>
     <a href="/join">Start free</a>
+    <a href="/demo" data-nav="demo">Try the demo</a>
     <a href="/join?as=teacher" data-nav="teach">Teach with us</a>
     <a href="/portal" data-nav="portal" data-auth-out>Sign in</a>
     <a href="/portal" data-nav="portal" data-auth-in hidden>My portal</a>
@@ -92,7 +94,7 @@
     <div class="foot-base">
       <span>© <span data-year>2026</span> Nexlyr Solutions · Not affiliated with Cambridge University Press &amp; Assessment.</span>
       <nav aria-label="Footer">
-        <a href="/check">Checker</a><a href="/practice">Practice</a><a href="/example">Sample paper</a><a href="/notes">Notes</a><a href="/teachers">Teachers</a><a href="/plans">Fees</a><a href="/join?as=teacher">Teach with us</a><a href="https://nexlyr.solutions" rel="noopener">nexlyr.solutions</a>
+        <a href="/past-papers">Past papers</a><a href="/check">Checker</a><a href="/practice">Practice</a><a href="/example">Sample paper</a><a href="/notes">Notes</a><a href="/teachers">Teachers</a><a href="/plans">Fees</a><a href="/for-students">For students</a><a href="/for-parents">For parents</a><a href="/for-teachers">For teachers</a><a href="/demo">Demo</a><a href="https://nexlyr.solutions" rel="noopener">nexlyr.solutions</a>
       </nav>
     </div>
   </div>
@@ -105,6 +107,7 @@
 <script defer src="/assets/js/cards.js"></script>
 <script defer src="/assets/js/core.js"></script>
 <script defer src="/assets/js/ink.js"></script>
+<script defer src="/assets/js/dock.js"></script>
 <!-- /nx:scripts -->
 <script defer src="/assets/js/papers.js"></script>
 </body>
