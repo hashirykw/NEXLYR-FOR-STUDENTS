@@ -2,4 +2,6 @@ User-agent: *
 Allow: /
 Disallow: /portal
 Disallow: /report
+Disallow: /parent
 Sitemap: https://students.nexlyr.solutions/sitemap.xml
+Sitemap: https://students.nexlyr.solutions/sitemap-teachers.xml

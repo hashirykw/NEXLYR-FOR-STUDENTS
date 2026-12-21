@@ -65,3 +65,4 @@ h3, h4, .plan-name, .note-row h3 { font-family: var(--font-body); font-weight: 7
 @media (max-width: 380px) { .brand span b { display: none; } .brand span { font-size: .9rem; } .nav-pill { padding-inline: 8px; gap: 6px; } .nav-actions { gap: 6px; } .mode span { padding: 0 5px; } .rep-bar .btn { flex: 1 1 100%; } }
 
 .check { padding-top: 0 !important; } @media (max-width: 420px) { .rep .sheet { margin-right: 8px; } .rep, .rep * { min-width: 0; } .sheet-title { overflow-wrap: anywhere; } }
+input[type="file"].input::file-selector-button { margin-right: 12px; padding: 5px 12px; border: 2px solid var(--color-ink); border-radius: 8px; background: var(--color-ink); color: var(--color-paper); font: 700 .9rem var(--font-body); cursor: pointer; } .toasts { bottom: 84px; }

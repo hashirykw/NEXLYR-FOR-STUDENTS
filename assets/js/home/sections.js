@@ -34,7 +34,7 @@ const ROWS = [
   ['Recorded lectures', 'Missed it, or need it twice? Watch inside your portal.', '/portal', 'class', 'Class, on your clock.', 'M3 5h18v14H3z|M10 9l5 3-5 3z'],
   ['Your reports', 'Every answer you have sent, with marks and teacher reviews, in one place.', '/portal', 'check', 'See yourself improve.', 'M4 20V10M10 20V4M16 20v-8M22 20H2'],
   ["A teacher's class", 'Type a class code and their notes, lectures and checks open for you.', '/join', 'parent', 'Someone in your corner.', 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8z|M4 21c0-5 4-6 8-6s8 1 8 6'],
-  ['Study planner ' + soon, 'Try a sample week further down this page.', '#planner', 'plan', 'A plan that forgives you.', 'M4 6h16v14H4zM4 10h16|M8 3v4M16 3v4']];
+  ['Study planner', 'Miss a day and the work moves to a lighter one. Saved in your portal.', '/portal#planner', 'plan', 'A plan that forgives you.', 'M4 6h16v14H4zM4 10h16|M8 3v4M16 3v4']];
 const LOOK = { check: ['#07090D', '#F3F4F1'], parent: ['#07090D', '#F3F4F1'], plan: ['#fff', '#07090D'], class: ['#18C8F0', '#07090D'] };
 $('#rows').innerHTML = ROWS.map(([t, d, h, a, c, i], k) => `<a class="rw" href="${h}" data-k="${k}">${ic(i)}<span><b>${t}</b><span>${d}</span></span>${GO}</a>`).join('');
 $('#pic').innerHTML = '<p></p>' + Object.keys(LOOK).map(k => `<img data-a="${k}" src="${IMG + k}.webp" alt="" width="1584" height="1064" loading="lazy">`).join('');
@@ -66,7 +66,7 @@ const GAL = [
   ['Building the week', 'Tick pins. Rub drags.', 'art', '', W, IMG + 'plan.webp'],
   ['Class averages', 'Where the whole class drops marks.', 'teacher', 'tall', K, `<div class="bars">${[52, 74, 61, 88, 45, 70].map(h => `<i style="height:${h}%"></i>`).join('')}</div>${li([['Strongest', 'Waves'], ['Needs a lesson', 'Electricity']])}`],
   ['Live from the television', 'Tick teaches, Rub takes notes, the owl has a question.', 'art', 'big', C, IMG + 'class.webp'],
-  ['For parents', 'A month at a glance. The parent portal is coming soon.', 'parent', '', W, li([['Attendance', '18 of 20'], ['Handed in', '6 of 7'], ['Average', '71%']])],
+  ['For parents', 'A month at a glance, in the parent portal.', 'parent', '', W, li([['Attendance', '18 of 20'], ['Handed in', '6 of 7'], ['Average', '71%']])],
   ['The staircase', 'One book at a time.', 'art', '', K, IMG + 'parent.webp'],
   ['One invoice', 'What a teacher pays, on one line.', 'teacher', '', C, `<div class="xl">12,000</div>${li([['24 students', 'Rs 500 each']])}`]];
 const isImg = x => x.startsWith('/'), body = (g, full) => isImg(g[5]) ? `<img src="${g[5]}" alt="${full ? g[1] : ''}" width="1584" height="1064" loading="lazy">` : `<div class="scr">${g[5]}</div>`;
@@ -113,7 +113,7 @@ const Q = [
   ['t', "Can other teachers see my class?", 'No. Your students, notes, lectures and marks open only for you and Nexlyr, who runs the platform.'],
   ['t', 'Can someone copy my notes or lectures?', "We make it hard, not impossible. Lectures play inside the portal with the student's ID moving across the screen, and members-only notes need a paid plan or your class. No website can fully block a screenshot."],
   ['t', "What if I disagree with the AI's mark?", 'Change it and add a comment. The student is told, and your correction helps the checker mark that subject more like you.'],
-  ['h', 'What can parents see?', 'The parent portal is coming soon. It will show attendance, marks and assignments for each child. Personal planner tasks will stay private to the student.'],
+  ['h', 'What can parents see?', 'Attendance, marks, deadlines and teacher comments for each child who shares their code. Written answers and planner tasks stay private to the student.'],
   ['h', 'Is my child told what to write?', 'They write first, then get marked. The model answer comes afterwards, so they can compare it with their own.']];
 const CAT = [['', 'Everything'], ['s', 'Students'], ['t', 'Teachers'], ['h', 'Parents'], ['p', 'Payments']]; let cat = '', q = '';
 $('#fqt').innerHTML = CAT.map(([k, t]) => `<button type="button" data-c="${k}" aria-pressed="${k === ''}">${t}<span>${Q.filter(x => !k || x[0] === k).length}</span></button>`).join('');

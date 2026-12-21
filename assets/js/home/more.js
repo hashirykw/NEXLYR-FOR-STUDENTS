@@ -8,9 +8,9 @@ const OF = [
   ['Notes library', 'By level, subject and syllabus code.', '/notes', 'M5 3h10l4 4v14H5z|M8 12h8M8 16h6'],
   ['Recorded lectures', "Your teacher's lessons, played inside your portal.", '/portal', 'M3 5h18v14H3z|M10 9l5 3-5 3z'],
   ['Teacher panel', 'Students, papers, notes and billing in one place.', '#for-teachers', 'M3 5h18v12H3z|M8 21h8M12 17v4'],
-  ['Study planner ' + soon, 'Miss a day and your week rearranges itself.', '#planner', 'M4 6h16v14H4z|M4 10h16M8 3v4M16 3v4'],
-  ['Live classes ' + soon, 'Join from your portal, with the board and the chat.', '#for-teachers', 'M12 14a2 2 0 1 0 0-4 2 2 0 0 0 0 4z|M7 17a7 7 0 0 1 0-10M17 7a7 7 0 0 1 0 10|M4 20a11 11 0 0 1 0-16M20 4a11 11 0 0 1 0 16'],
-  ['Parent portal ' + soon, "Marks, attendance and teachers' comments, without the nagging.", '#ask', 'M8 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6z|M17 13a2 2 0 1 0 0-4 2 2 0 0 0 0 4z|M2 20c0-4 3-6 6-6s6 2 6 6M15 16c4-1 7 1 7 4']];
+  ['Study planner', 'Miss a day and your week rearranges itself.', '/demo?as=student', 'M4 6h16v14H4z|M4 10h16M8 3v4M16 3v4'],
+  ['Live classes', 'Join from your portal and the register signs itself.', '/demo?as=student', 'M12 14a2 2 0 1 0 0-4 2 2 0 0 0 0 4z|M7 17a7 7 0 0 1 0-10M17 7a7 7 0 0 1 0 10|M4 20a11 11 0 0 1 0-16M20 4a11 11 0 0 1 0 16'],
+  ['Parent portal', "Marks, attendance and teachers' comments, without the nagging.", '/demo?as=parent', 'M8 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6z|M17 13a2 2 0 1 0 0-4 2 2 0 0 0 0 4z|M2 20c0-4 3-6 6-6s6 2 6 6M15 16c4-1 7 1 7 4']];
 $('#og').innerHTML = OF.map(([t, d, h, i]) => `<a class="of" href="${h}">${ic(i)}<b>${t}</b><span>${d}</span></a>`).join('');
 $('#og').addEventListener('pointerover', e => { const a = e.target.closest('.of'); if (!a || a.contains(e.relatedTarget)) return; const r = a.getBoundingClientRect(); a.style.setProperty('--mx', e.clientX - r.left + 'px'); a.style.setProperty('--my', e.clientY - r.top + 'px'); });
 

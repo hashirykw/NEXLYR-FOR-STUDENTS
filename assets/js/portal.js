@@ -32,7 +32,7 @@
   });
 
   // ───────── tabs ─────────
-  const TABS = ["overview", "checks", "lectures", "notes", "billing", "class", "profile"];
+  const TABS = ["overview", "planner", "work", "live", "checks", "lectures", "notes", "billing", "class", "profile"];
   const loaded = {};
   function tab() {
     const t = TABS.includes(location.hash.slice(1)) ? location.hash.slice(1) : "overview";
@@ -116,7 +116,7 @@
     },
     async class() {
       const paint = () => {
-        $("#classList").innerHTML = acct.classes.length ? acct.classes.map((c) => `<div class="class-card"><div><b>${esc(c.teacher)}</b><p class="hint">Joined ${esc(date(c.joined))}</p></div><div class="row"><a class="btn btn-line btn-sm" href="/teachers?t=${esc(c.slug)}">Teacher's page</a><button class="btn btn-ghost btn-sm" type="button" data-leave="${esc(c.slug)}">Leave</button></div></div>`).join("")
+        $("#classList").innerHTML = acct.classes.length ? acct.classes.map((c) => `<div class="class-card"><div><b>${esc(c.teacher)}</b><p class="hint">Joined ${esc(date(c.joined))}</p></div><div class="row"><a class="btn btn-line btn-sm" href="/t/${esc(c.slug)}">Teacher's page</a><button class="btn btn-ghost btn-sm" type="button" data-leave="${esc(c.slug)}">Leave</button></div></div>`).join("")
           : `<div class="empty">You're not in a class. If your teacher is on Nexlyr, ask for their class code.</div>`;
       };
       paint();
@@ -156,6 +156,9 @@
     }
   };
 
+  if (window.NX_MORE) Object.assign(LOAD, window.NX_MORE({ acct: () => acct }));
+  const oldClass = LOAD.class; LOAD.class = async () => { await oldClass(); if (LOAD.parents) LOAD.parents(); };
+
   function paintHead() {
     $("#meName").textContent = acct.name || "Student"; $("#meCode").textContent = acct.code;
     $("#mePlan").textContent = acct.plan.name + " plan" + (acct.classes.length ? " · " + acct.classes.map((c) => c.teacher).join(", ") : "");
@@ -165,6 +168,7 @@
   async function start() {
     acct = await api.account().catch(() => null);
     if (!acct) { show("signin"); inForm.hidden = location.hash === "#reset" && api.live; return; }
+    if (acct.role === "parent") { location.replace("/parent"); return; }
     if (acct.role !== "student") { show("staff"); $("#staffLink").href = C.ADMIN_URL; return; }
     subjects = await api.subjects().catch(() => []);
     show("app"); paintHead(); tab();

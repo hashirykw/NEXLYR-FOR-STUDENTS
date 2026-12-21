@@ -22,6 +22,7 @@
 <link rel="stylesheet" href="/assets/css/plans.css">
 <link rel="stylesheet" href="/assets/css/join.css">
 <link rel="stylesheet" href="/assets/css/portal.css">
+<link rel="stylesheet" href="/assets/css/demo.css">
 </head>
 <body data-page="portal">
 <!-- nx:nav -->
@@ -100,6 +101,9 @@
 
     <nav class="tabs" aria-label="Portal sections">
       <a href="#overview" data-tab="overview">Overview</a>
+      <a href="#planner" data-tab="planner">Planner</a>
+      <a href="#work" data-tab="work">Assignments</a>
+      <a href="#live" data-tab="live">Live classes</a>
       <a href="#checks" data-tab="checks">Reports</a>
       <a href="#lectures" data-tab="lectures">Lectures</a>
       <a href="#notes" data-tab="notes">Notes</a>
@@ -119,6 +123,10 @@
         <div><h2 class="p-h">Updates</h2><ul class="updates" id="ovUpdates"></ul></div>
       </div>
     </div>
+
+    <div class="tab vw" id="t-planner" hidden></div>
+    <div class="tab vw" id="t-work" hidden></div>
+    <div class="tab vw" id="t-live" hidden></div>
 
     <div class="tab" id="t-checks" hidden>
       <h2 class="p-h">Your reports</h2>
@@ -163,7 +171,7 @@
 
     <div class="tab" id="t-class" hidden>
       <div class="bill-grid">
-        <div><h2 class="p-h">Your classes</h2><div id="classList"></div></div>
+        <div><h2 class="p-h">Your classes</h2><div id="classList"></div><div class="vw" id="parBox" style="margin-top:34px;padding:0"></div></div>
         <form class="panel form" id="joinForm" novalidate>
           <h2 class="p-h">Join a teacher's class</h2>
           <p class="muted">Type the 6-letter code your teacher gave you. You'll get their notes, lectures and 20 Academy checks a month, and they can review your reports.</p>
@@ -256,6 +264,7 @@
 <script defer src="/assets/js/accounts.js"></script>
 <script defer src="/assets/js/steps.js"></script>
 <script defer src="/assets/js/player.js"></script>
+<script defer src="/assets/js/portal-class.js"></script>
 <script defer src="/assets/js/portal.js"></script>
 </body>
 </html>
