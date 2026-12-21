@@ -10,7 +10,7 @@ Static multi-page site, no build step needed to deploy. Every page sits in its o
 
 | URL | What it is |
 |---|---|
-| `/` | Home: the sample examiner report, how it works, every subject, latest notes, plans, teaching with Nexlyr, FAQ |
+| `/` | Home: engraved 3D hero, an answer marked as you scroll, the four character cards, a working sample planner, teacher theme gallery, plans, FAQ. "Start free" picks level, session and subjects, builds a sample week, then hands over to `/join`. |
 | `/check` | The AI checker. Pick level, subject and paper, then paste the question (and mark scheme). Type the answer or add photos. The report appears beside the form. The draft is kept while you sign in. |
 | `/report?id=…` | One examiner report, printable. `?id=sample` is the public sample. |
 | `/notes` | Notes library: search, level, subject and teacher filters; PDFs open page by page in the browser (PDF.js, works on phones). Members-only notes show a lock. |
@@ -26,7 +26,9 @@ index.html, */index.html, 404.html   pages
 assets/css/tokens.css                colours, type, spacing, motion (Nexlyr cyan → blue)
 assets/css/base.css                  shared: nav, buttons, forms, cards, modal, toast, footer
 assets/css/report.css                the examiner report sheet (also printed)
-assets/css/<page>.css                one per page
+assets/css/<page>.css                one per page (the home page keeps its styles in index.html)
+assets/js/home/                      home page: site.js (page), hero.js (3D), subjects.js (subject list for the picker)
+assets/img/home/                     home page artwork (Tick and Rub)
 assets/js/config.js                  Supabase URL + publishable key, contact details
 assets/js/core.js                    helpers + the data layer (live Supabase or preview data)
 assets/js/cards.js                   plan card / note row / subject list builders (also used by the build script)
@@ -47,14 +49,13 @@ Change the nav, footer, `<head>` or script list in `scripts/partials/`, then run
 node scripts/build.mjs
 ```
 
-It replaces only what sits between `<!-- nx:… -->` markers. It also pre-renders the home page's sample report, subject index and plan cards, so no text pops in on load. If you change subjects or plans in the database, run it again (and update `assets/js/demo-data.js`) so the static home page matches.
+It replaces only what sits between `<!-- nx:… -->` markers. If you change subjects or plan prices in the database, also update `assets/js/home/subjects.js` and the plans in `assets/js/home/site.js` so the home page matches.
 
 ## Connecting the backend
 Follow "Setting it up" in the ADMIN repo's README, then paste the same Supabase URL and **publishable** key into `assets/js/config.js`. Nothing else in this repo changes.
 
 ## Speed
 - No framework. Fonts are preloaded and metric-matched, so text shows immediately and nothing blinks.
-- The home page content is in the HTML, not fetched.
 - Assets are separate cached files, and fonts are cached for a year (`vercel.json`).
 
 Designed and built by Nexlyr Solutions. Not affiliated with Cambridge University Press & Assessment.

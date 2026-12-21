@@ -9,6 +9,8 @@
   if (qs("as") === "teacher") { $("input[name=who][value=teacher]").checked = true; setWho("teacher"); }
   if (qs("class")) sForm.class_code.value = qs("class").toUpperCase();
 
+  if (["O", "A", "Both"].includes(qs("level"))) { const l = $(`input[name=level][value=${qs("level")}]`, sForm); if (l) l.checked = true; }
+
   // ───────── student ─────────
   const plans = (await api.plans().catch(() => [])).filter((p) => p.audience === "student");
   const want = qs("plan") && plans.some((p) => p.id === qs("plan")) ? qs("plan") : "free";
