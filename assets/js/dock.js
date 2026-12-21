@@ -1,0 +1,31 @@
+// Bottom dock on every page: theme picker and sounds. Also the ink cursor. Sounds are synthesised, nothing is downloaded.
+(function () {
+  const T = [["Paper", "light", "", "#F3F4F1", "#07090D", "#18C8F0"], ["Ink", "dark", "", "#07090D", "#F3F4F1", "#18C8F0"], ["Chalkboard", "dark", "chalk", "#12241D", "#F4F1E4", "#FFD84D"], ["Blueprint", "dark", "blueprint", "#0B1B3A", "#EDF3FF", "#7FD8FF"], ["Highlighter", "light", "marker", "#FFFBE6", "#1A1608", "#FFE14A"], ["Blossom", "light", "blossom", "#FFF1F3", "#3A0D1C", "#FFA3B8"]];
+  const R = document.documentElement, get = (k) => { try { return localStorage.getItem(k); } catch (e) { return null; } }, put = (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} };
+  const now = () => T.find((t) => t[1] === (R.dataset.mode || "light") && t[2] === (R.dataset.tone || "")) || T[0], RM = matchMedia("(prefers-reduced-motion:reduce)").matches;
+  // ── sound: a pencil tap, a tick, a page, a bell. Short and quiet.
+  let ac, on = get("nx-sound") !== "off";
+  const ctx = () => { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); if (ac.state === "suspended") ac.resume(); return ac; };
+  const tone = (f, at, len, v, type) => { const c = ctx(), o = c.createOscillator(), g = c.createGain(), t = c.currentTime + at; o.type = type || "sine"; o.frequency.value = f; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v, t + .006); g.gain.exponentialRampToValueAtTime(.0001, t + len); o.connect(g).connect(c.destination); o.start(t); o.stop(t + len + .02); };
+  const tap = (f, at, len, v) => { const c = ctx(), n = Math.ceil(c.sampleRate * len), b = c.createBuffer(1, n, c.sampleRate), d = b.getChannelData(0); for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / n, 5); const s = c.createBufferSource(), q = c.createBiquadFilter(), g = c.createGain(); q.type = "bandpass"; q.frequency.value = f; q.Q.value = 1.6; g.gain.value = v; s.buffer = b; s.connect(q).connect(g).connect(c.destination); s.start(c.currentTime + at); };
+  const S = { tap: () => tap(2300, 0, .035, .3), tick: () => { tap(1900, 0, .04, .28); tap(2900, .07, .06, .26); }, open: () => { tap(700, 0, .05, .34); tone(392, 0, .12, .04, "triangle"); }, on: () => { tone(523, 0, .14, .06, "triangle"); tone(784, .07, .2, .05, "triangle"); }, off: () => tone(330, 0, .14, .05, "triangle"), done: () => [523, 659, 784, 1047].forEach((f, i) => tone(f, i * .085, .42, .05, "triangle")), bell: () => [0, .55, 1.1].forEach((a) => { tone(880, a, .9, .12); tone(1320, a, .6, .05); }), no: () => { tone(220, 0, .16, .06, "triangle"); tone(196, .1, .2, .05, "triangle"); } };
+  const play = (n) => { if (on && S[n]) try { S[n](); } catch (e) {} };
+  window.NX_SOUND = play;
+  document.addEventListener("click", (e) => { const b = e.target.closest("button,a,summary,[role=option],label"); if (!b || b.closest(".dock")) return; play(b.matches("summary,[aria-haspopup],[aria-expanded]") ? "open" : b.matches(".pt,.ck,[data-ok]") || b.querySelector("input[type=checkbox]") ? "tick" : "tap"); });
+  // ── dock
+  const d = document.createElement("div"); d.className = "dock";
+  d.innerHTML = `<div class="dkm" role="radiogroup" aria-label="Theme" hidden>${T.map((t, i) => `<button type="button" role="radio" data-i="${i}" style="--b:${t[3]};--f:${t[4]};--c:${t[5]}">${t[0]}</button>`).join("")}</div><button type="button" id="dkT" aria-expanded="false" aria-label="Change theme"><span class="sw"></span><span class="tx"></span></button><button type="button" id="dkS" aria-label="Sound"><svg class="wv" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4M8 7v10M12 4v16M16 8v8M20 10v4"/></svg><span class="tx"></span></button>`;
+  document.body.append(d); const menu = d.firstChild, bt = d.querySelector("#dkT"), bs = d.querySelector("#dkS");
+  const paint = () => { const n = now(); bt.querySelector(".tx").textContent = n[0]; menu.querySelectorAll("button").forEach((b) => b.setAttribute("aria-checked", T[b.dataset.i] === n)); bs.setAttribute("aria-pressed", on); bs.querySelector(".tx").textContent = on ? "Sound on" : "Sound off"; };
+  const wear = (t) => { const f = () => { R.dataset.mode = t[1]; if (t[2]) R.dataset.tone = t[2]; else delete R.dataset.tone; dispatchEvent(new Event("nx-mode")); paint(); }; put("nx-mode", t[1]); put("nx-tone", t[2]); document.startViewTransition && !RM ? document.startViewTransition(f) : f(); };
+  const shut = () => { menu.hidden = true; bt.setAttribute("aria-expanded", "false"); };
+  bt.onclick = () => { menu.hidden = !menu.hidden; bt.setAttribute("aria-expanded", !menu.hidden); play("open"); }; menu.onclick = (e) => { const b = e.target.closest("[data-i]"); if (b) { wear(T[b.dataset.i]); play("on"); } };
+  menu.onkeydown = (e) => { const L = [...menu.children], i = L.indexOf(document.activeElement); if (/Arrow/.test(e.key)) { e.preventDefault(); L[(i + (/Right|Down/.test(e.key) ? 1 : -1) + L.length) % L.length].focus(); } };
+  bs.onclick = () => { on = !on; put("nx-sound", on ? "on" : "off"); paint(); if (on) play("on"); };
+  document.addEventListener("pointerdown", (e) => { if (!d.contains(e.target)) shut(); }); document.addEventListener("keydown", (e) => { if (e.key === "Escape") shut(); }); paint();
+  // ── the ink cursor
+  if (matchMedia("(hover:hover) and (pointer:fine)").matches && !RM) { const n = document.createElement("i"); n.className = "nib"; document.body.append(n); let x = 0, y = 0, a = 0, b = 0, go = 0;
+    const step = () => { a += (x - a) * .22; b += (y - b) * .22; n.style.transform = `translate(${a}px,${b}px)`; go = Math.abs(x - a) + Math.abs(y - b) > .3 ? requestAnimationFrame(step) : 0; };
+    addEventListener("pointermove", (e) => { x = e.clientX; y = e.clientY; if (!n.classList.contains("on")) { a = x; b = y; } n.classList.add("on"); n.classList.toggle("big", !!e.target.closest("a,button,label,summary,[role=option],.pn")); if (!go) go = requestAnimationFrame(step); }, { passive: true }); document.documentElement.addEventListener("pointerleave", () => n.classList.remove("on"));
+    addEventListener("pointerdown", (e) => { const s = document.createElement("i"); s.className = "blot"; s.style.left = e.clientX + "px"; s.style.top = e.clientY + "px"; document.body.append(s); setTimeout(() => s.remove(), 600); }); }
+})();

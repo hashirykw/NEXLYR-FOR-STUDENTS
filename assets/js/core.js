@@ -178,7 +178,7 @@
     if (t) headers.Authorization = "Bearer " + t;
     if (!isForm) headers["Content-Type"] = "application/json";
     let res, out = null;
-    try { res = await fetch(`${C.SUPABASE_URL}/functions/v1/${name}`, { method: "POST", headers, body: isForm ? body : JSON.stringify(body) }); } catch (e) { return { ok: false, reason: "network" }; }
+    try { res = await fetch(`${C.SUPABASE_URL}/functions/v1/api/${name}`, { method: "POST", headers, body: isForm ? body : JSON.stringify(body) }); } catch (e) { return { ok: false, reason: "network" }; }
     try { out = await res.json(); } catch (e) {}
     return out || { ok: false, reason: "server" };
   }

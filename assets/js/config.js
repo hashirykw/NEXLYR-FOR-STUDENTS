@@ -4,8 +4,8 @@
    before the backend is connected. The publishable key is safe in the browser: the database guards
    every row itself. Never put the service-role key or the Anthropic key in this file. */
 window.NX_CONFIG = {
-  SUPABASE_URL: "",
-  SUPABASE_KEY: "",
+  SUPABASE_URL: "https://pklonzjnwvtkddksfjza.supabase.co",
+  SUPABASE_KEY: "sb_publishable_BXjAaXWc9P4S9oGIjUpYDw_ZVhorrVz",
   SITE_NAME: "Nexlyr for Students",
   SITE_URL: "https://students.nexlyr.solutions",
   ADMIN_URL: "https://admin.students.nexlyr.solutions",
