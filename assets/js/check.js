@@ -38,6 +38,7 @@
 
   try { subjects = await api.subjects(); } catch (e) { toast("Subjects could not load. Refresh to try again."); }
   let d = null; try { d = JSON.parse(sessionStorage.getItem(DRAFT)); } catch (e) {}
+  if (d && d.code && !d.subject) { const s = subjects.find((x) => x.level === d.level && x.code === d.code); if (s) d.subject = String(s.id); }
   const pre = qs("subject");                     // e.g. O-5054 from the home page index
   if (pre) { const [lv, code] = pre.split("-"); const s = subjects.find((x) => x.level === lv && x.code === code); if (s) d = { ...(d || {}), level: lv, subject: String(s.id), paper: "" }; }
   if (d) {

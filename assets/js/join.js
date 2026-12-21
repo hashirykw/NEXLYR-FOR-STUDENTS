@@ -25,6 +25,7 @@
     $("#payAmount").textContent = paid() ? rs(p.price_pkr * m) : "";
     steps.paint && steps.paint();
   }
+  if (qs("months") && [...sForm.months.options].some((o) => o.value === qs("months"))) sForm.months.value = qs("months");
   const slip = dropZone($("#slipField .drop"));
   const steps = window.NX_STEPS(sForm, {
     skip: (s) => s.hasAttribute("data-paid") && !paid(),

@@ -59,3 +59,10 @@ Follow "Setting it up" in the ADMIN repo's README, then paste the same Supabase 
 - Assets are separate cached files, and fonts are cached for a year (`vercel.json`).
 
 Designed and built by Nexlyr Solutions. Not affiliated with Cambridge University Press & Assessment.
+
+## Pages added in December 2026
+
+- `/practice`: original questions in `assets/js/practice-data.js`. Add a line there to add a question.
+- `/example`: a sample paper marked line by line (`assets/js/example.js`), written by us and labelled as a sample.
+- Home: "What you get", "Go on. Answer this.", notes and the WhatsApp form live in `assets/js/home/more.js`.
+- `assets/css/ink.css` holds the shared look of every inner page. `assets/js/ink.js` turns each `<select class="select">` into the themed dropdown.

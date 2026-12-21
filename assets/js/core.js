@@ -75,8 +75,8 @@
   $$("[data-year]").forEach((n) => (n.textContent = new Date().getFullYear()));
 
   if (!live) {
-    const f = document.createElement("div"); f.className = "preview-flag"; f.textContent = "Preview mode · sample data";
-    document.body.appendChild(f);
+    const f = document.createElement("div"); f.className = "preview-flag wrap"; f.textContent = "Preview mode · sample data";
+    const mn = $("main"); mn ? mn.before(f) : document.body.appendChild(f);
   }
 
   // ───────── images: shrink before upload (a phone photo is 3–8 MB) ─────────

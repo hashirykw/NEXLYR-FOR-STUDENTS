@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!-- nx:head -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#07090D">
+<script>(function(){var r=document.documentElement,s;try{s=localStorage.getItem("nx-mode")}catch(e){}r.dataset.mode=s||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")})()</script>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="preload" href="/assets/fonts/dela.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/tokens.css">
+<link rel="stylesheet" href="/assets/css/base.css">
+<link rel="stylesheet" href="/assets/css/ink.css">
+<!-- /nx:head -->
+<title>O Level and A Level practice questions with mark schemes · Nexlyr for Students</title>
+<meta name="description" content="Free practice questions for O Level and A Level, by subject. Write your answer against the clock, tick off the mark scheme, or send it to the AI examiner.">
+<link rel="canonical" href="https://students.nexlyr.solutions/practice">
+<meta property="og:title" content="Practice questions · Nexlyr for Students"><meta property="og:description" content="Pick a question, beat the clock, see what it earns."><meta property="og:image" content="https://students.nexlyr.solutions/assets/img/og-home.jpg"><meta property="og:url" content="https://students.nexlyr.solutions/practice"><meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/assets/css/practice.css">
+</head>
+<body data-page="practice">
+<!-- nx:nav -->
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav wrap">
+  <div class="nav-pill">
+    <a class="brand" href="/" aria-label="Nexlyr for Students, home"><img src="/assets/img/nexlyr-logo.svg" alt="" width="27" height="43"><span>NEXLYR<b>for Students</b></span></a>
+    <ul class="nav-links">
+      <li><a href="/check" data-nav="check">Checker</a></li>
+      <li><a href="/practice" data-nav="practice">Practice</a></li>
+      <li><a href="/example" data-nav="example">Sample paper</a></li>
+      <li><a href="/notes" data-nav="notes">Notes</a></li>
+      <li><a href="/teachers" data-nav="teachers">Teachers</a></li>
+      <li><a href="/plans" data-nav="plans">Fees</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button class="mode" id="mode" type="button" aria-label="Switch between paper and ink themes"><span>Paper</span><span>Ink</span></button>
+      <a class="btn btn-ghost" href="/portal" data-nav="portal" data-auth-out>Sign in</a>
+      <a class="btn btn-ghost" href="/portal" data-nav="portal" data-auth-in hidden>My portal</a>
+      <a class="btn btn-primary" href="/join">Start free</a>
+      <button class="btn btn-line btn-icon nav-toggle" type="button" aria-expanded="false" aria-controls="menu" aria-label="Open menu">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M3 7h18M3 13h12M3 19h16"/></svg>
+      </button>
+    </div>
+  </div>
+  <nav class="menu-sheet" id="menu" aria-label="Menu">
+    <a href="/check" data-nav="check">Checker</a>
+    <a href="/practice" data-nav="practice">Practice</a>
+    <a href="/example" data-nav="example">Sample paper</a>
+    <a href="/notes" data-nav="notes">Notes</a>
+    <a href="/teachers" data-nav="teachers">Teachers</a>
+    <a href="/plans" data-nav="plans">Fees</a>
+    <a href="/join">Start free</a>
+    <a href="/join?as=teacher" data-nav="teach">Teach with us</a>
+    <a href="/portal" data-nav="portal" data-auth-out>Sign in</a>
+    <a href="/portal" data-nav="portal" data-auth-in hidden>My portal</a>
+  </nav>
+</header>
+<!-- /nx:nav -->
+<main id="main" class="wrap">
+  <header class="page-head ph-plan"><h1>Pick one. Beat the clock.</h1><p>Short exam-style questions we wrote ourselves, each with a mark scheme. Mark your own work, or send it to the examiner.</p></header>
+  <div class="pq-bar">
+    <div class="seg" role="radiogroup" aria-label="Level"><label><input type="radio" name="lv" value="" checked><span>All</span></label><label><input type="radio" name="lv" value="O"><span>O Level</span></label><label><input type="radio" name="lv" value="A"><span>A Level</span></label></div>
+    <div class="field"><label class="sr" for="pqs">Subject</label><select class="select" id="pqs"></select></div>
+    <button class="btn" type="button" id="any">Surprise me</button>
+    <p id="pqc" class="muted" aria-live="polite"></p>
+  </div>
+  <div class="pq">
+    <ol class="pq-list" id="pql"></ol>
+    <section class="desk" id="desk" aria-live="off"></section>
+  </div>
+</main>
+<!-- nx:foot -->
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <img class="foot-logo" src="/assets/img/nexlyr-logo.svg" alt="Nexlyr Solutions" width="57" height="92" loading="lazy">
+        <p class="foot-statement">Write the answer. <em>See what it earns.</em></p>
+      </div>
+      <div class="foot-contact">
+        <p class="muted">A Nexlyr Solutions program for O Level and A Level students, wherever they study.</p>
+        <a data-wa="Hi Nexlyr, I have a question about Nexlyr for Students." href="https://wa.me/923053687680">WhatsApp · +92 305 3687680</a>
+        <a href="mailto:nexlyr.solutions@gmail.com">nexlyr.solutions@gmail.com</a>
+        <a href="https://www.instagram.com/nexlyrsolutions/" rel="noopener" target="_blank">Instagram · @nexlyrsolutions</a>
+        <a href="https://www.linkedin.com/in/nexlyr-solutions/" rel="noopener" target="_blank">LinkedIn · Nexlyr Solutions</a>
+      </div>
+    </div>
+    <div class="foot-base">
+      <span>© <span data-year>2026</span> Nexlyr Solutions · Not affiliated with Cambridge University Press &amp; Assessment.</span>
+      <nav aria-label="Footer">
+        <a href="/check">Checker</a><a href="/practice">Practice</a><a href="/example">Sample paper</a><a href="/notes">Notes</a><a href="/teachers">Teachers</a><a href="/plans">Fees</a><a href="/join?as=teacher">Teach with us</a><a href="https://nexlyr.solutions" rel="noopener">nexlyr.solutions</a>
+      </nav>
+    </div>
+  </div>
+</footer>
+<!-- /nx:foot -->
+<!-- nx:scripts -->
+<script defer src="/assets/js/config.js"></script>
+<script defer src="/assets/js/vendor/supabase.js"></script>
+<script defer src="/assets/js/demo-data.js"></script>
+<script defer src="/assets/js/cards.js"></script>
+<script defer src="/assets/js/core.js"></script>
+<script defer src="/assets/js/ink.js"></script>
+<!-- /nx:scripts -->
+<script defer src="/assets/js/practice-data.js"></script>
+<script defer src="/assets/js/practice.js"></script>
+</body>
+</html>
