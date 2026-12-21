@@ -8,7 +8,7 @@ window.NX_CONFIG = {
   SUPABASE_KEY: "sb_publishable_BXjAaXWc9P4S9oGIjUpYDw_ZVhorrVz",
   SITE_NAME: "Nexlyr for Students",
   SITE_URL: "https://students.nexlyr.solutions",
-  ADMIN_URL: "https://admin.students.nexlyr.solutions",
+  ADMIN_URL: "https://admin-students.nexlyr.solutions",
   WHATSAPP: "923053687680",
   WHATSAPP_LABEL: "+92 305 3687680",
   EMAIL: "nexlyr.solutions@gmail.com",
