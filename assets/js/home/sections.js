@@ -30,12 +30,12 @@ const select = (el, opts, val, on) => { let at = opts.findIndex(o => o[0] === va
 // ── for students: the list changes the picture beside it
 const ROWS = [
   ['AI checker', 'Marks, margin notes and a model answer, laid out like an examiner report.', '/check', 'check', 'Every lost mark, explained.', 'M4 13l5 6L20 5'],
-  ['Notes library', "Teachers' notes by level, subject and syllabus code. Public ones are free.", '/notes', 'class', 'Notes from people who teach it.', 'M5 3h10l4 4v14H5z|M8 12h8M8 16h6'],
-  ['Recorded lectures', 'Missed it, or need it twice? Watch inside your portal.', '/portal', 'class', 'Class, on your clock.', 'M3 5h18v14H3z|M10 9l5 3-5 3z'],
-  ['Your reports', 'Every answer you have sent, with marks and teacher reviews, in one place.', '/portal', 'check', 'See yourself improve.', 'M4 20V10M10 20V4M16 20v-8M22 20H2'],
-  ["A teacher's class", 'Type a class code and their notes, lectures and checks open for you.', '/join', 'parent', 'Someone in your corner.', 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8z|M4 21c0-5 4-6 8-6s8 1 8 6'],
+  ['Notes library', "Teachers' notes by level, subject and syllabus code. Public ones are free.", '/notes', 'notes', 'Notes from people who teach it.', 'M5 3h10l4 4v14H5z|M8 12h8M8 16h6'],
+  ['Recorded lectures', 'Missed it, or need it twice? Watch inside your portal.', '/portal', 'lecture', 'Class, on your clock.', 'M3 5h18v14H3z|M10 9l5 3-5 3z'],
+  ['Your reports', 'Every answer you have sent, with marks and teacher reviews, in one place.', '/portal', 'report', 'See yourself improve.', 'M4 20V10M10 20V4M16 20v-8M22 20H2'],
+  ["A teacher's class", 'Type a class code and their notes, lectures and checks open for you.', '/join', 'class', 'Someone in your corner.', 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8z|M4 21c0-5 4-6 8-6s8 1 8 6'],
   ['Study planner', 'Miss a day and the work moves to a lighter one. Saved in your portal.', '/portal#planner', 'plan', 'A plan that forgives you.', 'M4 6h16v14H4zM4 10h16|M8 3v4M16 3v4']];
-const LOOK = { check: ['#07090D', '#F3F4F1'], parent: ['#07090D', '#F3F4F1'], plan: ['#fff', '#07090D'], class: ['#18C8F0', '#07090D'] };
+const LOOK = { check: ['#07090D', '#F3F4F1'], notes: ['#F3F4F1', '#07090D'], lecture: ['#18C8F0', '#07090D'], report: ['#07090D', '#F3F4F1'], plan: ['#fff', '#07090D'], class: ['#18C8F0', '#07090D'] };
 $('#rows').innerHTML = ROWS.map(([t, d, h, a, c, i], k) => `<a class="rw" href="${h}" data-k="${k}">${ic(i)}<span><b>${t}</b><span>${d}</span></span>${GO}</a>`).join('');
 $('#pic').innerHTML = '<p></p>' + Object.keys(LOOK).map(k => `<img data-a="${k}" src="${IMG + k}.webp" alt="" width="1584" height="1064" loading="lazy">`).join('');
 const look = k => { const r = ROWS[k], p = $('#pic'); $('p', p).textContent = r[4]; p.style.setProperty('--b', LOOK[r[3]][0]); p.style.setProperty('--f', LOOK[r[3]][1]); $$('img', p).forEach(i => i.classList.toggle('on', i.dataset.a === r[3])); }; look(0);
