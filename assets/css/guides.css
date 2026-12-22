@@ -65,4 +65,4 @@
 @font-face{font-family:"Kufi";src:url("/assets/fonts/kufi-ar.woff2") format("woff2");font-weight:400 800;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF}
 .ar{font-family:"Kufi",var(--font-body);--font-display:"Dela Gothic One","Kufi",sans-serif;line-height:1.85}.ar h1,.ar h2,.ar h3,.ar .gdl b{font-family:"Kufi","Dela Gothic One",sans-serif!important;font-weight:800!important;line-height:1.4!important;letter-spacing:0!important}.ar th,.ar td{text-align:right}.ar .gnum li{padding:14px 62px 14px 0}.ar .gnum li::before{left:auto;right:0}
 .tl textarea{field-sizing:content;min-height:52px}.tlw textarea{min-height:120px}.gup ol a.link{display:inline;font-weight:650;color:inherit;margin:0;padding:0}.gup li>span{flex:1}
-.twd .n b{font-size:.84rem;overflow-wrap:anywhere}.twd .n{padding:8px 6px}.twd .n span{display:none}@media(max-width:1000px){.twd .n b{font-size:1rem}.twd .n span{display:block}}
+.twd .n b{font-size:.78rem;overflow-wrap:anywhere;hyphens:auto}.twd .n{padding:8px 6px}.twd .n span{display:none}@media(max-width:1000px){.twd .n b{font-size:1rem}.twd .n span{display:block}}
