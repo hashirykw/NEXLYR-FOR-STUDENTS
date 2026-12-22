@@ -8,7 +8,7 @@
 
   const slug = qs("t");
   if (!slug) {
-    $("#tGrid").innerHTML = teachers.length ? teachers.map((t) => `<li><a class="t-card" href="/t/${esc(t.slug)}">
+    $("#tGrid").innerHTML = (teachers || []).length ? teachers.map((t) => `<li><a class="t-card" href="/t/${esc(t.slug)}">
       <div class="t-top"><span class="t-avatar" ${photo(t)}>${photo(t) ? "" : esc(initials(t.name))}</span><div style="min-width:0"><h3>${esc(t.name)}</h3><p>${esc(t.title || "")}</p></div></div>
       <div class="t-codes">${(t.subjects || []).map((c) => `<span class="tag">${esc(subName(c))}</span>`).join("")}</div>
       <div class="t-meta">${t.verified ? '<span class="tag tag-good">Verified</span>' : ""}<span class="num">${t.notes} note${t.notes === 1 ? "" : "s"}</span><span class="num">${t.lectures} lecture${t.lectures === 1 ? "" : "s"}</span>${t.city ? `<span>${esc(t.city)}</span>` : ""}</div></a></li>`).join("")

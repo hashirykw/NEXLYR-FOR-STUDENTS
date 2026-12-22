@@ -74,3 +74,6 @@ Designed and built by Nexlyr Solutions. Not affiliated with Cambridge University
 - `/demo` is the three-portal demo on sample data. Its form, and the ones on the home and service pages, save to the admin panel's Leads list (`assets/js/lead.js`).
 - `assets/js/dock.js` + `assets/css/dock.css`: six themes, sounds and the ink cursor on every page.
 - `assets/js/config.js` holds the live Supabase address and publishable key.
+
+## Build order
+`python3 scripts/small.py` after pictures change, then `papers.mjs`, `services.mjs`, `extra.mjs` (mistake book, privacy, terms, search index) and always `build.mjs` last.

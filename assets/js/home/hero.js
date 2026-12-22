@@ -73,7 +73,7 @@ const shade = new T.ShaderMaterial({ transparent: true, depthWrite: false, unifo
   fragmentShader: 'uniform vec3 ink;uniform float px;varying vec2 u;void main(){float r=length(u),a=1.-smoothstep(.25,1.,r);vec2 p=gl_FragCoord.xy/px;float s=(p.x*.75+p.y*.66)/5.,f=abs(fract(s)-.5)*2.,w=a*.8,e=max(fwidth(s)*2.,.05);gl_FragColor=vec4(ink,(1.-smoothstep(w-e,w+e,f))*step(.02,a)*.5);}' });
 const L = SET.map(([k, d, m, r, v], i) => { const g = make[k](), h = new T.Group(); h.add(g); scene.add(h); const sh = new T.Mesh(new T.PlaneGeometry(2.7, 2.7), shade); sh.renderOrder = -1; scene.add(sh); return { sh, k, d, m, r, v, i, g, h, s: 0 }; });
 
-let vw = 1, vh = 1; const size = () => { vw = cv.clientWidth; vh = cv.clientHeight; const dp = Math.min(devicePixelRatio || 1, vw < 760 ? 1.75 : 2); DPR.value = dp; R.setPixelRatio(dp); R.setSize(vw, vh, false); cam.aspect = vw / vh; cam.updateProjectionMatrix(); line.uniforms.w.value = 2.1 * H / vh; };
+let mxd = 9, vw = 1, vh = 1; const size = () => { vw = cv.clientWidth; vh = cv.clientHeight; const dp = Math.min(devicePixelRatio || 1, vw < 760 ? 1.75 : 2, mxd); DPR.value = dp; R.setPixelRatio(dp); R.setSize(vw, vh, false); cam.aspect = vw / vh; cam.updateProjectionMatrix(); line.uniforms.w.value = 2.1 * H / vh; };
 let mx = 0, my = 0, sx = 0, sy = 0, dx = 0, spin = 0, vel = 0, down = null;
 hero.addEventListener('pointermove', e => { mx = e.clientX / vw * 2 - 1; my = -(e.clientY / vh * 2 - 1); if (down !== null) { vel = (e.clientX - down) * .006; down = e.clientX; dx += vel; } });
 cv.addEventListener('pointerdown', e => { down = e.clientX; cv.setPointerCapture(e.pointerId); }); ['pointerup', 'pointercancel'].forEach(n => cv.addEventListener(n, () => down = null));
@@ -90,6 +90,9 @@ function frame(now) {
   });
   R.render(scene, cam);
 }
-let on = true, raf = 0; const loop = n => { raf = 0; frame(n); if (on && !document.hidden && !RM) raf = requestAnimationFrame(loop); }, kick = () => { if (!raf) raf = requestAnimationFrame(loop); };
-new IntersectionObserver(e => { on = e[0].isIntersecting; if (on) kick(); }).observe(hero); document.addEventListener('visibilitychange', kick); addEventListener('resize', () => { size(); kick(); }); addEventListener('nx-mode', () => { tint(); kick(); }); addEventListener('scroll', () => { if (RM) kick(); }, { passive: true });
+
+// a slow phone gets a smaller canvas first, then half the frames, instead of a stuttering page
+let fr = 0, ft = 0, lv = 0, sk = 0; const pace = (dt) => { if (lv > 2 || dt > 400) return; ft += dt; if (++fr < 45) return; const a = ft / fr; fr = ft = 0; if (a > 24) { lv++; mxd = lv === 1 ? 1.25 : 1; size(); } };
+let lastN = 0; let on = true, raf = 0; const loop = n => { raf = 0; if (lastN) pace(n - lastN); lastN = n; if (!(lv > 2 && ++sk % 2)) frame(n); if (on && !document.hidden && !RM) raf = requestAnimationFrame(loop); }, kick = () => { if (!raf) raf = requestAnimationFrame(loop); };
+new IntersectionObserver(e => { on = e[0].isIntersecting; lastN = 0; if (on) kick(); }).observe(hero); document.addEventListener('visibilitychange', kick); addEventListener('resize', () => { size(); kick(); }); addEventListener('nx-mode', () => { tint(); kick(); }); addEventListener('scroll', () => { if (RM) kick(); }, { passive: true });
 size(); kick();

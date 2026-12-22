@@ -100,6 +100,7 @@
     stepTimer = setInterval(() => { if (i < li.length - 1) { li[i].className = "done"; li[++i].className = "now"; } }, 3200);
   }
   const REASON = {
+    not_ready: () => `AI marking isn't switched on yet. Your answer is saved here and no check was used. Until then, sit a <a class="link" href="/past-papers">Nexlyr paper</a> and mark it with its own mark scheme.`,
     quota: (r) => `You've used all ${r.limit} checks on the ${esc(r.plan)} plan this month. <div class="row"><a class="btn btn-primary btn-sm" href="/portal#billing">Upgrade</a><a class="btn btn-ghost btn-sm" href="/plans">Compare plans</a></div>`,
     too_long: (r) => `The ${esc(r.plan)} plan marks questions up to ${r.max} marks. Split the question into parts, or upgrade for full-length answers. <div class="row"><a class="btn btn-primary btn-sm" href="/portal#billing">Upgrade</a></div>`,
     photos: (r) => `Photo answers are on the Student and Pro plans. Type your answer instead, or upgrade. <div class="row"><a class="btn btn-primary btn-sm" href="/portal#billing">Upgrade</a></div>`,

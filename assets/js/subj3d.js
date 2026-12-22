@@ -142,8 +142,10 @@ const build = (k) => { if (cache.has(k)) return cache.get(k); const r = new T.Gr
 const place = (m, w, h, fill = .86) => { const A = w / h, f = Math.min(H * A * fill / m.s.x, H * fill / m.s.y); m.r.scale.setScalar(f); m.r.position.set(-m.c.x * f, -m.c.y * f, 0); line.uniforms.w.value = lineK.uniforms.w.value = Math.max(.012, 1.5 * H / h * .5); };
 
 let cur = null, host = null, on = false, raf = 0, t0 = 0, tx = 0, ty = 0, px = 0, py = 0;
-const size = () => { if (!host) return; const w = host.clientWidth, h = host.clientHeight; if (!w || !h) return; const d = Math.min(devicePixelRatio || 1, 2); DPR.value = d; R.setPixelRatio(d); R.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); place(cur, w, h); };
-const step = (now) => { raf = 0; if (!cur || !on || document.hidden) return; const t = (now - t0) / 1000; px += (tx - px) * .07; py += (ty - py) * .07; if (cur.an) cur.an(t); const p = POSE[cur.k]; cur.tilt.rotation.set(p[0] + py * .25 + Math.sin(t * .7) * .03, p[1] + px * .5 + Math.sin(t * .55) * .16, p[2]); R.render(scene, cam); raf = requestAnimationFrame(step); };
+let cap = 2, fr = 0, ft = 0, last = 0, lv = 0, sk = 0;
+const pace = (n) => { const dt = n - last; last = n; if (lv > 2 || dt > 400) return; ft += dt; if (++fr < 40) return; const a = ft / fr; fr = ft = 0; if (a > 24) { lv++; cap = lv === 1 ? 1.25 : 1; size(); } };
+const size = () => { if (!host) return; const w = host.clientWidth, h = host.clientHeight; if (!w || !h) return; const d = Math.min(devicePixelRatio || 1, cap); DPR.value = d; R.setPixelRatio(d); R.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); place(cur, w, h); };
+const step = (now) => { raf = 0; if (!cur || !on || document.hidden) return; pace(now); if (lv > 2 && ++sk % 2) { raf = requestAnimationFrame(step); return; } const t = (now - t0) / 1000; px += (tx - px) * .07; py += (ty - py) * .07; if (cur.an) cur.an(t); const p = POSE[cur.k]; cur.tilt.rotation.set(p[0] + py * .25 + Math.sin(t * .7) * .03, p[1] + px * .5 + Math.sin(t * .55) * .16, p[2]); R.render(scene, cam); raf = requestAnimationFrame(step); };
 const kick = () => { if (!raf && cur && on) raf = requestAnimationFrame(step); };
 const see = new IntersectionObserver((e) => { on = e[e.length - 1].isIntersecting; kick(); }), fit = new ResizeObserver(() => { size(); kick(); });
 document.addEventListener('visibilitychange', kick);
