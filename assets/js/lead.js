@@ -2,7 +2,7 @@
 window.NX_LEAD = function (form, opts) {
   const C = window.NX_CONFIG || {}, $ = (s) => form.querySelector(s), err = $("[data-err]"); let who = (opts && opts.who) || "student";
   const seg = form.querySelectorAll("[data-who]"), set = (w) => { who = w; seg.forEach((b) => b.setAttribute("aria-pressed", b.dataset.who === w)); const g = $(".sg"); if (g) g.style.setProperty("--k", [...seg].findIndex((b) => b.dataset.who === w)); const l = $("[data-extra]"); if (l) l.textContent = { student: "Subjects you take", parent: "Your child's subjects", teacher: "What you teach" }[w]; };
-  seg.forEach((b) => (b.onclick = () => set(b.dataset.who))); set(who);
+  seg.forEach((b) => (b.onclick = () => set(b.dataset.who))); set(who); form.nxWho = set;
   form.onsubmit = async (e) => { e.preventDefault(); const name = form.elements.name.value.trim(), phone = form.elements.phone.value.trim(), extra = form.elements.extra ? form.elements.extra.value.trim() : "", n = phone.replace(/\D/g, "").length;
     const bad = name.length < 2 ? ["Type your name.", "name"] : n < 7 || n > 15 ? ["Type your WhatsApp number with the code, like 0300 1234567.", "phone"] : null;
     if (bad) { err.textContent = bad[0]; form.elements[bad[1]].focus(); window.NX_SOUND && NX_SOUND("no"); return; } err.textContent = ""; const b = $("[type=submit]"); b.disabled = true; let ok = false;

@@ -3,8 +3,8 @@
   const { api, $, $$, esc, qs, openModal, toast, date } = window.NX, K = window.NX_CARDS;
   const form = $("#filters"), list = $("#list");
   let subjects = [], notes = [];
-  try { subjects = await api.subjects(); } catch (e) {}
-  const teachers = await api.teachers().catch(() => []);
+  try { subjects = (await api.subjects()) || []; } catch (e) {}
+  const teachers = (await api.teachers().catch(() => [])) || [];
 
   const fillSubjects = () => {
     const lv = form.level.value, keep = form.subject.value;
@@ -66,3 +66,4 @@
   $("#reader").addEventListener("closed", () => { job++; history.replaceState(null, "", location.pathname); });
   if (qs("open")) open(qs("open"));
 })();
+document.querySelectorAll(".shs button").forEach((b) => (b.onclick = () => { document.querySelectorAll(".shs button").forEach((x) => x.setAttribute("aria-pressed", x === b)); document.querySelectorAll(".shx [data-lv]").forEach((u) => (u.hidden = u.dataset.lv !== b.dataset.l)); }));

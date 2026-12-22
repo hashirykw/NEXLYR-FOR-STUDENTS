@@ -31,57 +31,58 @@ const ROWS = [
   ["A teacher's class", 'Type a class code and their notes, lectures and checks open for you.', '/join', 'class', 'Someone in your corner.', 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8z|M4 21c0-5 4-6 8-6s8 1 8 6'],
   ['Study planner', 'Miss a day and the work moves to a lighter one. Saved in your portal.', '/portal#planner', 'plan', 'A plan that forgives you.', 'M4 6h16v14H4zM4 10h16|M8 3v4M16 3v4']];
 const LOOK = { check: ['#07090D', '#F3F4F1'], notes: ['#F3F4F1', '#07090D'], lecture: ['#18C8F0', '#07090D'], report: ['#07090D', '#F3F4F1'], plan: ['#fff', '#07090D'], class: ['#18C8F0', '#07090D'] };
-$('#rows').innerHTML = ROWS.map(([t, d, h, a, c, i], k) => `<a class="rw" href="${h}" data-k="${k}">${ic(i)}<span><b>${t}</b><span>${d}</span></span>${GO}</a>`).join('');
+$('#rows').innerHTML = ROWS.map(([t, d, h, a, c, i], k) => `<a class="rw" href="${h}" data-k="${k}" style="--b:${LOOK[a][0]};--f:${LOOK[a][1]}">${ic(i)}<span><b>${t}</b><span>${d}</span></span>${GO}<img class="rwi" src="${IMG + a}.webp" alt="" width="1584" height="1064" loading="lazy" decoding="async"></a>`).join('');
 $('#pic').innerHTML = '<p></p>' + Object.keys(LOOK).map(k => `<img data-a="${k}" src="${IMG + k}.webp" alt="" width="1584" height="1064" loading="lazy">`).join('');
 const look = k => { const r = ROWS[k], p = $('#pic'); $('p', p).textContent = r[4]; p.style.setProperty('--b', LOOK[r[3]][0]); p.style.setProperty('--f', LOOK[r[3]][1]); $$('img', p).forEach(i => i.classList.toggle('on', i.dataset.a === r[3])); }; look(0);
-let act = 0; const rws = $$('.rw'), pickRow = k => { act = k; look(k); };
-if (matchMedia('(max-width:900px)').matches) { const near = () => { const m = innerHeight * .62; let b = 0, d = 1e9; rws.forEach((r, i) => { const x = r.getBoundingClientRect(), y = Math.abs(x.top + x.height / 2 - m); if (y < d) { d = y; b = i; } }); if (b !== act) pickRow(b); rws.forEach((r, i) => r.classList.toggle('now', i === act)); }; new IntersectionObserver(e => e[0].isIntersecting ? (addEventListener('scroll', near, { passive: true }), near()) : removeEventListener('scroll', near)).observe($('#rows')); }
 $$('.rw').forEach(r => ['pointerenter', 'focus'].forEach(n => r.addEventListener(n, () => look(+r.dataset.k))));
 
 // ── teacher panel sample: every tab and button answers
 const kp = L => `<div class="kp">${L.map(([a, b]) => `<div><b>${a}</b><span>${b}</span></div>`).join('')}</div>`, ls = L => `<div class="ls">${L.join('')}</div>`;
 const st = { p: [['Ali R.', 'Q3(b), Electricity', '3 / 4'], ['Sara K.', 'Q5, Forces', '6 / 9'], ['Hamza I.', 'Q2(a), Waves', '4 / 5']].map(x => [...x, 0]), n: [['Electricity, full notes', 'Everyone', 1], ['Forces, worked examples', 'Your class only', 1], ['Waves, one-page recall', 'Everyone', 0]] };
-const TABS = { Overview: () => '<h3>Your class this month</h3>' + kp([['24', 'students'], ['186', 'answers checked'], ['68%', 'average mark'], ['3', 'papers to review']]) + '<p>Your class code</p><p class="cc">PHY7Q2</p><div class="ls"><div><span>Students type this when they join.<small>Sample code</small></span><button type="button" data-do="code">Copy code</button></div></div>',
+const TABS = { Overview: () => '<h3>Your class this month</h3>' + kp([['24', 'students'], ['186', 'answers checked'], ['68%', 'average mark'], ['3', 'papers to review']]) + `<div class="tpc"><p>Average mark by topic</p>${[['Waves', 82], ['Forces', 71], ['Energy', 64], ['Electricity', 49]].map(([a, v]) => `<div class="${v < 50 ? 'lo' : ''}"><span>${a}</span><i style="--w:${v}%"></i><b>${v}%</b></div>`).join('')}</div>` + '<p>Your class code</p><p class="cc">PHY7Q2</p><div class="ls"><div><span>Students type this when they join.<small>Sample code</small></span><button type="button" data-do="code">Copy code</button></div></div>',
   Students: () => '<h3>Your students</h3>' + ls([['Ali R.', 'NX-10001', '74%'], ['Sara K.', 'NX-10002', '61%'], ['Hamza I.', 'NX-10003', '82%'], ['Zainab A.', 'NX-10004', '57%']].map(([a, b, c]) => `<div><span>${a}<small>${b}</small></span><b>${c}</b></div>`)),
   Papers: () => '<h3>Marked by AI, waiting for you</h3>' + ls(st.p.map(([a, b, c, d], i) => `<div><span>${a}<small>${b}</small></span><b>${c}</b>${d ? '<span class="ok">Reviewed</span>' : `<button type="button" data-do="p${i}">Agree with mark</button>`}</div>`)),
   Notes: () => '<h3>Notes you publish</h3>' + ls(st.n.map(([a, b, c], i) => `<div><span>${a}<small>${b}</small></span><b>${c ? 'Live' : 'Hidden'}</b><button type="button" data-do="n${i}">${c ? 'Hide' : 'Publish'}</button></div>`)),
   Billing: () => '<h3>Your bill</h3>' + kp([['24', 'students counted'], ['Rs 500', 'for each'], ['Rs 12,000', 'this month']]) + '<p>You get one invoice on the 1st. Remove a student and they stop counting from the next month.</p>' };
+const TI = {'Overview': 'M4 13h7V4H4z|M13 20h7V4h-7zM4 20h7v-4H4z', 'Students': 'M8 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6z|M17 12a2.5 2.5 0 1 0 0-5M2 20c0-4 3-6 6-6s6 2 6 6M16 15c3 0 5 2 5 5', 'Papers': 'M6 3h12v18H6z|M9 9l2 2 4-4M9 16h6', 'Notes': 'M5 3h10l4 4v14H5z|M8 12h8M8 16h6', 'Billing': 'M3 6h18v12H3z|M3 10h18M7 15h4'};
 let tab = 'Overview'; const side = $('#pt'), pw = $('#pw');
-const pan = () => { const left = st.p.filter(x => !x[3]).length; $$('button', side).forEach(b => b.remove()); side.insertAdjacentHTML('beforeend', Object.keys(TABS).map(t => `<button type="button" role="tab" aria-selected="${t === tab}" data-t="${t}">${t}${t === 'Papers' && left ? `<small>${left}</small>` : ''}</button>`).join('')); pw.innerHTML = TABS[tab]().replace('<b>3</b><span>papers', `<b>${left}</b><span>papers`); };
+const pan = () => { const left = st.p.filter(x => !x[3]).length; $$('button', side).forEach(b => b.remove()); side.insertAdjacentHTML('beforeend', Object.keys(TABS).map(t => `<button type="button" role="tab" aria-selected="${t === tab}" data-t="${t}"><span>${ic(TI[t])}${t}</span>${t === 'Papers' && left ? `<small>${left}</small>` : ''}</button>`).join('')); pw.innerHTML = TABS[tab]().replace('<b>3</b><span>papers', `<b>${left}</b><span>papers`); };
 side.onclick = e => { const b = e.target.closest('[data-t]'); if (!b) return; tab = b.dataset.t; pan(); $(`[data-t="${tab}"]`, side).focus({ preventScroll: true }); };
 side.onkeydown = e => { if (!/Arrow/.test(e.key)) return; e.preventDefault(); const K = Object.keys(TABS), d = /Right|Down/.test(e.key) ? 1 : -1; tab = K[(K.indexOf(tab) + d + K.length) % K.length]; pan(); $(`[data-t="${tab}"]`, side).focus({ preventScroll: true }); };
 pw.onclick = async e => { const d = e.target.dataset.do; if (!d) return; if (d === 'code') { try { await navigator.clipboard.writeText('PHY7Q2'); e.target.textContent = 'Copied'; } catch (x) { e.target.textContent = 'Select it above'; } setTimeout(() => { if (e.target.isConnected) e.target.textContent = 'Copy code'; }, 1600); return; } if (d[0] === 'p') st.p[+d.slice(1)][3] = 1; else st.n[+d.slice(1)][2] ^= 1; pan(); }; pan();
 
-// ── gallery
-const li = L => L.map(([a, b]) => `<div><span>${a}</span><b>${b}</b></div>`).join('');
-const K = ['#07090D', '#F3F4F1'], W = ['#fff', '#07090D'], C = ['#18C8F0', '#07090D'];
+// ── gallery: one large picture, and a strip of small ones to pick from
+const GP = '/assets/img/gal/', INKY = ['#07090D', '#F3F4F1'], PAPR = ['#fff', '#07090D'], CYAN = ['#18C8F0', '#07090D'];
 const GAL = [
-  ['Marking night', 'Tick finds the mark. Rub checks the working.', 'art', 'big', K, IMG + 'check.webp'],
-  ['The report', 'Each point is credited or crossed where it was written.', 'student', 'tall', W, `<div class="xl">3 / 4</div>${li([['Kinetic energy', 'Credited'], ['Collisions', 'Credited'], ['Particles expand', 'Not credited'], ['Greater force', 'Credited']])}`],
-  ['A week, planned', 'Topics spread over the days that have room.', 'student', '', C, li([['Mon', 'Electricity'], ['Tue', 'Moles'], ['Wed', 'Cells'], ['Thu', 'Electrolysis']])],
-  ['Class code', 'How a student joins their teacher.', 'teacher', '', K, '<div class="xl">PHY7Q2</div><div><span>Join with this code</span></div>'],
-  ['Building the week', 'Tick pins. Rub drags.', 'art', '', W, IMG + 'plan.webp'],
-  ['Class averages', 'Where the whole class drops marks.', 'teacher', 'tall', K, `<div class="bars">${[52, 74, 61, 88, 45, 70].map(h => `<i style="height:${h}%"></i>`).join('')}</div>${li([['Strongest', 'Waves'], ['Needs a lesson', 'Electricity']])}`],
-  ['Live from the television', 'Tick teaches, Rub takes notes, the owl has a question.', 'art', 'big', C, IMG + 'class.webp'],
-  ['For parents', 'A month at a glance, in the parent portal.', 'parent', '', W, li([['Attendance', '18 of 20'], ['Handed in', '6 of 7'], ['Average', '71%']])],
-  ['The staircase', 'One book at a time.', 'art', '', K, IMG + 'parent.webp'],
-  ['One invoice', 'What a teacher pays, on one line.', 'teacher', '', C, `<div class="xl">12,000</div>${li([['24 students', 'Rs 500 each']])}`]];
-const isImg = x => x.startsWith('/'), body = (g, full) => isImg(g[5]) ? `<img src="${g[5]}" alt="${full ? g[1] : ''}" width="1584" height="1064" loading="lazy">` : `<div class="scr">${g[5]}</div>`;
-let show = GAL.map((_, i) => i), cur = 0; const mz = $('#mz'), lb = $('#lb');
-const tiles = f => { show = GAL.map((_, i) => i).filter(i => f === 'all' || GAL[i][2] === f); mz.innerHTML = show.map((i, n) => { const g = GAL[i], size = f === 'all' ? g[3] : ['big', 'tall', '', '', ''][n % 5]; return `<button class="tl ${size}" type="button" data-i="${i}" style="--b:${g[4][0]};--f:${g[4][1]}"><span class="cap">${g[0]}</span><span class="zo" aria-hidden="true">${ic('M8 3H3v5M16 3h5v5M8 21H3v-5M16 21h5v-5')}</span>${body(g)}</button>`; }).join(''); };
-tiles('all'); select($('#gf'), [['all', 'Everything'], ['art', 'Artwork'], ['student', 'For students'], ['teacher', 'For teachers'], ['parent', 'For parents']], 'all', tiles);
-const view = () => { const g = GAL[show[cur]]; $('#lv2').innerHTML = body(g, 1); $('#lc').innerHTML = `<b>${g[0]}</b>${g[1]}`; lb.style.setProperty('--b', g[4][0]); lb.style.setProperty('--f', g[4][1]); };
-const turn = d => { cur = (cur + d + show.length) % show.length; view(); };
-mz.onclick = e => { const t = e.target.closest('.tl'); if (!t) return; cur = show.indexOf(+t.dataset.i); view(); lb.showModal(); };
+  ['A marked answer', 'Each point credited or crossed where it was written.', 'student', GP + 'marked.webp', PAPR, 1],
+  ['Student home', 'Marks, streak and what to do next.', 'student', GP + 'student.webp', PAPR, 1],
+  ['Marking night', 'Tick finds the mark. Rub checks the working.', 'art', IMG + 'check.webp', INKY],
+  ['The paper room', 'The paper, a clock and your answer sheet.', 'student', GP + 'room.webp', PAPR, 1],
+  ['Teacher panel', 'A whole class on one screen.', 'teacher', GP + 'teacher.webp', PAPR, 1],
+  ['Building the week', 'Tick pins. Rub drags.', 'art', IMG + 'plan.webp', PAPR],
+  ['Parent portal', 'Attendance, marks and deadlines.', 'parent', GP + 'parent.webp', PAPR, 1],
+  ['One-page notes', 'A sheet for each of the 46 subjects.', 'student', GP + 'notes.webp', PAPR, 1],
+  ['Live from the television', 'Tick teaches, Rub takes notes, the owl has a question.', 'art', IMG + 'class.webp', CYAN],
+  ['Marks to review', 'The AI marks first. The teacher has the last word.', 'teacher', GP + 'review.webp', PAPR, 1],
+  ['The staircase', 'One book at a time.', 'art', IMG + 'parent.webp', INKY]];
+let show = GAL.map((_, i) => i), cur = 0; const mz = $('#mz'), lb = $('#lb'), stg = $('#gs'), pic = (g, a) => `<img class="${g[5] ? 'sc' : ''}" src="${g[3]}" alt="${a ? g[0] : ''}" loading="lazy" decoding="async">`, skin = (el, g) => { el.style.setProperty('--b', g[4][0]); el.style.setProperty('--f', g[4][1]); };
+const put = first => { const g = GAL[show[cur]]; stg.innerHTML = pic(g, 1) + `<span class="zo" aria-hidden="true">${ic('M8 3H3v5M16 3h5v5M8 21H3v-5M16 21h5v-5')}</span>`; skin(stg, g); $('#gc').innerHTML = `<b>${g[0]}</b><span>${g[1]}</span>`; $('#gn').textContent = `${cur + 1} of ${show.length}`; $$('.tl', mz).forEach((t, i) => t.setAttribute('aria-pressed', i === cur)); const t = $$('.tl', mz)[cur]; if (!first && t) mz.scrollTo({ left: t.offsetLeft - mz.clientWidth / 2 + t.offsetWidth / 2, behavior: 'smooth' }); if (lb.open) view(); };
+const tiles = f => { show = GAL.map((_, i) => i).filter(i => f === 'all' || GAL[i][2] === f); cur = 0; mz.innerHTML = show.map((i, n) => `<button class="tl" type="button" data-n="${n}" aria-label="${GAL[i][0]}" style="--b:${GAL[i][4][0]};--f:${GAL[i][4][1]}">${pic(GAL[i])}</button>`).join(''); put(1); };
+const view = () => { const g = GAL[show[cur]]; $('#lv2').innerHTML = pic(g, 1); $('#lc').innerHTML = `<b>${g[0]}</b>${g[1]}`; skin(lb, g); };
+const turn = d => { cur = (cur + d + show.length) % show.length; put(); };
+tiles('all'); select($('#gf'), [['all', 'Everything'], ['student', 'For students'], ['teacher', 'For teachers'], ['parent', 'For parents'], ['art', 'Artwork']], 'all', tiles);
+mz.onclick = e => { const t = e.target.closest('.tl'); if (t) { cur = +t.dataset.n; put(); } };
+$$('[data-gt]').forEach(b => b.onclick = () => turn(+b.dataset.gt));
+let gx = null, slid = 0; stg.onpointerdown = e => { gx = e.clientX; slid = 0; }; stg.onpointerup = e => { if (gx !== null && Math.abs(e.clientX - gx) > 44) { slid = 1; turn(e.clientX < gx ? 1 : -1); } gx = null; };
+stg.onclick = () => { if (slid) return void (slid = 0); view(); lb.showModal(); };
 lb.onclick = e => { const b = e.target.closest('[data-g]'); if (e.target === lb || (b && b.dataset.g === 'x')) return lb.close(); if (b) turn(+b.dataset.g); };
 lb.onkeydown = e => { if (e.key === 'ArrowRight') turn(1); if (e.key === 'ArrowLeft') turn(-1); };
 let sx = null; lb.onpointerdown = e => sx = e.clientX; lb.onpointerup = e => { if (sx !== null && Math.abs(e.clientX - sx) > 60) turn(e.clientX < sx ? 1 : -1); sx = null; };
-if (matchMedia('(hover:hover)').matches && !matchMedia('(prefers-reduced-motion:reduce)').matches) { mz.addEventListener('pointermove', e => { const t = e.target.closest('.tl'); if (!t) return; const r = t.getBoundingClientRect(); t.style.setProperty('--y', ((e.clientX - r.left) / r.width - .5) * 7 + 'deg'); t.style.setProperty('--x', -((e.clientY - r.top) / r.height - .5) * 7 + 'deg'); }); mz.addEventListener('pointerout', e => { const t = e.target.closest('.tl'); if (t && !t.contains(e.relatedTarget)) { t.style.setProperty('--x', '0deg'); t.style.setProperty('--y', '0deg'); } }); }
 
 // ── fees (same numbers as the database plans)
 const P = [['free', 'Free', 0, 3, 'Questions up to 10 marks, typed answers, every public note'], ['student', 'Student', 999, 25, 'Any length, handwriting, lectures, members-only notes'], ['pro', 'Pro', 2499, 80, 'Everything in Student, full papers, priority checking']];
 let pl = 1, mon = 1; const ns = $('#ns'), nt = $('#nt'), pct = r => r.style.setProperty('--v', (r.value - r.min) / (r.max - r.min) * 100 + '%');
-$('#tix').innerHTML = P.map((p, i) => `<button class="tk1" type="button" data-p="${i}"><span><b>${p[1]}</b><small>${p[4]}</small></span><span><span class="p">${p[2] ? rs(p[2]) : 'Rs 0'}</span><small>${p[3]} checks a month</small></span></button>`).join('');
+$('#tix').innerHTML = P.map((p, i) => `<button class="tk1" type="button" data-p="${i}"><i class="rd" aria-hidden="true"></i><span><b>${p[1]}</b><small>${p[4]}</small></span><span><span class="p">${p[2] ? rs(p[2]) : 'Rs 0'}</span><small>${p[3]} checks a month</small></span></button>`).join('');
 const fees = () => { const p = P[pl], n = +ns.value, free = !p[2], m = free ? 1 : mon; pct(ns); $('#nv').textContent = n; $$('.tk1').forEach((b, i) => b.setAttribute('aria-pressed', i === pl));
   $('#nn').textContent = n > p[3] ? `${p[1]} covers ${p[3]} of these` : free ? 'covered by the Free plan' : `covered by ${p[1]}, about ${rs(Math.round(p[2] / p[3]))} an answer if you use them all`;
   $('#bn').textContent = free ? 'Free, for as long as you like' : `${p[1]}, ${rs(p[2])} a month`; $('#mo').hidden = free; $('#bt').textContent = rs(p[2] * m); const g = $('#bg'); g.href = free ? '/join' : `/join?plan=${p[0]}&months=${m}`; label(g, free ? 'Start free' : `Choose ${p[1]}`); };

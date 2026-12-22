@@ -16,8 +16,16 @@ ta.oninput = () => { (saved[q[0]] = saved[q[0]] || {}).answer = ta.value; $('#te
 $('#tf').onsubmit = async e => { e.preventDefault(); if (ta.value.trim().length < 2) { $('#te').textContent = 'Write something first, even one line.'; return ta.focus(); }
   try { sessionStorage.setItem('nx-check-draft', JSON.stringify({ level: q[1], subject: '', code: q[2], paper: 'Other / not sure', question_label: '', max_marks: q[6], question: q[5], mark_scheme: q[7].map(([m, t]) => `${t} [${m}]`).join('\n'), answer: ta.value })); } catch (x) {} location.href = '/check'; };
 
-// sample notes
-$('#fan').innerHTML = [['Forces and motion', 'O Level Physics 5054', '14 pages'], ['Directed writing', 'O Level English 1123', '6 pages'], ['Business objectives', 'O Level Business 7115', '11 pages'], ['Kinematics methods', 'A Level Physics 9702', '8 pages'], ['Circuits', 'O Level Physics 5054', '9 pages']].map(([t, s, p], i) => `<a class="sh" href="/notes" style="--n:${i}"><small>Sample</small><b>${t}</b><p>${s}<br>${p}</p></a>`).join('');
+// one page of notes for every subject: the text only loads when the section is close
+{ const fan = $('#fan'), SB = window.NX_SUBJECTS, NM = SB.map(s => `${s[2]}, ${s[0]} Level`); let k = SB.findIndex(s => s[1] === '4024'), live = null; const wide = matchMedia('(min-width:901px)');
+  const lay = () => { const C = $$('.sh', fan), N = C.length; C.forEach((c, i) => { let o = ((i - k) % N + N) % N; if (o > N / 2) o -= N; c.style.setProperty('--o', o); c.classList.toggle('far', Math.abs(o) > 2); c.classList.toggle('mid', !o); }); };
+  const to = (n, quiet) => { const N = SB.length; k = (n + N) % N; lay(); if (!wide.matches) { const c = $$('.sh', fan)[k]; if (c) fan.scrollTo({ left: c.offsetLeft - (fan.clientWidth - c.offsetWidth) / 2, behavior: quiet ? 'auto' : 'smooth' }); } if (live) live(k); };
+  const build = () => { const S = window.NX_SHEETS, esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;'); fan.innerHTML = SB.map((s, i) => { const [t, B] = S[s[0] + s[1]], a = NX_ART.get(s[0], s[1]); return `<a class="sh ${a.tone}" href="/notes/${NX_SLUGS[s[0] + s[1]]}" data-i="${i}"><header><span><small>${s[0]} Level ${s[1]}</small><em>${esc(s[2])}</em></span><img src="${a.src}" alt="" loading="lazy" decoding="async" width="120" height="120"></header><b>${esc(t)}</b><ul>${B[0][1].concat(B[1][1]).slice(0, 4).map(x => `<li>${esc(x)}</li>`).join('')}</ul></a>`; }).join('');
+    fan.addEventListener('click', e => { const c = e.target.closest('.sh'); if (c && wide.matches && !c.classList.contains('mid')) { e.preventDefault(); to(+c.dataset.i); } });
+    to(k, 1); };
+  const pickS = () => select($('#nsb'), NM.map((n, i) => [i, n]), k, v => to(v)); pickS(); live = n => { const b = $('#nsb button span'); if (b) b.textContent = NM[n]; };
+  $$('[data-nt]').forEach(b => b.onclick = () => to(k + +b.dataset.nt)); addEventListener('resize', () => to(k, 1));
+  new IntersectionObserver((e, io) => { if (!e[0].isIntersecting) return; io.disconnect(); const s = document.createElement('script'); s.src = '/assets/js/sheets-data.js?v=1'; s.onload = build; document.head.append(s); }, { rootMargin: '900px 0px' }).observe(fan); }
 
 // details form: saved to the admin panel, then the demo opens
 window.NX_LEAD($('#ef'));
