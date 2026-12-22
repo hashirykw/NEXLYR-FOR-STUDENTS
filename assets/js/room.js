@@ -16,7 +16,7 @@
   const doneIn = () => { if (!ses) return; try { const k = "nx-papers", o = JSON.parse(localStorage.getItem(k)) || {}; (o[qs("s")] = o[qs("s")] || {})[ses[0]] = 1; localStorage.setItem(k, JSON.stringify(o)); } catch (e) {} };
   const grow = (t) => { t.style.height = "auto"; t.style.height = Math.max(130, Math.ceil((t.scrollHeight - 8) / 38) * 38 + 8) + "px"; };
 
-  if (P) { const Q = P[6].map(([n, q, pts]) => ({ n, q, pts, max: pts.reduce((a, x) => a + x[0], 0) })), total = Q.reduce((a, q) => a + q.max, 0); room.className = "rm own";
+  if (P) { const Q = P[6].map(([n, q, pts]) => ({ n, q, pts, max: pts.reduce((a, x) => a + x[0], 0) })), total = Q.reduce((a, q) => a + q.max, 0); room.className = "rm mine";
     const score = () => Q.reduce((a, q, i) => a + q.pts.reduce((b, p, j) => b + ((M.t[i] || []).includes(j) ? p[0] : 0), 0), 0);
     room.innerHTML = `<article class="pap"><header><b>${esc(name)} ${code}</b><span>${level === "A" ? "A Level" : "O Level"} style, ${total} marks, ${P[5]} minutes</span></header>${Q.map((q, i) => `<section class="q" id="q${i}"><b>${q.n}</b><p>${esc(q.q)}</p><i>[${q.max}]</i><textarea data-i="${i}" aria-label="Your answer to ${q.n}" placeholder="Answer ${q.n}" spellcheck="false"></textarea><div class="ms" hidden></div></section>`).join("")}</article>
       <aside class="rm-s"><section class="dp"><h2>Questions</h2><nav class="rm-q" aria-label="Questions">${Q.map((q, i) => `<a href="#q${i}" data-n="${i}">${q.n}</a>`).join("")}</nav></section><section class="dp" id="fin"></section></aside>`;
