@@ -49,14 +49,28 @@
   } else fillSubjects();
   wc(); showMode();
 
+  // ───────── the script on the right writes itself as you type ─────────
+  const put = (id, v, ghost) => { const n = $(id); n.textContent = v || ghost; n.classList.toggle("gh", !v); }; let was = "";
+  function script() {
+    const s = subjects.find((x) => x.id === +subjectSel.value), m = +form.max_marks.value, photo = form.ansMode.value === "photo", pages = aDrop.files().length, A = photo ? (pages ? `${pages} page${pages > 1 ? "s" : ""} of photos, ready to read.` : "") : form.answer.value.trim();
+    put("#sSub", s && `${s.name} ${s.code}`, "Your subject"); put("#sPap", [s && paperSel.value, form.question_label.value.trim() && "Question " + form.question_label.value.trim()].filter(Boolean).join(", "), "Paper and question"); $("#sMax").textContent = "/ " + (m >= 1 && m <= 100 ? m : "?");
+    put("#sQ", form.question.value.trim() || (qDrop.files().length ? "Photo of the question attached." : ""), "The question you type appears here, the way it will reach the examiner."); put("#sA", A, "And your answer goes here, line by line."); const sa = $("#sA"); sa.scrollTop = sa.scrollHeight;
+    const ok = { s: !!s, m: m >= 1 && m <= 100, q: !!(form.question.value.trim() || qDrop.files().length), a: A.length > 1 }, k = Object.values(ok).filter(Boolean).length; $$(".rdy li").forEach((l) => l.classList.toggle("on", ok[l.dataset.r])); const say = k === 4 ? "Ready to mark." : ""; if (say !== was) { was = say; $("#sSay").textContent = say; }
+    $$("[data-mk]").forEach((b) => b.setAttribute("aria-pressed", +b.dataset.mk === m)); $("#go").classList.toggle("hot", k === 4);
+  }
+  form.addEventListener("input", script); form.addEventListener("change", () => setTimeout(script, 60));
+  $(".mk").onclick = (e) => { const b = e.target.closest("[data-mk]"); if (!b) return; form.max_marks.value = b.dataset.mk; clearInvalid(form.max_marks.closest(".field")); window.NX_SOUND && NX_SOUND("tick"); script(); saveDraft(); };
+  script();
+  (async () => { if (!api.live || !(await user())) return; const L = (await api.checks().catch(() => [])).filter((c) => c.status === "done").slice(0, 3); if (!L.length) return; const X = window.NX_DASH, lab = await Promise.all(L.map((c) => window.NX.subjectLabel(c.subject_id))); $("#recentL").innerHTML = L.map((c, i) => { const p = Math.round((c.marks_awarded / c.max_marks) * 100); return `<a class="dp d-row" href="/report?id=${esc(c.id)}"><span class="d-mini">${X.ring(p / 100, 54, 6)}<b>${p}</b></span><span><b>${esc(lab[i])}</b><small>${esc([c.question_label, X.day(c.created_at)].filter(Boolean).join(", "))}</small></span><span class="n">${esc(c.marks_awarded)} / ${esc(c.max_marks)}</span></a>`; }).join(""); $("#recent").hidden = false; })();
+
   // ───────── plan & quota ─────────
   async function paintQuota() {
     account = await api.account().catch(() => null);
     const q = $("#quotaText"), bar = $("#quotaBar"), up = $("#quotaUp");
-    if (!account) { q.textContent = api.live ? "Sign in to use your free checks" : "Preview mode · checks are not counted"; bar.style.width = "0"; up.hidden = !api.live; return; }
+    if (!account) { q.textContent = api.live ? "Sign in to use your free checks" : "Preview mode: checks are not counted"; bar.style.width = "0"; up.hidden = !api.live; return; }
     const p = account.plan, left = Math.max(0, p.checks_limit - account.checks_used);
-    q.innerHTML = `<b>${left}</b> of ${p.checks_limit} checks left this month · ${esc(p.name)}`;
-    bar.style.width = Math.min(100, (account.checks_used / Math.max(1, p.checks_limit)) * 100) + "%";
+    q.innerHTML = `<b>${left}</b> of ${p.checks_limit} checks left this month, ${esc(p.name)} plan`;
+    bar.style.width = (left / Math.max(1, p.checks_limit)) * 100 + "%";
     up.hidden = p.id === "pro" || left > 3;
   }
   paintQuota();
@@ -125,7 +139,7 @@
   form.addEventListener("submit", (e) => { e.preventDefault(); submit(); });
   $("#printBtn").addEventListener("click", () => window.print());
   $("#againBtn").addEventListener("click", () => {
-    form.answer.value = ""; form.question.value = ""; form.mark_scheme.value = ""; form.question_label.value = ""; aDrop.clear(); qDrop.clear(); wc(); saveDraft(); show("empty");
+    form.answer.value = ""; form.question.value = ""; form.mark_scheme.value = ""; form.question_label.value = ""; aDrop.clear(); qDrop.clear(); wc(); saveDraft(); script(); show("empty");
     form.scrollIntoView({ behavior: "smooth" }); form.question.focus({ preventScroll: true });
   });
 

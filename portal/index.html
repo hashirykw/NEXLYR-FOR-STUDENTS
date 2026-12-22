@@ -6,25 +6,28 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#07090D">
 <script>(function(){var r=document.documentElement,s;try{s=localStorage.getItem("nx-mode")}catch(e){}var n;try{n=localStorage.getItem("nx-tone")}catch(e){}if(n&&s)r.dataset.tone=n;r.dataset.mode=s||"light"})()</script>
+<link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="preload" href="/assets/fonts/dela.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/css/tokens.css?v=91552f14">
-<link rel="stylesheet" href="/assets/css/base.css?v=eab2bb2e">
+<link rel="stylesheet" href="/assets/css/tokens.css?v=683983c9">
+<link rel="stylesheet" href="/assets/css/base.css?v=de70cdce">
 <link rel="stylesheet" href="/assets/css/ink.css?v=0dc92f81">
 <link rel="stylesheet" href="/assets/css/dock.css?v=b90e1932">
 <link rel="stylesheet" href="/assets/css/nav.css?v=a329b3c1">
-<link rel="stylesheet" href="/assets/css/help.css?v=9b88bed2">
+<link rel="stylesheet" href="/assets/css/help.css?v=3538c92c">
+<link rel="stylesheet" href="/assets/css/btn.css?v=36eb6e1d">
 <!-- /nx:head -->
 <title>My portal · Nexlyr for Students</title>
-<meta name="description" content="Your reports, lectures, notes and plan.">
+<meta name="description" content="Your courses, recordings, reports, progress and plan.">
 <meta name="robots" content="noindex">
 <link rel="stylesheet" href="/assets/css/plans.css?v=cb9be1c6">
-<link rel="stylesheet" href="/assets/css/join.css?v=4a4f6caa">
+<link rel="stylesheet" href="/assets/css/join.css?v=2096418b">
 <link rel="stylesheet" href="/assets/css/portal.css?v=2a3dbf79">
-<link rel="stylesheet" href="/assets/css/demo.css?v=57e27d0c">
+<link rel="stylesheet" href="/assets/css/dash.css?v=601de6c7">
+<link rel="stylesheet" href="/assets/css/demo.css?v=58922b6b">
 </head>
 <body data-page="portal">
 <!-- nx:nav -->
@@ -72,59 +75,28 @@
 
   <!-- signed in -->
   <section id="app" hidden>
-    <header class="me">
-      <div class="me-id">
-        <span class="me-av" id="meAv" aria-hidden="true"></span>
-        <div style="min-width:0"><h1 id="meName">—</h1><p class="muted"><span class="mono" id="meCode"></span> · <span id="mePlan"></span></p></div>
-      </div>
-      <div class="row"><a class="btn btn-primary" href="/check">Mark an answer</a><button class="btn btn-ghost" type="button" data-signout>Sign out</button></div>
-    </header>
-
-    <nav class="tabs" aria-label="Portal sections">
-      <a href="#overview" data-tab="overview">Overview</a>
-      <a href="#planner" data-tab="planner">Planner</a>
-      <a href="#work" data-tab="work">Assignments</a>
-      <a href="#live" data-tab="live">Live classes</a>
-      <a href="#checks" data-tab="checks">Reports</a>
-      <a href="#lectures" data-tab="lectures">Lectures</a>
-      <a href="#notes" data-tab="notes">Notes</a>
-      <a href="#billing" data-tab="billing">Plan &amp; billing</a>
-      <a href="#class" data-tab="class">Class</a>
-      <a href="#profile" data-tab="profile">Profile</a>
-    </nav>
-
-    <div class="tab" id="t-overview">
-      <div class="ov-grid">
-        <div class="panel-flat stat"><span class="stat-k">Checks left this month</span><b class="stat-v num" id="ovLeft">—</b><div class="meter"><i id="ovBar"></i></div><span class="hint" id="ovPlan"></span></div>
-        <div class="panel-flat stat"><span class="stat-k">Average score, last 10</span><b class="stat-v num" id="ovAvg">—</b><span class="hint" id="ovAvgSub">Mark a few answers to see your trend.</span></div>
-        <div class="panel-flat stat"><span class="stat-k">Reports so far</span><b class="stat-v num" id="ovCount">—</b><span class="hint"><a class="link" href="#checks">See all</a></span></div>
-      </div>
-      <div class="ov-split">
-        <div><h2 class="p-h">Latest reports</h2><div id="ovChecks"></div></div>
-        <div><h2 class="p-h">Updates</h2><ul class="updates" id="ovUpdates"></ul></div>
-      </div>
-    </div>
-
+   <div class="ds"><aside id="side"></aside><div class="ds-main">
+    <div class="tab" id="t-overview"></div>
+    <div class="tab" id="t-courses" hidden></div>
+    <div class="tab" id="t-progress" hidden></div>
     <div class="tab vw" id="t-planner" hidden></div>
     <div class="tab vw" id="t-work" hidden></div>
     <div class="tab vw" id="t-live" hidden></div>
 
     <div class="tab" id="t-checks" hidden>
-      <h2 class="p-h">Your reports</h2>
+      <div class="ds-top" style="margin-bottom:20px"><div><h1>Reports</h1><p>Every answer you have had marked, newest first.</p></div><div class="row"><a class="btn btn-primary" href="/check">Mark an answer</a></div></div>
       <div id="checksTable"></div>
     </div>
 
-    <div class="tab" id="t-lectures" hidden>
-      <div class="p-row"><h2 class="p-h">Recorded lectures</h2><span class="hint" id="lecHint"></span></div>
-      <div id="lecList"></div>
-    </div>
+    <div class="tab" id="t-lectures" hidden></div>
 
     <div class="tab" id="t-notes" hidden>
-      <div class="p-row"><h2 class="p-h">Notes unlocked for you</h2><a class="btn btn-line btn-sm" href="/notes">Open the full library</a></div>
+      <div class="ds-top" style="margin-bottom:22px"><div><h1>Notes</h1><p>Everything your teachers and your plan have unlocked.</p></div><div class="row"><a class="btn btn-line" href="/notes">Open the full library</a></div></div>
       <ol class="note-rows" id="myNotes"></ol>
     </div>
 
     <div class="tab" id="t-billing" hidden>
+      <div class="ds-top" style="margin-bottom:22px"><div><h1>Plan and billing</h1><p>What you're on, what you've paid, and how to renew.</p></div></div>
       <div class="bill-grid">
         <div class="stack">
           <div class="panel-flat"><span class="stat-k">Current plan</span><p class="bill-plan" id="bPlan">—</p><p class="hint" id="bPlanSub"></p></div>
@@ -151,6 +123,7 @@
     </div>
 
     <div class="tab" id="t-class" hidden>
+      <div class="ds-top" style="margin-bottom:22px"><div><h1>Class and parents</h1><p>Your teacher's class, and the code that lets a parent follow along.</p></div></div>
       <div class="bill-grid">
         <div><h2 class="p-h">Your classes</h2><div id="classList"></div><div class="vw" id="parBox" style="margin-top:34px;padding:0"></div></div>
         <form class="panel form" id="joinForm" novalidate>
@@ -163,6 +136,7 @@
     </div>
 
     <div class="tab" id="t-profile" hidden>
+      <div class="ds-top" style="margin-bottom:22px"><div><h1>Profile</h1><p>Your details and your password.</p></div></div>
       <div class="bill-grid">
         <form class="panel form" id="profForm" novalidate>
           <h2 class="p-h">Your details</h2>
@@ -185,6 +159,7 @@
         </form>
       </div>
     </div>
+   </div></div>
   </section>
 </main>
 
@@ -228,17 +203,19 @@
 <script defer src="/assets/js/vendor/supabase.js?v=4bc1644c"></script>
 <script defer src="/assets/js/demo-data.js?v=8ccf804d"></script>
 <script defer src="/assets/js/cards.js?v=2c2b8e34"></script>
-<script defer src="/assets/js/core.js?v=4f83bccb"></script>
+<script defer src="/assets/js/core.js?v=682027ad"></script>
 <script defer src="/assets/js/ink.js?v=670e8940"></script>
 <script defer src="/assets/js/dock.js?v=ffd427e4"></script>
-<script defer src="/assets/js/nav.js?v=a22cd8a9"></script>
+<script defer src="/assets/js/nav.js?v=c5fb7bdd"></script>
 <script defer src="/assets/js/faq.js?v=d93e828d"></script>
 <script defer src="/assets/js/help.js?v=241877be"></script>
 <!-- /nx:scripts -->
 <script defer src="/assets/js/accounts.js?v=f2f3b08f"></script>
 <script defer src="/assets/js/steps.js?v=e5b3c613"></script>
-<script defer src="/assets/js/player.js?v=65bd7f0b"></script>
+<script defer src="/assets/js/dash.js?v=d47c4281"></script>
+<script defer src="/assets/js/sample.js?v=7dcac8fa"></script>
+<script defer src="/assets/js/player.js?v=7b70fb39"></script>
 <script defer src="/assets/js/portal-class.js?v=b27b3ab2"></script>
-<script defer src="/assets/js/portal.js?v=13a25ae8"></script>
+<script defer src="/assets/js/portal.js?v=c29f29bf"></script>
 </body>
 </html>

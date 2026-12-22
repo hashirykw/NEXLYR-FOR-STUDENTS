@@ -20,7 +20,7 @@
   // mark the page you are on, also inside past papers
   const at = location.pathname.replace(/\/$/, "") || "/"; $$("a[href]").forEach((a) => { const u = new URL(a.href); if (!a.closest(".nb-b") && !u.hash && !u.search && u.pathname === at && at !== "/") a.setAttribute("aria-current", "page"); });
   // signed in already? then "Sign in" becomes "My portal"
-  try { if (Object.keys(localStorage).some((k) => /^sb-.*-auth-token$/.test(k) && localStorage.getItem(k).length > 40)) { $$("[data-auth-out]").forEach((a) => (a.hidden = true)); $$("[data-auth-in]").forEach((a) => (a.hidden = false)); } } catch (e) {}
+  try { if (Object.keys(localStorage).some((k) => k === "nx-students-auth" && localStorage.getItem(k).length > 40)) { $$("[data-auth-out]").forEach((a) => (a.hidden = true)); $$("[data-auth-in]").forEach((a) => (a.hidden = false)); $$(".nb-go[data-join]").forEach((a) => { a.removeAttribute("data-join"); a.href = "/check"; a.querySelector("span").textContent = "Mark an answer"; if (at === "/parent") a.hidden = true; }); } } catch (e) {}
 })();
 
 // Footer fill, floating art and rows that rise into view. Everything stays readable without this script.

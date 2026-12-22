@@ -6,23 +6,26 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#07090D">
 <script>(function(){var r=document.documentElement,s;try{s=localStorage.getItem("nx-mode")}catch(e){}var n;try{n=localStorage.getItem("nx-tone")}catch(e){}if(n&&s)r.dataset.tone=n;r.dataset.mode=s||"light"})()</script>
+<link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="preload" href="/assets/fonts/dela.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/css/tokens.css?v=91552f14">
-<link rel="stylesheet" href="/assets/css/base.css?v=eab2bb2e">
+<link rel="stylesheet" href="/assets/css/tokens.css?v=683983c9">
+<link rel="stylesheet" href="/assets/css/base.css?v=de70cdce">
 <link rel="stylesheet" href="/assets/css/ink.css?v=0dc92f81">
 <link rel="stylesheet" href="/assets/css/dock.css?v=b90e1932">
 <link rel="stylesheet" href="/assets/css/nav.css?v=a329b3c1">
-<link rel="stylesheet" href="/assets/css/help.css?v=9b88bed2">
+<link rel="stylesheet" href="/assets/css/help.css?v=3538c92c">
+<link rel="stylesheet" href="/assets/css/btn.css?v=36eb6e1d">
 <!-- /nx:head -->
 <title>AI checker · Nexlyr for Students</title>
 <meta name="description" content="Mark an O Level or A Level answer with the Nexlyr AI examiner: marks, margin notes, mark breakdown and a model answer.">
 <link rel="canonical" href="https://students.nexlyr.solutions/check">
 <link rel="stylesheet" href="/assets/css/report.css?v=7cccf091">
-<link rel="stylesheet" href="/assets/css/check.css?v=995206f7">
+<link rel="stylesheet" href="/assets/css/dash.css?v=601de6c7">
+<link rel="stylesheet" href="/assets/css/check.css?v=3df92db0">
 </head>
 <body data-page="check">
 <!-- nx:nav -->
@@ -44,17 +47,10 @@
 <!-- /nx:nav -->
 
 <main id="main" class="wrap check">
-  <header class="page-head ph-check"><h1>Mark an answer.</h1><p>One question per check, up to a full essay. No question to hand? <a class="link" href="/practice">Pick one to practise</a>.</p></header>
-  <div class="check-top">
-    <a class="link" href="/example">See a whole paper checked first</a>
-    <div class="quota" id="quota" aria-live="polite">
-      <div class="quota-row"><span id="quotaText">Checking your plan…</span><a class="link" href="/plans" id="quotaUp" hidden>Get more</a></div>
-      <div class="meter"><i id="quotaBar"></i></div>
-    </div>
-  </div>
-
-  <div class="check-grid">
-    <form class="panel form check-form" id="checkForm" novalidate>
+  <header class="page-head ph-check"><h1>Mark an answer.</h1><p>One question at a time, up to a full essay. You get the mark, the reason for every point, and a model answer.</p><div class="row"><a class="btn btn-line" href="/practice">Give me a question</a><a class="btn btn-ghost" href="/example">See a whole paper checked</a></div></header>
+  <div class="desk">
+    <form class="check-form" id="checkForm" novalidate>
+      <fieldset class="st"><legend><b>1</b>The paper</legend>
       <div class="field">
         <span class="label" id="lvlLabel">Level</span>
         <div class="seg" role="radiogroup" aria-labelledby="lvlLabel">
@@ -76,6 +72,9 @@
           <input class="input num" id="marks" name="max_marks" type="number" inputmode="numeric" min="1" max="100" placeholder="5" required>
           <span class="err">Enter the marks shown on the paper, from 1 to 100.</span></div>
       </div>
+      <div class="mk" role="group" aria-label="Quick marks"><button type="button" data-mk="2">2</button><button type="button" data-mk="4">4</button><button type="button" data-mk="5">5</button><button type="button" data-mk="8">8</button><button type="button" data-mk="10">10</button><button type="button" data-mk="15">15</button><button type="button" data-mk="20">20</button><button type="button" data-mk="25">25</button></div>
+      </fieldset>
+      <fieldset class="st"><legend><b>2</b>The question</legend>
       <div class="field"><label for="question">Question</label>
         <textarea class="textarea" id="question" name="question" rows="4" placeholder="Paste or type the question exactly as it is on the paper, including any data or extract it refers to."></textarea>
         <span class="err">Add the question, or a photo of it.</span>
@@ -85,10 +84,12 @@
         </details>
       </div>
       <details class="scheme">
-        <summary><span>Mark scheme</span> <span class="tag tag-accent">Recommended</span></summary>
+        <summary><span>Add the mark scheme</span><small>Marks land closest to the real thing with it</small></summary>
         <div class="field"><label for="scheme" class="sr">Mark scheme</label>
           <textarea class="textarea" id="scheme" name="mark_scheme" rows="5" placeholder="Paste the mark scheme for this question. With it, the examiner marks point by point exactly as Cambridge does."></textarea></div>
       </details>
+      </fieldset>
+      <fieldset class="st"><legend><b>3</b>Your answer</legend>
       <div class="field">
         <span class="label" id="ansLabel">Your answer</span>
         <div class="seg ans-tabs" role="tablist" aria-labelledby="ansLabel">
@@ -104,16 +105,25 @@
         <span class="err" id="ansErr">Write your answer, or add photos of it.</span>
       </div>
       <button class="btn btn-primary btn-lg" type="submit" id="go">Mark my answer</button>
-      <p class="hint center">The answer is marked by AI in the style of a Cambridge examiner. Your teacher can review any mark.</p>
+      <p class="hint center">Marked by AI in the style of a Cambridge examiner. Your teacher can review any mark.</p>
+      </fieldset>
     </form>
 
-    <section class="result" id="result" aria-live="polite" aria-label="Result">
-      <div class="result-empty" id="resEmpty">
-        <h2>Your report appears here.</h2>
-        <p class="muted">Marks, the examiner's notes on your own words, a breakdown by part, what you missed and a model answer.</p>
-        <a class="link" href="/report?id=sample">See a sample report first →</a>
+    <section class="result" id="result" aria-label="Result">
+      <div class="quota" id="quota" aria-live="polite">
+        <div class="quota-row"><span id="quotaText">Checking your plan…</span><a class="link" href="/plans" id="quotaUp" hidden>Get more</a></div>
+        <div class="meter"><i id="quotaBar"></i></div>
+      </div>
+      <div class="script" id="resEmpty">
+        <header><span><b id="sSub">Your subject</b><small id="sPap">Paper and question</small></span><strong><span aria-hidden="true">?</span><i id="sMax">/ 5</i></strong></header>
+        <p class="sq" id="sQ">The question you type appears here, the way it will reach the examiner.</p>
+        <div class="sa" id="sA">And your answer goes here, line by line.</div>
+        <ul class="rdy" aria-label="Before you send it"><li data-r="s">Subject</li><li data-r="m">Marks</li><li data-r="q">Question</li><li data-r="a">Answer</li></ul>
+        <p class="sr" role="status" id="sSay"></p>
+        <a class="link" href="/report?id=sample">What a finished report looks like</a>
       </div>
       <div class="result-wait" id="resWait" hidden>
+        <h2>Marking your answer</h2><div class="scan" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><b></b></div>
         <ol class="steps-live">
           <li>Reading the question</li><li>Matching the mark scheme</li><li>Marking each line</li><li>Writing the examiner's report</li>
         </ol>
@@ -128,6 +138,14 @@
       </div>
     </section>
   </div>
+
+  <section class="back" aria-labelledby="bkT"><h2 id="bkT">What comes back</h2><div>
+    <article><b class="bk1" aria-hidden="true"><i>7</i>/10</b><h3>The mark, part by part</h3><p>Split the way the paper splits it, so you can see where the marks went.</p></article>
+    <article><b class="bk2" aria-hidden="true"><s>current gets used up</s></b><h3>Notes on your own words</h3><p>The exact phrase that lost the mark is underlined, with the reason beside it.</p></article>
+    <article><b class="bk3" aria-hidden="true">R = V / I</b><h3>What you missed</h3><p>Each point the mark scheme wanted that your answer didn't give.</p></article>
+    <article><b class="bk4" aria-hidden="true">10/10</b><h3>A model answer</h3><p>One that would score full marks, written at exam length.</p></article>
+  </div></section>
+  <section class="recent" id="recent" hidden><header class="ds-top"><h2>Your last reports</h2><a class="link" href="/portal#checks">All reports</a></header><div class="d-grid" id="recentL"></div></section>
 </main>
 
 <div class="modal" id="signinModal" aria-hidden="true" role="dialog" aria-labelledby="siH">
@@ -163,14 +181,15 @@
 <script defer src="/assets/js/vendor/supabase.js?v=4bc1644c"></script>
 <script defer src="/assets/js/demo-data.js?v=8ccf804d"></script>
 <script defer src="/assets/js/cards.js?v=2c2b8e34"></script>
-<script defer src="/assets/js/core.js?v=4f83bccb"></script>
+<script defer src="/assets/js/core.js?v=682027ad"></script>
 <script defer src="/assets/js/ink.js?v=670e8940"></script>
 <script defer src="/assets/js/dock.js?v=ffd427e4"></script>
-<script defer src="/assets/js/nav.js?v=a22cd8a9"></script>
+<script defer src="/assets/js/nav.js?v=c5fb7bdd"></script>
 <script defer src="/assets/js/faq.js?v=d93e828d"></script>
 <script defer src="/assets/js/help.js?v=241877be"></script>
 <!-- /nx:scripts -->
 <script defer src="/assets/js/report.js?v=e3fddeb4"></script>
-<script defer src="/assets/js/check.js?v=53dbc8d2"></script>
+<script defer src="/assets/js/dash.js?v=d47c4281"></script>
+<script defer src="/assets/js/check.js?v=87f3ce8b"></script>
 </body>
 </html>

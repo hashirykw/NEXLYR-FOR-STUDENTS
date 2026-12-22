@@ -6,23 +6,26 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#07090D">
 <script>(function(){var r=document.documentElement,s;try{s=localStorage.getItem("nx-mode")}catch(e){}var n;try{n=localStorage.getItem("nx-tone")}catch(e){}if(n&&s)r.dataset.tone=n;r.dataset.mode=s||"light"})()</script>
+<link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="preload" href="/assets/fonts/dela.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/css/tokens.css?v=91552f14">
-<link rel="stylesheet" href="/assets/css/base.css?v=eab2bb2e">
+<link rel="stylesheet" href="/assets/css/tokens.css?v=683983c9">
+<link rel="stylesheet" href="/assets/css/base.css?v=de70cdce">
 <link rel="stylesheet" href="/assets/css/ink.css?v=0dc92f81">
 <link rel="stylesheet" href="/assets/css/dock.css?v=b90e1932">
 <link rel="stylesheet" href="/assets/css/nav.css?v=a329b3c1">
-<link rel="stylesheet" href="/assets/css/help.css?v=9b88bed2">
+<link rel="stylesheet" href="/assets/css/help.css?v=3538c92c">
+<link rel="stylesheet" href="/assets/css/btn.css?v=36eb6e1d">
 <!-- /nx:head -->
 <title>Try the student, parent and teacher portals · Nexlyr for Students</title>
 <meta name="description" content="Try a demo of all three Nexlyr portals: a student's planner, a parent's report and a teacher's class panel. Sample data, nothing to install.">
 <link rel="canonical" href="https://students.nexlyr.solutions/demo">
 <meta property="og:title" content="Try the Nexlyr portals"><meta property="og:description" content="Student, parent and teacher. Click anything."><meta property="og:image" content="https://students.nexlyr.solutions/assets/img/og-home.jpg"><meta property="og:url" content="https://students.nexlyr.solutions/demo"><meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="/assets/css/demo.css?v=57e27d0c">
+<link rel="stylesheet" href="/assets/css/dash.css?v=601de6c7">
+<link rel="stylesheet" href="/assets/css/demo.css?v=58922b6b">
 </head>
 <body data-page="demo">
 <!-- nx:nav -->
@@ -56,7 +59,7 @@
   </section>
   <section id="room" hidden>
     <header class="rh"><div><h1 id="rt"></h1><p id="rp"></p></div><div class="seg3" role="tablist" aria-label="Portal" id="rl"><button type="button" role="tab" data-r="student">Student</button><button type="button" role="tab" data-r="parent">Parent</button><button type="button" role="tab" data-r="teacher">Teacher</button></div></header>
-    <div class="app"><nav id="tabs" aria-label="Sections"></nav><div class="vw" id="vw" tabindex="-1"></div></div>
+    <div class="ds"><aside id="side"></aside><div class="ds-main"><div id="vw" tabindex="-1"></div></div></div>
     <div class="dend"><p>Sample class, sample people. Changes you make here show up in the other two portals.</p><div class="row"><button class="btn" type="button" id="rst">Start again</button><a class="btn btn-primary" id="cta" href="/join">Create my account</a></div></div>
   </section>
 </main>
@@ -80,14 +83,16 @@
 <script defer src="/assets/js/vendor/supabase.js?v=4bc1644c"></script>
 <script defer src="/assets/js/demo-data.js?v=8ccf804d"></script>
 <script defer src="/assets/js/cards.js?v=2c2b8e34"></script>
-<script defer src="/assets/js/core.js?v=4f83bccb"></script>
+<script defer src="/assets/js/core.js?v=682027ad"></script>
 <script defer src="/assets/js/ink.js?v=670e8940"></script>
 <script defer src="/assets/js/dock.js?v=ffd427e4"></script>
-<script defer src="/assets/js/nav.js?v=a22cd8a9"></script>
+<script defer src="/assets/js/nav.js?v=c5fb7bdd"></script>
 <script defer src="/assets/js/faq.js?v=d93e828d"></script>
 <script defer src="/assets/js/help.js?v=241877be"></script>
 <!-- /nx:scripts -->
 <script defer src="/assets/js/lead.js?v=6a8f407a"></script>
-<script defer src="/assets/js/demo.js?v=583661ed"></script>
+<script defer src="/assets/js/sample.js?v=7dcac8fa"></script>
+<script defer src="/assets/js/dash.js?v=d47c4281"></script>
+<script defer src="/assets/js/demo.js?v=5c77f8a7"></script>
 </body>
 </html>

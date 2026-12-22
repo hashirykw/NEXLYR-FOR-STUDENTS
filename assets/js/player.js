@@ -4,7 +4,9 @@
    buttons — the moving ID is what traces a leaked copy. */
 (function () {
   const { $, openModal, api } = window.NX;
-  let yt = null, ready = null, timer = null, drift = null, who = "";
+  let yt = null, ready = null, timer = null, drift = null, who = "", cur = 0, played = 0, sent = 0;
+  // real playing seconds only: a paused or hidden lecture adds nothing
+  const flush = () => { if (!cur || !yt || !yt.getDuration || played < 3) return; const add = Math.min(90, played); played = 0; sent = Date.now(); api.saveWatch(cur, yt.getCurrentTime() || 0, yt.getDuration() || 0, add); };
   const fmt = (s) => { s = Math.max(0, Math.floor(s || 0)); return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0"); };
 
   function loadApi() {
@@ -22,13 +24,14 @@
   function tick() {
     if (!yt || !yt.getDuration) return;
     const d = yt.getDuration() || 0, c = yt.getCurrentTime() || 0;
+    if (yt.getPlayerState() === 1) { played += .5 * (yt.getPlaybackRate ? yt.getPlaybackRate() : 1); if (played >= 30) flush(); }
     if (d && document.activeElement !== $("#plSeek")) $("#plSeek").value = Math.round((c / d) * 1000);
     $("#plTime").textContent = fmt(c) + " / " + fmt(d);
   }
   function moveMark() { const w = $("#wm"); w.style.left = 5 + Math.random() * 60 + "%"; w.style.top = 6 + Math.random() * 80 + "%"; }
 
-  async function open(id, studentLabel) {
-    who = studentLabel || "";
+  async function open(id, studentLabel, start) {
+    who = studentLabel || ""; flush(); cur = id; played = 0; start = Math.max(0, Math.floor(start || 0) - 5);
     $("#wm").textContent = who;
     openModal("player"); msg("");
     const l = await api.lecture(id).catch(() => null);
@@ -36,15 +39,15 @@
     if (!l) { msg("This lecture isn't available on your plan."); return; }
     if (!l.v) { msg("Preview mode: the lecture video plays here once Supabase is connected and a teacher adds the unlisted YouTube link."); return; }
     await loadApi();
-    if (yt) { yt.loadVideoById(l.v); }
+    if (yt) { yt.loadVideoById({ videoId: l.v, startSeconds: start }); }
     else {
-      yt = new YT.Player("ytHost", { videoId: l.v, playerVars: { controls: 0, disablekb: 1, modestbranding: 1, rel: 0, playsinline: 1, iv_load_policy: 3, fs: 0, origin: location.origin },
-        events: { onStateChange: paintPlay, onReady: () => { yt.playVideo(); } } });
+      yt = new YT.Player("ytHost", { videoId: l.v, playerVars: { controls: 0, disablekb: 1, modestbranding: 1, rel: 0, playsinline: 1, iv_load_policy: 3, fs: 0, start, origin: location.origin },
+        events: { onStateChange: (e) => { paintPlay(); if (e.data === 0 || e.data === 2) flush(); }, onReady: () => { yt.playVideo(); } } });
     }
     clearInterval(timer); timer = setInterval(tick, 500);
     clearInterval(drift); moveMark(); drift = setInterval(moveMark, 5000);
   }
-  function stop() { clearInterval(timer); clearInterval(drift); try { yt && yt.stopVideo(); } catch (e) {} $("#player").classList.remove("full"); }
+  function stop() { flush(); clearInterval(timer); cur = 0; document.dispatchEvent(new Event("nx:watched")); clearInterval(drift); try { yt && yt.stopVideo(); } catch (e) {} $("#player").classList.remove("full"); }
 
   document.addEventListener("DOMContentLoaded", () => {
     if (!$("#player")) return;
@@ -61,6 +64,7 @@
     });
     document.addEventListener("fullscreenchange", () => $("#player").classList.toggle("full", !!document.fullscreenElement));
     $("#player").addEventListener("closed", stop);
+    addEventListener("pagehide", flush);
     const black = (on) => { stage().classList.toggle("blackout", on); if (on) try { yt && yt.pauseVideo(); } catch (e) {} };
     window.addEventListener("blur", () => { if ($("#player").classList.contains("open")) black(true); });
     window.addEventListener("focus", () => black(false));

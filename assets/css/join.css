@@ -11,7 +11,7 @@
 .step { border: 0; padding: 0; margin: 0; display: grid; gap: var(--space-md); min-width: 0; }
 .steps-nav { display: flex; justify-content: space-between; gap: var(--space-sm); }
 .steps-nav [data-next] { margin-left: auto; }
-.hp { position: absolute; left: -9999px; width: 1px; height: 1px; }
+input.hp { position: absolute; left: -9999px; width: 1px; height: 1px; }
 .pw { position: relative; }
 .pw .input { padding-right: 64px; }
 .pw-show { position: absolute; right: 14px; top: 50%; transform: translateY(-50%); font-size: var(--text-xs); }

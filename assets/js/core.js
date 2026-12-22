@@ -252,6 +252,9 @@
       const { data: rv } = await db.from("check_reviews").select("marks_awarded, comment, created_at").eq("check_id", id).order("created_at", { ascending: false }).limit(1);
       c.review = rv && rv[0]; return c;
     },
+    async stats(days) { if (!live) return window.NX_SAMPLE ? window.NX_SAMPLE.student(days) : null; return must(await db.rpc("my_stats", { p_days: days })); },
+    async progress() { if (!live) return []; return must(await db.from("lecture_progress").select("lecture_id, position_s, watched_s, length_s, done_at, updated_at")); },
+    async saveWatch(id, position, length, add) { if (!live) return; try { await db.rpc("save_watch", { p_lecture: id, p_position: Math.round(position), p_length: Math.round(length), p_add: Math.round(add) }); } catch (e) {} },
     async rpc(name, args) { if (!live) throw new Error("preview"); return must(await db.rpc(name, args || {})); },
     db,
     async upload(list) { const u = await user(), out = []; for (const f of list) { const small = await shrink(f, 2000, 0.85), path = `${u.id}/${Date.now()}-${Math.random().toString(36).slice(2, 8)}.jpg`; const { error } = await db.storage.from("answers").upload(path, small, { contentType: "image/jpeg" }); if (error) throw new Error("upload"); out.push(path); } return out; },
