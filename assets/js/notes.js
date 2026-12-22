@@ -35,7 +35,7 @@
     const s = subjects.find((x) => x.id === n.subject_id), body = $("#rdBody"), my = ++job;
     $("#rdTitle").textContent = n.title;
     $("#rdMeta").textContent = [s && `${s.level === "A" ? "A Level" : "O Level"} ${s.name} ${s.code}`, n.teacher, n.pages && n.pages + " pages", date(n.created_at)].filter(Boolean).join(" · ");
-    $("#rdTeacher").href = n.teacher_slug ? "/teachers?t=" + n.teacher_slug : "/teachers"; $("#rdTeacher").hidden = !n.teacher_slug;
+    $("#rdTeacher").hidden = true; const ga = await api.account().catch(() => null); if (my === job && window.NX_GUARD) NX_GUARD($("#rdBody").parentElement, n.visibility === "members" && !n.locked, ga ? ga.code : "Nexlyr");
     history.replaceState(null, "", "?open=" + n.id);
     openModal("reader");
     if (n.locked) {
@@ -63,7 +63,7 @@
     } catch (e) { body.innerHTML = `<div class="reader-msg"><h3>Couldn't open this PDF</h3><p class="muted">Check your connection and try again.</p><a class="btn btn-line" href="${esc(url)}" target="_blank" rel="noopener">Open the file directly</a></div>`; }
   }
   list.addEventListener("click", (e) => { const b = e.target.closest("[data-note]"); if (b) open(b.dataset.note); });
-  $("#reader").addEventListener("closed", () => { job++; history.replaceState(null, "", location.pathname); });
+  $("#reader").addEventListener("closed", () => { job++; window.NX_GUARD && NX_GUARD($("#rdBody").parentElement, false); history.replaceState(null, "", location.pathname); });
   if (qs("open")) open(qs("open"));
 })();
 document.querySelectorAll(".shs button").forEach((b) => (b.onclick = () => { document.querySelectorAll(".shs button").forEach((x) => x.setAttribute("aria-pressed", x === b)); document.querySelectorAll(".shx [data-lv]").forEach((u) => (u.hidden = u.dataset.lv !== b.dataset.l)); }));

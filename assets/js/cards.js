@@ -8,7 +8,7 @@
     const teacher = p.audience === "teacher";
     const hi = p.id === "student";
     const cta = teacher
-      ? `<a class="btn btn-line" href="/join?as=teacher">Apply as a teacher</a>`
+      ? `<a class="btn btn-line" href="/for-teachers#contact">Talk to us</a>`
       : p.price_pkr === 0
         ? `<a class="btn btn-line" href="/join?plan=free">Start free</a>`
         : `<a class="btn ${hi ? "btn-primary" : "btn-line"}" href="${opts.signedIn ? "/portal#billing" : "/join?plan=" + esc(p.id)}">Choose ${esc(p.name)}</a>`;
@@ -17,7 +17,7 @@
         <h3 class="plan-name">${esc(p.name)}${hi ? ' <span class="tag tag-accent">For weekly practice</span>' : ""}${teacher ? ' <span class="tag">For teachers</span>' : ""}</h3>
         <p class="plan-tag">${esc(p.tagline || "")}</p>
       </div>
-      <p class="plan-price"><b>${money(p.price_pkr)}</b><span>${esc(p.price_note || "")}</span></p>
+      <p class="plan-price">${teacher ? "<b>Up to 50% off</b><span>for now, message us for a price</span>" : `<b>${money(p.price_pkr)}</b><span>${esc(p.price_note || "")}</span>`}</p>
       <ul>${(p.features || []).map((f) => `<li>${esc(f)}</li>`).join("")}</ul>
       ${cta}
     </article>`;

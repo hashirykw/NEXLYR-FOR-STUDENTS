@@ -25,10 +25,10 @@ const select = (el, opts, val, on) => { let at = opts.findIndex(o => o[0] === va
 // ── for students: the list changes the picture beside it
 const ROWS = [
   ['AI checker', 'Marks, margin notes and a model answer, laid out like an examiner report.', '/check', 'check', 'Every lost mark, explained.', 'M4 13l5 6L20 5'],
-  ['Notes library', "Teachers' notes by level, subject and syllabus code. Public ones are free.", '/notes', 'notes', 'Notes from people who teach it.', 'M5 3h10l4 4v14H5z|M8 12h8M8 16h6'],
-  ['Recorded lectures', 'Missed it, or need it twice? Watch inside your portal.', '/portal', 'lecture', 'Class, on your clock.', 'M3 5h18v14H3z|M10 9l5 3-5 3z'],
+  ['One-page notes', 'A clear sheet for every subject, free to read and print.', '/notes', 'notes', 'The whole topic, one page.', 'M5 3h10l4 4v14H5z|M8 12h8M8 16h6'],
+  ['Recorded lectures', 'Added subject by subject. Watch them inside your portal.', '/portal', 'lecture', 'Class, on your clock.', 'M3 5h18v14H3z|M10 9l5 3-5 3z'],
   ['Your reports', 'Every answer you have sent, with marks and teacher reviews, in one place.', '/portal', 'report', 'See yourself improve.', 'M4 20V10M10 20V4M16 20v-8M22 20H2'],
-  ["A teacher's class", 'Type a class code and their notes, lectures and checks open for you.', '/join', 'class', 'Someone in your corner.', 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8z|M4 21c0-5 4-6 8-6s8 1 8 6'],
+  ['Mistake book', 'Every point you lose comes back until you know it.', '/mistakes', 'class', 'Lose a mark once.', 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8z|M4 21c0-5 4-6 8-6s8 1 8 6'],
   ['Study planner', 'Miss a day and the work moves to a lighter one. Saved in your portal.', '/portal#planner', 'plan', 'A plan that forgives you.', 'M4 6h16v14H4zM4 10h16|M8 3v4M16 3v4']];
 const LOOK = { check: ['#07090D', '#F3F4F1'], notes: ['#F3F4F1', '#07090D'], lecture: ['#18C8F0', '#07090D'], report: ['#07090D', '#F3F4F1'], plan: ['#fff', '#07090D'], class: ['#18C8F0', '#07090D'] };
 $('#rows').innerHTML = ROWS.map(([t, d, h, a, c, i], k) => `<a class="rw" href="${h}" data-k="${k}" style="--b:${LOOK[a][0]};--f:${LOOK[a][1]}">${ic(i)}<span><b>${t}</b><span>${d}</span></span>${GO}<img class="rwi" src="${IMG + a}.webp" srcset="${IMG + a}-800.webp 800w, ${IMG + a}.webp 1584w" sizes="(max-width:900px) 92vw, 50vw" alt="" width="1584" height="1064" loading="lazy" decoding="async"></a>`).join('');
@@ -42,9 +42,8 @@ const st = { p: [['Ali R.', 'Q3(b), Electricity', '3 / 4'], ['Sara K.', 'Q5, For
 const TABS = { Overview: () => '<h3>Your class this month</h3>' + kp([['24', 'students'], ['186', 'answers checked'], ['68%', 'average mark'], ['3', 'papers to review']]) + `<div class="tpc"><p>Average mark by topic</p>${[['Waves', 82], ['Forces', 71], ['Energy', 64], ['Electricity', 49]].map(([a, v]) => `<div class="${v < 50 ? 'lo' : ''}"><span>${a}</span><i style="--w:${v}%"></i><b>${v}%</b></div>`).join('')}</div>` + '<p>Your class code</p><p class="cc">PHY7Q2</p><div class="ls"><div><span>Students type this when they join.<small>Sample code</small></span><button type="button" data-do="code">Copy code</button></div></div>',
   Students: () => '<h3>Your students</h3>' + ls([['Ali R.', 'NX-10001', '74%'], ['Sara K.', 'NX-10002', '61%'], ['Hamza I.', 'NX-10003', '82%'], ['Zainab A.', 'NX-10004', '57%']].map(([a, b, c]) => `<div><span>${a}<small>${b}</small></span><b>${c}</b></div>`)),
   Papers: () => '<h3>Marked by AI, waiting for you</h3>' + ls(st.p.map(([a, b, c, d], i) => `<div><span>${a}<small>${b}</small></span><b>${c}</b>${d ? '<span class="ok">Reviewed</span>' : `<button type="button" data-do="p${i}">Agree with mark</button>`}</div>`)),
-  Notes: () => '<h3>Notes you publish</h3>' + ls(st.n.map(([a, b, c], i) => `<div><span>${a}<small>${b}</small></span><b>${c ? 'Live' : 'Hidden'}</b><button type="button" data-do="n${i}">${c ? 'Hide' : 'Publish'}</button></div>`)),
-  Billing: () => '<h3>Your bill</h3>' + kp([['24', 'students counted'], ['Rs 500', 'for each'], ['Rs 12,000', 'this month']]) + '<p>You get one invoice on the 1st. Remove a student and they stop counting from the next month.</p>' };
-const TI = {'Overview': 'M4 13h7V4H4z|M13 20h7V4h-7zM4 20h7v-4H4z', 'Students': 'M8 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6z|M17 12a2.5 2.5 0 1 0 0-5M2 20c0-4 3-6 6-6s6 2 6 6M16 15c3 0 5 2 5 5', 'Papers': 'M6 3h12v18H6z|M9 9l2 2 4-4M9 16h6', 'Notes': 'M5 3h10l4 4v14H5z|M8 12h8M8 16h6', 'Billing': 'M3 6h18v12H3z|M3 10h18M7 15h4'};
+  Notes: () => '<h3>Notes you publish</h3>' + ls(st.n.map(([a, b, c], i) => `<div><span>${a}<small>${b}</small></span><b>${c ? 'Live' : 'Hidden'}</b><button type="button" data-do="n${i}">${c ? 'Hide' : 'Publish'}</button></div>`)) };
+const TI = {'Overview': 'M4 13h7V4H4z|M13 20h7V4h-7zM4 20h7v-4H4z', 'Students': 'M8 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6z|M17 12a2.5 2.5 0 1 0 0-5M2 20c0-4 3-6 6-6s6 2 6 6M16 15c3 0 5 2 5 5', 'Papers': 'M6 3h12v18H6z|M9 9l2 2 4-4M9 16h6', 'Notes': 'M5 3h10l4 4v14H5z|M8 12h8M8 16h6', 'x': ''};
 let tab = 'Overview'; const side = $('#pt'), pw = $('#pw');
 const pan = () => { const left = st.p.filter(x => !x[3]).length; $$('button', side).forEach(b => b.remove()); side.insertAdjacentHTML('beforeend', Object.keys(TABS).map(t => `<button type="button" role="tab" aria-selected="${t === tab}" data-t="${t}"><span>${ic(TI[t])}${t}</span>${t === 'Papers' && left ? `<small>${left}</small>` : ''}</button>`).join('')); pw.innerHTML = TABS[tab]().replace('<b>3</b><span>papers', `<b>${left}</b><span>papers`); };
 side.onclick = e => { const b = e.target.closest('[data-t]'); if (!b) return; tab = b.dataset.t; pan(); $(`[data-t="${tab}"]`, side).focus({ preventScroll: true }); };
@@ -80,7 +79,7 @@ lb.onkeydown = e => { if (e.key === 'ArrowRight') turn(1); if (e.key === 'ArrowL
 let sx = null; lb.onpointerdown = e => sx = e.clientX; lb.onpointerup = e => { if (sx !== null && Math.abs(e.clientX - sx) > 60) turn(e.clientX < sx ? 1 : -1); sx = null; };
 
 // ── fees (same numbers as the database plans)
-const P = [['free', 'Free', 0, 3, 'Questions up to 10 marks, typed answers, every public note'], ['student', 'Student', 999, 25, 'Any length, handwriting, lectures, members-only notes'], ['pro', 'Pro', 2499, 80, 'Everything in Student, full papers, priority checking']];
+const P = [['free', 'Free', 0, 3, 'Questions up to 10 marks, typed answers, one-page notes'], ['student', 'Student', 999, 25, 'Any length, handwriting, lectures, members-only notes'], ['pro', 'Pro', 2499, 80, 'Everything in Student, full papers, priority checking']];
 let pl = 1, mon = 1; const ns = $('#ns'), nt = $('#nt'), pct = r => r.style.setProperty('--v', (r.value - r.min) / (r.max - r.min) * 100 + '%');
 $('#tix').innerHTML = P.map((p, i) => `<button class="tk1" type="button" data-p="${i}"><i class="rd" aria-hidden="true"></i><span><b>${p[1]}</b><small>${p[4]}</small></span><span><span class="p">${p[2] ? rs(p[2]) : 'Rs 0'}</span><small>${p[3]} checks a month</small></span></button>`).join('');
 const fees = () => { const p = P[pl], n = +ns.value, free = !p[2], m = free ? 1 : mon; pct(ns); $('#nv').textContent = n; $$('.tk1').forEach((b, i) => b.setAttribute('aria-pressed', i === pl));
@@ -88,11 +87,11 @@ const fees = () => { const p = P[pl], n = +ns.value, free = !p[2], m = free ? 1 
   $('#bn').textContent = free ? 'Free, for as long as you like' : `${p[1]}, ${rs(p[2])} a month`; $('#mo').hidden = free; $('#bt').textContent = rs(p[2] * m); const g = $('#bg'); g.href = free ? '/join' : `/join?plan=${p[0]}&months=${m}`; label(g, free ? 'Start free' : `Choose ${p[1]}`); };
 select($('#mo'), [[1, '1 month'], [3, '3 months'], [6, '6 months'], [12, '12 months']], 1, v => { mon = v; fees(); });
 ns.oninput = () => { const n = +ns.value; pl = n <= 3 ? 0 : n <= 25 ? 1 : 2; fees(); }; $('#tix').onclick = e => { const b = e.target.closest('.tk1'); if (b) { pl = +b.dataset.p; fees(); } };
-const cls = () => { const n = +nt.value; pct(nt); $('#tv').textContent = n; $('#tl1').textContent = `${n} ${n === 1 ? 'student' : 'students'} at Rs 500`; $('#tl2').textContent = $('#tt').textContent = rs(n * 500); $('#tl3').textContent = `${(n * 20).toLocaleString('en-PK')} a month, 20 each`; }; nt.oninput = cls;
-$('#sg').onclick = e => { const b = e.target.closest('button'); if (!b) return; const t = b === $('#sg').lastElementChild; $('#sg').classList.toggle('t', t); $$('#sg button').forEach(x => x.setAttribute('aria-pressed', x === b)); $('#fs').hidden = t; $('#ft').hidden = !t; };
+
+if ($('#sg')) $('#sg').onclick = e => { const b = e.target.closest('button'); if (!b) return; const t = b === $('#sg').lastElementChild; $('#sg').classList.toggle('t', t); $$('#sg button').forEach(x => x.setAttribute('aria-pressed', x === b)); $('#fs').hidden = t; $('#ft').hidden = !t; };
 const Y = '<span class="y">Yes</span>', N = 'No';
-$('#ct').innerHTML = `<thead><tr><th></th>${['Free', 'Student', 'Pro', 'Teacher'].map(x => `<th scope="col">${x}</th>`).join('')}</tr></thead><tbody>${[['Price', 'Rs 0', 'Rs 999 a month', 'Rs 2,499 a month', 'Rs 500 a student'], ['AI checks a month', '3', '25', '80', '20 a student'], ['Longest question', '10 marks', 'Any', 'Any', 'Any'], ['Handwriting', N, Y, Y, Y], ['Recorded lectures', N, Y, Y, "The teacher's"], ['Members-only notes', N, Y, Y, "The teacher's"], ['Teacher review', N, N, N, Y]].map(r => `<tr><th scope="row">${r[0]}</th>${r.slice(1).map(c => `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody>`;
-fees(); cls();
+$('#ct').innerHTML = `<thead><tr><th></th>${['Free', 'Student', 'Pro'].map(x => `<th scope="col">${x}</th>`).join('')}</tr></thead><tbody>${[['Price', 'Rs 0', 'Rs 999 a month', 'Rs 2,499 a month'], ['AI checks a month', '3', '25', '80'], ['Longest question', '10 marks', 'Any', 'Any'], ['Handwriting', N, Y, Y], ['Recorded lectures', N, Y, Y], ['Members-only notes', N, Y, Y], ['One-page notes', Y, Y, Y]].map(r => `<tr><th scope="row">${r[0]}</th>${r.slice(1).map(c => `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody>`;
+fees();
 
 // ── questions
 const Q = window.NX_FAQ;

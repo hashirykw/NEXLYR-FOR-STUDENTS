@@ -230,10 +230,15 @@
         return { ok: true, code: u.code, plan, pending: plan !== "free", teacher: u.classes.length ? u.classes[0].teacher : null };
       }
       const proof = form.get("proof"); if (proof && proof.size) form.set("proof", await shrink(proof));
+      if (form.get("kind") === "student") form.set("device", api.device());
       const r = await fn("register", form, true);
       if (r.ok && r.kind !== "teacher") await api.signIn(form.get("email"), form.get("password"));
       return r;
     },
+    // a random id this browser keeps, so one device gets one free account
+    device() { const K = "nx-device"; let v = null; try { v = localStorage.getItem(K); } catch (e) {} v = v || (document.cookie.match(/(?:^|; )nx-device=([a-z0-9-]{16,60})/) || [])[1]; if (!v) v = crypto.randomUUID ? crypto.randomUUID() : Array.from(crypto.getRandomValues(new Uint8Array(16)), (b) => b.toString(16).padStart(2, "0")).join(""); try { localStorage.setItem(K, v); } catch (e) {} document.cookie = `${K}=${v}; max-age=34560000; path=/; samesite=lax${location.protocol === "https:" ? "; secure" : ""}`; return v; },
+    async verify(b) { if (!live) { await wait(500); return b.send ? { ok: true, sent: true } : { ok: true, done: true }; } return fn("verify", b); },
+    async emailOk() { if (!live) return true; try { return must(await db.rpc("email_ok")); } catch (e) { return true; } },
     async pay(form) {
       if (!live) { await wait(800); const u = demoUser(); if (u) { u.pending = true; sessionStorage.setItem(demoKey, JSON.stringify(u)); } return { ok: true }; }
       const proof = form.get("proof"); if (proof && proof.size) form.set("proof", await shrink(proof));

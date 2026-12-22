@@ -33,6 +33,7 @@
   // ───────── tabs ─────────
   const TABS = ["overview", "courses", "lectures", "progress", "planner", "work", "live", "checks", "notes", "billing", "class", "profile"];
   const GROUPS = [["", [["overview", "Home", "home"], ["courses", "Courses", "courses"], ["lectures", "Recordings", "play"], ["check", "AI checker", "check", "/check"], ["checks", "Reports", "reports"], ["progress", "Progress", "stats"]]], ["This week", [["planner", "Planner", "planner"], ["work", "Assignments", "work"], ["live", "Live classes", "live"], ["notes", "Notes", "notes"]]], ["Account", [["class", "Class and parents", "people"], ["billing", "Plan and billing", "card"], ["profile", "Profile", "user"]]]];
+  api.live && (async () => { for (let i = 0; i < 40 && $("#app").hidden; i++) await new Promise((r) => setTimeout(r, 500)); if ($("#app").hidden || await api.emailOk()) return; const c = $("#cfm"), a = await api.account().catch(() => null); if (!a || a.role !== "student") return; c.hidden = false; window.NX_CONFIRM(c, { email: a.email, done: () => setTimeout(() => (c.hidden = true), 2600) }); })();
   const loaded = {}; let rail = null;
   function tab() {
     const [raw, sub] = location.hash.slice(1).split("/"), t = TABS.includes(raw) ? raw : "overview";

@@ -20,9 +20,20 @@
     const s = subjects.find((x) => x.id === +subjectSel.value);
     paperSel.innerHTML = s ? s.papers.map((p) => `<option>${esc(p)}</option>`).join("") + `<option>Other / not sure</option>` : `<option value="">Choose a subject first</option>`;
     if (keep) paperSel.value = keep;
+    paintTasks();
   }
   $$("input[name=level]").forEach((r) => r.addEventListener("change", () => fillSubjects()));
   subjectSel.addEventListener("change", () => { fillPapers(); clearInvalid(subjectSel.closest(".field")); });
+
+  // ───────── English and Islamiyat are marked by question type ─────────
+  const TASK = { O1123: [["composition", "Composition", 25, "Content 10, style 15"], ["directed", "Directed writing", 25, "Reading 10, writing 15"], ["summary", "Summary", 20, "Content 10, writing 10"], ["short", "Short answers", "", "One mark a point"]],
+    O2058: [["part_a", "Part (a)", 10, "Knowledge, 4 levels"], ["part_b", "Part (b)", 4, "Understanding"], ["whole", "Whole question", 14, "(a) 10 and (b) 4"], ["q1", "Question 1", 8, "Passages or Hadiths"]] };
+  let task = "";
+  function paintTasks() {
+    const s = subjects.find((x) => x.id === +subjectSel.value), L = s && TASK[s.level + s.code]; $("#taskBox").hidden = !L; if (!L || !L.some((t) => t[0] === task)) task = "";
+    $("#tasks").innerHTML = (L || []).map(([k, n, m, d]) => `<button type="button" data-t="${k}" data-m="${m}" aria-pressed="${k === task}"><b>${n}</b><small>${m ? m + " marks. " : ""}${d}</small></button>`).join("");
+  }
+  $("#tasks").onclick = (e) => { const b = e.target.closest("[data-t]"); if (!b) return; task = b.dataset.t; if (b.dataset.m) { form.max_marks.value = b.dataset.m; clearInvalid(form.max_marks.closest(".field")); } paintTasks(); script(); saveDraft(); };
 
   // ───────── answer mode ─────────
   const showMode = () => { const photo = form.ansMode.value === "photo"; $("#ansType").hidden = photo; $("#ansPhoto").hidden = !photo; };
@@ -100,6 +111,7 @@
     stepTimer = setInterval(() => { if (i < li.length - 1) { li[i].className = "done"; li[++i].className = "now"; } }, 3200);
   }
   const REASON = {
+    confirm_email: () => '<div id="cfmC"></div>',
     not_ready: () => `AI marking isn't switched on yet. Your answer is saved here and no check was used. Until then, sit a <a class="link" href="/past-papers">Nexlyr paper</a> and mark it with its own mark scheme.`,
     quota: (r) => `You've used all ${r.limit} checks on the ${esc(r.plan)} plan this month. <div class="row"><a class="btn btn-primary btn-sm" href="/portal#billing">Upgrade</a><a class="btn btn-ghost btn-sm" href="/plans">Compare plans</a></div>`,
     too_long: (r) => `The ${esc(r.plan)} plan marks questions up to ${r.max} marks. Split the question into parts, or upgrade for full-length answers. <div class="row"><a class="btn btn-primary btn-sm" href="/portal#billing">Upgrade</a></div>`,
@@ -122,13 +134,13 @@
     const s = subjects.find((x) => x.id === +subjectSel.value);
     const photo = form.ansMode.value === "photo";
     const payload = { subject_id: +subjectSel.value, paper: paperSel.value, question_label: form.question_label.value.trim(), max_marks: +form.max_marks.value,
-      question: form.question.value.trim(), mark_scheme: form.mark_scheme.value.trim(), answer: photo ? "" : form.answer.value };
+      question: form.question.value.trim(), mark_scheme: form.mark_scheme.value.trim(), task, answer: photo ? "" : form.answer.value };
     let r;
     try { r = await api.runCheck(payload, { answer: photo ? aDrop.files() : [], question: qDrop.files() }); } catch (e) { r = { ok: false, reason: "network" }; }
     clearInterval(stepTimer); btn(go, null);
     if (!r || !r.ok) {
       show("err"); const f = REASON[r && r.reason] || (() => "Something went wrong. Your answer is saved; try again.");
-      $("#resErr").innerHTML = `<b>Not marked yet.</b><div>${f(r || {})}</div>`; btn(go, "error", 1600); return;
+      $("#resErr").innerHTML = `<b>Not marked yet.</b><div>${f(r || {})}</div>`; const cb = $("#cfmC"); if (cb) { const a = await api.account().catch(() => null); window.NX_CONFIRM(cb, { email: a && a.email }); } btn(go, "error", 1600); return;
     }
     $$(".steps-live li").forEach((x) => (x.className = "done")); await wait(250);
     show("done");

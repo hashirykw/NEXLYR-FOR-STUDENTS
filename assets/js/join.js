@@ -1,12 +1,9 @@
 /* Join: student sign-up (account + optional class code + plan + payment slip) and teacher application. */
 (async function () {
   const { api, $, $$, esc, btn, qs, rs, dropZone } = window.NX;
-  const sForm = $("#studentForm"), tForm = $("#teacherForm");
+  const sForm = $("#studentForm");
 
-  // who
-  const setWho = (w) => { sForm.hidden = w !== "student"; tForm.hidden = w !== "teacher"; $("#done").hidden = true; history.replaceState(null, "", w === "teacher" ? "?as=teacher" : location.pathname + (qs("plan") ? "?plan=" + qs("plan") : "")); };
-  $$("input[name=who]").forEach((r) => r.addEventListener("change", () => setWho(r.value)));
-  if (qs("as") === "teacher") { $("input[name=who][value=teacher]").checked = true; setWho("teacher"); }
+  if (qs("as") === "teacher") { location.replace("/for-teachers#contact"); return; }
   if (qs("class")) sForm.class_code.value = qs("class").toUpperCase();
 
   if (["O", "A", "Both"].includes(qs("level"))) { const l = $(`input[name=level][value=${qs("level")}]`, sForm); if (l) l.checked = true; }
@@ -42,7 +39,7 @@
   window.NX_ACCOUNTS.paint($("#accounts"));
 
   const WHY = {
-    email_taken: "That email already has an account. Sign in instead, or reset the password from the sign-in page.",
+    email_taken: "That email already has an account. Sign in instead, or reset the password from the sign-in page.", phone_taken: "That phone number already has an account. Sign in to it, or message us if the number is shared.", device_taken: "This device already has a free account. Sign in to it. If a brother or sister uses the same device, message us and we'll open a second one.",
     too_many: "Too many tries from this connection. Wait an hour, or message us on WhatsApp.",
     email: "Check the email address.", phone: "Check the WhatsApp number.", name: "Check your name.", password: "Use a password of 8 to 72 characters.",
     proof: "Add the payment slip, or type the transaction ID.", plan: "That plan isn't available. Pick another.", network: "No connection. Check your internet and try again."
@@ -56,40 +53,16 @@
     let r; try { r = await api.register(fd); } catch (e) { r = { ok: false, reason: "network" }; }
     btn(b, null);
     if (!r.ok) { $("#sErr").textContent = WHY[r.reason] || "Something went wrong. Try again, or message us on WhatsApp."; $("#sErr").hidden = false; btn(b, "error", 1600); return; }
-    sForm.hidden = true; $(".who").hidden = true; const d = $("#done"); d.hidden = false;
+    sForm.hidden = true; const d = $("#done"); d.hidden = false;
     $("#doneH").textContent = "Your account is ready.";
     $("#doneBody").innerHTML = `<div class="idcard"><div><small class="muted">Your student ID</small><div class="mono">${esc(r.code || "")}</div></div></div>
       ${r.teacher ? `<p>You're in <b>${esc(r.teacher)}</b>'s class. Your checks count on their class.</p>` : ""}
-      ${r.pending ? `<p>Your payment slip is with Nexlyr. Your <b>${esc(plan().name)}</b> plan starts as soon as it's confirmed; you'll get a notification. Meanwhile you're on the Free plan.</p>` : `<p>You have <b>3 free checks</b> this month. Use one now.</p>`}
+      ${r.pending ? `<p>Your payment slip is with Nexlyr. Your <b>${esc(plan().name)}</b> plan starts as soon as it's confirmed; you'll get a notification. Meanwhile you're on the Free plan.</p>` : `<p>You have <b>3 free checks</b> each month.</p>`}
       ${r.slip === "bad" ? `<p class="note note-warn">The slip file couldn't be read. Upload it again from your portal under Plan &amp; billing.</p>` : ""}`;
+    $("#doneBody").insertAdjacentHTML("beforeend", '<div id="cfmBox"></div>'); if (api.live) window.NX_CONFIRM($("#cfmBox"), { email: fd.get("email"), sent: r.mailed });
+    window.NX_VISIT && NX_VISIT("signup");
     $("#doneCta").innerHTML = `<a class="btn btn-primary btn-lg" href="/check">Mark an answer</a><a class="btn btn-line btn-lg" href="/portal">Go to my portal</a>`;
     d.scrollIntoView({ behavior: "smooth", block: "start" });
   }
 
-  // ───────── teacher ─────────
-  const subjects = await api.subjects().catch(() => []);
-  function paintSubjects() {
-    const lv = $$("input[name=lv]:checked", tForm).map((x) => x.value), keep = $$("input[name=sub]:checked", tForm).map((x) => x.value);
-    $("#tSubjects").innerHTML = subjects.filter((s) => lv.includes(s.level)).map((s) => `<label class="chip"><input type="checkbox" name="sub" value="${esc(s.code)}" ${keep.includes(s.code) ? "checked" : ""}><span>${esc(s.name)} <i>${esc(s.code)}</i></span></label>`).join("") || `<p class="hint">Pick a level first.</p>`;
-  }
-  paintSubjects();
-  tForm.addEventListener("change", (e) => { if (e.target.name === "lv") paintSubjects(); if (e.target.name === "sub") $("#tSubField").classList.remove("invalid"); });
-  window.NX_STEPS(tForm, {
-    finalLabel: () => "Send application",
-    validate: (s) => (s.dataset.title === "Teaching" && !$$("input[name=sub]:checked", tForm).length) ? ($("#tSubField").classList.add("invalid"), $("#tSubjects input")) : null,
-    onSubmit: async (b) => {
-      btn(b, "loading"); $("#tErr").hidden = true;
-      const fd = new FormData(tForm);
-      fd.set("subjects", $$("input[name=sub]:checked", tForm).map((x) => x.value).join(","));
-      fd.set("levels", $$("input[name=lv]:checked", tForm).map((x) => x.value).join(","));
-      fd.delete("sub"); fd.delete("lv");
-      let r; try { r = await api.register(fd); } catch (e) { r = { ok: false, reason: "network" }; }
-      btn(b, null);
-      if (!r.ok) { $("#tErr").textContent = WHY[r.reason] || "Something went wrong. Try again, or message us on WhatsApp."; $("#tErr").hidden = false; return; }
-      tForm.hidden = true; $(".who").hidden = true; $("#done").hidden = false;
-      $("#doneH").textContent = "Application sent.";
-      $("#doneBody").innerHTML = `<p>Thank you, ${esc(fd.get("name"))}. Nexlyr will look at your application and message you on WhatsApp at <b>${esc(fd.get("phone"))}</b>.</p><p class="muted">Once approved you get a login for the teacher panel, your class code and your public page.</p>`;
-      $("#doneCta").innerHTML = `<a class="btn btn-line btn-lg" href="/teachers">See teachers on Nexlyr</a>`;
-    }
-  });
 })();

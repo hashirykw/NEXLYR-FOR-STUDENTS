@@ -553,7 +553,7 @@ window.NX_DEMO = {
     "3 AI checks a month",
     "Questions up to 10 marks",
     "Typed answers",
-    "Every public note from every teacher",
+    "One-page notes for every subject",
     "Examiner-style report"
    ],
    "sort": 1
@@ -575,8 +575,8 @@ window.NX_DEMO = {
     "25 AI checks a month",
     "Any question length, including essays",
     "Photo answers (handwriting)",
-    "Recorded lectures",
-    "Members-only notes",
+    "Recorded lectures, as they are added",
+    "Members-only notes, as they are added",
     "Report history and progress"
    ],
    "sort": 2
@@ -598,8 +598,8 @@ window.NX_DEMO = {
     "80 AI checks a month",
     "Full-paper marking",
     "Photo answers (handwriting)",
-    "Recorded lectures",
-    "Members-only notes",
+    "Recorded lectures, as they are added",
+    "Members-only notes, as they are added",
     "Priority checking"
    ],
    "sort": 3
@@ -609,8 +609,8 @@ window.NX_DEMO = {
    "name": "Academy",
    "tagline": "For teachers and academies.",
    "audience": "teacher",
-   "price_pkr": 500,
-   "price_note": "per student / month",
+   "price_pkr": 0,
+   "price_note": "contact us",
    "period_days": 30,
    "checks_per_month": 20,
    "max_marks_per_check": null,
@@ -618,12 +618,10 @@ window.NX_DEMO = {
    "photo_answers": true,
    "members_notes": true,
    "features": [
-    "Your students get 20 AI checks each a month",
-    "Your notes published on your public page",
-    "Your recorded lectures, for your class only",
+    "AI checks for your whole class",
+    "Notes, lectures and set work",
     "Review and correct any AI mark",
-    "Class dashboard and progress",
-    "One monthly invoice"
+    "Class dashboard and progress"
    ],
    "sort": 4
   }

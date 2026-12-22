@@ -60,6 +60,13 @@
       ]
     }
   ],
+  "redirects": [
+    {
+      "source": "/teachers",
+      "destination": "/for-teachers",
+      "permanent": false
+    }
+  ],
   "rewrites": [
     {
       "source": "/t/:slug",
