@@ -8,3 +8,4 @@
 .lgl{max-width:760px}.lgl h2{margin:44px 0 12px}.lgl p,.lgl li{font-size:1.06rem;line-height:1.62}.lgl ul{padding-left:22px;display:grid;gap:8px}.lgl .upd{font-weight:600;margin:0 0 6px}
 
 .mb-on .page-head{display:none}.mb-on .mbc{margin-top:14px}body:is([data-page=privacy],[data-page=terms]) .page-head{min-height:0!important;padding-block:clamp(30px,5vw,64px)!important}
+#mb{min-height:80vh}
