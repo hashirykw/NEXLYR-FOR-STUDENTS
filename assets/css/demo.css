@@ -13,3 +13,4 @@
 .ln.pc { grid-template-columns: minmax(0, 1fr) auto; } .ln.pc .n { white-space: normal; overflow-wrap: anywhere; user-select: all; } @media (max-width: 560px) { .ln.pc { grid-template-columns: minmax(0, 1fr); padding-block: 16px; } .ln.pc > :nth-child(n) { grid-column: 1; } }
 /* the week fits the page on a laptop; on smaller screens it swipes, one day at a time */
 @media (min-width: 1100px) { .wk { grid-template-columns: repeat(7, minmax(0, 1fr)); } .dy label { grid-template-columns: minmax(0, 1fr); } .dy label:not(.fx) { grid-template-columns: 22px minmax(0, 1fr); } } @media (max-width: 1099px) { .wk { scroll-snap-type: x proximity; } .dy { scroll-snap-align: start; } }
+@media (max-width: 560px) { .ln:has([data-reg]) { grid-template-columns: minmax(0, 1fr); gap: 8px; padding-block: 14px; } .ln .reg:has([data-reg]) { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); } }
