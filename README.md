@@ -76,4 +76,4 @@ Designed and built by Nexlyr Solutions. Not affiliated with Cambridge University
 - `assets/js/config.js` holds the live Supabase address and publishable key.
 
 ## Build order
-`python3 scripts/small.py` after pictures change, then `papers.mjs`, `services.mjs`, `extra.mjs` (mistake book, privacy, terms, search index) and always `build.mjs` last.
+`python3 scripts/small.py` after pictures change, then `papers.mjs`, `services.mjs`, `extra.mjs` (mistake book, privacy, terms, search index), `guides.mjs` (IGCSE, exam dates, results, formula sheets, countries, advice) and always `build.mjs` last.
