@@ -10,10 +10,7 @@ const dress = b => { const t = b.textContent.trim(); b.setAttribute('aria-label'
 // ── theme
 let picked = false; try { picked = !!localStorage.getItem('nx-mode'); } catch (e) {}
 const setMode = m => { root.dataset.mode = m; dispatchEvent(new Event('nx-mode')); };
-$('#mode').onclick = () => { const m = root.dataset.mode === 'dark' ? 'light' : 'dark'; picked = true; try { localStorage.setItem('nx-mode', m); } catch (e) {} document.startViewTransition && !RM ? document.startViewTransition(() => setMode(m)) : setMode(m); };
 new MutationObserver(() => { if (!picked && root.dataset.theme) setMode(root.dataset.theme); }).observe(root, { attributeFilter: ['data-theme'] });
-$('#burger').onclick = e => { const o = $('#nav').classList.toggle('open'); e.currentTarget.setAttribute('aria-expanded', o); };
-$$('#nav nav a').forEach(a => a.addEventListener('click', () => $('#nav').classList.remove('open')));
 
 // ── stars inside the ink shapes
 const star = (n, x, y, w, h, s) => Array.from({ length: n }, (_, i) => { const r = k => { const v = Math.sin((i + 1) * k + s) * 43758.5; return v - Math.floor(v); }; return `<circle cx="${(x + r(12.9) * w).toFixed(0)}" cy="${(y + r(78.2) * h).toFixed(0)}" r="${(0.8 + r(37.7) * 2).toFixed(1)}"/>`; }).join('');
@@ -100,12 +97,12 @@ ring.addEventListener('pointermove', e => { if (x0 === null) return; mvd = Math.
 const up = () => { if (x0 === null) return; x0 = null; pns.forEach(p => p.style.transitionDuration = ''); at = Math.round(at); lay(); }; ring.addEventListener('pointerup', () => { up(); if (mvd < 6 && hit) { const i = pns.indexOf(hit), c = ((Math.round(at) % N) + N) % N; if (i === c) enter(); else { let d = ((i - c) % N + N) % N; if (d > N / 2) d -= N; go(d); } } }); ring.addEventListener('pointercancel', up); lay(); addEventListener('resize', lay);
 
 // ── scroll: marking, hollow letters filling, footer word
-const pinEl = $('.pin'), mk = $('#marking'), sheet = $('#sheet'), marks = $$('.ans mark'), sups = $$('.ans sup'), nts = $$('.nts li'), cards = $$('.card'), fills = cards.map(c => $$('.f', c)), big = $('#big'); let last = '';
-const paint = () => { const vh = innerHeight, r = mk.getBoundingClientRect(), sr = sheet.getBoundingClientRect(), p = RM ? 1 : getComputedStyle(pinEl).position === 'sticky' ? clamp(-r.top / (r.height - vh)) : clamp((vh * .8 - sr.top) / sr.height), tops = cards.map(c => c.getBoundingClientRect().top), sk = cards.map(c => parseFloat(getComputedStyle(c).top)), bg = big.getBoundingClientRect();
+const pinEl = $('.pin'), mk = $('#marking'), sheet = $('#sheet'), marks = $$('.ans mark'), sups = $$('.ans sup'), nts = $$('.nts li'), cards = $$('.card'), fills = cards.map(c => $$('.f', c)) ; let last = '';
+const paint = () => { const vh = innerHeight, r = mk.getBoundingClientRect(), sr = sheet.getBoundingClientRect(), p = RM ? 1 : getComputedStyle(pinEl).position === 'sticky' ? clamp(-r.top / (r.height - vh)) : clamp((vh * .8 - sr.top) / sr.height), tops = cards.map(c => c.getBoundingClientRect().top), sk = cards.map(c => parseFloat(getComputedStyle(c).top));
   sheet.style.setProperty('--p', p); let s = 0;
   marks.forEach((m, i) => { const f = clamp((p - .06 - i * .2) / .16); [m, sups[i], nts[i]].forEach(e => e.style.setProperty('--f', f)); if (f > .85 && i !== 2) s++; }); if (String(s) !== last) $('#sc').textContent = last = String(s);
   const ar = tops.map((t, i) => RM ? 1 : clamp((vh - t) / (vh - sk[i]))); cards.forEach((c, i) => { const n = fills[i].length, q = clamp((ar[i] - .3) / .66) * n; fills[i].forEach((f, j) => f.style.clipPath = `inset(-10% ${(1 - clamp(q - j)) * 100}% -10% 0)`); c.style.setProperty('--a', ar[i]); c.classList.toggle('under', i < cards.length - 1 && ar[i + 1] > .995); });
-  big.style.setProperty('--f', RM ? 1 : clamp((vh - bg.top) / (bg.height * 1.25))); };
+};
 let q = 0; const req = () => { if (!q) q = requestAnimationFrame(() => { q = 0; paint(); }); }; addEventListener('scroll', req, { passive: true }); addEventListener('resize', req); paint();
 
 // ── cookies

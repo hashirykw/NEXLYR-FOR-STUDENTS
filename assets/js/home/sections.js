@@ -11,12 +11,6 @@ const shut = keep => $$('.dd > button[aria-expanded=true]').forEach(b => { if (b
 const flip = (b, on) => { shut(b); b.setAttribute('aria-expanded', on); $('.dd-m', b.parentNode).hidden = !on; };
 document.addEventListener('click', e => { if (!e.target.closest('.dd')) shut(); });
 document.addEventListener('keydown', e => { if (e.key === 'Escape') { const o = $('.dd > button[aria-expanded=true]'); shut(); if (o) o.focus(); } });
-$$('.nd').forEach(d => { const b = $('button', d), fine = matchMedia('(hover:hover) and (min-width:1121px)'); let t, at = 0;
-  b.onclick = () => { if (Date.now() - at < 350) return; flip(b, b.getAttribute('aria-expanded') !== 'true'); };
-  d.addEventListener('pointerenter', e => { if (fine.matches && e.pointerType === 'mouse') { clearTimeout(t); if (b.getAttribute('aria-expanded') !== 'true') { at = Date.now(); flip(b, true); } } });
-  d.addEventListener('pointerleave', e => { if (fine.matches && e.pointerType === 'mouse') t = setTimeout(() => flip(b, false), 180); });
-  d.addEventListener('keydown', e => { if (!/Arrow(Down|Up)/.test(e.key)) return; e.preventDefault(); if ($('.dd-m', d).hidden) flip(b, true); const L = $$('a', d), i = L.indexOf(document.activeElement); L[(i + (e.key === 'ArrowDown' ? 1 : -1) + L.length) % L.length].focus(); });
-  $$('a', d).forEach(a => a.addEventListener('click', () => { flip(b, false); $('#nav').classList.remove('open'); $('#burger').setAttribute('aria-expanded', 'false'); })); });
 const select = (el, opts, val, on) => { let at = opts.findIndex(o => o[0] === val); const id = el.id;
   el.innerHTML = `<button type="button" role="combobox" aria-haspopup="listbox" aria-expanded="false" aria-controls="${id}-l" aria-label="${el.dataset.label}"><span></span>${DOWN}</button><ul class="dd-m" id="${id}-l" role="listbox" hidden>${opts.map((o, i) => `<li role="option" id="${id}-${i}" data-i="${i}">${o[1]}</li>`).join('')}</ul>`;
   const b = $('button', el), ul = $('ul', el), li = $$('li', ul); let cur = at;
@@ -99,24 +93,7 @@ $('#ct').innerHTML = `<thead><tr><th></th>${['Free', 'Student', 'Pro', 'Teacher'
 fees(); cls();
 
 // ── questions
-const Q = [
-  ['s', 'Who marks my answer?', "AI, told to mark point by point in an examiner's style and to follow the mark scheme when you give one. If you're in a teacher's class, your teacher can review and change any mark."],
-  ['s', 'Can I send handwriting?', "Yes, on Student, Pro and class plans. Take a clear photo of each page. If a word can't be read, the report should say so instead of guessing."],
-  ['s', 'Which subjects can it mark?', 'O Level and AS & A Level syllabuses, from Mathematics and the sciences to Islamiyat, Pakistan Studies, Business and Law. Search by name or syllabus code when you start.'],
-  ['s', 'What if a check fails?', "It doesn't count. If the checker hits an error, that check goes back to you and you can send the answer again."],
-  ['s', 'Is the mark the same as my real grade?', "No. It's a careful estimate to practise with, not an official result. Nexlyr isn't affiliated with Cambridge."],
-  ['s', 'Do unused checks carry over?', 'No. Your checks start again each calendar month.'],
-  ['p', 'How do I pay?', 'Bank transfer, JazzCash, Easypaisa or Raast. Send the slip or the transaction ID when you sign up, and the plan starts once Nexlyr approves it.'],
-  ['p', 'Will I be charged again automatically?', 'No. You pay for the months you choose. When they end, your account goes back to the Free plan and your reports stay.'],
-  ['p', 'Can I renew before my plan ends?', 'Yes. The new time is added after the days you still have, so nothing is lost.'],
-  ['p', 'My slip was rejected. Why?', "You'll see the reason in your portal. It's usually a different amount, an unreadable photo or a payment that hasn't arrived. Send it again or message us."],
-  ['t', 'How do I join as a teacher?', 'Apply with your subjects and experience. Nexlyr reviews each application, then sends your login, your class code and your public page.'],
-  ['t', 'What does it cost me?', 'A one-time setup fee, agreed with you before anything starts, then Rs 500 a month for each student in your class. Each student gets 20 AI checks.'],
-  ['t', "Can other teachers see my class?", 'No. Your students, notes, lectures and marks open only for you and Nexlyr, who runs the platform.'],
-  ['t', 'Can someone copy my notes or lectures?', "We make it hard, not impossible. Lectures play inside the portal with the student's ID moving across the screen, and members-only notes need a paid plan or your class. No website can fully block a screenshot."],
-  ['t', "What if I disagree with the AI's mark?", 'Change it and add a comment. The student is told, and your correction helps the checker mark that subject more like you.'],
-  ['h', 'What can parents see?', 'Attendance, marks, deadlines and teacher comments for each child who shares their code. Written answers and planner tasks stay private to the student.'],
-  ['h', 'Is my child told what to write?', 'They write first, then get marked. The model answer comes afterwards, so they can compare it with their own.']];
+const Q = window.NX_FAQ;
 const CAT = [['', 'Everything'], ['s', 'Students'], ['t', 'Teachers'], ['h', 'Parents'], ['p', 'Payments']]; let cat = '', q = '';
 $('#fqt').innerHTML = CAT.map(([k, t]) => `<button type="button" data-c="${k}" aria-pressed="${k === ''}">${t}<span>${Q.filter(x => !k || x[0] === k).length}</span></button>`).join('');
 const faq = () => { const L = Q.filter(x => (!cat || x[0] === cat) && (!q || (x[1] + ' ' + x[2]).toLowerCase().includes(q))); $('#qa').innerHTML = L.map((x, i) => `<details ${i === 0 ? 'open' : ''}><summary>${x[1]}<i aria-hidden="true"></i></summary><p>${x[2]}</p></details>`).join('') || '<p style="padding:24px 0">Nothing matches that yet. Ask us on WhatsApp below.</p>'; };

@@ -23,6 +23,8 @@
   menu.onkeydown = (e) => { const L = [...menu.children], i = L.indexOf(document.activeElement); if (/Arrow/.test(e.key)) { e.preventDefault(); L[(i + (/Right|Down/.test(e.key) ? 1 : -1) + L.length) % L.length].focus(); } };
   bs.onclick = () => { on = !on; put("nx-sound", on ? "on" : "off"); paint(); if (on) play("on"); };
   document.addEventListener("pointerdown", (e) => { if (!d.contains(e.target)) shut(); }); document.addEventListener("keydown", (e) => { if (e.key === "Escape") shut(); }); paint();
+  // ── phones: step aside on the way down, come back on the way up or when the page rests
+  { let y = scrollY, rest; addEventListener("scroll", () => { const s = scrollY, dn = s > y + 6, up = s < y - 6; if (dn && s > 160) d.classList.add("away"); else if (up) d.classList.remove("away"); if (dn || up) y = s; clearTimeout(rest); rest = setTimeout(() => d.classList.remove("away"), 1400); }, { passive: true }); }
   // ── depth: panels lean towards the cursor, their artwork floats a little in front
   if (matchMedia("(hover:hover) and (pointer:fine)").matches && !RM) { let cur = null; const PICK = ".page-head,.dk article,.sg2 a,.plan,.t-card,.pph,.gate,.lsec,.cta,.tf,.ef,.sheet";
     const flat = (n) => { n.style.transition = "transform .7s cubic-bezier(.16,1,.3,1)"; n.style.transform = ""; n.style.setProperty("--ax", "0px"); n.style.setProperty("--ay", "0px"); };
