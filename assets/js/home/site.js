@@ -56,7 +56,8 @@ board.addEventListener('dragover', e => { const d = e.target.closest('.day'); if
 board.addEventListener('drop', e => { const d = e.target.closest('.day'); if (!d || !drag) return; e.preventDefault(); const t = T[+drag.dataset.id]; drag = null; move(t, +d.dataset.d); });
 board.addEventListener('dragend', () => { drag = null; $$('.over', board).forEach(x => x.classList.remove('over')); });
 const DAY = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
-$('#miss').onclick = () => { const L = T.filter(t => t.d === 1 && !t.done && !t.fix); if (!L.length) return say('Nothing left on Tuesday. Drag something there and try again.');
+$('#cart').addEventListener('animationend', e => { if (e.animationName === 'cdash') $('#cart').classList.remove('go'); });
+$('#miss').onclick = () => { $('#cart').classList.add('go'); const L = T.filter(t => t.d === 1 && !t.done && !t.fix); if (!L.length) return say('Nothing left on Tuesday. Drag something there and try again.');
   const to = L.map(t => { const d = [2, 3, 4, 5, 6].find(d => T.filter(x => x.d === d && !x.done).reduce((a, x) => a + x.m, 0) + t.m <= CAP) ?? 6; t.d = d; fresh.add(t.id); sel = d; return `${t.t} to ${D[d]}`; }); draw(); say(`Moved ${to.join(' and ')}. Nothing over two hours a day.`); };
 
 // ── quick start: level, subjects, name. Ends with a week built from the choices.
