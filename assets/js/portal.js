@@ -38,6 +38,9 @@
     const t = TABS.includes(location.hash.slice(1)) ? location.hash.slice(1) : "overview";
     TABS.forEach((k) => { $("#t-" + k).hidden = k !== t; });
     $$(".tabs a").forEach((a) => a.setAttribute("aria-current", a.dataset.tab === t ? "true" : "false"));
+    // set work, classes and the plan change while the page is open: read them again on every visit, unless an answer is half written
+    const box = $("#t-" + t), draft = $("textarea", box);
+    if (["planner", "work", "live"].includes(t) && !(draft && draft.value.trim())) loaded[t] = false;
     if (!loaded[t]) { loaded[t] = true; (LOAD[t] || (() => {}))(); }
   }
   window.addEventListener("hashchange", () => { if (!$("#app").hidden) tab(); });

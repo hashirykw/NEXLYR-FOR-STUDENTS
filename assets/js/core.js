@@ -254,7 +254,6 @@
     },
     async rpc(name, args) { if (!live) throw new Error("preview"); return must(await db.rpc(name, args || {})); },
     db,
-    register: (fd) => fn("register", fd, true),
     async upload(list) { const u = await user(), out = []; for (const f of list) { const small = await shrink(f, 2000, 0.85), path = `${u.id}/${Date.now()}-${Math.random().toString(36).slice(2, 8)}.jpg`; const { error } = await db.storage.from("answers").upload(path, small, { contentType: "image/jpeg" }); if (error) throw new Error("upload"); out.push(path); } return out; },
     async runCheck(p, photos = {}) {
       if (!live) {

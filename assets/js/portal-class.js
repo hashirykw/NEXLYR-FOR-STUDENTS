@@ -38,5 +38,5 @@ window.NX_MORE = function (ctx) {
     el.innerHTML = `<h2>For your parent</h2><p>Give them this code. They open <a class="link" href="/parent">students.nexlyr.solutions/parent</a> and see your marks, attendance and deadlines, never your written answers.</p><div class="ln"><span class="n" style="letter-spacing:.06em">${esc(r.code)}</span><span class="reg"><button type="button" class="sb" data-c="copy">Copy</button><button type="button" class="sb" data-c="new">New code</button></span></div>${r.parents.map((p) => `<div class="ln"><span><b>${esc(p.name)}</b><small>Can see your progress</small></span><button type="button" class="sb" data-rm="${esc(p.id)}">Remove</button></div>`).join("")}`;
     el.onclick = async (e) => { const d = e.target.dataset; if (d.c === "copy") { try { await navigator.clipboard.writeText(r.code); toast("Copied."); } catch (x) { toast("Select the code and copy it."); } } if (d.c === "new") { parents(true); toast("New code made. The old one no longer works."); } if (d.rm) { try { ok(await api.db.from("parent_links").delete().eq("parent_id", d.rm)); toast("Removed."); } catch (x) { toast("That didn't work."); } parents(); } };
   }
-  return { planner, work, live, parents };
+  return { planner: () => { works = null; return planner(); }, work: () => { works = null; return work(); }, live, parents };
 };
