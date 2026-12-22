@@ -48,6 +48,13 @@ for (const p of pages) {
   const before = read(p);
   let after = before.replace(/<!-- nx:(\w+) -->[\s\S]*?<!-- \/nx:\1 -->/g, (m, name) =>
     name in blocks ? `<!-- nx:${name} -->\n${blocks[name]}\n<!-- /nx:${name} -->` : m);
+  // the card people see when a page is shared: one picture per page, drawn by scripts/og.py
+  const url = "/" + p.replace(/\\/g, "/").replace(/\/?index\.html$/, "").replace(/\.html$/, ""), key = url === "/" ? "home" : url.startsWith("/past-papers/") ? "pp-" + url.split("/")[2] : url.split("/")[1], pic = `assets/img/og/${key}.jpg`;
+  if (after.includes("</head>") && fs.existsSync(path.join(root, pic))) {
+    const title = (after.match(/<title>([\s\S]*?)<\/title>/) || [])[1] || "Nexlyr for Students", desc = (after.match(/<meta name="description" content="([^"]*)"/) || [])[1] || "", q = (s) => s.replace(/"/g, "&quot;"), v = crypto.createHash("sha1").update(fs.readFileSync(path.join(root, pic))).digest("hex").slice(0, 8), img = `https://students.nexlyr.solutions/${pic}?v=${v}`, alt = q(title.split("|")[0].split("·")[0].trim()) + ", Nexlyr for Students";
+    after = after.replace(/<!-- og -->[\s\S]*?<!-- \/og -->\n?/, "").replace(/[ \t]*<meta (?:property="og:[^"]*"|name="twitter:[^"]*") content="[^"]*"\s*\/?>\n?/g, "");
+    after = after.replace("</head>", `<!-- og --><meta property="og:type" content="website"><meta property="og:site_name" content="Nexlyr for Students"><meta property="og:title" content="${q(title)}"><meta property="og:description" content="${desc}"><meta property="og:url" content="https://students.nexlyr.solutions${url === "/" ? "/" : url}"><meta property="og:image" content="${img}"><meta property="og:image:secure_url" content="${img}"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="${alt}"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${q(title)}"><meta name="twitter:description" content="${desc}"><meta name="twitter:image" content="${img}"><!-- /og -->\n</head>`);
+  }
   // every css/js link carries a fingerprint of its file, so nobody is left with old styles after a push
   after = after.replace(/((?:href|src)=")(\/assets\/(?:css|js)\/[^"?]+)(?:\?v=[a-z0-9]+)?"/g, (m, a, f) => { const q = path.join(root, f); return fs.existsSync(q) ? `${a}${f}?v=${crypto.createHash("sha1").update(fs.readFileSync(q)).digest("hex").slice(0, 8)}"` : m; });
   if (after !== before) { fs.writeFileSync(path.join(root, p), after); changed++; }

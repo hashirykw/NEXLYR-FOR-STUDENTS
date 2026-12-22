@@ -2,7 +2,8 @@
 {
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const rs = n => 'Rs ' + n.toLocaleString('en-PK'), soon = '<span class="soon">Coming soon</span>', IMG = '/assets/img/home/';
-const ic = d => `<svg class="dr" viewBox="0 0 24 24" aria-hidden="true">${d.split('|').map(p => `<path pathLength="1" d="${p}"/>`).join('')}</svg>`;
+const ia = d => { const z = d.split('|').find(p => /z\s*$/i.test(p)); return z ? `<path class="ia" d="${z}"/>` : ''; };
+const ic = d => `<svg class="dr" viewBox="0 0 24 24" aria-hidden="true">${ia(d)}${d.split('|').map(p => `<path pathLength="1" d="${p}"/>`).join('')}</svg>`;
 const DOWN = ic('M6 9l6 6 6-6'), GO = ic('M4 12h16m-7-7 7 7-7 7');
 const label = (b, t) => { $$('.l span', b).forEach(x => x.textContent = t); b.setAttribute('aria-label', t); };
 
