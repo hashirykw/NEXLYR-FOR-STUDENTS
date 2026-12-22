@@ -19,13 +19,13 @@
 <link rel="stylesheet" href="/assets/css/nav.css?v=066caa1b">
 <link rel="stylesheet" href="/assets/css/help.css?v=b968f759">
 <link rel="stylesheet" href="/assets/css/btn.css?v=fa0a194f">
-<link rel="stylesheet" href="/assets/css/fine.css?v=800692ec">
+<link rel="stylesheet" href="/assets/css/fine.css?v=7374d550">
 <!-- /nx:head -->
 <title>AI checker · Nexlyr for Students</title>
 <meta name="description" content="Mark an O Level or A Level answer with the Nexlyr AI examiner: marks, margin notes, mark breakdown and a model answer.">
 <link rel="canonical" href="https://students.nexlyr.solutions/check">
 <link rel="stylesheet" href="/assets/css/report.css?v=7cccf091">
-<link rel="stylesheet" href="/assets/css/dash.css?v=83d18a49">
+<link rel="stylesheet" href="/assets/css/dash.css?v=2ae9f73e">
 <link rel="stylesheet" href="/assets/css/services.css?v=6e64b446">
 <link rel="stylesheet" href="/assets/css/check.css?v=3df92db0">
 <!-- og --><meta property="og:type" content="website"><meta property="og:site_name" content="Nexlyr for Students"><meta property="og:title" content="AI checker · Nexlyr for Students"><meta property="og:description" content="Mark an O Level or A Level answer with the Nexlyr AI examiner: marks, margin notes, mark breakdown and a model answer."><meta property="og:url" content="https://students.nexlyr.solutions/check"><meta property="og:image" content="https://students.nexlyr.solutions/assets/img/og/check.jpg?v=0f0930b4"><meta property="og:image:secure_url" content="https://students.nexlyr.solutions/assets/img/og/check.jpg?v=0f0930b4"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="AI checker, Nexlyr for Students"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="AI checker · Nexlyr for Students"><meta name="twitter:description" content="Mark an O Level or A Level answer with the Nexlyr AI examiner: marks, margin notes, mark breakdown and a model answer."><meta name="twitter:image" content="https://students.nexlyr.solutions/assets/img/og/check.jpg?v=0f0930b4"><!-- /og -->
@@ -50,7 +50,7 @@
 <!-- /nx:nav -->
 
 <main id="main" class="wrap check">
-  <header class="page-head ph-check"><h1>Mark an answer.</h1><p>One question at a time, up to a full essay. You get the mark, the reason for every point, and a model answer.</p><div class="row"><a class="btn btn-line" href="/practice">Give me a question</a><a class="btn btn-ghost" href="/example">See a whole paper checked</a></div></header>
+  <header class="page-head ph-check"><h1>Mark an answer.</h1><p>One question at a time, any length, up to a whole paper. You get the mark, the reason for every point, and a model answer.</p><div class="row"><a class="btn btn-line" href="/practice">Give me a question</a><a class="btn btn-ghost" href="/example">See a whole paper checked</a></div></header>
   <div class="desk">
     <form class="check-form" id="checkForm" novalidate>
       <fieldset class="st"><legend><b>1</b>The paper</legend>
@@ -73,17 +73,17 @@
         <div class="field"><label for="qlabel">Question number <small>(optional)</small></label>
           <input class="input" id="qlabel" name="question_label" placeholder="3(b)" maxlength="20" autocomplete="off"></div>
         <div class="field"><label for="marks">Total marks for this question</label>
-          <input class="input num" id="marks" name="max_marks" type="number" inputmode="numeric" min="1" max="100" placeholder="5" required>
-          <span class="err">Enter the marks shown on the paper, from 1 to 100.</span></div>
+          <input class="input num" id="marks" name="max_marks" type="number" inputmode="numeric" min="1" max="300" placeholder="5" required>
+          <span class="err">Enter the marks shown on the paper, from 1 to 300.</span></div>
       </div>
-      <div class="mk" role="group" aria-label="Quick marks"><button type="button" data-mk="2">2</button><button type="button" data-mk="4">4</button><button type="button" data-mk="5">5</button><button type="button" data-mk="8">8</button><button type="button" data-mk="10">10</button><button type="button" data-mk="15">15</button><button type="button" data-mk="20">20</button><button type="button" data-mk="25">25</button></div>
+      <div class="mk" role="group" aria-label="Quick marks"><button type="button" data-mk="2">2</button><button type="button" data-mk="4">4</button><button type="button" data-mk="5">5</button><button type="button" data-mk="8">8</button><button type="button" data-mk="10">10</button><button type="button" data-mk="15">15</button><button type="button" data-mk="20">20</button><button type="button" data-mk="25">25</button><button type="button" data-mk="40">40</button><button type="button" data-mk="60">60</button><button type="button" data-mk="80">80</button></div>
       </fieldset>
       <fieldset class="st"><legend><b>2</b>The question</legend>
       <div class="field"><label for="question">Question</label>
-        <textarea class="textarea" id="question" name="question" rows="4" placeholder="Paste or type the question exactly as it is on the paper, including any data or extract it refers to."></textarea>
+        <textarea class="textarea" id="question" name="question" rows="4" placeholder="Paste or type the question exactly as it is on the paper, with its data or extracts. It can be as long as you need."></textarea>
         <span class="err">Add the question, or a photo of it.</span>
-        <details class="mini-drop" id="qPhotoBox"><summary>Add a photo of the question instead</summary>
-          <label class="drop" data-multi="2"><input type="file" accept="image/*" multiple><span class="drop-ico">↑</span><span class="drop-text"><b>Photo of the question</b><span>Up to 2 images · Student and Pro plans</span></span></label>
+        <details class="mini-drop" id="qPhotoBox"><summary>Add photos or a PDF of the question</summary>
+          <label class="drop" data-multi="20"><input type="file" accept="image/*,application/pdf" multiple><span class="drop-ico">↑</span><span class="drop-text"><b>Every page of the question</b><span>A PDF, or up to 20 photos in order</span></span></label>
           <div class="thumbs" id="qThumbs"></div>
         </details>
       </div>
@@ -103,7 +103,7 @@
         <div id="ansType"><textarea class="textarea answer" id="answer" name="answer" rows="10" placeholder="Write your answer as you would in the exam."></textarea>
           <p class="hint"><span id="wc" class="num">0</span> words · saved on this device while you write</p></div>
         <div id="ansPhoto" hidden>
-          <label class="drop" data-multi="4"><input type="file" accept="image/*" multiple><span class="drop-ico">↑</span><span class="drop-text"><b>Photograph each page, in order</b><span>Up to 4 pages · good light, page flat · Student and Pro plans</span></span></label>
+          <label class="drop" data-multi="20"><input type="file" accept="image/*,application/pdf" multiple><span class="drop-ico">↑</span><span class="drop-text"><b>Photograph each page, in order</b><span>Up to 20 photos, or one PDF · Student and Pro plans</span></span></label>
           <div class="thumbs" id="aThumbs"></div>
         </div>
         <span class="err" id="ansErr">Write your answer, or add photos of it.</span>
@@ -149,7 +149,7 @@
     <article><b class="bk3" aria-hidden="true">R = V / I</b><h3>What you missed</h3><p>Each point the mark scheme wanted that your answer didn't give.</p></article>
     <article><b class="bk4" aria-hidden="true">10/10</b><h3>A model answer</h3><p>One that would score full marks, written at exam length.</p></article>
   </div></section>
-<!-- spec --><section class="spc"><header class="spc-h"><h2>The exact numbers</h2><a class="link" href="/specs">All specifications</a></header><article class="spg" id="checker"><div class="spg-t"><img src="/assets/img/subj/scope.webp" alt="" loading="lazy" decoding="async" width="560" height="560"><h3>The AI checker</h3></div><dl><div><dt>Question size</dt><dd><b>1 to 100 marks</b><span>Free plan: up to 10 marks</span></dd></div><div><dt>Answer length</dt><dd><b>Up to 20,000 characters</b><span>Longer than any exam essay</span></dd></div><div><dt>Question length</dt><dd><b>Up to 8,000 characters</b><span>Room for extracts and data</span></dd></div><div><dt>Mark scheme</dt><dd><b>Up to 8,000 characters</b><span>Optional, and it makes the mark closer</span></dd></div><div><dt>Photos of your answer</dt><dd><b>Up to 4 pages</b><span>Student, Pro and class plans</span></dd></div><div><dt>Photos of the question</dt><dd><b>Up to 2</b><span>Student, Pro and class plans</span></dd></div><div><dt>What comes back</dt><dd><b>Mark, notes, missing points, model answer</b><span>Notes sit on your own words</span></dd></div><div><dt>If it fails</dt><dd><b>The check is returned</b><span>An error never costs you a check</span></dd></div><div><dt>Who has the last word</dt><dd><b>Your teacher</b><span>Any AI mark can be changed</span></dd></div></dl></article></section><!-- /spec -->
+<!-- spec --><section class="spc"><header class="spc-h"><h2>The exact numbers</h2><a class="link" href="/specs">All specifications</a></header><article class="spg" id="checker"><div class="spg-t"><img src="/assets/img/subj/scope.webp" alt="" loading="lazy" decoding="async" width="560" height="560"><h3>The AI checker</h3></div><dl><div><dt>Question size</dt><dd><b>1 to 300 marks</b><span>One part, or a whole paper</span></dd></div><div><dt>Answer length</dt><dd><b>As long as you write</b><span>Every page is read</span></dd></div><div><dt>Question length</dt><dd><b>As long as it is</b><span>Ten pages of extracts is fine</span></dd></div><div><dt>Mark scheme</dt><dd><b>As long as it is</b><span>Optional, and it makes the mark closer</span></dd></div><div><dt>Photos of your answer</dt><dd><b>PDF, or up to 20 photos</b><span>Student, Pro and class plans</span></dd></div><div><dt>Photos of the question</dt><dd><b>PDF, or up to 20 photos</b><span>Every plan</span></dd></div><div><dt>What comes back</dt><dd><b>Mark, notes, missing points, model answer</b><span>Notes sit on your own words</span></dd></div><div><dt>If it fails</dt><dd><b>The check is returned</b><span>An error never costs you a check</span></dd></div><div><dt>Who has the last word</dt><dd><b>Your teacher</b><span>Any AI mark can be changed</span></dd></div></dl></article></section><!-- /spec -->
   <section class="recent" id="recent" hidden><header class="ds-top"><h2>Your last reports</h2><a class="link" href="/portal#checks">All reports</a></header><div class="d-grid" id="recentL"></div></section>
 </main>
 
@@ -184,9 +184,9 @@
 <!-- nx:scripts -->
 <script defer src="/assets/js/config.js?v=3c62a8f9"></script>
 <script defer src="/assets/js/vendor/supabase.js?v=4bc1644c"></script>
-<script defer src="/assets/js/demo-data.js?v=2d932ae8"></script>
+<script defer src="/assets/js/demo-data.js?v=cd77eb15"></script>
 <script defer src="/assets/js/cards.js?v=d0d97752"></script>
-<script defer src="/assets/js/core.js?v=afea735f"></script>
+<script defer src="/assets/js/core.js?v=d189e238"></script>
 <script defer src="/assets/js/confirm.js?v=f9a53075"></script>
 <script defer src="/assets/js/visit.js?v=d32c8fac"></script>
 <script defer src="/assets/js/share.js?v=213cc27f"></script>
@@ -196,10 +196,11 @@
 <script defer src="/assets/js/faq.js?v=da30f5a2"></script>
 <script defer src="/assets/js/help.js?v=767d3031"></script>
 <script defer src="/assets/js/motion.js?v=eda629ad"></script>
+<script defer src="/assets/js/live3d.js?v=eac8e526"></script>
 <script defer src="/assets/js/find.js?v=ed08be95"></script>
 <!-- /nx:scripts -->
-<script defer src="/assets/js/report.js?v=18f36b8c"></script>
+<script defer src="/assets/js/report.js?v=81ed02ab"></script>
 <script defer src="/assets/js/dash.js?v=db7ce39a"></script>
-<script defer src="/assets/js/check.js?v=39d6e32a"></script>
+<script defer src="/assets/js/check.js?v=cc4722b5"></script>
 </body>
 </html>

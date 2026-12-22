@@ -26,7 +26,9 @@ $('#tf').onsubmit = async e => { e.preventDefault(); if (ta.value.trim().length 
     fan.addEventListener('click', e => { const c = e.target.closest('.sh'); if (c && wide.matches && !c.classList.contains('mid')) { e.preventDefault(); to(+c.dataset.i); } });
     fit(); to(k, 1); document.fonts.ready.then(fit); };
   const pickS = () => select($('#nsb'), NM.map((n, i) => [i, n]), k, v => to(v)); pickS(); live = n => { const b = $('#nsb button span'); if (b) b.textContent = NM[n]; };
-  $$('[data-nt]').forEach(b => b.onclick = () => to(k + +b.dataset.nt)); addEventListener('resize', () => { if (innerWidth === lastW) return; lastW = innerWidth; fit(); to(k, 1); });
+  $$('[data-nt]').forEach(b => b.onclick = () => { hold = Date.now() + 15000; to(k + +b.dataset.nt); });
+  let hold = 0, inV = false; const nts = $('.nts2'); new IntersectionObserver(e => { inV = e[0].isIntersecting; }, { threshold: .35 }).observe(fan); ['pointerdown', 'touchstart', 'wheel'].forEach(v => fan.addEventListener(v, () => { hold = Date.now() + 15000; }, { passive: true }));
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) setInterval(function autoN() { if (inV && !document.hidden && Date.now() > hold && fan.firstChild && !nts.matches(':has(:focus-visible)') && !(wide.matches && fan.matches(':hover')) && !nts.querySelector('[aria-expanded=true]')) to(k + 1); }, 3800); addEventListener('resize', () => { if (innerWidth === lastW) return; lastW = innerWidth; fit(); to(k, 1); });
   new IntersectionObserver((e, io) => { if (!e[0].isIntersecting) return; io.disconnect(); const s = document.createElement('script'); s.src = '/assets/js/sheets-data.js?v=1'; s.onload = build; document.head.append(s); }, { rootMargin: '900px 0px' }).observe(fan); }
 
 // details form: saved to the admin panel, then the demo opens

@@ -115,9 +115,9 @@
     function add(list) {
       for (const file of list) {
         if (!okType.test(file.type)) { toast("Use a photo (JPG, PNG) or a PDF."); continue; }
-        if (file.size > 15 * 1024 * 1024) { toast("That file is over 15 MB. Try a screenshot."); continue; }
+        if (file.size > 15 * 1024 * 1024) { toast("That file is over 15 MB. Send it in two parts."); continue; }
         const item = { file, url: file.type.startsWith("image/") ? URL.createObjectURL(file) : null };
-        if (multi === 1) files = [item]; else if (files.length < multi) files.push(item); else toast(`Up to ${multi} photos.`);
+        if (multi === 1) files = [item]; else if (files.length < multi) files.push(item); else toast(`Up to ${multi} files at once.`);
       }
       paint();
     }
@@ -276,9 +276,9 @@
       const up = async (list) => {
         const out = [];
         for (const f of list || []) {
-          const small = await shrink(f, 2000, 0.85);
-          const path = `${u.id}/${Date.now()}-${Math.random().toString(36).slice(2, 8)}.jpg`;
-          const { error } = await db.storage.from("answers").upload(path, small, { contentType: "image/jpeg" });
+          const pdf = f.type === "application/pdf", many = list.length > 6, small = pdf ? f : await shrink(f, many ? 1700 : 2000, many ? 0.78 : 0.85);
+          const path = `${u.id}/${Date.now()}-${Math.random().toString(36).slice(2, 8)}.${pdf ? "pdf" : "jpg"}`;
+          const { error } = await db.storage.from("answers").upload(path, small, { contentType: pdf ? "application/pdf" : "image/jpeg" });
           if (error) throw new Error("upload"); out.push(path);
         }
         return out;

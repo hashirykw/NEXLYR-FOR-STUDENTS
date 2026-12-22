@@ -551,7 +551,7 @@ window.NX_DEMO = {
    "members_notes": false,
    "features": [
     "3 AI checks a month",
-    "Questions up to 10 marks",
+    "Questions of any length",
     "Typed answers",
     "One-page notes for every subject",
     "Examiner-style report"

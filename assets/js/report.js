@@ -50,7 +50,7 @@
         <div class="sheet-mast"><span class="sheet-kind">Examiner Report</span>
           <span class="sheet-meta">${esc(c.student_code || "")}${c.student_code ? " · " : ""}${esc(date(c.created_at))}${c.id && !c.sample ? " · " + esc(String(c.id).slice(0, 8)) : ""}</span></div>
         <h3 class="sheet-title">${esc(title || "Answer report")}</h3>
-        ${c.question ? `<p class="sheet-q">${esc(c.question)}</p>` : ""}
+        ${c.question ? c.question.length > 700 ? `<details class="sheet-ql"><summary>${esc(c.question.slice(0, 140).trim())}… <b>Read the whole question</b></summary><p class="sheet-q">${esc(c.question)}</p></details>` : `<p class="sheet-q">${esc(c.question)}</p>` : ""}
         ${r.demo || c.is_demo ? `<span class="sheet-demo">Preview report · AI not connected yet</span>` : c.sample ? `<span class="sheet-demo">Sample report</span>` : ""}
       </header>
       <div class="sheet-score">

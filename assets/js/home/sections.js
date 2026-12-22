@@ -79,7 +79,7 @@ lb.onkeydown = e => { if (e.key === 'ArrowRight') turn(1); if (e.key === 'ArrowL
 let sx = null; lb.onpointerdown = e => sx = e.clientX; lb.onpointerup = e => { if (sx !== null && Math.abs(e.clientX - sx) > 60) turn(e.clientX < sx ? 1 : -1); sx = null; };
 
 // ── fees (same numbers as the database plans)
-const P = [['free', 'Free', 0, 3, 'Questions up to 10 marks, typed answers, one-page notes'], ['student', 'Student', 999, 25, 'Any length, handwriting, lectures, members-only notes'], ['pro', 'Pro', 2499, 80, 'Everything in Student, full papers, priority checking']];
+const P = [['free', 'Free', 0, 3, 'Questions of any length, typed answers, one-page notes'], ['student', 'Student', 999, 25, 'Any length, handwriting, lectures, members-only notes'], ['pro', 'Pro', 2499, 80, 'Everything in Student, full papers, priority checking']];
 let pl = 1, mon = 1; const ns = $('#ns'), nt = $('#nt'), pct = r => r.style.setProperty('--v', (r.value - r.min) / (r.max - r.min) * 100 + '%');
 $('#tix').innerHTML = P.map((p, i) => `<button class="tk1" type="button" data-p="${i}"><i class="rd" aria-hidden="true"></i><span><b>${p[1]}</b><small>${p[4]}</small></span><span><span class="p">${p[2] ? rs(p[2]) : 'Rs 0'}</span><small>${p[3]} checks a month</small></span></button>`).join('');
 const fees = () => { const p = P[pl], n = +ns.value, free = !p[2], m = free ? 1 : mon; pct(ns); $('#nv').textContent = n; $$('.tk1').forEach((b, i) => b.setAttribute('aria-pressed', i === pl));
@@ -90,7 +90,7 @@ ns.oninput = () => { const n = +ns.value; pl = n <= 3 ? 0 : n <= 25 ? 1 : 2; fee
 
 if ($('#sg')) $('#sg').onclick = e => { const b = e.target.closest('button'); if (!b) return; const t = b === $('#sg').lastElementChild; $('#sg').classList.toggle('t', t); $$('#sg button').forEach(x => x.setAttribute('aria-pressed', x === b)); $('#fs').hidden = t; $('#ft').hidden = !t; };
 const Y = '<span class="y">Yes</span>', N = 'No';
-$('#ct').innerHTML = `<thead><tr><th></th>${['Free', 'Student', 'Pro'].map(x => `<th scope="col">${x}</th>`).join('')}</tr></thead><tbody>${[['Price', 'Rs 0', 'Rs 999 a month', 'Rs 2,499 a month'], ['AI checks a month', '3', '25', '80'], ['Longest question', '10 marks', 'Any', 'Any'], ['Handwriting', N, Y, Y], ['Recorded lectures', N, Y, Y], ['Members-only notes', N, Y, Y], ['One-page notes', Y, Y, Y]].map(r => `<tr><th scope="row">${r[0]}</th>${r.slice(1).map(c => `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody>`;
+$('#ct').innerHTML = `<thead><tr><th></th>${['Free', 'Student', 'Pro'].map(x => `<th scope="col">${x}</th>`).join('')}</tr></thead><tbody>${[['Price', 'Rs 0', 'Rs 999 a month', 'Rs 2,499 a month'], ['AI checks a month', '3', '25', '80'], ['Longest question', 'Any', 'Any', 'Any'], ['Handwriting', N, Y, Y], ['Recorded lectures', N, Y, Y], ['Members-only notes', N, Y, Y], ['One-page notes', Y, Y, Y]].map(r => `<tr><th scope="row">${r[0]}</th>${r.slice(1).map(c => `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody>`;
 fees();
 
 // ── questions

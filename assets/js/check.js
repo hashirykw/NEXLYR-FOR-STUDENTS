@@ -5,8 +5,8 @@
   const DRAFT = "nx-check-draft";
   let subjects = [], account = null;
 
-  const qDrop = dropZone($("#qPhotoBox .drop"), { thumbs: $("#qThumbs"), accept: /^image\//i });
-  const aDrop = dropZone($("#ansPhoto .drop"), { thumbs: $("#aThumbs"), accept: /^image\//i, onChange: () => clearInvalid($("#ansErr").closest(".field")) });
+  const qDrop = dropZone($("#qPhotoBox .drop"), { thumbs: $("#qThumbs"), accept: /^(image\/|application\/pdf$)/i });
+  const aDrop = dropZone($("#ansPhoto .drop"), { thumbs: $("#aThumbs"), accept: /^(image\/|application\/pdf$)/i, onChange: () => clearInvalid($("#ansErr").closest(".field")) });
 
   // ───────── subjects ─────────
   const level = () => form.level.value;
@@ -63,12 +63,13 @@
   // ───────── the script on the right writes itself as you type ─────────
   const put = (id, v, ghost) => { const n = $(id); n.textContent = v || ghost; n.classList.toggle("gh", !v); }; let was = "";
   function script() {
-    const s = subjects.find((x) => x.id === +subjectSel.value), m = +form.max_marks.value, photo = form.ansMode.value === "photo", pages = aDrop.files().length, A = photo ? (pages ? `${pages} page${pages > 1 ? "s" : ""} of photos, ready to read.` : "") : form.answer.value.trim();
-    put("#sSub", s && `${s.name} ${s.code}`, "Your subject"); put("#sPap", [s && paperSel.value, form.question_label.value.trim() && "Question " + form.question_label.value.trim()].filter(Boolean).join(", "), "Paper and question"); $("#sMax").textContent = "/ " + (m >= 1 && m <= 100 ? m : "?");
-    put("#sQ", form.question.value.trim() || (qDrop.files().length ? "Photo of the question attached." : ""), "The question you type appears here, the way it will reach the examiner."); put("#sA", A, "And your answer goes here, line by line."); const sa = $("#sA"); sa.scrollTop = sa.scrollHeight;
-    const ok = { s: !!s, m: m >= 1 && m <= 100, q: !!(form.question.value.trim() || qDrop.files().length), a: A.length > 1 }, k = Object.values(ok).filter(Boolean).length; $$(".rdy li").forEach((l) => l.classList.toggle("on", ok[l.dataset.r])); const say = k === 4 ? "Ready to mark." : ""; if (say !== was) { was = say; $("#sSay").textContent = say; }
+    const s = subjects.find((x) => x.id === +subjectSel.value), m = +form.max_marks.value, photo = form.ansMode.value === "photo", pages = aDrop.files().length, A = photo ? (pages ? `${pages} file${pages > 1 ? "s" : ""} ready to read.` : "") : form.answer.value.trim();
+    put("#sSub", s && `${s.name} ${s.code}`, "Your subject"); put("#sPap", [s && paperSel.value, form.question_label.value.trim() && "Question " + form.question_label.value.trim()].filter(Boolean).join(", "), "Paper and question"); $("#sMax").textContent = "/ " + (m >= 1 && m <= 300 ? m : "?");
+    put("#sQ", form.question.value.trim() || (qDrop.files().length ? `${qDrop.files().length} ${qDrop.files().length > 1 ? "files" : "file"} of the question attached.` : ""), "The question you type appears here, the way it will reach the examiner."); put("#sA", A, "And your answer goes here, line by line."); const sa = $("#sA"); sa.scrollTop = sa.scrollHeight;
+    const ok = { s: !!s, m: m >= 1 && m <= 300, q: !!(form.question.value.trim() || qDrop.files().length), a: A.length > 1 }, k = Object.values(ok).filter(Boolean).length; $$(".rdy li").forEach((l) => l.classList.toggle("on", ok[l.dataset.r])); const say = k === 4 ? "Ready to mark." : ""; if (say !== was) { was = say; $("#sSay").textContent = say; }
     $$("[data-mk]").forEach((b) => b.setAttribute("aria-pressed", +b.dataset.mk === m)); $("#go").classList.toggle("hot", k === 4);
   }
+  const grow = (a) => { a.style.height = "auto"; a.style.height = Math.min(innerHeight * 0.7, a.scrollHeight + 4) + "px"; }, areas = $$("textarea", form); form.addEventListener("input", (e) => { if (e.target.tagName === "TEXTAREA") grow(e.target); }); areas.forEach((a) => a.value && grow(a));
   form.addEventListener("input", script); form.addEventListener("change", () => setTimeout(script, 60));
   $(".mk").onclick = (e) => { const b = e.target.closest("[data-mk]"); if (!b) return; form.max_marks.value = b.dataset.mk; clearInvalid(form.max_marks.closest(".field")); window.NX_SOUND && NX_SOUND("tick"); script(); saveDraft(); };
   script();
@@ -93,7 +94,7 @@
     let ok = true, first = null;
     const bad = (f) => { ok = invalid(f); first = first || f; };
     if (!subjectSel.value) bad(subjectSel.closest(".field"));
-    const m = +form.max_marks.value; if (!(m >= 1 && m <= 100)) bad(form.max_marks.closest(".field"));
+    const m = +form.max_marks.value; if (!(m >= 1 && m <= 300)) bad(form.max_marks.closest(".field"));
     if (!form.question.value.trim() && !qDrop.files().length) bad(form.question.closest(".field"));
     const photo = form.ansMode.value === "photo";
     if (photo ? !aDrop.files().length : form.answer.value.trim().length < 2) bad($("#ansErr").closest(".field"));
@@ -111,11 +112,12 @@
     stepTimer = setInterval(() => { if (i < li.length - 1) { li[i].className = "done"; li[++i].className = "now"; } }, 3200);
   }
   const REASON = {
+    too_big: () => "Those files are too heavy together. Send fewer pages at a time, or photos in place of a scan.",
     confirm_email: () => '<div id="cfmC"></div>',
     not_ready: () => `AI marking isn't switched on yet. Your answer is saved here and no check was used. Until then, sit a <a class="link" href="/past-papers">Nexlyr paper</a> and mark it with its own mark scheme.`,
     quota: (r) => `You've used all ${r.limit} checks on the ${esc(r.plan)} plan this month. <div class="row"><a class="btn btn-primary btn-sm" href="/portal#billing">Upgrade</a><a class="btn btn-ghost btn-sm" href="/plans">Compare plans</a></div>`,
     too_long: (r) => `The ${esc(r.plan)} plan marks questions up to ${r.max} marks. Split the question into parts, or upgrade for full-length answers. <div class="row"><a class="btn btn-primary btn-sm" href="/portal#billing">Upgrade</a></div>`,
-    photos: (r) => `Photo answers are on the Student and Pro plans. Type your answer instead, or upgrade. <div class="row"><a class="btn btn-primary btn-sm" href="/portal#billing">Upgrade</a></div>`,
+    photos: (r) => `Handwritten answers are on the Student and Pro plans. Type your answer instead, or upgrade. <div class="row"><a class="btn btn-primary btn-sm" href="/portal#billing">Upgrade</a></div>`,
     paused: (r) => esc(r.message || "The checker is paused for an upgrade. Try again soon."),
     suspended: () => "Your account is paused. Message us on WhatsApp to sort it out.",
     slow_down: () => "That was quick. Wait a few seconds, then try again.",
