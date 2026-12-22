@@ -77,3 +77,9 @@ Designed and built by Nexlyr Solutions. Not affiliated with Cambridge University
 
 ## Build order
 `python3 scripts/small.py` after pictures change, then `papers.mjs`, `services.mjs`, `extra.mjs` (mistake book, privacy, terms, search index), `guides.mjs` (IGCSE, exam dates, results, formula sheets, countries, advice) and always `build.mjs` last.
+
+## June 2026 guides, thresholds and teacher tools
+
+- `scripts/came-data.mjs` holds the topics, marks and grade thresholds for each paper. Add a session there, then run `node scripts/guides.mjs` and `node scripts/build.mjs`.
+- `assets/js/tools.js` runs `/quiz-maker`, `/quiz`, `/fee-tracker`, `/class-timetable-maker` and `/rubric-maker`. Nothing is sent to a server. A quiz is packed into the part of its link after the `#`.
+- `/ar/igcse` uses `assets/fonts/kufi-ar.woff2` (Noto Kufi Arabic, OFL).
