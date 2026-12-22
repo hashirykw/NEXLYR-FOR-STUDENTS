@@ -14,7 +14,7 @@
         : `<a class="btn ${hi ? "btn-primary" : "btn-line"}" href="${opts.signedIn ? "/portal#billing" : "/join?plan=" + esc(p.id)}">Choose ${esc(p.name)}</a>`;
     return `<article class="plan${hi ? " plan-hi" : ""}${teacher ? " plan-teacher" : ""}" id="${esc(p.id)}">
       <div class="plan-top">
-        <h3 class="plan-name">${esc(p.name)}${hi ? ' <span class="tag tag-accent">Most chosen</span>' : ""}${teacher ? ' <span class="tag">For teachers</span>' : ""}</h3>
+        <h3 class="plan-name">${esc(p.name)}${hi ? ' <span class="tag tag-accent">For weekly practice</span>' : ""}${teacher ? ' <span class="tag">For teachers</span>' : ""}</h3>
         <p class="plan-tag">${esc(p.tagline || "")}</p>
       </div>
       <p class="plan-price"><b>${money(p.price_pkr)}</b><span>${esc(p.price_note || "")}</span></p>

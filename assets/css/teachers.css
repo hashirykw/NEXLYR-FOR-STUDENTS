@@ -26,3 +26,4 @@
 .t-facts dd { margin: 0; font-family: var(--font-display); font-size: var(--text-xl); font-weight: 650; }
 .note-rows { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-2xs); }
 @media (max-width: 860px) { .t-body { grid-template-columns: minmax(0, 1fr); } .t-join { position: static; } }
+.t-apply { background: var(--cy); border: 0; box-shadow: 0 0 0 2px var(--color-ink); color: #07090D; --color-ink-3: #07090D; } .t-apply .btn { background: #07090D; color: #F3F4F1; border-color: #07090D; } .t-apply .btn:hover { background: #F3F4F1; color: #07090D; }
