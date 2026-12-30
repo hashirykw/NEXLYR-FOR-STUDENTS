@@ -2,7 +2,7 @@
 {
 const { select, ic, soon, $, $$ } = window.NXH;
 // two crossing ribbons: the dark one links to each core subject's papers, the paper one says what you can do
-{ const row = hid => window.NX_CORE.map(([n, k, c]) => `<a href="/past-papers/${NX_SLUGS[c]}"${hid ? ' aria-hidden="true" tabindex="-1"' : ''}><img src="/assets/img/models/s/${k}.webp" alt="" width="32" height="32" loading="lazy" decoding="async">${n}</a>`).join('');
+{ const row = hid => window.NX_CORE.map(([n, k, c]) => `<a href="/past-papers/${NX_SLUGS[c]}"${hid ? ' aria-hidden="true" tabindex="-1"' : ''}><img src="/assets/img/m3/s/${k}.webp" alt="" width="32" height="32" loading="lazy" decoding="async">${n}</a>`).join('');
   const say = ['Past papers', 'Answers marked', 'Mark schemes', 'One-page notes', 'Mistake book', 'Study planner', 'O Level', 'A Level', 'Practice questions'].map(t => `<span>${t}</span>`).join('');
   $('#rib').innerHTML = `<div class="bn pa" aria-hidden="true"><div class="tr">${say.repeat(4)}</div></div><div class="bn ik"><div class="tr">${row(0)}${row(1)}</div></div>`; }
 
