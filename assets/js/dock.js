@@ -1,8 +1,7 @@
-// Bottom dock on every page: theme picker and sounds. Also the ink cursor. Sounds are synthesised, nothing is downloaded.
+// Bottom dock on every page: light or dark, and sounds. Also the ink cursor. Sounds are synthesised, nothing is downloaded.
 (function () {
-  const T = [["Paper", "light", "", "#F3F4F1", "#07090D", "#18C8F0"], ["Ink", "dark", "", "#07090D", "#F3F4F1", "#18C8F0"], ["Chalkboard", "dark", "chalk", "#12241D", "#F4F1E4", "#FFD84D"], ["Blueprint", "dark", "blueprint", "#0B1B3A", "#EDF3FF", "#7FD8FF"], ["Highlighter", "light", "marker", "#FFFBE6", "#1A1608", "#FFE14A"], ["Blossom", "light", "blossom", "#FFF1F3", "#3A0D1C", "#FFA3B8"]];
   const R = document.documentElement, get = (k) => { try { return localStorage.getItem(k); } catch (e) { return null; } }, put = (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} };
-  const now = () => T.find((t) => t[1] === (R.dataset.mode || "light") && t[2] === (R.dataset.tone || "")) || T[0], RM = matchMedia("(prefers-reduced-motion:reduce)").matches;
+  const dark = () => R.dataset.mode === "dark", RM = matchMedia("(prefers-reduced-motion:reduce)").matches;
   // ── sound: a pencil tap, a tick, a page, a bell. Short and quiet.
   let ac, on = get("nx-sound") !== "off";
   const ctx = () => { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); if (ac.state === "suspended") ac.resume(); return ac; };
@@ -14,15 +13,12 @@
   document.addEventListener("click", (e) => { const b = e.target.closest("button,a,summary,[role=option],label"); if (!b || b.closest(".dock")) return; play(b.matches("summary,[aria-haspopup],[aria-expanded]") ? "open" : b.matches(".pt,.ck,[data-ok]") || b.querySelector("input[type=checkbox]") ? "tick" : "tap"); });
   // ── dock
   const d = document.createElement("div"); d.className = "dock";
-  d.innerHTML = `<div class="dkm" role="radiogroup" aria-label="Theme" hidden>${T.map((t, i) => `<button type="button" role="radio" data-i="${i}" style="--b:${t[3]};--f:${t[4]};--c:${t[5]}">${t[0]}</button>`).join("")}</div><button type="button" id="dkT" aria-expanded="false"><span class="sw"></span><span class="tx"></span></button><button type="button" id="dkS"><svg class="wv" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4M8 7v10M12 4v16M16 8v8M20 10v4"/></svg><span class="tx"></span></button>`;
-  document.body.append(d); const menu = d.firstChild, bt = d.querySelector("#dkT"), bs = d.querySelector("#dkS");
-  const paint = () => { const n = now(); bt.querySelector(".tx").textContent = n[0]; bt.setAttribute("aria-label", "Theme: " + n[0]); menu.querySelectorAll("button").forEach((b) => b.setAttribute("aria-checked", T[b.dataset.i] === n)); bs.setAttribute("aria-pressed", on); bs.querySelector(".tx").textContent = on ? "Sound on" : "Sound off"; bs.setAttribute("aria-label", on ? "Sound on" : "Sound off"); };
-  const wear = (t) => { const f = () => { R.dataset.mode = t[1]; if (t[2]) R.dataset.tone = t[2]; else delete R.dataset.tone; dispatchEvent(new Event("nx-mode")); paint(); }; put("nx-mode", t[1]); put("nx-tone", t[2]); document.startViewTransition && !RM ? document.startViewTransition(f) : f(); };
-  const shut = () => { menu.hidden = true; bt.setAttribute("aria-expanded", "false"); };
-  bt.onclick = () => { menu.hidden = !menu.hidden; bt.setAttribute("aria-expanded", !menu.hidden); play("open"); }; menu.onclick = (e) => { const b = e.target.closest("[data-i]"); if (b) { wear(T[b.dataset.i]); play("on"); } };
-  menu.onkeydown = (e) => { const L = [...menu.children], i = L.indexOf(document.activeElement); if (/Arrow/.test(e.key)) { e.preventDefault(); L[(i + (/Right|Down/.test(e.key) ? 1 : -1) + L.length) % L.length].focus(); } };
+  d.innerHTML = `<button type="button" id="dkT"><span class="sw"></span><span class="tx"></span></button><button type="button" id="dkS"><svg class="wv" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4M8 7v10M12 4v16M16 8v8M20 10v4"/></svg><span class="tx"></span></button>`;
+  document.body.append(d); const bt = d.querySelector("#dkT"), bs = d.querySelector("#dkS");
+  const paint = () => { bt.querySelector(".tx").textContent = dark() ? "Dark" : "Light"; bt.setAttribute("aria-label", dark() ? "Dark theme. Switch to light" : "Light theme. Switch to dark"); bs.setAttribute("aria-pressed", on); bs.querySelector(".tx").textContent = on ? "Sound on" : "Sound off"; bs.setAttribute("aria-label", on ? "Sound on" : "Sound off"); };
+  bt.onclick = () => { const m = dark() ? "light" : "dark", f = () => { R.dataset.mode = m; dispatchEvent(new Event("nx-mode")); paint(); }; put("nx-mode", m); document.startViewTransition && !RM ? document.startViewTransition(f) : f(); play("on"); };
   bs.onclick = () => { on = !on; put("nx-sound", on ? "on" : "off"); paint(); if (on) play("on"); };
-  document.addEventListener("pointerdown", (e) => { if (!d.contains(e.target)) shut(); }); document.addEventListener("keydown", (e) => { if (e.key === "Escape") shut(); }); paint();
+  delete R.dataset.tone; try { localStorage.removeItem("nx-tone"); } catch (e) {} paint();   // the old paper colours are gone
   // ── phones: step aside on the way down, come back on the way up or when the page rests
   { let y = scrollY, rest; addEventListener("scroll", () => { const s = scrollY, dn = s > y + 6, up = s < y - 6; if (dn && s > 160) d.classList.add("away"); else if (up) d.classList.remove("away"); if (dn || up) y = s; clearTimeout(rest); rest = setTimeout(() => d.classList.remove("away"), 1400); }, { passive: true }); }
   // ── depth: panels lean towards the cursor, their artwork floats a little in front

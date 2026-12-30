@@ -1,7 +1,7 @@
 // Home page sections: dropdowns, students, teacher panel sample, gallery, fees and questions.
 {
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
-const rs = n => 'Rs ' + n.toLocaleString('en-PK'), soon = '<span class="soon">Coming soon</span>', IMG = '/assets/img/home/';
+const rs = n => 'Rs ' + n.toLocaleString('en-PK'), soon = '<span class="soon">Coming soon</span>', IMG = '/assets/img/art/';
 const ia = d => { const z = d.split('|').find(p => /z\s*$/i.test(p)); return z ? `<path class="ia" d="${z}"/>` : ''; };
 const ic = d => `<svg class="dr" viewBox="0 0 24 24" aria-hidden="true">${ia(d)}${d.split('|').map(p => `<path pathLength="1" d="${p}"/>`).join('')}</svg>`;
 const DOWN = ic('M6 9l6 6 6-6'), GO = ic('M4 12h16m-7-7 7 7-7 7');
@@ -30,7 +30,7 @@ const ROWS = [
   ['Your reports', 'Every answer you have sent, with marks and teacher reviews, in one place.', '/portal', 'report', 'See yourself improve.', 'M4 20V10M10 20V4M16 20v-8M22 20H2'],
   ['Mistake book', 'Every point you lose comes back until you know it.', '/mistakes', 'class', 'Lose a mark once.', 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8z|M4 21c0-5 4-6 8-6s8 1 8 6'],
   ['Study planner', 'Miss a day and the work moves to a lighter one. Saved in your portal.', '/portal#planner', 'plan', 'A plan that forgives you.', 'M4 6h16v14H4zM4 10h16|M8 3v4M16 3v4']];
-const LOOK = { check: ['#07090D', '#F3F4F1'], notes: ['#F3F4F1', '#07090D'], lecture: ['#18C8F0', '#07090D'], report: ['#07090D', '#F3F4F1'], plan: ['#fff', '#07090D'], class: ['#18C8F0', '#07090D'] };
+const LOOK = { check: ['#07090D', '#F3F4F1'], notes: ['#F3F4F1', '#07090D'], lecture: ['#F0382B', '#07090D'], report: ['#07090D', '#F3F4F1'], plan: ['#fff', '#07090D'], class: ['#F0382B', '#07090D'] };
 $('#rows').innerHTML = ROWS.map(([t, d, h, a, c, i], k) => `<a class="rw" href="${h}" data-k="${k}" style="--b:${LOOK[a][0]};--f:${LOOK[a][1]}">${ic(i)}<span><b>${t}</b><span>${d}</span></span>${GO}<img class="rwi" src="${IMG + a}.webp" srcset="${IMG + a}-800.webp 800w, ${IMG + a}.webp 1584w" sizes="(max-width:900px) 92vw, 50vw" alt="" width="1584" height="1064" loading="lazy" decoding="async"></a>`).join('');
 $('#pic').innerHTML = '<p></p>' + Object.keys(LOOK).map(k => `<img data-a="${k}" src="${IMG + k}.webp" srcset="${IMG + k}-800.webp 800w, ${IMG + k}.webp 1584w" sizes="(max-width:900px) 92vw, 50vw" alt="" width="1584" height="1064" loading="lazy">`).join('');
 const look = k => { const r = ROWS[k], p = $('#pic'); $('p', p).textContent = r[4]; p.style.setProperty('--b', LOOK[r[3]][0]); p.style.setProperty('--f', LOOK[r[3]][1]); $$('img', p).forEach(i => i.classList.toggle('on', i.dataset.a === r[3])); }; look(0);
@@ -51,7 +51,7 @@ side.onkeydown = e => { if (!/Arrow/.test(e.key)) return; e.preventDefault(); co
 pw.onclick = async e => { const d = e.target.dataset.do; if (!d) return; if (d === 'code') { try { await navigator.clipboard.writeText('PHY7Q2'); e.target.textContent = 'Copied'; } catch (x) { e.target.textContent = 'Select it above'; } setTimeout(() => { if (e.target.isConnected) e.target.textContent = 'Copy code'; }, 1600); return; } if (d[0] === 'p') st.p[+d.slice(1)][3] = 1; else st.n[+d.slice(1)][2] ^= 1; pan(); }; pan();
 
 // ── gallery: one large picture, and a strip of small ones to pick from
-const GP = '/assets/img/gal/', INKY = ['#07090D', '#F3F4F1'], PAPR = ['#fff', '#07090D'], CYAN = ['#18C8F0', '#07090D'];
+const GP = '/assets/img/shots/', INKY = ['#07090D', '#F3F4F1'], PAPR = ['#fff', '#07090D'], CYAN = ['#F0382B', '#07090D'];
 const GAL = [
   ['A marked answer', 'Each point credited or crossed where it was written.', 'student', GP + 'marked.webp', PAPR, 1],
   ['Student home', 'Marks, streak and what to do next.', 'student', GP + 'student.webp', PAPR, 1],

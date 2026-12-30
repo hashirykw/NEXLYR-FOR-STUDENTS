@@ -6,8 +6,8 @@ const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const R = new T.WebGLRenderer({ canvas: cv, alpha: true, antialias: true, powerPreference: 'high-performance' });
 const scene = new T.Scene(), cam = new T.PerspectiveCamera(24, 1, .1, 100); cam.position.z = 23.5;
 const H = 2 * Math.tan(12 * Math.PI / 180) * 23.5;
-const INK = new T.Color(), PAP = new T.Color(), CY = new T.Color('#18C8F0'), DPR = { value: 1 };
-INK.setStyle('#07090D', T.LinearSRGBColorSpace); PAP.setStyle('#FBFBF9', T.LinearSRGBColorSpace); CY.setStyle('#18C8F0', T.LinearSRGBColorSpace);
+const INK = new T.Color(), PAP = new T.Color(), CY = new T.Color('#F0382B'), DPR = { value: 1 };
+INK.setStyle('#07090D', T.LinearSRGBColorSpace); PAP.setStyle('#FBFBF9', T.LinearSRGBColorSpace); CY.setStyle('#F0382B', T.LinearSRGBColorSpace);
 R.outputColorSpace = T.LinearSRGBColorSpace;
 
 // tone: 0 = white object, 1 = black object. base: its paper colour.
@@ -21,7 +21,7 @@ const mat = (tone = 0, base = PAP, map = null, dir = .7) => new T.ShaderMaterial
   float k=max(ln(s,smoothstep(.2,1.,d)*1.12),ln(c,smoothstep(.62,1.15,d)*.9));if(tone>.9)k=max(k,smoothstep(.52,.62,d));
   vec3 b=use>.5?texture2D(map,u).rgb:base;vec3 col=mix(b*(1.-.2*smoothstep(.15,1.,d)),ink,use>.5?k*.75:k);
   float sp=pow(max(dot(N,normalize(vec3(-.42,.6,1.1))),0.),tone>.9?38.:70.),rim=pow(1.-abs(N.z),2.)*max(dot(N,normalize(vec3(.85,-.35,.25))),0.);
-  if(use<.5){col=mix(col,vec3(1.),smoothstep(.42,.6,sp)*(tone>.9?.94:.75));col=mix(col,vec3(.094,.784,.941),smoothstep(.2,.34,rim)*(tone>.9?.95:tone>.2?.7:0.));}
+  if(use<.5){col=mix(col,vec3(1.),smoothstep(.42,.6,sp)*(tone>.9?.94:.75));col=mix(col,vec3(.941,.22,.169),smoothstep(.2,.34,rim)*(tone>.9?.95:tone>.2?.7:0.));}
   gl_FragColor=vec4(col,1.);}` });
 const line = new T.ShaderMaterial({ side: T.BackSide, uniforms: { ink: { value: INK }, w: { value: .035 } }, vertexShader: 'uniform float w;void main(){vec4 p=modelViewMatrix*vec4(position,1.);vec3 n=normalize(normalMatrix*normal);p.xyz+=n*w;gl_Position=projectionMatrix*p;}', fragmentShader: 'uniform vec3 ink;void main(){gl_FragColor=vec4(ink,1.);}' });
 
@@ -55,7 +55,7 @@ const make = {
   pencil() { const g = new T.Group(); add(g, cyl(.2, .2, 2.7, 6), C); add(g, cyl(.22, .22, .24, 24), W, 0, 1.45); add(g, cyl(.2, .2, .26, 24), K, 0, 1.69); add(g, new T.ConeGeometry(.2, .55, 24), W, 0, -1.62, 0, PI); add(g, new T.ConeGeometry(.075, .2, 16), K, 0, -1.8, 0, PI); return g; },
   script() { const c = document.createElement('canvas'); c.width = 620; c.height = 840; const x = c.getContext('2d'); x.fillStyle = '#FBFBF9'; x.fillRect(0, 0, 620, 840); x.fillStyle = '#07090D'; x.fillRect(44, 50, 210, 26); x.fillRect(44, 92, 130, 12); x.lineWidth = 5; x.strokeStyle = '#07090D';
     for (let i = 0; i < 13; i++) { x.beginPath(); const y = 160 + i * 46, w = [500, 470, 510, 330, 500, 480, 440, 505, 260, 495, 470, 500, 300][i]; for (let k = 44; k < w; k += 7) x.lineTo(k, y + Math.sin(k * .9 + i) * 5 + Math.sin(k * .31 + i * 3) * 5); x.stroke(); }
-    x.strokeStyle = '#18C8F0'; x.lineWidth = 15; x.lineCap = 'round'; x.lineJoin = 'round'; [[505, 190], [500, 420], [505, 650]].forEach(([a, b]) => { x.beginPath(); x.moveTo(a, b); x.lineTo(a + 24, b + 32); x.lineTo(a + 82, b - 48); x.stroke(); }); x.beginPath(); x.ellipse(500, 82, 78, 52, -.1, 0, 7); x.stroke(); x.fillStyle = '#18C8F0'; x.font = '900 62px Arial'; x.textAlign = 'center'; x.fillText('19', 500, 104);
+    x.strokeStyle = '#F0382B'; x.lineWidth = 15; x.lineCap = 'round'; x.lineJoin = 'round'; [[505, 190], [500, 420], [505, 650]].forEach(([a, b]) => { x.beginPath(); x.moveTo(a, b); x.lineTo(a + 24, b + 32); x.lineTo(a + 82, b - 48); x.stroke(); }); x.beginPath(); x.ellipse(500, 82, 78, 52, -.1, 0, 7); x.stroke(); x.fillStyle = '#F0382B'; x.font = '900 62px Arial'; x.textAlign = 'center'; x.fillText('19', 500, 104);
     const t = new T.CanvasTexture(c); t.anisotropy = 4; const g = new T.Group(), mk = (m, z, r) => { const p = new T.PlaneGeometry(2.3, 3.1, 24, 24), a = p.attributes.position; for (let i = 0; i < a.count; i++) a.setZ(i, Math.sin(a.getX(i) * 1.1 + .4) * .2 + Math.pow(Math.max(0, a.getY(i) + .3), 2) * .09); p.computeVertexNormals(); const o = new T.Mesh(p, m); o.position.z = z; o.rotation.z = r; const e = new T.BufferGeometry(), q = [], P = i => q.push(a.getX(i), a.getY(i), a.getZ(i) + .006), n = 25; for (let i = 0; i < n; i++) P(i); for (let i = 1; i < n; i++) P(i * n + n - 1); for (let i = n - 2; i >= 0; i--) P((n - 1) * n + i); for (let i = n - 2; i >= 0; i--) P(i * n); e.setAttribute('position', new T.Float32BufferAttribute(q, 3)); o.add(new T.Line(e, new T.LineBasicMaterial({ color: INK }))); g.add(o); }; const blank = document.createElement('canvas'); blank.width = blank.height = 4; const bx = blank.getContext('2d'); bx.fillStyle = '#FBFBF9'; bx.fillRect(0, 0, 4, 4); mk(mat(0, PAP, new T.CanvasTexture(blank)), -.12, .12); mk(mat(-.1, PAP, t), 0, 0); return g; }
 };
 // kind, desktop [x, y, size], phone [x, y, size] (fractions of the screen from its centre), rotation, drift

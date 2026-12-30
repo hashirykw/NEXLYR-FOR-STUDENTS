@@ -35,7 +35,7 @@
     const s = subjects.find((x) => x.id === n.subject_id), body = $("#rdBody"), my = ++job;
     $("#rdTitle").textContent = n.title;
     $("#rdMeta").textContent = [s && `${s.level === "A" ? "A Level" : "O Level"} ${s.name} ${s.code}`, n.teacher, n.pages && n.pages + " pages", date(n.created_at)].filter(Boolean).join(" · ");
-    $("#rdTeacher").hidden = true; const ga = await api.account().catch(() => null); if (my === job && window.NX_GUARD) NX_GUARD($("#rdBody").parentElement, n.visibility === "members" && !n.locked, ga ? ga.code : "Nexlyr");
+    $("#rdTeacher").hidden = true; const ga = await api.account().catch(() => null); if (my === job && window.NX_GUARD) NX_GUARD($("#rdBody").parentElement, n.visibility === "members" && !n.locked, ga ? ga.code : "YourExaminer");
     history.replaceState(null, "", "?open=" + n.id);
     openModal("reader");
     if (n.locked) {

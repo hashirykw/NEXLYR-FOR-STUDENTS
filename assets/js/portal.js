@@ -140,7 +140,7 @@
     async class() {
       const paint = () => {
         $("#classList").innerHTML = acct.classes.length ? acct.classes.map((c) => `<div class="class-card"><div><b>${esc(c.teacher)}</b><p class="hint">Joined ${esc(date(c.joined))}</p></div><div class="row"><a class="btn btn-line btn-sm" href="/t/${esc(c.slug)}">Teacher's page</a><button class="btn btn-ghost btn-sm" type="button" data-leave="${esc(c.slug)}">Leave</button></div></div>`).join("")
-          : `<div class="empty">You're not in a class. If your teacher is on Nexlyr, ask for their class code.</div>`;
+          : `<div class="empty">You're not in a class. If your teacher is on YourExaminer, ask for their class code.</div>`;
       };
       paint();
       $("#classList").addEventListener("click", async (e) => {

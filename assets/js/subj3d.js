@@ -1,5 +1,5 @@
 // Moving 3D subject models. One small WebGL canvas is shared by the whole page: mount() moves it into whichever card is in front.
-// The still pictures in /assets/img/subj are frames of these same models, so the swap is invisible.
+// The still pictures in /assets/img/models are frames of these same models, so the swap is invisible.
 import * as T from '/assets/js/vendor/three.module.min.js';
 
 const cv = document.createElement('canvas'); cv.setAttribute('aria-hidden', 'true'); cv.className = 'm3';
@@ -7,7 +7,7 @@ const R = new T.WebGLRenderer({ canvas: cv, alpha: true, antialias: true, preser
 const scene = new T.Scene(), cam = new T.PerspectiveCamera(24, 1, .1, 100); cam.position.z = 23.5;
 const H = 2 * Math.tan(12 * Math.PI / 180) * 23.5;
 const INK = new T.Color(), PAP = new T.Color(), CY = new T.Color(), DPR = { value: 1 };
-INK.setStyle('#07090D', T.LinearSRGBColorSpace); PAP.setStyle('#FBFBF9', T.LinearSRGBColorSpace); CY.setStyle('#18C8F0', T.LinearSRGBColorSpace);
+INK.setStyle('#07090D', T.LinearSRGBColorSpace); PAP.setStyle('#FBFBF9', T.LinearSRGBColorSpace); CY.setStyle('#F0382B', T.LinearSRGBColorSpace);
 R.outputColorSpace = T.LinearSRGBColorSpace;
 
 const mat = (tone = 0, base = PAP, map = null, dir = .7) => new T.ShaderMaterial({ side: map ? T.DoubleSide : T.FrontSide,
@@ -20,7 +20,7 @@ const mat = (tone = 0, base = PAP, map = null, dir = .7) => new T.ShaderMaterial
   float k=max(ln(s,smoothstep(.3,1.05,d)*.92),ln(c,smoothstep(.62,1.15,d)*.9));if(tone>.9)k=max(k,smoothstep(.52,.62,d));
   vec3 b=use>.5?texture2D(map,u).rgb:base;vec3 col=mix(b*(1.-.3*smoothstep(.15,1.,d)),ink,use>.5?k*.75:k);
   float sp=pow(max(dot(N,normalize(vec3(-.42,.6,1.1))),0.),tone>.9?38.:70.),rim=pow(1.-abs(N.z),2.)*max(dot(N,normalize(vec3(.85,-.35,.25))),0.);
-  if(use<.5){col=mix(col,vec3(1.),smoothstep(.42,.6,sp)*(tone>.9?.94:.75));col=mix(col,vec3(.094,.784,.941),smoothstep(.2,.34,rim)*(tone>.9?.95:tone>.2?.7:0.));}
+  if(use<.5){col=mix(col,vec3(1.),smoothstep(.42,.6,sp)*(tone>.9?.94:.75));col=mix(col,vec3(.941,.22,.169),smoothstep(.2,.34,rim)*(tone>.9?.95:tone>.2?.7:0.));}
   gl_FragColor=vec4(col,1.);}` });
 const line = new T.ShaderMaterial({ side: T.BackSide, uniforms: { ink: { value: INK }, w: { value: .035 } }, vertexShader: 'uniform float w;void main(){vec4 p=modelViewMatrix*vec4(position,1.);vec3 n=normalize(normalMatrix*normal);p.xyz+=n*w;gl_Position=projectionMatrix*p;}', fragmentShader: 'uniform vec3 ink;void main(){gl_FragColor=vec4(ink,1.);}' });
 
@@ -38,7 +38,7 @@ const lathe = (pts, n = 40) => new T.LatheGeometry(pts.map(([x, y]) => new T.Vec
 
 // clear tube: only its edges and two highlights are drawn, so whatever is inside stays visible
 const glass = new T.ShaderMaterial({ transparent: true, depthWrite: false, uniforms: { ink: lineK.uniforms.ink, w: { value: 1 } }, vertexShader: 'varying vec3 n;void main(){n=normalize(normalMatrix*normal);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
-  fragmentShader: 'uniform vec3 ink;varying vec3 n;void main(){vec3 N=normalize(n);float r=1.-abs(N.z),e=smoothstep(.56,.62,r),h=smoothstep(.86,.9,dot(N,normalize(vec3(-.55,.62,.62))))*.9,b=smoothstep(.3,.7,r)*.2+.1;vec3 c=mix(vec3(.72,.94,1.),vec3(1.),h);c=mix(c,ink,e);gl_FragColor=vec4(c,max(max(e,h),b));}' });
+  fragmentShader: 'uniform vec3 ink;varying vec3 n;void main(){vec3 N=normalize(n);float r=1.-abs(N.z),e=smoothstep(.56,.62,r),h=smoothstep(.86,.9,dot(N,normalize(vec3(-.55,.62,.62))))*.9,b=smoothstep(.3,.7,r)*.2+.1;vec3 c=mix(vec3(1.,.86,.84),vec3(1.),h);c=mix(c,ink,e);gl_FragColor=vec4(c,max(max(e,h),b));}' });
 const limb = (g, a, b, r, m) => { const A = new T.Vector3(...a), B = new T.Vector3(...b), o = add(g, new T.CapsuleGeometry(r, A.distanceTo(B), 6, 14), m); o.position.copy(A).add(B).multiplyScalar(.5); o.quaternion.setFromUnitVectors(new T.Vector3(0, 1, 0), B.sub(A).normalize()); return o; };
 const make = {
   pen() { const g = new T.Group(); add(g, lathe([[0, 2.5], [.2, 2.48], [.31, 2.3], [.35, .5], [.35, -.9], [.29, -1.5], [.25, -1.7], [0, -1.7]]), K); add(g, cyl(.37, .37, .16), C, 0, .45); add(g, cyl(.28, .28, .08), W, 0, -1.55); add(g, box(.1, 1.5, .09, .04), W, 0, 1.45, .4); const n = add(g, lathe([[0, 0], [.21, 0], [.25, -.25], [.12, -.8], [.015, -1.15], [0, -1.15]]), W, 0, -1.7); n.scale.z = .45; const s = new T.Mesh(box(.02, .6, .02, .005), new T.MeshBasicMaterial({ color: INK })); s.position.set(0, -2.3, .1); g.add(s); return g; },

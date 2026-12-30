@@ -3,7 +3,7 @@
 (function () {
   const L = localStorage, S = sessionStorage; let on = true, sid, src = "";
   try { const q = new URLSearchParams(location.search); if (q.get("nx") === "off") L.setItem("nx-nocount", "1"); if (q.get("nx") === "on") L.removeItem("nx-nocount");
-    if (L.getItem("nx-nocount") || navigator.webdriver || !/nexlyr\.solutions$/.test(location.hostname)) on = false;
+    if (L.getItem("nx-nocount") || navigator.webdriver || !/(^|\.)yourexaminer\.com$/.test(location.hostname)) on = false;
     sid = S.getItem("nx-sid"); if (!sid) { sid = Math.random().toString(36).slice(2) + Date.now().toString(36); S.setItem("nx-sid", sid);
       const u = (q.get("utm_source") || "").toLowerCase(), r = document.referrer ? new URL(document.referrer).hostname.replace(/^(www|l|m|lm|out)\./, "") : "";
       src = u || (/google\./.test(r) ? "Google" : /instagram/.test(r) ? "Instagram" : /facebook|fb\./.test(r) ? "Facebook" : /whatsapp|wa\.me/.test(r) ? "WhatsApp" : /linkedin|lnkd/.test(r) ? "LinkedIn" : /chatgpt|openai/.test(r) ? "ChatGPT" : /youtu/.test(r) ? "YouTube" : /nexlyr/.test(r) ? "Nexlyr" : r) || "Direct"; S.setItem("nx-src", src); } else src = S.getItem("nx-src") || "Direct";

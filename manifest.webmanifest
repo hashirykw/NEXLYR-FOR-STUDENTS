@@ -1,6 +1,6 @@
 {
-  "name": "Nexlyr for Students",
-  "short_name": "Nexlyr",
+  "name": "YourExaminer",
+  "short_name": "YourExaminer",
   "description": "AI paper checking, notes and lectures for O Level and A Level.",
   "start_url": "/portal",
   "display": "standalone",

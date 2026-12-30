@@ -1,4 +1,4 @@
-// Original practice questions written for Nexlyr. None are copied from Cambridge papers.
+// Original practice questions written for YourExaminer. None are copied from Cambridge papers.
 // [id, level, syllabus code, subject, topic, question, marks, [[marks, marking point]…]]
 window.NX_PRACTICE = [
   ["phy-lift", "O", "5054", "Physics", "Work and power", "A lift motor raises a load of 600 N through a height of 15 m in 12 s.\n(a) Calculate the work done on the load. [2]\n(b) Calculate the useful power of the motor. [2]", 4, [[1, "(a) Uses work = force × distance"], [1, "(a) 9000 J, with the unit"], [1, "(b) Uses power = work ÷ time"], [1, "(b) 750 W, with the unit"]]],

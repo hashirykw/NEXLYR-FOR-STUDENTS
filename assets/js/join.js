@@ -57,7 +57,7 @@
     $("#doneH").textContent = "Your account is ready.";
     $("#doneBody").innerHTML = `<div class="idcard"><div><small class="muted">Your student ID</small><div class="mono">${esc(r.code || "")}</div></div></div>
       ${r.teacher ? `<p>You're in <b>${esc(r.teacher)}</b>'s class. Your checks count on their class.</p>` : ""}
-      ${r.pending ? `<p>Your payment slip is with Nexlyr. Your <b>${esc(plan().name)}</b> plan starts as soon as it's confirmed; you'll get a notification. Meanwhile you're on the Free plan.</p>` : `<p>You have <b>3 free checks</b> each month.</p>`}
+      ${r.pending ? `<p>Your payment slip is with YourExaminer. Your <b>${esc(plan().name)}</b> plan starts as soon as it's confirmed; you'll get a notification. Meanwhile you're on the Free plan.</p>` : `<p>You have <b>3 free checks</b> each month.</p>`}
       ${r.slip === "bad" ? `<p class="note note-warn">The slip file couldn't be read. Upload it again from your portal under Plan &amp; billing.</p>` : ""}`;
     $("#doneBody").insertAdjacentHTML("beforeend", '<div id="cfmBox"></div>'); if (api.live) window.NX_CONFIRM($("#cfmBox"), { email: fd.get("email"), sent: r.mailed });
     window.NX_VISIT && NX_VISIT("signup");

@@ -69,6 +69,10 @@
   ],
   "rewrites": [
     {
+      "source": "/fn/:route",
+      "destination": "https://pklonzjnwvtkddksfjza.supabase.co/functions/v1/api/:route"
+    },
+    {
       "source": "/t/:slug",
       "destination": "/api/teacher?slug=:slug"
     },

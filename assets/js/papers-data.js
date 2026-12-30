@@ -1,7 +1,7 @@
-// Original Nexlyr papers, written for this site in the style of each syllabus. None of it is copied from Cambridge.
+// Original YourExaminer papers, written for this site in the style of each syllabus. None of it is copied from Cambridge.
 // [id, level, code, subject, title, minutes, [[number, question, [[marks, marking point]…]]…]]
 window.NX_PAPERS = [
-["phy-1", "O", "5054", "Physics", "Nexlyr Paper 1", 45, [
+["phy-1", "O", "5054", "Physics", "YourExaminer Paper 1", 45, [
   ["1(a)", "A cyclist starts from rest and reaches 12 m/s in 8.0 s. She then keeps a steady 12 m/s for 20 s.\nCalculate her acceleration in the first 8.0 s.", [[1, "Uses change in speed ÷ time"], [1, "1.5 m/s², with the unit"]]],
   ["1(b)", "Calculate the total distance she travels in the 28 s.", [[1, "First part: ½ × 12 × 8.0 = 48 m"], [1, "Second part: 12 × 20 = 240 m"], [1, "Total 288 m"]]],
   ["2(a)", "A crate of mass 40 kg is pushed along a floor with a horizontal force of 120 N. Friction is 40 N.\nCalculate the acceleration of the crate.", [[1, "Resultant force = 120 − 40 = 80 N"], [1, "Uses a = F ÷ m"], [1, "2.0 m/s²"]]],
@@ -14,7 +14,7 @@ window.NX_PAPERS = [
   ["6(a)", "A transformer has 800 turns on its primary coil and 40 turns on its secondary coil. The primary voltage is 240 V.\nCalculate the secondary voltage.", [[1, "Uses Vp ÷ Vs = Np ÷ Ns"], [1, "12 V"]]],
   ["6(b)", "Explain why a transformer needs an alternating current.", [[1, "Alternating current gives a changing magnetic field in the core"], [1, "The changing field passes through the secondary coil"], [1, "A changing field is needed to induce a voltage"]]],
   ["7", "A source has a half-life of 6 hours. A detector reads 660 counts per minute, of which 20 are background.\nCalculate the reading on the detector after 18 hours.", [[1, "Takes away background: 640 from the source"], [1, "18 hours is 3 half-lives, so 80 from the source"], [1, "Adds background back: 100 counts per minute"]]]]],
-["che-1", "O", "5070", "Chemistry", "Nexlyr Paper 1", 45, [
+["che-1", "O", "5070", "Chemistry", "YourExaminer Paper 1", 45, [
   ["1", "A magnesium atom has a proton number of 12 and a nucleon number of 24.\nState the number of protons, neutrons and electrons in the ion Mg²⁺.", [[1, "12 protons"], [1, "12 neutrons"], [1, "10 electrons"]]],
   ["2(a)", "5.0 g of calcium carbonate reacts with excess hydrochloric acid.\nCaCO₃ + 2HCl → CaCl₂ + H₂O + CO₂\nCalculate the volume of carbon dioxide made at room temperature and pressure. [Ar: Ca 40, C 12, O 16. One mole of gas fills 24 dm³.]", [[1, "Mr of CaCO₃ is 100"], [1, "0.050 mol of CaCO₃, so 0.050 mol of CO₂"], [1, "1.2 dm³"]]],
   ["2(b)", "Only 1.0 dm³ is collected. Calculate the percentage yield and suggest one reason it is below 100%.", [[1, "83% (1.0 ÷ 1.2 × 100)"], [1, "Some gas escapes, or some dissolves in the liquid"]]],
@@ -25,7 +25,7 @@ window.NX_PAPERS = [
   ["5(b)", "Ethene can form poly(ethene). Explain how the molecules join.", [[1, "The carbon to carbon double bonds open"], [1, "Many monomers join into one long chain, with nothing else formed"]]],
   ["6", "Describe how to make pure, dry crystals of copper(II) sulfate from copper(II) oxide and dilute sulfuric acid.", [[1, "Warm the acid and add copper(II) oxide until some is left over"], [1, "Filter off the extra solid"], [1, "Heat the filtrate until it is saturated"], [1, "Leave it to cool so that crystals form"], [1, "Filter, rinse with a little cold water and dry between filter paper"]]],
   ["7", "N₂ + 3H₂ ⇌ 2NH₃. The forward reaction gives out heat.\nState and explain the effect on the yield of ammonia of (i) a higher pressure and (ii) a higher temperature.", [[1, "Higher pressure gives a higher yield"], [1, "because there are fewer gas molecules on the right"], [1, "Higher temperature gives a lower yield"], [1, "because equilibrium moves in the direction that takes in heat"]]]]],
-["bio-1", "O", "5090", "Biology", "Nexlyr Paper 1", 45, [
+["bio-1", "O", "5090", "Biology", "YourExaminer Paper 1", 45, [
   ["1", "A piece of onion skin is placed in a concentrated salt solution.\nDescribe and explain what happens to its cells.", [[1, "Water leaves the cells by osmosis"], [1, "from a higher to a lower water potential, through the partially permeable membrane"], [1, "The vacuole shrinks"], [1, "The membrane pulls away from the cell wall, so the cell is plasmolysed"]]],
   ["2", "Amylase is tested at 20 °C, 40 °C and 60 °C. It works fastest at 40 °C and hardly at all at 60 °C.\nExplain these results.", [[1, "From 20 °C to 40 °C the molecules have more kinetic energy"], [1, "so enzyme and substrate collide more often"], [1, "At 60 °C the enzyme is denatured"], [1, "Its active site changes shape and starch no longer fits"]]],
   ["3(a)", "Name, in order, the structures blood passes through from the right atrium until it leaves the heart in the aorta. Include the lungs.", [[1, "Right ventricle"], [1, "Pulmonary artery, then the lungs"], [1, "Pulmonary vein, then the left atrium"], [1, "Left ventricle, then the aorta"]]],
@@ -34,7 +34,7 @@ window.NX_PAPERS = [
   ["5", "In pea plants the allele for tall (T) is dominant to the allele for short (t). Two plants, both Tt, are crossed.\nGive the genotypes of the offspring, their ratio, and the probability that an offspring is short.", [[1, "Gametes T and t from each parent"], [1, "Offspring TT, Tt, Tt, tt"], [1, "3 tall to 1 short"], [1, "Probability of short is 0.25"]]],
   ["6", "A person touches a hot pan and pulls the hand away before feeling pain.\nDescribe the path of the nerve impulse.", [[1, "A receptor in the skin detects the heat"], [1, "A sensory neurone carries the impulse to the spinal cord"], [1, "A relay neurone passes it across synapses to a motor neurone"], [1, "The motor neurone makes a muscle, the effector, contract"]]],
   ["7", "A large area of forest is cut down and burned.\nExplain how this changes the amount of carbon dioxide in the air, and give one other effect on the area.", [[1, "Burning releases carbon dioxide"], [1, "Fewer trees take in carbon dioxide by photosynthesis"], [1, "So carbon dioxide in the air increases"], [1, "Soil erosion, flooding, or loss of habitats"]]]]],
-["mat-1", "O", "4024", "Mathematics D", "Nexlyr Paper 1", 45, [
+["mat-1", "O", "4024", "Mathematics D", "YourExaminer Paper 1", 45, [
   ["1", "Work out ¾ + ⅖ ÷ ½. Give your answer as a fraction in its simplest form.", [[1, "⅖ ÷ ½ = ⅘"], [1, "31/20, or 1 11/20"]]],
   ["2", "In a sale, prices are cut by 15%. A bag costs Rs 2,040 in the sale.\nCalculate its price before the sale.", [[1, "Divides 2040 by 0.85"], [1, "Rs 2,400"]]],
   ["3", "Solve 3(2x − 1) = 4x + 9.", [[1, "6x − 3 = 4x + 9"], [1, "x = 6"]]],
@@ -44,7 +44,7 @@ window.NX_PAPERS = [
   ["7", "In triangle ABC, AB = 8 cm, BC = 11 cm and angle ABC = 60°.\nCalculate the length of AC and the area of the triangle.", [[1, "AC² = 8² + 11² − 2 × 8 × 11 × cos 60°"], [1, "AC² = 97"], [1, "AC = 9.85 cm"], [1, "Area = ½ × 8 × 11 × sin 60°"], [1, "38.1 cm²"]]],
   ["8", "A bag holds 5 red and 3 blue balls. Two are taken at random without being put back.\nFind the probability that (i) both are red, (ii) there is one of each colour.", [[1, "(i) 5/8 × 4/7"], [1, "5/14"], [1, "(ii) 5/8 × 3/7"], [1, "Doubles it, for the two orders"], [1, "15/28"]]],
   ["9", "A closed cylinder has radius 3.5 cm and height 12 cm.\nCalculate its volume and its total surface area.", [[1, "Volume = π × 3.5² × 12"], [1, "462 cm³"], [1, "Area = 2π × 3.5² + 2π × 3.5 × 12"], [1, "341 cm²"]]]]],
-["com-1", "O", "2210", "Computer Science", "Nexlyr Paper 1", 45, [
+["com-1", "O", "2210", "Computer Science", "YourExaminer Paper 1", 45, [
   ["1(a)", "Convert the denary number 173 to 8-bit binary and to hexadecimal.", [[1, "10101101"], [1, "AD"]]],
   ["1(b)", "Add the binary numbers 01011010 and 00110111. Show your carries.", [[1, "Carries shown correctly"], [1, "10010001"]]],
   ["2(a)", "An image is 800 pixels wide and 600 pixels high, with a colour depth of 24 bits.\nCalculate its file size in kibibytes (KiB).", [[1, "800 × 600 × 24 bits"], [1, "÷ 8 to give 1 440 000 bytes"], [1, "÷ 1024 to give 1406.25 KiB"]]],
@@ -54,7 +54,7 @@ window.NX_PAPERS = [
   ["5", "Total ← 0\nFOR I ← 1 TO 4\n   IF I MOD 2 = 0 THEN Total ← Total + I * I\nNEXT I\nOUTPUT Total\nState the output and show how you got it.", [[1, "Only I = 2 and I = 4 pass the test"], [1, "4 + 16 = 20"]]],
   ["6", "Explain the difference between phishing and pharming, and give one way to protect against each.", [[1, "Phishing: a message tricks the user into giving details or following a link"], [1, "Pharming: malicious code sends the user to a fake site even when the address is right"], [1, "Phishing: check the sender and the link before clicking"], [1, "Pharming: anti-malware software, or check for the lock and the certificate"]]],
   ["7", "A table STUDENTS has the fields Name, Class and Mark.\nWrite an SQL statement that shows the name and mark of every student in class 10B with more than 70 marks, highest mark first.", [[1, "SELECT Name, Mark"], [1, "FROM STUDENTS"], [1, "WHERE Class = '10B' AND Mark > 70"], [1, "ORDER BY Mark DESC"]]]]],
-["p1-1", "A", "9709", "Mathematics", "Nexlyr Pure 1", 55, [
+["p1-1", "A", "9709", "Mathematics", "YourExaminer Pure 1", 55, [
   ["1", "Find the first three terms, in ascending powers of x, in the expansion of (2 + 3x)⁵.", [[1, "32"], [1, "240x"], [1, "720x²"]]],
   ["2", "Express 2x² − 12x + 11 in the form a(x − p)² + q, and state the least value of the expression.", [[1, "a = 2"], [1, "p = 3"], [1, "q = −7"], [1, "Least value −7"]]],
   ["3", "An arithmetic progression has first term 7 and common difference 4.\nFind the 20th term and the sum of the first 20 terms.", [[1, "7 + 19 × 4"], [1, "83"], [1, "½ × 20 × (7 + 83)"], [1, "900"]]],
@@ -62,7 +62,7 @@ window.NX_PAPERS = [
   ["5", "A curve has equation y = x³ − 6x² + 9x + 2.\nFind the coordinates of its stationary points and decide the nature of each.", [[1, "dy/dx = 3x² − 12x + 9"], [1, "Sets it to zero: x = 1 and x = 3"], [1, "(1, 6)"], [1, "(3, 2)"], [1, "Uses d²y/dx² = 6x − 12"], [1, "Maximum at (1, 6), minimum at (3, 2)"]]],
   ["6", "Evaluate the integral of 3√x + 2/x² with respect to x, from x = 1 to x = 4.", [[1, "3√x becomes 2x^(3/2)"], [1, "2/x² becomes −2/x"], [1, "Puts in both limits: (16 − 0.5) − (2 − 2)"], [1, "15.5"]]],
   ["7", "A sector of a circle has radius 6 cm and angle 1.2 radians.\nFind the arc length, the area of the sector, and the area of the segment cut off by the chord.", [[1, "Arc 7.2 cm"], [1, "½ × 6² × 1.2"], [1, "Sector 21.6 cm²"], [1, "Triangle = ½ × 6² × sin 1.2"], [1, "Segment 4.82 cm²"]]]]],
-["bus-1", "O", "7115", "Business Studies", "Nexlyr Paper 1", 45, [
+["bus-1", "O", "7115", "Business Studies", "YourExaminer Paper 1", 45, [
   ["1", "Zara runs a small bakery as a sole trader. She is thinking of forming a private limited company.\nExplain two benefits to Zara of this change.", [[1, "Limited liability"], [1, "so her own savings and home are safer if the bakery fails"], [1, "Can sell shares to family and friends"], [1, "so she can raise money for a new oven or a second shop"]]],
   ["2(a)", "Zara sells cake boxes at $8 each. The variable cost is $3 a box and fixed costs are $4500 a month.\nCalculate the break-even output each month.", [[1, "Contribution = 8 − 3 = $5 a box"], [1, "4500 ÷ 5 = 900 boxes"]]],
   ["2(b)", "She now sells 1200 boxes a month.\nCalculate her margin of safety and her monthly profit.", [[1, "Margin of safety = 1200 − 900 = 300 boxes"], [1, "Total contribution = 1200 × 5 = $6000"], [1, "Profit = 6000 − 4500 = $1500"]]],
@@ -71,7 +71,7 @@ window.NX_PAPERS = [
   ["5(a)", "State what is meant by 'cash flow'.", [[1, "The money coming into and going out of a business over a period of time"]]],
   ["5(b)", "The bakery is profitable but often has no cash at the end of the month. Explain two possible reasons.", [[1, "Selling to cafés on credit"], [1, "so the sale counts as profit before the money arrives"], [1, "Paying for ingredients or equipment in advance"], [1, "so cash leaves before the cakes are sold"]]],
   ["6", "Zara can open a second shop or start selling online with delivery.\nWhich option should she choose? Justify your answer.", [[1, "A benefit of a second shop, such as passing customers"], [1, "A drawback of it, such as rent adding to fixed costs"], [1, "A benefit of online selling, such as reaching more of the city at lower cost"], [1, "A drawback of it, such as cakes being damaged in delivery"], [2, "A clear decision supported by the bakery's situation, saying what it depends on"]]]]],
-["acc-1", "O", "7707", "Accounting", "Nexlyr Paper 1", 45, [
+["acc-1", "O", "7707", "Accounting", "YourExaminer Paper 1", 45, [
   ["1", "State whether each balance is normally a debit or a credit in the trial balance: (i) drawings, (ii) bank loan, (iii) purchases returns, (iv) motor vehicles.", [[1, "Drawings: debit"], [1, "Bank loan: credit"], [1, "Purchases returns: credit"], [1, "Motor vehicles: debit"]]],
   ["2(a)", "A van costs $24 000. It will be used for 5 years and then sold for $4000. Straight-line depreciation is used.\nCalculate the depreciation for one year.", [[1, "(24 000 − 4000) ÷ 5"], [1, "$4000"]]],
   ["2(b)", "Calculate the net book value of the van at the end of year 2.", [[1, "24 000 − 8000 = $16 000"]]],
@@ -81,7 +81,7 @@ window.NX_PAPERS = [
   ["6", "Trade receivables are $20 000. A debt of $500 is irrecoverable and must be written off. An allowance of 4% is kept on what remains.\nCalculate the allowance.", [[1, "20 000 − 500 = $19 500"], [1, "4% of 19 500"], [1, "$780"]]],
   ["7(a)", "Current assets are $30 000, including inventory of $12 000. Current liabilities are $12 000.\nCalculate the current ratio and the acid test (liquid) ratio.", [[1, "Current ratio 2.5 : 1"], [1, "Acid test uses 30 000 − 12 000 = $18 000"], [1, "1.5 : 1"]]],
   ["7(b)", "Comment on whether the business can pay its short-term debts.", [[1, "Yes: even without selling inventory it has $1.50 for each $1 owed"], [1, "It may be holding more money in current assets than it needs"]]]]],
-["geo-1", "O", "2217", "Geography", "Nexlyr Paper 1", 45, [
+["geo-1", "O", "2217", "Geography", "YourExaminer Paper 1", 45, [
   ["1(a)", "Country X has a birth rate of 34 per 1000 and a death rate of 9 per 1000.\nCalculate its natural increase as a percentage.", [[1, "34 − 9 = 25 per 1000"], [1, "2.5%"]]],
   ["1(b)", "Give three reasons why birth rates are high in some countries.", [[1, "Children help on farms or earn for the family"], [1, "High infant mortality, so parents have more children"], [1, "Little access to contraception, or early marriage"]]],
   ["2", "Explain how a waterfall forms and why it moves upstream.", [[1, "Hard rock lies above softer rock"], [1, "The softer rock is eroded faster"], [1, "A plunge pool forms and the hard rock is undercut"], [1, "The overhanging hard rock collapses"], [1, "The process repeats, so the waterfall retreats and may leave a gorge"]]],
@@ -90,7 +90,7 @@ window.NX_PAPERS = [
   ["4", "Describe the climate of a hot desert, and explain why it receives so little rain.", [[1, "Very hot days and cold nights, with a large daily range"], [1, "Less than 250 mm of rain a year"], [1, "High pressure: air sinks and warms"], [1, "so clouds rarely form"]]],
   ["5", "Many people move from rural areas to a large city.\nExplain two problems this can cause in the city and suggest one solution to each.", [[1, "A problem, such as housing shortages and squatter settlements"], [1, "A matching solution, such as self-help schemes or site and service schemes"], [1, "A second problem, such as traffic congestion or lack of clean water"], [1, "A matching solution, such as rapid bus lanes or new treatment plants"]]],
   ["6", "A map has a scale of 1 : 50 000. Two villages are 7.4 cm apart on the map.\nCalculate the real distance in kilometres.", [[1, "7.4 × 50 000 = 370 000 cm"], [1, "3.7 km"]]]]],
-["eco-1", "O", "2281", "Economics", "Nexlyr Paper 1", 45, [
+["eco-1", "O", "2281", "Economics", "YourExaminer Paper 1", 45, [
   ["1", "A farmer can grow either rice or cotton on her land and chooses rice.\nUse this to explain opportunity cost.", [[1, "Opportunity cost is the next best alternative given up"], [1, "Here it is the cotton she could have grown"]]],
   ["2(a)", "The price of bus travel rises from $2.00 to $2.20. Quantity demanded falls from 5000 to 4800 journeys a day.\nCalculate the price elasticity of demand.", [[1, "% change in quantity = −4%"], [1, "% change in price = 10%"], [1, "PED = −0.4"]]],
   ["2(b)", "State whether demand is elastic or inelastic, and what happens to the bus company's revenue.", [[1, "Inelastic"], [1, "Revenue rises: from $10 000 to $10 560 a day"]]],
@@ -99,7 +99,7 @@ window.NX_PAPERS = [
   ["5(a)", "Prices in a country rise by 8% in a year while average wages rise by 5%.\nExplain what has happened to real wages.", [[1, "Real wages have fallen"], [1, "because wages buy fewer goods and services than before"]]],
   ["5(b)", "Give two groups who may lose from inflation and explain why for each.", [[1, "People on fixed incomes, such as some pensioners"], [1, "because their money buys less"], [1, "Savers, when interest is lower than inflation"], [1, "because the real value of savings falls"]]],
   ["6", "Discuss whether a country should put tariffs on imported clothes.", [[1, "Tariffs protect jobs in local clothing firms"], [1, "They raise revenue, or give new industries time to grow"], [1, "Consumers pay higher prices and have less choice"], [1, "Other countries may retaliate against exports"], [1, "A supported judgement, for example that it depends on whether local firms can become efficient"]]]]],
-["add-1", "O", "4037", "Additional Mathematics", "Nexlyr Paper 1", 50, [
+["add-1", "O", "4037", "Additional Mathematics", "YourExaminer Paper 1", 50, [
   ["1", "Solve |2x − 3| = 7.", [[1, "2x − 3 = 7 gives x = 5"], [1, "2x − 3 = −7 gives x = −2"]]],
   ["2", "Solve log₂ x + log₂ (x − 2) = 3.", [[1, "log₂ [x(x − 2)] = 3"], [1, "x² − 2x − 8 = 0"], [1, "x = 4 or x = −2"], [1, "Rejects x = −2, since a logarithm needs a positive number"]]],
   ["3", "The polynomial p(x) = 2x³ + ax² − 5x + 6 has a factor (x − 2).\nFind a, then factorise p(x) completely.", [[1, "p(2) = 0, so 12 + 4a = 0"], [1, "a = −3"], [1, "p(x) = (x − 2)(2x² + x − 3)"], [1, "(x − 2)(2x + 3)(x − 1)"]]],

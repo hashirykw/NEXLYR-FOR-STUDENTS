@@ -1,4 +1,4 @@
-/* Nexlyr for Students · shared behaviour and the data layer.
+/* YourExaminer · shared behaviour and the data layer.
    NX.api.* talks to Supabase when assets/js/config.js has keys, otherwise to preview data (demo-data.js).
    Every page loads: config.js → vendor/supabase.js → demo-data.js → core.js → its own page script. */
 (function () {
@@ -172,13 +172,15 @@
   }
   paintAuth();
 
+  // Straight to Supabase when its allowed list has this address, otherwise through /fn on our own domain (vercel.json). Asked once, with an empty call that does nothing.
+  let base; const direct = `${C.SUPABASE_URL}/functions/v1/api/`, road = () => base || (base = fetch(direct + "none", { method: "POST", headers: { apikey: C.SUPABASE_KEY, "Content-Type": "application/json" }, body: "{}" }).then(() => direct, () => (/^(localhost|127\.)/.test(location.hostname) ? direct : "/fn/")));
   async function fn(name, body, isForm) {
     const t = await token();
     const headers = { apikey: C.SUPABASE_KEY };
     if (t) headers.Authorization = "Bearer " + t;
     if (!isForm) headers["Content-Type"] = "application/json";
     let res, out = null;
-    try { res = await fetch(`${C.SUPABASE_URL}/functions/v1/api/${name}`, { method: "POST", headers, body: isForm ? body : JSON.stringify(body) }); } catch (e) { return { ok: false, reason: "network" }; }
+    try { res = await fetch((await road()) + name, { method: "POST", headers, body: isForm ? body : JSON.stringify(body) }); } catch (e) { return { ok: false, reason: "network" }; }
     try { out = await res.json(); } catch (e) {}
     return out || { ok: false, reason: "server" };
   }

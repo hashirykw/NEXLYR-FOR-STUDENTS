@@ -1,6 +1,6 @@
-# Nexlyr for Students
+# YourExaminer
 
-AI paper checking, teachers' notes and recorded lectures for Cambridge O Level and A Level students, wherever they study. A Nexlyr Solutions program. This repo is the student site for `students.nexlyr.solutions`. The backend and the admin/teacher panel live in **ADMIN.NEXLYR-FOR-STUDENTS**.
+AI paper checking, teachers' notes and recorded lectures for Cambridge O Level and A Level students, wherever they study. A Nexlyr Solutions program. This repo is the student site for `yourexaminer.com`. The backend and the admin/teacher panel live in **ADMIN.NEXLYR-FOR-STUDENTS**.
 
 Static multi-page site, no build step needed to deploy. Every page sits in its own folder, so the address bar shows clean URLs.
 
@@ -23,12 +23,12 @@ Static multi-page site, no build step needed to deploy. Every page sits in its o
 
 ```
 index.html, */index.html, 404.html   pages
-assets/css/tokens.css                colours, type, spacing, motion (Nexlyr cyan → blue)
+assets/css/tokens.css                colours, type, spacing, motion (ink, paper and one red, #F0382B)
 assets/css/base.css                  shared: nav, buttons, forms, cards, modal, toast, footer
 assets/css/report.css                the examiner report sheet (also printed)
 assets/css/<page>.css                one per page (the home page keeps its styles in index.html)
 assets/js/home/                      home page: site.js (page), hero.js (3D), subjects.js (subject list for the picker)
-assets/img/home/                     home page artwork (Tick and Rub)
+assets/img/art/                     home page artwork (Tick and Rub)
 assets/js/config.js                  Supabase URL + publishable key, contact details
 assets/js/core.js                    helpers + the data layer (live Supabase or preview data)
 assets/js/cards.js                   plan card / note row / subject list builders (also used by the build script)
@@ -37,7 +37,7 @@ assets/js/<page>.js                  one per page · steps.js (step forms) · ac
 assets/js/demo-data.js               preview data: subjects and plans from the database seed, plus labelled samples
 assets/js/vendor/                    supabase-js, PDF.js (Apache-2.0)
 assets/fonts/                        Bricolage Grotesque, Instrument Sans, JetBrains Mono (OFL), self-hosted
-assets/img/                          official Nexlyr logo (SVG) and app icons
+assets/img/                          the YourExaminer logo (Y and star) and app icons, all drawn by scripts/logo.py
 scripts/build.mjs                    fills nav / footer / head into every page and pre-renders the home page
 scripts/partials/                    those shared parts
 ```
@@ -72,7 +72,7 @@ Designed and built by Nexlyr Solutions. Not affiliated with Cambridge University
 - `node scripts/papers.mjs` writes `/past-papers`, one page per syllabus, `sitemap.xml` and `assets/js/home/slugs.js`. `node scripts/services.mjs` writes `/for-students`, `/for-parents`, `/for-teachers`. Run `node scripts/build.mjs` after either.
 - Papers are links to PapaCambridge. Nothing is copied or hosted here.
 - `/demo` is the three-portal demo on sample data. Its form, and the ones on the home and service pages, save to the admin panel's Leads list (`assets/js/lead.js`).
-- `assets/js/dock.js` + `assets/css/dock.css`: six themes, sounds and the ink cursor on every page.
+- `assets/js/dock.js` + `assets/css/dock.css`: light or dark, sounds and the ink cursor on every page.
 - `assets/js/config.js` holds the live Supabase address and publishable key.
 
 ## Build order
