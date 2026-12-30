@@ -1,6 +1,7 @@
 // Questions and answers: the home page list and the helper both read from here. [who, question, answer]
 window.NX_FAQ = [
   ['s', 'Who marks my answer?', "AI, told to mark point by point in an examiner's style and to follow the mark scheme when you give one. If you're in a teacher's class, your teacher can review and change any mark."],
+  ['s', 'Are you Be My Examiner?', "No. Be My Examiner is a different website. This is YourExaminer, a project of Nexlyr Solutions, at yourexaminer.com."],
   ['s', 'Can I send handwriting?', "Yes, on Student, Pro and class plans. Take a clear photo of each page. If a word can't be read, the report should say so instead of guessing."],
   ['s', 'Which subjects can it mark?', 'O Level and AS & A Level syllabuses, from Mathematics and the sciences to Islamiyat, Pakistan Studies, Business and Law. Search by name or syllabus code when you start.'],
   ['s', 'What if a check fails?', "It doesn't count. If the checker hits an error, that check goes back to you and you can send the answer again."],

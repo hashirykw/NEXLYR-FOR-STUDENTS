@@ -70,3 +70,4 @@ html.nb-lock :is(.dock,.hp){display:none!important}}
 /* small phones: the logo, search, start and menu all fit in one row */
 @media(max-width:400px){.nb-b{gap:7px!important}.nb-b .lg{width:36px;height:28px}.lw svg{height:12.5px}.nb-a{gap:2px!important}.nb-a>.nb-go{padding-inline:11px!important;font-size:.92rem}}@media(max-width:345px){.nb-a>.nb-go{display:none}.nb-b .lg{width:42px;height:32px}.lw svg{height:14px}}
 @media(max-width:385px){.nb-a>.nb-q[data-find]{display:none}.nf-b p{gap:0 11px;padding-right:104px;font-size:.84rem}}
+.nb .ch{flex:none}@media(min-width:1081px) and (max-width:1260px){.nb{font-size:.94rem!important}.nb :is(.nb-t,.nb-l){padding:0 9px}.nb-a{gap:2px!important;margin-left:2px}.nb-b .lw svg{height:16.5px}.nb-b .lg{width:41px;height:31px}}
