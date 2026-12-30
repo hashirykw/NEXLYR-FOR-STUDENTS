@@ -1,4 +1,4 @@
-// One navbar on every page: small filtered menus under each button, and one small card on a phone.
+// One navbar on every page: wide picture menus on a laptop, and one small card with filters on a phone.
 (function () {
   const nav = document.getElementById("nav"); if (!nav) return;
   const $$ = (s) => [...nav.querySelectorAll(s)], H = document.documentElement, T = $$(".nb-t"), burger = nav.querySelector(".nb-m");
