@@ -16,7 +16,8 @@
     ["teacher teachers sir miss tutor academy teach class panel register", "Teachers get a class panel, a register, assignments, live classes, and AI marks they can change. Message us for a price: up to 50% off for now.", [["What teachers get", "/for-teachers"], ["Try the panel", "/demo?as=teacher"], ["Talk to us", "/for-teachers#contact"]]],
     ["login log signin sign password forgot reset account portal", "Sign in from the portal page. If you forgot your password, use the reset link there.", [["Go to my portal", "/portal"]]],
     ["human person whatsapp contact phone number email support help call talk problem complaint refund", "A person reads WhatsApp: +92 305 3687680. You can also email nexlyr.solutions@gmail.com.", []],
-    ["cambridge official affiliated real caie", "YourExaminer isn't affiliated with Cambridge. The marks are careful estimates to practise with, not official results.", []]];
+    ["cambridge official affiliated real caie", "YourExaminer isn't affiliated with Cambridge. The marks are careful estimates to practise with, not official results.", []],
+    ["who made makes built build owner company behind nexlyr developer website team", "YourExaminer is a project of Nexlyr Solutions, a team that builds websites, portals and AI tools for teachers and academies.", [["Nexlyr Solutions", "https://nexlyr.solutions", 1]]]];
   const OPEN = [["How does the checker work?"], ["What does it cost?"], ["Physics past papers"], ["I'm a teacher"], ["Talk to a person"]];
   const STOP = new Set("a an the is are am i me my you your it to of in on for and or do does can how what when who which will with if be this that have has want need please bro sir hai ka ki ke ko mujhe".split(" "));
   const words = (s) => (s.toLowerCase().match(/[a-z0-9]+/g) || []).filter((w) => !STOP.has(w)).map((w) => w.replace(/(ing|ed|es|s)$/, (m, a, i) => (i > 2 ? "" : m)));

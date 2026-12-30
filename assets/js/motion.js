@@ -14,7 +14,6 @@
     heads().forEach((h) => { words(h); say.observe(h); });
     $$(GROUP).filter((n) => !n.closest("dialog,[hidden]") && !n.classList.contains("lf") && n.getBoundingClientRect().top > innerHeight * .55 && n.getBoundingClientRect().left < innerWidth).forEach((n) => { n.classList.add("mv"); rise.observe(n); });
     $$(".dk .im,.page-head img,.lsec img").filter((n) => n.getBoundingClientRect().top > innerHeight * .6).forEach((n) => { n.classList.add("mvw"); rise.observe(n); });
-    const fa = document.querySelector(".nf-art"); if (fa) { [...fa.children].forEach((n, i) => n.style.setProperty("--d", i)); const f = document.querySelector(".nf"); once(() => fa.classList.add("go"), "0px 0px 60px 0px").observe(f); }
     // numbers count up once
     const cnt = once((b) => { const m = /^(\d{2,4})(%?)$/.exec(b.textContent.trim()); if (!m) return; const to = +m[1], t0 = performance.now(), f = (t) => { const k = Math.min(1, (t - t0) / 1100), e = 1 - Math.pow(1 - k, 4); b.textContent = Math.round(to * e) + m[2]; if (k < 1 && b.isConnected) requestAnimationFrame(f); }; requestAnimationFrame(f); }); $$(".kp b,.spx-r b").forEach((b) => cnt.observe(b));
   };

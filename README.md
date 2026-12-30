@@ -83,3 +83,4 @@ Designed and built by Nexlyr Solutions. Not affiliated with Cambridge University
 - `scripts/came-data.mjs` holds the topics, marks and grade thresholds for each paper. Add a session there, then run `node scripts/guides.mjs` and `node scripts/build.mjs`.
 - `assets/js/tools.js` runs `/quiz-maker`, `/quiz`, `/fee-tracker`, `/class-timetable-maker` and `/rubric-maker`. Nothing is sent to a server. A quiz is packed into the part of its link after the `#`.
 - `/ar/igcse` uses `assets/fonts/kufi-ar.woff2` (Noto Kufi Arabic, OFL).
+- Other Nexlyr Solutions projects: `scripts/nexlyr.json`. Set `show` to `true`, run `node scripts/build.mjs`, and they appear on the three teacher pages.

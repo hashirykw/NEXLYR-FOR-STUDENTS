@@ -23,14 +23,14 @@
   try { if (Object.keys(localStorage).some((k) => k === "nx-students-auth" && localStorage.getItem(k).length > 40)) { $$("[data-auth-out]").forEach((a) => (a.hidden = true)); $$("[data-auth-in]").forEach((a) => (a.hidden = false)); $$(".nb-go[data-join]").forEach((a) => { a.removeAttribute("data-join"); a.href = "/check"; a.querySelector("span").innerHTML = innerWidth < 561 && a.closest(".nb-a") ? "Check" : "Mark an answer"; if (at === "/parent") a.hidden = true; }); } } catch (e) {}
 })();
 
-// Footer fill, floating art and rows that rise into view. Everything stays readable without this script.
+// The footer's page list, floating art and rows that rise into view. Everything stays readable without this script.
 (function () {
   const RM = matchMedia("(prefers-reduced-motion:reduce)").matches, R = document.documentElement, $$ = (s) => [...document.querySelectorAll(s)];
   $$("[data-year]").forEach((n) => (n.textContent = new Date().getFullYear()));
-  document.addEventListener("click", (e) => { if (e.target.closest(".nf-up")) { e.preventDefault(); scrollTo({ top: 0, behavior: RM ? "auto" : "smooth" }); } });
+  const mb = document.querySelector(".nf-m"); if (mb) mb.onclick = () => { const b = document.getElementById("nf-all"), on = b.hidden; b.hidden = !on; mb.setAttribute("aria-expanded", on); if (on) b.scrollIntoView({ block: "nearest", behavior: RM ? "auto" : "smooth" }); };
   if (RM) return;
-  const ft = document.querySelector(".nf"), h = ft && ft.querySelector("h2"), FL = $$(".fl"), cl = (x) => Math.max(0, Math.min(1, x)); let on = 0;
-  const paint = () => { on = 0; const vh = innerHeight; if (ft) { const b = h.getBoundingClientRect(); h.style.setProperty("--fh", cl((vh * .95 - b.top) / (vh * .3)).toFixed(3)); }
+  const FL = $$(".fl"), cl = (x) => Math.max(0, Math.min(1, x)); let on = 0;
+  const paint = () => { on = 0; const vh = innerHeight;
     FL.forEach((n) => { const p = n.parentNode.getBoundingClientRect(); if (p.bottom > -200 && p.top < vh + 200) n.style.setProperty("--py", ((p.top + p.height / 2 - vh / 2) / vh * (+n.dataset.k || 90)).toFixed(1)); }); };
   const ask = () => { if (!on) on = requestAnimationFrame(paint); }; addEventListener("scroll", ask, { passive: true }); addEventListener("resize", ask); paint();
   // rise: only what is still below the fold gets hidden, so nothing flashes
@@ -40,9 +40,8 @@
   const run = () => pick().forEach((n) => { n.classList.add("lf"); io.observe(n); }); run(); addEventListener("beforeprint", () => $$(".lf").forEach((n) => n.classList.remove("lf")));
 })();
 
-// Footer groups turn into tabs on small screens. The cookie card asks once, and the footer opens it again.
+// The cookie card asks once, and the footer opens it again.
 (function () {
-  const G = [...document.querySelectorAll(".nf-c>div")]; G.forEach((g) => { g.querySelector("button").onclick = () => G.forEach((x) => x.classList.toggle("on", x === g)); });
   const K = "nx-cookies", get = () => { try { return localStorage.getItem(K); } catch (e) { return "essential"; } }; let c = null;
   const save = (v) => { try { localStorage.setItem(K, v); } catch (e) {} if (v === "all") c.classList.add("yum"); setTimeout(() => (c.dataset.off = ""), v === "all" ? 620 : 60); };
   function make() { c = document.createElement("section"); c.className = "ckc"; c.dataset.off = ""; c.setAttribute("aria-label", "Cookies");

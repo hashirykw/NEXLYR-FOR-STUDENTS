@@ -28,6 +28,7 @@ const blocks = {
   nav: partial("nav"),
   foot: partial("foot"),
   scripts: partial("scripts"),
+  maker: partial("maker").replace("{{projects}}", () => { const L = JSON.parse(read("scripts/nexlyr.json")).projects.filter((p) => p.show); return L.length ? `<ul>${L.map((p) => `<li><a href="${p.url}" rel="noopener" target="_blank"><b>${p.name}</b> ${p.what}</a></li>`).join("")}</ul>` : ""; }),
   sample: el.innerHTML.trim(),
   count: String(D.subjects.length),
   subjects: K.subjectLists(D.subjects),

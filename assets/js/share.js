@@ -8,7 +8,7 @@
     c.fillStyle = "#07090D"; c.fillRect(0, 0, W, H); c.strokeStyle = "rgba(243,244,241,.07)"; c.lineWidth = 1; for (let i = 45; i < H; i += 45) { c.beginPath(); c.moveTo(0, i); c.lineTo(W, i); c.moveTo(i, 0); c.lineTo(i, H); c.stroke(); }
     // the logo, large, in the top corner
     c.save(); c.translate(790, 190); c.scale(1.5, 1.5); c.fillStyle = "#F3F4F1"; c.fill(new Path2D("M66.98 -74 25.02 -74 -3.02 -21.58 -22.39 -46 -69.61 -46 -18.50 18.45 -18.50 74 18.50 74 18.50 16.64Z")); c.fillStyle = "#F0382B"; c.fill(new Path2D("M91.98 -59.63 74.51 -65.31 70.19 -52 87.65 -46.32 76.86 -31.46 88.19 -23.23 98.98 -38.09 109.78 -23.23 121.10 -31.46 110.31 -46.32 127.77 -52 123.45 -65.31 105.98 -59.63 105.98 -78 91.98 -78Z")); c.restore();
-    c.fillStyle = "#F3F4F1"; c.font = `46px ${D}`; c.fillText("YourExaminer", 80, 132);
+    c.fillStyle = "#F3F4F1"; c.font = `46px ${D}`; c.fillText("YourExaminer", 80, 132); c.fillStyle = "#C3CAD1"; c.font = `600 28px ${B}`; c.fillText("A project of Nexlyr Solutions", 80, 178);
     const big = String(o.big), of = o.of ? "/" + o.of : ""; let fs = 540; do { fs -= 10; c.font = `${fs}px ${D}`; } while (c.measureText(big + of).width > 910); const w = c.measureText(big).width, y = 790;
     c.fillStyle = "#F0382B"; c.fillText(big, 74, y); c.strokeStyle = "#F3F4F1"; c.lineWidth = 5; c.lineJoin = "round"; c.strokeText(of, 74 + w, y);
     c.fillStyle = "#F3F4F1"; c.font = `68px ${D}`; let ty = 910; wrap(c, o.title, 920).slice(0, 3).forEach((l) => { c.fillText(l, 80, ty); ty += 80; }); c.fillStyle = "#C3CAD1"; c.font = `600 38px ${B}`; wrap(c, o.line || "", 900).slice(0, 2).forEach((l) => { c.fillText(l, 80, ty); ty += 52; });

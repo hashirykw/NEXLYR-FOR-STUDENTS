@@ -1,0 +1,23 @@
+{
+  "note": "Other Nexlyr Solutions projects. Set show to true and run node scripts/build.mjs: they appear on the teacher pages.",
+  "projects": [
+    {
+      "name": "Sir Mehboob Khan",
+      "what": "Physics",
+      "url": "https://physicswithsmk.com",
+      "show": false
+    },
+    {
+      "name": "Sir Xahid Anwer",
+      "what": "English",
+      "url": "https://englishwithsxa.com",
+      "show": false
+    },
+    {
+      "name": "Mohammad Fazil Maniya",
+      "what": "Islamiyat",
+      "url": "https://mohammadfazilmaniya.com",
+      "show": false
+    }
+  ]
+}

@@ -42,11 +42,9 @@ html body :is(.sht,.tf,.ef,.pan,.sheet,.app,.pap){box-shadow:0 0 0 1.25px #07090
 .prg{position:fixed;z-index:90;left:0;top:0;height:3px;width:100%;background:linear-gradient(90deg,#B3180E,#F0382B 60%,#FF9085);transform:scaleX(var(--s,0));transform-origin:0 0;pointer-events:none}
 .brst{position:fixed;z-index:95;width:0;height:0;pointer-events:none}.brst i{position:absolute;left:0;top:-.75px;width:22px;height:1.5px;background:#F0382B;transform-origin:0 50%;transform:rotate(calc(var(--a)*1deg)) translateX(16px) scaleX(0);animation:brs .62s var(--fg) both}@keyframes brs{40%{transform:rotate(calc(var(--a)*1deg)) translateX(18px) scaleX(1)}to{transform:rotate(calc(var(--a)*1deg)) translateX(44px) scaleX(0)}}
 /* running subject names */
-/* footer pictures step up one after another */
-.nf-art img{translate:0 100%;opacity:0}.nf-art.go img,html:not(.js-m) .nf-art img{translate:0 0;opacity:1;transition:translate .9s var(--fg),opacity .2s,transform .5s var(--fg);transition-delay:calc(var(--d,0)*90ms)}
 /* page to page */
 ::view-transition-old(root){animation:vto .28s ease-in both}::view-transition-new(root){animation:vtn .6s var(--fg) both}@keyframes vto{to{opacity:0;transform:translateY(-14px)}}@keyframes vtn{from{opacity:0;transform:translateY(26px)}}.nb{view-transition-name:nx-nav}::view-transition-group(nx-nav){animation-duration:.01s}
-@media(prefers-reduced-motion:reduce){@view-transition{navigation:none}.mo .wd>span,.mv,.mvw{transform:none!important;opacity:1!important;clip-path:none!important}.nf-art img{translate:none;opacity:1}.prg{display:none}}
+@media(prefers-reduced-motion:reduce){@view-transition{navigation:none}.mo .wd>span,.mv,.mvw{transform:none!important;opacity:1!important;clip-path:none!important}.prg{display:none}}
 @media print{.mo .wd>span,.mv,.mvw{transform:none!important;opacity:1!important;clip-path:none!important}.prg,.rib{display:none}}
 .pph h1>.wd,.pph h1>.wd span{display:inline-block;color:var(--f);-webkit-text-stroke:0}
 .im3::after{bottom:7px}.im3 img{margin-bottom:26px}.im3 .m3{height:calc(100% - 26px)}
