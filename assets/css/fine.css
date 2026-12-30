@@ -98,7 +98,11 @@ html body :is(.sht,.tf,.ef,.pan,.sheet,.app,.pap){box-shadow:0 0 0 1.25px #07090
 .tdl{display:flex;margin-top:18px;justify-self:start;align-items:baseline;flex-wrap:wrap;gap:4px 14px;min-height:44px;color:#07090D;text-decoration:none}.tdl b{font-weight:700;box-shadow:inset 0 -2px #07090D;transition:box-shadow .3s}.tdl:hover b{box-shadow:inset 0 -1.3em rgba(243,244,241,.6)}
 
 /* moving drawings laid over their still pictures; characters breathe */
-.fl3{position:absolute;width:0;height:0;pointer-events:none;opacity:0;transition:opacity .35s}.fl3.on{opacity:1}img.mv3{object-position:-9999px 0!important}.live .fl3{opacity:0}
+.fl3{position:absolute;width:0;height:0;pointer-events:none;opacity:0;transition:opacity .35s}.fl3.on{opacity:1}
+.fl+.fl3{transform:translate3d(0,calc(var(--py,0)*1px),0) rotate(calc(var(--py,0)*.06deg))}
+/* the live scene at the top of a page sits exactly where its still picture was */
+.page-head::after{right:1.5%;width:48%;height:92%;bottom:3%;background-position:50% 50%!important;background-size:contain}.ph3{position:absolute;z-index:-1;right:1.5%;width:48%;height:92%;bottom:3%;pointer-events:none}.page-head:has(>.ph3.live.set)::after{visibility:hidden}@media(max-width:760px){.page-head::after,.ph3{width:96%;right:2%;height:58vw;bottom:10px}}
+img.mv3{object-position:-9999px 0!important}.live .fl3{opacity:0}
 @media(prefers-reduced-motion:no-preference){.page-head::after,.gate .gx>img,.nb-c img{animation:brth 7s ease-in-out infinite;transform-origin:50% 100%}.nb-c img{animation-duration:9s}@keyframes brth{0%,100%{rotate:-.5deg;scale:1}50%{rotate:.7deg;scale:1.025}}}
 .sheet-q{white-space:pre-line}.sheet-ql summary{cursor:pointer;line-height:1.5}.sheet-ql summary b{text-decoration:underline;text-decoration-color:#F0382B;text-decoration-thickness:3px;text-underline-offset:4px}.sheet-ql[open] .sheet-q{max-height:60vh;overflow:auto;margin-top:12px}#checkForm textarea{overflow:auto}#checkForm .thumbs{display:flex;flex-wrap:wrap;gap:10px}
 .nb-s h3 a{color:inherit;text-decoration:none}.nb-s h3 a:hover{text-decoration:underline;text-decoration-color:#F0382B;text-decoration-thickness:3px;text-underline-offset:5px}
@@ -126,3 +130,6 @@ html body .lb{overscroll-behavior:contain;touch-action:pan-y pinch-zoom;border:0
 /* notices */
 .toasts{z-index:95!important;bottom:88px!important}.toast{position:relative;overflow:hidden;align-items:center;gap:12px!important;padding:12px 14px 12px 12px!important;border-radius:16px!important;background:#0E1218 radial-gradient(90% 200% at 0 0,rgba(240,56,43,.34),transparent 60%)!important;color:#F3F4F1!important;font-size:.97rem!important;font-weight:600!important;line-height:1.35;box-shadow:inset 0 1px 0 rgba(255,255,255,.14),inset 0 0 0 1px rgba(240,56,43,.5),0 26px 46px -20px rgba(0,0,0,.75)!important}.toast::before{content:"";flex:none;width:34px;height:34px;border-radius:10px;background:#F0382B url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='66 -84 66 66'%3E%3Cpath fill='%2307090D' d='M91.98 -59.63 74.51 -65.31 70.19 -52 87.65 -46.32 76.86 -31.46 88.19 -23.23 98.98 -38.09 109.78 -23.23 121.10 -31.46 110.31 -46.32 127.77 -52 123.45 -65.31 105.98 -59.63 105.98 -78 91.98 -78Z'/%3E%3C/svg%3E") 50%/22px no-repeat;box-shadow:inset 0 1px 0 rgba(255,255,255,.4)}.toast::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:#F0382B;transform-origin:0 50%;animation:tst 4.2s linear both}@keyframes tst{to{transform:scaleX(0)}}.toast button{min-height:38px;padding:0 13px!important;border-radius:10px;background:rgba(243,244,241,.14)!important;color:#fff!important}
 @media(prefers-reduced-motion:reduce){.toast::after{display:none}}
+
+/* buttons on the pale page headers keep dark ink and pale text in both themes */
+html body .page-head:is(.ph-class,.ph-plan){--color-ink:#07090D;--color-ink-2:#2A3038;--color-paper:#F3F4F1;--color-paper-2:#fff}

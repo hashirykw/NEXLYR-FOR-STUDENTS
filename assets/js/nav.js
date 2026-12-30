@@ -36,7 +36,7 @@
   if (RM) return;
   const FL = $$(".fl"), cl = (x) => Math.max(0, Math.min(1, x)); let on = 0;
   const paint = () => { on = 0; const vh = innerHeight;
-    FL.forEach((n) => { const p = n.parentNode.getBoundingClientRect(); if (p.bottom > -200 && p.top < vh + 200) n.style.setProperty("--py", ((p.top + p.height / 2 - vh / 2) / vh * (+n.dataset.k || 90)).toFixed(1)); }); };
+    FL.forEach((n) => { const p = n.parentNode.getBoundingClientRect(); if (p.bottom > -200 && p.top < vh + 200) { const v = ((p.top + p.height / 2 - vh / 2) / vh * (+n.dataset.k || 90)).toFixed(1), c = n.nextElementSibling; n.style.setProperty("--py", v); if (c && c.classList.contains("fl3")) c.style.setProperty("--py", v); } }); };
   const ask = () => { if (!on) on = requestAnimationFrame(paint); }; addEventListener("scroll", ask, { passive: true }); addEventListener("resize", ask); paint();
   // rise: only what is still below the fold gets hidden, so nothing flashes
   const pick = () => $$(".hd,.fq,.qa details,.spx-r,.enq .side,.enq form,.nts2 .fan>*,.fee .l1,.fee .tk2,.still,.sheet,.tf>*,.ef>*,.lsec,.t-card,.plan-grid>*,.cmp").filter((n) => !n.classList.contains("lf") && n.getBoundingClientRect().top > innerHeight * .98);
