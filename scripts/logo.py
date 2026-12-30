@@ -34,4 +34,11 @@ with sync_playwright() as pw:
         for z in (192, 512): png(g, tile(*col), z, f"{I}/icon-{z}.png")
         png(g, tile(*col, rx=0, wide=290), 512, f"{I}/icon-maskable.png", True)
         L = [png(g, small, z) for z in (16, 32, 48)]; L[2].save(os.path.join(root, "favicon.ico"), sizes=[(16, 16), (32, 32), (48, 48)], append_images=L[:2])
+        # every other size a browser, phone or search engine asks for
+        for z in (16, 32, 48, 96): png(g, small, z, os.path.join(root, f"favicon-{z}x{z}.png"))
+        for z in (120, 152, 167): png(g, tile(*col, rx=0), z, f"{I}/apple-touch-icon-{z}.png", True)
+        for n in ("apple-touch-icon.png", "apple-touch-icon-precomposed.png"): png(g, tile(*col, rx=0), 180, os.path.join(root, n), True)
+        png(g, tile(*col), 144, f"{I}/icon-144.png"); png(g, tile(*col, rx=0, wide=250), 270, f"{I}/mstile-150.png", True)
+        open(os.path.join(root, "safari-pinned-tab.svg"), "w").write(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="-74 -124 236 236"><path d="{Y_S}"/><path d="{STAR_S}"/></svg>')
+        open(os.path.join(root, "browserconfig.xml"), "w").write('<?xml version="1.0" encoding="utf-8"?><browserconfig><msapplication><tile><square150x150logo src="/assets/img/mstile-150.png"/><TileColor>#07090D</TileColor></tile></msapplication></browserconfig>')
 print("logo drawn")
