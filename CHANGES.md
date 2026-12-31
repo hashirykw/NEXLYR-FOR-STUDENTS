@@ -19,6 +19,7 @@ Newest first. Every change that goes live is added here. No passwords, keys, ban
 
 **Every page**
 - "Try the demo" button in the top bar.
+- New 3D pictures in the menu: a detailed mistake book, a practice paper with a stopwatch, and more detail on the flashcards and calendar.
 - One question-and-answer design, two columns, plus and minus icons.
 - "Y-Star" is shown as the logo mark, a Y with the red star at the top.
 
