@@ -1,6 +1,7 @@
 /* Visit counts, our own and nobody else's. Without "Accept" we count the visit but can't tell if the same person came back.
    Open the site once with ?nx=off to leave your own visits out (?nx=on brings them back). */
-(function () {
+(function run() {
+  if (document.prerendering) return document.addEventListener("prerenderingchange", run, { once: true });
   const L = localStorage, S = sessionStorage; let on = true, sid, src = "";
   try { const q = new URLSearchParams(location.search); if (q.get("nx") === "off") L.setItem("nx-nocount", "1"); if (q.get("nx") === "on") L.removeItem("nx-nocount");
     if (L.getItem("nx-nocount") || navigator.webdriver || !/(^|\.)yourexaminer\.com$/.test(location.hostname)) on = false;

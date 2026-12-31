@@ -7,6 +7,7 @@ import path from "node:path";
 import vm from "node:vm";
 import crypto from "node:crypto";
 import { fileURLToPath } from "node:url";
+import { bundle, tidy } from "./bundle.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const read = (p) => fs.readFileSync(path.join(root, p), "utf8");
@@ -59,8 +60,13 @@ for (const p of pages) {
   // phones get the 800px copy of the big pictures
   after = after.replace(/<img ([^>]*?)src="\/assets\/img\/art\/(check|class|parent|plan|notes|report|lecture)\.webp"([^>]*)>/g, (m, a, n, z) => /srcset/.test(m) ? m : `<img ${a}src="/assets/img/art/${n}.webp" srcset="/assets/img/art/${n}-800.webp 800w, /assets/img/art/${n}.webp 1584w" sizes="(max-width:900px) 92vw, 50vw"${z}>`);
   after = after.replace(/src="\/assets\/img\/models\/(\w+)\.webp"(?=[^>]*width="(?:96|120)")/g, 'src="/assets/img/m3/s/$1.webp"');
-  // every css/js link carries a fingerprint of its file, so nobody is left with old styles after a push
-  after = after.replace(/((?:href|src)=")(\/assets\/(?:css|js)\/[^"?]+)(?:\?v=[a-z0-9]+)?"/g, (m, a, f) => { const q = path.join(root, f); return fs.existsSync(q) ? `${a}${f}?v=${crypto.createHash("sha1").update(fs.readFileSync(q)).digest("hex").slice(0, 8)}"` : m; });
+  // styles and scripts: one small file each, with a fingerprint, so browsers can keep them for a year and still get every change
+  after = bundle(after);
+  // the picture at the top of the page starts loading with the page
+  const art = (after.match(/class="page-head[^"]*\bph-(check|class|plan|parent)\b/) || [])[1]; after = after.replace(/<!-- art -->[\s\S]*?<!-- \/art -->\n?/, "");
+  if (art) { const n = { check: "marking", class: "teaching", plan: "planning", parent: "family" }[art]; after = after.replace("</head>", `<!-- art --><link rel="preload" as="image" href="/assets/img/m3/${n}-800.webp" media="(max-width:760px)" fetchpriority="high"><link rel="preload" as="image" href="/assets/img/m3/${n}-1100.webp" media="(min-width:760.1px)" fetchpriority="high"><!-- /art -->\n</head>`); }
   if (after !== before) { fs.writeFileSync(path.join(root, p), after); changed++; }
 }
+const small = tidy();
+console.log(`files: ${small.length} in assets/dist`);
 console.log(`build: ${pages.length} pages, ${changed} updated`);

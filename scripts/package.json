@@ -1,0 +1,1 @@
+{ "name": "yourexaminer-build", "private": true, "description": "Only for scripts/build.mjs. Run: cd scripts && npm install", "devDependencies": { "esbuild": "^0.25.0", "three": "0.160.1" } }

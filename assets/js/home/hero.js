@@ -29,7 +29,7 @@ const line = new T.ShaderMaterial({ side: T.BackSide, uniforms: { ink: { value: 
 const lineK = line.clone(); lineK.uniforms.ink = { value: new T.Color() }; lineK.uniforms.w = line.uniforms.w;
 const tint = () => lineK.uniforms.ink.value.copy(root.dataset.mode === 'dark' ? PAP : INK); tint();
 // outline geometry needs one shared normal per corner
-const weld = g => { const p = g.attributes.position, m = new Map(), n = g.attributes.normal, out = new Float32Array(p.count * 3); const key = i => [p.getX(i), p.getY(i), p.getZ(i)].map(v => v.toFixed(3)).join();
+const weld = g => { const p = g.attributes.position, m = new Map(), n = g.attributes.normal, out = new Float32Array(p.count * 3); const key = i => (Math.round(p.getX(i) * 1000) + 5e4) * 1e10 + (Math.round(p.getY(i) * 1000) + 5e4) * 1e5 + Math.round(p.getZ(i) * 1000) + 5e4;
   for (let i = 0; i < p.count; i++) { const k = key(i), v = m.get(k) || new T.Vector3(); v.x += n.getX(i); v.y += n.getY(i); v.z += n.getZ(i); m.set(k, v); }
   for (let i = 0; i < p.count; i++) { const v = m.get(key(i)).clone().normalize(); out.set([v.x, v.y, v.z], i * 3); } const o = g.clone(); o.setAttribute('normal', new T.BufferAttribute(out, 3)); return o; };
 const add = (par, g, m, x = 0, y = 0, z = 0, rx = 0, ry = 0, rz = 0) => { const o = new T.Mesh(g, m); o.position.set(x, y, z); o.rotation.set(rx, ry, rz); o.add(new T.Mesh(weld(g), m === K ? lineK : line)); par.add(o); return o; };
@@ -71,28 +71,29 @@ const SET = [
 // a drawn shadow under everything, so the objects sit in front of the page
 const shade = new T.ShaderMaterial({ transparent: true, depthWrite: false, uniforms: { ink: { value: INK }, px: DPR }, vertexShader: 'varying vec2 u;void main(){u=uv*2.-1.;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
   fragmentShader: 'uniform vec3 ink;uniform float px;varying vec2 u;void main(){float r=length(u),a=1.-smoothstep(.25,1.,r);vec2 p=gl_FragCoord.xy/px;float s=(p.x*.75+p.y*.66)/5.,f=abs(fract(s)-.5)*2.,w=a*.8,e=max(fwidth(s)*2.,.05);gl_FragColor=vec4(ink,(1.-smoothstep(w-e,w+e,f))*step(.02,a)*.5);}' });
-const L = SET.map(([k, d, m, r, v], i) => { const g = make[k](), h = new T.Group(); h.add(g); scene.add(h); const sh = new T.Mesh(new T.PlaneGeometry(2.7, 2.7), shade); sh.renderOrder = -1; scene.add(sh); return { sh, k, d, m, r, v, i, g, h, s: 0 }; });
+// one object at a time, so the page never freezes while they are made
+const L = [], rest = () => new Promise((r) => setTimeout(r)); for (const [i, [k, d, m, r, v]] of SET.entries()) { await rest(); L.push((() => { const g = make[k](), h = new T.Group(); h.add(g); scene.add(h); const sh = new T.Mesh(new T.PlaneGeometry(2.7, 2.7), shade); sh.renderOrder = -1; scene.add(sh); return { sh, k, d, m, r, v, i, g, h, s: 0 }; })()); }
 
 let mxd = 9, vw = 1, vh = 1; const size = () => { vw = cv.clientWidth; vh = cv.clientHeight; const dp = Math.min(devicePixelRatio || 1, vw < 760 ? 1.75 : 2, mxd); DPR.value = dp; R.setPixelRatio(dp); R.setSize(vw, vh, false); cam.aspect = vw / vh; cam.updateProjectionMatrix(); line.uniforms.w.value = 2.1 * H / vh; };
 let mx = 0, my = 0, sx = 0, sy = 0, dx = 0, spin = 0, vel = 0, down = null;
 hero.addEventListener('pointermove', e => { mx = e.clientX / vw * 2 - 1; my = -(e.clientY / vh * 2 - 1); if (down !== null) { vel = (e.clientX - down) * .006; down = e.clientX; dx += vel; } });
 cv.addEventListener('pointerdown', e => { down = e.clientX; cv.setPointerCapture(e.pointerId); }); ['pointerup', 'pointercancel'].forEach(n => cv.addEventListener(n, () => down = null));
 
-const t0 = performance.now();
+let t0 = 0;
 function frame(now) {
   const t = (now - t0) / 1000, A = H * cam.aspect, ph = vw < 760, sc = Math.max(0, scrollY) / vh; sx += (mx - sx) * .06; sy += (my - sy) * .06; if (down === null) { dx += vel; vel *= .94; dx *= .985; }
-  L.forEach(o => { const p = ph ? o.m : o.d, e = RM ? 1 : 1 - Math.pow(1 - Math.min(1, Math.max(0, (t - .15 - o.i * .09) / 1.1)), 4), u = Math.min(ph ? vh * .62 : vh, ph ? 9e9 : vw * .62) / vh, bob = RM ? 0 : Math.sin(t * .8 + o.i * 1.7);
+  L.forEach(o => { const p = ph ? o.m : o.d, e = 1, u = Math.min(ph ? vh * .62 : vh, ph ? 9e9 : vw * .62) / vh, bob = RM ? 0 : Math.sin(t * .8 + o.i * 1.7) * Math.min(1, t / 1.6);
     o.h.position.set(p[0] * A + sx * o.v * .35 + p[0] * sc * o.v * 9, p[1] * H + bob * .07 * (o.v + .3) + sy * o.v * .2 + (1 - e) * -6 + sc * (1 + o.v * 5), o.v * .5);
     const S = p[2] * H * u * (.6 + .4 * e); o.sh.position.set(o.h.position.x + S * (.62 - sx * .25), o.h.position.y - S * (.72 + sy * .2) - bob * .05, -2.2); o.sh.scale.setScalar(S * (1 - bob * .05)); o.sh.visible = e > .3;
     o.h.scale.setScalar(S); const live = o.k === 'tick' || o.k === 'rub';
     o.h.rotation.set(o.r[0] - sy * .24 + sc * o.v * 1.2, o.r[1] + sx * .5 + dx * (live ? .6 : 1) + (o.k === 'planet' && !RM ? t * .1 : 0), o.r[2] + bob * .03 + sc * o.v * (o.i % 2 ? 1 : -1));
-    if (o.g.eyes) { const ex = (sx * A / 2 - o.h.position.x) * .12, ey = (sy * H / 2 - o.h.position.y) * .14, bl = !RM && (t + o.i) % 4.3 < .13 ? .1 : 1; o.g.eyes.forEach(q => { q.rotation.set(-Math.max(-.6, Math.min(.6, ey)), Math.max(-.7, Math.min(.7, ex)), 0); q.scale.y = bl; }); }
+    if (o.g.eyes) { const ex = (sx * A / 2 - o.h.position.x) * .12, ey = (sy * H / 2 - o.h.position.y) * .14, bl = !RM && t > 1 && (t + o.i) % 4.3 < .13 ? .1 : 1; o.g.eyes.forEach(q => { q.rotation.set(-Math.max(-.6, Math.min(.6, ey)), Math.max(-.7, Math.min(.7, ex)), 0); q.scale.y = bl; }); }
   });
   R.render(scene, cam);
 }
 
 // a slow phone gets a smaller canvas first, then half the frames, instead of a stuttering page
 let fr = 0, ft = 0, lv = 0, sk = 0; const pace = (dt) => { if (lv > 2 || dt > 400) return; ft += dt; if (++fr < 45) return; const a = ft / fr; fr = ft = 0; if (a > 24) { lv++; mxd = lv === 1 ? 1.25 : 1; size(); } };
-let lastN = 0; let on = true, raf = 0; const loop = n => { raf = 0; if (lastN) pace(n - lastN); lastN = n; if (!(lv > 2 && ++sk % 2)) frame(n); if (on && !document.hidden && !RM) raf = requestAnimationFrame(loop); }, kick = () => { if (!raf) raf = requestAnimationFrame(loop); };
+let lastN = 0; let on = true, raf = 0; const loop = n => { raf = 0; if (lastN) pace(n - lastN); lastN = n; if (!(lv > 2 && ++sk % 2)) frame(n); if (on && !document.hidden && !RM && !window.NX_AWAY) raf = requestAnimationFrame(loop); }, kick = () => { if (!raf && t0 && !window.NX_AWAY) raf = requestAnimationFrame(loop); };
 new IntersectionObserver(e => { on = e[0].isIntersecting; lastN = 0; if (on) kick(); }).observe(hero); document.addEventListener('visibilitychange', kick); addEventListener('resize', () => { size(); kick(); }); addEventListener('nx-mode', () => { tint(); kick(); }); addEventListener('scroll', () => { if (RM) kick(); }, { passive: true });
-size(); kick();
+size(); L.forEach((o) => (o.sh.visible = true)); await rest(); if (R.compileAsync) await R.compileAsync(scene, cam).catch(() => {}); t0 = performance.now(); frame(t0); hero.classList.add('on'); kick();

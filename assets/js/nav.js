@@ -59,3 +59,6 @@
   const show = () => { if (c) c.remove(); make(); void c.offsetWidth; delete c.dataset.off; };
   document.addEventListener("click", (e) => { if (e.target.closest("[data-cookies]")) { show(); c.querySelector("button").focus({ preventScroll: true }); } }); if (!get()) setTimeout(show, 2200);
 })();
+
+// the pictures inside the menus load when a menu is about to be used, not with the page
+(function () { const n = document.getElementById("nav"); if (!n) return; let on = 0; const go = () => { if (on++) return; n.querySelectorAll("img[data-src]").forEach((i) => { i.src = i.dataset.src; i.removeAttribute("data-src"); }); }; ["pointerenter", "focusin", "touchstart"].forEach((e) => n.addEventListener(e, go, { passive: true, once: true })); const later = () => setTimeout(go, 6000); document.readyState === "complete" ? later() : addEventListener("load", later); })();

@@ -38,12 +38,12 @@ html body :is(.sht,.tf,.ef,.pan,.sheet,.app,.pap){box-shadow:0 0 0 1.25px #07090
 .mo .wd>span{transform:translateY(112%) rotate(3deg);transform-origin:0 100%}.mo.go .wd>span{transform:none;transition:transform .95s var(--fg);transition-delay:calc(var(--w)*55ms)}
 .mv{opacity:0;transform:translateY(38px) scale(.985)}.mv.go{opacity:1;transform:none;transition:opacity .6s var(--fg),transform .95s var(--fg);transition-delay:calc(var(--d,0)*60ms)}
 .mvw{clip-path:inset(100% 0 0 0 round 14px)}.mvw.go{clip-path:inset(0 0 0 0 round 0);transition:clip-path 1.1s var(--fg);transition-delay:calc(var(--d,0)*80ms)}
-.hero h1 .lt{display:inline-block;animation:ltr 1.15s var(--fg) both;animation-delay:calc(var(--w)*42ms + .1s)}@keyframes ltr{from{transform:translateY(.95em) rotate(7deg);opacity:0}}.hx>*{animation:hxr 1s var(--fg) .75s both}.hx>*+*{animation-delay:.9s}@keyframes hxr{from{opacity:0;translate:0 34px}}
+
 .prg{position:fixed;z-index:90;left:0;top:0;height:3px;width:100%;background:linear-gradient(90deg,#B3180E,#F0382B 60%,#FF9085);transform:scaleX(var(--s,0));transform-origin:0 0;pointer-events:none}
 .brst{position:fixed;z-index:95;width:0;height:0;pointer-events:none}.brst i{position:absolute;left:0;top:-.75px;width:22px;height:1.5px;background:#F0382B;transform-origin:0 50%;transform:rotate(calc(var(--a)*1deg)) translateX(16px) scaleX(0);animation:brs .62s var(--fg) both}@keyframes brs{40%{transform:rotate(calc(var(--a)*1deg)) translateX(18px) scaleX(1)}to{transform:rotate(calc(var(--a)*1deg)) translateX(44px) scaleX(0)}}
 /* running subject names */
 /* page to page */
-::view-transition-old(root){animation:vto .28s ease-in both}::view-transition-new(root){animation:vtn .6s var(--fg) both}@keyframes vto{to{opacity:0;transform:translateY(-14px)}}@keyframes vtn{from{opacity:0;transform:translateY(26px)}}.nb{view-transition-name:nx-nav}::view-transition-group(nx-nav){animation-duration:.01s}
+::view-transition-old(root){animation:vto .09s linear both}::view-transition-new(root){animation:vtn .22s ease-out both}@keyframes vto{to{opacity:0}}@keyframes vtn{from{opacity:0;transform:translateY(8px)}}.nb{view-transition-name:nx-nav}::view-transition-group(nx-nav){animation-duration:.01s}
 @media(prefers-reduced-motion:reduce){@view-transition{navigation:none}.mo .wd>span,.mv,.mvw{transform:none!important;opacity:1!important;clip-path:none!important}.prg{display:none}}
 @media print{.mo .wd>span,.mv,.mvw{transform:none!important;opacity:1!important;clip-path:none!important}.prg,.rib{display:none}}
 .pph h1>.wd,.pph h1>.wd span{display:inline-block;color:var(--f);-webkit-text-stroke:0}

@@ -7,7 +7,7 @@
   // ── headlines, word by word. Children such as the hollow words keep their own style.
   const words = (h) => { let w = 0; const walk = (n) => [...n.childNodes].forEach((c) => { if (c.nodeType === 3) { if (!c.textContent.trim()) return; const f = document.createDocumentFragment(); c.textContent.split(/(\s+)/).forEach((t) => { if (!t) return; if (/^\s+$/.test(t)) return f.append(" "); const a = document.createElement("span"), b = document.createElement("span"); a.className = "wd"; b.textContent = t; b.style.setProperty("--w", w++); a.append(b); f.append(a); }); c.replaceWith(f); } else if (c.nodeType === 1 && !/^(BR|SVG|IMG|BUTTON|A|I)$/i.test(c.tagName)) walk(c); }); walk(h); h.classList.add("mo"); };
   const say = once((h) => { h.classList.add("go"); setTimeout(() => h.classList.remove("mo", "go"), 2200); });
-  const heads = () => $$("main h1,main h2").filter((h) => !h.closest("dialog,.hero,.card,.sht,.dash,.ds,.rm,.rm-h,.hp,.ckc,[hidden]") && !h.id && !h.matches(".mo,.word") && !h.querySelector(".wd") && parseFloat(getComputedStyle(h).fontSize) >= 25);
+  const heads = () => $$("main h1,main h2").filter((h) => !h.closest("dialog,.hero,.card,.sht,.dash,.ds,.rm,.rm-h,.hp,.ckc,[hidden]") && !h.id && !h.matches(".mo,.word") && !h.querySelector(".wd") && h.getBoundingClientRect().top > innerHeight * .92 && parseFloat(getComputedStyle(h).fontSize) >= 25);
   // ── groups arrive in order
   const GROUP = ".sg2 li,.own li,.yl li,.cp li,.tl2 li,.shb section,.trap,.qk,.tk1,.bill,.as3 a,.who3 button,.dk article,.rows .rw,.board .day,.wk button,.gst,.mz .tl,.pan,.cam,.mr li,.how li,.fq2 details,.plan-card,.t-row,.spc,.svc,.steps>*,.note-rows li", rise = once((n, d) => { n.style.setProperty("--d", Math.min(d, 9)); n.classList.add("go"); setTimeout(() => n.classList.remove("mv", "mvw", "go"), 1900); });
   const start = () => {
@@ -17,8 +17,6 @@
     // numbers count up once
     const cnt = once((b) => { const m = /^(\d{2,4})(%?)$/.exec(b.textContent.trim()); if (!m) return; const to = +m[1], t0 = performance.now(), f = (t) => { const k = Math.min(1, (t - t0) / 1100), e = 1 - Math.pow(1 - k, 4); b.textContent = Math.round(to * e) + m[2]; if (k < 1 && b.isConnected) requestAnimationFrame(f); }; requestAnimationFrame(f); }); $$(".kp b,.spx-r b").forEach((b) => cnt.observe(b));
   };
-  // ── the hero's letters
-  const h1 = document.querySelector(".hero h1"); if (h1) { let w = 0; const go = (n) => [...n.childNodes].forEach((c) => { if (c.nodeType === 3) { const f = document.createDocumentFragment(); c.textContent.split(/(\s+)/).forEach((k) => { if (!k) return; if (/^\s+$/.test(k)) return f.append(" "); const g = document.createElement("span"); g.style.cssText = "display:inline-block;white-space:nowrap"; [...k].forEach((t) => { const s = document.createElement("span"); s.className = "lt"; s.style.setProperty("--w", w++); s.textContent = t; g.append(s); }); f.append(g); }); c.replaceWith(f); } else if (c.nodeName !== "BR") go(c); }); go(h1); }
   // ── running subject names: they lean on the speed of the scroll
 
   // ── reading line along the top

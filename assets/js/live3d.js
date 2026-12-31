@@ -1,5 +1,7 @@
 // Turns a still subject picture into its moving 3D model. The model file only loads when a picture is on screen, and never for people who ask for less motion or less data.
-(function () {
+(function run() {
+  if (document.prerendering) return document.addEventListener("prerenderingchange", run, { once: true });
+  if (window.navigation) navigation.addEventListener("navigate", (e) => { if (!e.hashChange && !e.destination.sameDocument && !e.downloadRequest) window.NX_AWAY = 1; }); addEventListener("pageshow", () => { window.NX_AWAY = 0; });
   const calm = matchMedia("(prefers-reduced-motion: reduce)").matches || (navigator.connection && navigator.connection.saveData); let M = null, want = null;
   const load = () => M || (M = import("/assets/js/subj3d.js?v=6").catch(() => null));
   const L = (window.NX_LIVE = { on: !calm, mount(el, k) { if (calm) return; want = el; load().then((m) => { if (m && want === el && el.isConnected) try { m.mount(el, k); } catch (e) {} }); }, free() { want = null; if (M) M.then((m) => m && m.free()); }, look(x, y) { if (M) M.then((m) => m && m.look(x, y)); }, warm: load });

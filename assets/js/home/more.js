@@ -38,3 +38,6 @@ window.NX_LEAD($('#ef'));
 try { const pp = JSON.parse(localStorage.getItem('nx-papers')) || {}, done = Object.values(pp).reduce((a, x) => a + Object.keys(x).filter(k => k[0] !== 't').length, 0), pr = Object.values(JSON.parse(localStorage.getItem('nx-practice')) || {}).filter(x => x.score != null).length, h = new Date().getHours(), hi = h < 5 ? 'Still up?' : h < 12 ? 'Good morning.' : h < 17 ? 'Good afternoon.' : 'Good evening.', p = $('.hx p');
   if (p && (done || pr)) p.textContent = `${hi} You've finished ${[done && `${done} past paper${done > 1 ? 's' : ''}`, pr && `${pr} practice question${pr > 1 ? 's' : ''}`].filter(Boolean).join(' and ')}. Pick up where you stopped.`; } catch (e) {}
 }
+
+// the moving hero comes after the page is ready. Until then its still picture is already in place, so nothing is missing while it loads.
+{ const c = navigator.connection; let on = 0; const go = () => { if (on++ || (c && c.saveData) || matchMedia('(prefers-reduced-motion: reduce)').matches) return; import('/assets/js/home/hero.js').catch(() => {}); }, soon = () => (window.requestIdleCallback || ((f) => setTimeout(f, 200)))(go, { timeout: 1500 }), ready = () => (document.readyState === 'complete' ? soon() : addEventListener('load', soon)); document.prerendering ? document.addEventListener('prerenderingchange', ready, { once: true }) : ready(); }

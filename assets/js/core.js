@@ -1,17 +1,16 @@
 /* YourExaminer · shared behaviour and the data layer.
    NX.api.* talks to Supabase when assets/js/config.js has keys, otherwise to preview data (demo-data.js).
-   Every page loads: config.js → vendor/supabase.js → demo-data.js → core.js → its own page script. */
+   Every page loads: config.js → demo-data.js → core.js → its own page script. The login library (vendor/supabase.js) is big, so it only loads when an account is involved. */
 (function () {
   const C = window.NX_CONFIG || {};
-  const live = !!(C.SUPABASE_URL && C.SUPABASE_KEY && window.supabase);
-  let db = null;
-  if (live) {
-    try {
-      db = window.supabase.createClient(C.SUPABASE_URL, C.SUPABASE_KEY, {
-        auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true, storageKey: "nx-students-auth" }
-      });
-    } catch (e) { db = null; }
-  }
+  const live = !!(C.SUPABASE_URL && C.SUPABASE_KEY), KEY = "nx-students-auth";
+  let dbp = null, userCache;
+  const DB = () => dbp || (dbp = new Promise((ok, no) => { const make = () => { try { const c = window.supabase.createClient(C.SUPABASE_URL, C.SUPABASE_KEY, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true, storageKey: KEY } }); c.auth.onAuthStateChange((_e, s) => { userCache = s ? s.user : null; paintAuth(); }); api.db = window.NX.db = c; ok(c); } catch (e) { no(e); } };
+    if (window.supabase) return make(); const s = document.createElement("script"); s.src = "/assets/js/vendor/supabase.js"; s.onload = make; s.onerror = () => { dbp = null; no(new Error("network")); }; document.head.append(s); }));
+  // is there an account on this device, or a sign-in link in the address?
+  const known = () => { try { if (localStorage.getItem(KEY)) return true; } catch (e) {} return !!dbp || /access_token|refresh_token|type=recovery|error_code/.test(location.hash) || /[?&]code=/.test(location.search); };
+  // public lists need no login library: one small request, and the built-in list if the server is slow or away
+  const pub = async (path, body, back) => { const t = new AbortController(), k = setTimeout(() => t.abort(), 4000); try { const r = await fetch(`${C.SUPABASE_URL}/rest/v1/${path}`, { method: body ? "POST" : "GET", headers: { apikey: C.SUPABASE_KEY, Authorization: "Bearer " + C.SUPABASE_KEY, ...(body ? { "Content-Type": "application/json" } : {}) }, body: body && JSON.stringify(body), signal: t.signal }); if (!r.ok) throw new Error(r.status); return await r.json(); } catch (e) { if (back !== undefined) return back; throw e; } finally { clearTimeout(k); } };
   const D = window.NX_DEMO || {};
 
   // ───────── small helpers ─────────
@@ -156,14 +155,12 @@
   }
 
   // ───────── session ─────────
-  let userCache;
   async function user() {
     if (!live) return demoUser() ? { id: "demo", email: demoUser().email } : null;
-    if (userCache !== undefined) return userCache;
-    const { data } = await db.auth.getSession(); userCache = data && data.session ? data.session.user : null; return userCache;
+    if (userCache !== undefined) return userCache; if (!known()) return null;
+    const { data } = await (await DB()).auth.getSession(); userCache = data && data.session ? data.session.user : null; return userCache;
   }
-  async function token() { if (!live) return null; const { data } = await db.auth.getSession(); return data && data.session ? data.session.access_token : null; }
-  if (live) db.auth.onAuthStateChange((_e, s) => { userCache = s ? s.user : null; paintAuth(); });
+  async function token() { if (!live || !known()) return null; const { data } = await (await DB()).auth.getSession(); return data && data.session ? data.session.access_token : null; }
 
   async function paintAuth() {
     const u = await user();
@@ -191,37 +188,37 @@
   // ───────── the data layer ─────────
   const api = {
     live,
-    subjects: () => once("subjects", async () => live ? must(await db.from("subjects").select("id, level, code, name, papers, sort").eq("active", true).order("level", { ascending: false }).order("sort")) : D.subjects),
-    plans: () => once("plans", async () => live ? must(await db.from("plans").select("*").eq("active", true).order("sort")) : D.plans),
-    settings: () => once("settings", async () => live ? must(await db.rpc("public_settings")) : D.settings),
-    teachers: () => once("teachers", async () => live ? must(await db.rpc("public_teachers")) : D.teachers),
+    subjects: () => once("subjects", async () => live ? pub("subjects?select=id,level,code,name,papers,sort&active=eq.true&order=level.desc,sort", 0, D.subjects) : D.subjects),
+    plans: () => once("plans", async () => live ? pub("plans?select=*&active=eq.true&order=sort", 0, D.plans) : D.plans),
+    settings: () => once("settings", async () => live ? pub("rpc/public_settings", {}) : D.settings),
+    teachers: () => once("teachers", async () => live ? pub("rpc/public_teachers", {}) : D.teachers),
     async notes(f = {}) {
       if (!live) { await wait(200); const subs = await api.subjects();
         return D.notes.filter((n) => (!f.subject || n.subject_id === +f.subject) && (!f.teacher || n.teacher_slug === f.teacher)
           && (!f.level || (subs.find((s) => s.id === n.subject_id) || {}).level === f.level) && (!f.q || (n.title + " " + n.topic).toLowerCase().includes(f.q.toLowerCase())))
           .map((n) => ({ ...n, locked: n.visibility === "members" && !(demoAccount() && demoAccount().plan.id !== "free") })); }
-      return must(await db.rpc("list_notes", { p_level: f.level || null, p_subject: f.subject ? +f.subject : null, p_teacher: f.teacher || null, p_q: f.q || null }));
+      return must(await (await DB()).rpc("list_notes", { p_level: f.level || null, p_subject: f.subject ? +f.subject : null, p_teacher: f.teacher || null, p_q: f.q || null }));
     },
     async noteUrl(n) {
       if (!live || !n.file_path) return null;
-      if (n.visibility === "members") { const { data } = await db.storage.from("members-notes").createSignedUrl(n.file_path, 3600); return data && data.signedUrl; }
-      db.rpc("note_viewed", { p_id: n.id });
-      return db.storage.from("notes").getPublicUrl(n.file_path).data.publicUrl;
+      if (n.visibility === "members") { const { data } = await (await DB()).storage.from("members-notes").createSignedUrl(n.file_path, 3600); return data && data.signedUrl; }
+      (await DB()).rpc("note_viewed", { p_id: n.id });
+      return (await DB()).storage.from("notes").getPublicUrl(n.file_path).data.publicUrl;
     },
     async account() {
       if (!live) { await wait(150); return demoAccount(); }
       if (!(await user())) return null;
-      return must(await db.rpc("my_account"));
+      return must(await (await DB()).rpc("my_account"));
     },
     async signIn(email, password) {
       if (!live) { await wait(400); const u = demoUser() || { code: "NX-10001", name: "Preview Student", email, phone: "+92 300 0000000", country: "Pakistan", level: "O", plan: "free", classes: [] }; u.email = email; sessionStorage.setItem(demoKey, JSON.stringify(u)); paintAuth(); return { ok: true }; }
-      const { error } = await db.auth.signInWithPassword({ email, password });
+      const { error } = await (await DB()).auth.signInWithPassword({ email, password });
       if (error) return { ok: false, reason: /confirm/i.test(error.message) ? "confirm" : "wrong" };
       userCache = undefined; paintAuth(); return { ok: true };
     },
-    async signOut() { if (!live) { sessionStorage.removeItem(demoKey); sessionStorage.removeItem("nx-demo-checks"); } else { await db.auth.signOut(); userCache = null; } paintAuth(); },
-    async resetPassword(email) { if (!live) return { ok: true }; const { error } = await db.auth.resetPasswordForEmail(email, { redirectTo: C.SITE_URL + "/portal#reset" }); return { ok: !error }; },
-    async setPassword(pw) { if (!live) return { ok: true }; const { error } = await db.auth.updateUser({ password: pw }); return { ok: !error }; },
+    async signOut() { if (!live) { sessionStorage.removeItem(demoKey); sessionStorage.removeItem("nx-demo-checks"); } else { await (await DB()).auth.signOut(); userCache = null; } paintAuth(); },
+    async resetPassword(email) { if (!live) return { ok: true }; const { error } = await (await DB()).auth.resetPasswordForEmail(email, { redirectTo: C.SITE_URL + "/portal#reset" }); return { ok: !error }; },
+    async setPassword(pw) { if (!live) return { ok: true }; const { error } = await (await DB()).auth.updateUser({ password: pw }); return { ok: !error }; },
     async register(form) {
       if (!live) {
         await wait(900);
@@ -240,31 +237,31 @@
     // a random id this browser keeps, so one device gets one free account
     device() { const K = "nx-device"; let v = null; try { v = localStorage.getItem(K); } catch (e) {} v = v || (document.cookie.match(/(?:^|; )nx-device=([a-z0-9-]{16,60})/) || [])[1]; if (!v) v = crypto.randomUUID ? crypto.randomUUID() : Array.from(crypto.getRandomValues(new Uint8Array(16)), (b) => b.toString(16).padStart(2, "0")).join(""); try { localStorage.setItem(K, v); } catch (e) {} document.cookie = `${K}=${v}; max-age=34560000; path=/; samesite=lax${location.protocol === "https:" ? "; secure" : ""}`; return v; },
     async verify(b) { if (!live) { await wait(500); return b.send ? { ok: true, sent: true } : { ok: true, done: true }; } return fn("verify", b); },
-    async emailOk() { if (!live) return true; try { return must(await db.rpc("email_ok")); } catch (e) { return true; } },
+    async emailOk() { if (!live) return true; try { return must(await (await DB()).rpc("email_ok")); } catch (e) { return true; } },
     async pay(form) {
       if (!live) { await wait(800); const u = demoUser(); if (u) { u.pending = true; sessionStorage.setItem(demoKey, JSON.stringify(u)); } return { ok: true }; }
       const proof = form.get("proof"); if (proof && proof.size) form.set("proof", await shrink(proof));
       return fn("payment", form, true);
     },
     async payments() { if (!live) { const u = demoUser(); return u && u.pending ? [{ id: 1, plan_id: "student", months: 1, amount_pkr: 999, method: "JazzCash", status: "pending", created_at: new Date().toISOString() }] : []; }
-      return must(await db.from("payments").select("id, plan_id, months, amount_pkr, method, reference, status, reject_reason, created_at").order("created_at", { ascending: false }).limit(20)); },
+      return must(await (await DB()).from("payments").select("id, plan_id, months, amount_pkr, method, reference, status, reject_reason, created_at").order("created_at", { ascending: false }).limit(20)); },
     async checks() {
       if (!live) { await wait(150); return demoChecks(); }
-      return must(await db.from("checks").select("id, created_at, max_marks, marks_awarded, status, question_label, paper, subject_id, is_demo").order("created_at", { ascending: false }).limit(100));
+      return must(await (await DB()).from("checks").select("id, created_at, max_marks, marks_awarded, status, question_label, paper, subject_id, is_demo").order("created_at", { ascending: false }).limit(100));
     },
     async check(id) {
       if (id === "sample") return { ...D.sample, sample: true };
       if (!live) { const c = demoChecks().find((x) => x.id === id); return c || null; }
-      const c = must(await db.from("checks").select("*").eq("id", id).maybeSingle()); if (!c) return null;
-      const { data: rv } = await db.from("check_reviews").select("marks_awarded, comment, created_at").eq("check_id", id).order("created_at", { ascending: false }).limit(1);
+      const c = must(await (await DB()).from("checks").select("*").eq("id", id).maybeSingle()); if (!c) return null;
+      const { data: rv } = await (await DB()).from("check_reviews").select("marks_awarded, comment, created_at").eq("check_id", id).order("created_at", { ascending: false }).limit(1);
       c.review = rv && rv[0]; return c;
     },
-    async stats(days) { if (!live) return window.NX_SAMPLE ? window.NX_SAMPLE.student(days) : null; return must(await db.rpc("my_stats", { p_days: days })); },
-    async progress() { if (!live) return []; return must(await db.from("lecture_progress").select("lecture_id, position_s, watched_s, length_s, done_at, updated_at")); },
-    async saveWatch(id, position, length, add) { if (!live) return; try { await db.rpc("save_watch", { p_lecture: id, p_position: Math.round(position), p_length: Math.round(length), p_add: Math.round(add) }); } catch (e) {} },
-    async rpc(name, args) { if (!live) throw new Error("preview"); return must(await db.rpc(name, args || {})); },
-    db,
-    async upload(list) { const u = await user(), out = []; for (const f of list) { const small = await shrink(f, 2000, 0.85), path = `${u.id}/${Date.now()}-${Math.random().toString(36).slice(2, 8)}.jpg`; const { error } = await db.storage.from("answers").upload(path, small, { contentType: "image/jpeg" }); if (error) throw new Error("upload"); out.push(path); } return out; },
+    async stats(days) { if (!live) return window.NX_SAMPLE ? window.NX_SAMPLE.student(days) : null; return must(await (await DB()).rpc("my_stats", { p_days: days })); },
+    async progress() { if (!live) return []; return must(await (await DB()).from("lecture_progress").select("lecture_id, position_s, watched_s, length_s, done_at, updated_at")); },
+    async saveWatch(id, position, length, add) { if (!live) return; try { await (await DB()).rpc("save_watch", { p_lecture: id, p_position: Math.round(position), p_length: Math.round(length), p_add: Math.round(add) }); } catch (e) {} },
+    async rpc(name, args) { if (!live) throw new Error("preview"); return must(await (await DB()).rpc(name, args || {})); },
+    db: null,   // the login client itself, set as soon as it is loaded (signed-in pages use it directly)
+    async upload(list) { const u = await user(), out = []; for (const f of list) { const small = await shrink(f, 2000, 0.85), path = `${u.id}/${Date.now()}-${Math.random().toString(36).slice(2, 8)}.jpg`; const { error } = await (await DB()).storage.from("answers").upload(path, small, { contentType: "image/jpeg" }); if (error) throw new Error("upload"); out.push(path); } return out; },
     async runCheck(p, photos = {}) {
       if (!live) {
         await wait(1600);
@@ -280,7 +277,7 @@
         for (const f of list || []) {
           const pdf = f.type === "application/pdf", many = list.length > 6, small = pdf ? f : await shrink(f, many ? 1700 : 2000, many ? 0.78 : 0.85);
           const path = `${u.id}/${Date.now()}-${Math.random().toString(36).slice(2, 8)}.${pdf ? "pdf" : "jpg"}`;
-          const { error } = await db.storage.from("answers").upload(path, small, { contentType: pdf ? "application/pdf" : "image/jpeg" });
+          const { error } = await (await DB()).storage.from("answers").upload(path, small, { contentType: pdf ? "application/pdf" : "image/jpeg" });
           if (error) throw new Error("upload"); out.push(path);
         }
         return out;
@@ -288,25 +285,25 @@
       try { p.answer_paths = await up(photos.answer); p.question_paths = await up(photos.question); } catch (e) { return { ok: false, reason: "upload" }; }
       return fn("ai-check", p);
     },
-    async lectures() { if (!live) { await wait(150); const a = demoAccount(); return D.lectures.map((l) => ({ ...l, can_play: !!a && (a.plan.lectures || (a.classes.length > 0 && l.teacher_slug === "sample-physics")) })); } return must(await db.rpc("list_lectures", { p_subject: null })); },
+    async lectures() { if (!live) { await wait(150); const a = demoAccount(); return D.lectures.map((l) => ({ ...l, can_play: !!a && (a.plan.lectures || (a.classes.length > 0 && l.teacher_slug === "sample-physics")) })); } return must(await (await DB()).rpc("list_lectures", { p_subject: null })); },
     async lecture(id) {
       if (!live) return { t: (D.lectures.find((l) => l.id === id) || {}).title, v: null };
-      const r = must(await db.rpc("get_lecture", { p_id: id })); if (!r) return null;
+      const r = must(await (await DB()).rpc("get_lecture", { p_id: id })); if (!r) return null;
       // the database sends the video ID reversed and rotated; the same rotation undoes it
       const A = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_", B = "NOPQRSTUVWXYZABCDEFGHIJKLMnopqrstuvwxyzabcdefghijklm5678901234_-";
       return { t: r.t, v: r.v.split("").map((c) => B[A.indexOf(c)] || c).reverse().join("") };
     },
     async joinClass(code) {
       if (!live) { await wait(500); const u = demoUser(); if (!u) return { ok: false, reason: "signin" }; if (code.trim().length < 6) return { ok: false, reason: "code" }; u.classes = [{ teacher: "Sample Physics Teacher", slug: "sample-physics", joined: new Date().toISOString() }]; sessionStorage.setItem(demoKey, JSON.stringify(u)); return { ok: true, teacher: "Sample Physics Teacher" }; }
-      return must(await db.rpc("join_class", { p_code: code }));
+      return must(await (await DB()).rpc("join_class", { p_code: code }));
     },
-    async leaveClass(slug) { if (!live) { const u = demoUser(); u.classes = []; sessionStorage.setItem(demoKey, JSON.stringify(u)); return; } must(await db.rpc("leave_class", { p_slug: slug })); },
+    async leaveClass(slug) { if (!live) { const u = demoUser(); u.classes = []; sessionStorage.setItem(demoKey, JSON.stringify(u)); return; } must(await (await DB()).rpc("leave_class", { p_slug: slug })); },
     async updateProfile(p) {
       if (!live) { const u = demoUser(); Object.assign(u, p); sessionStorage.setItem(demoKey, JSON.stringify(u)); return; }
-      must(await db.rpc("update_my_profile", { p_name: p.name, p_phone: p.phone, p_country: p.country, p_level: p.level, p_school: p.school }));
+      must(await (await DB()).rpc("update_my_profile", { p_name: p.name, p_phone: p.phone, p_country: p.country, p_level: p.level, p_school: p.school }));
     },
-    async notifications() { if (!live) return []; return must(await db.from("notifications").select("id, kind, title, body, link, created_at, read_at").order("created_at", { ascending: false }).limit(30)); },
-    async readNotifications(ids) { if (live && ids.length) await db.from("notifications").update({ read_at: new Date().toISOString() }).in("id", ids).is("read_at", null); }
+    async notifications() { if (!live) return []; return must(await (await DB()).from("notifications").select("id, kind, title, body, link, created_at, read_at").order("created_at", { ascending: false }).limit(30)); },
+    async readNotifications(ids) { if (live && ids.length) await (await DB()).from("notifications").update({ read_at: new Date().toISOString() }).in("id", ids).is("read_at", null); }
   };
 
   async function subjectLabel(id) {
@@ -314,5 +311,5 @@
     return s ? `${s.level === "A" ? "A Level" : "O Level"} ${s.name} ${s.code}` : "";
   }
 
-  window.NX = { C, live, db, $, $$, esc, date, ago, rs, wait, qs, pct, btn, toast, openModal, closeModal, shrink, dropZone, user, api, subjectLabel, paintAuth };
+  window.NX = { C, live, ready: DB, $, $$, esc, date, ago, rs, wait, qs, pct, btn, toast, openModal, closeModal, shrink, dropZone, user, api, subjectLabel, paintAuth };
 })();

@@ -1,4 +1,4 @@
-@font-face { font-family: "Caveat"; src: url("/assets/fonts/caveat.woff2") format("woff2"); font-display: swap; font-weight: 400 700; }
+@font-face { font-family: "Caveat"; src: url("/assets/fonts/caveat-2.woff2") format("woff2"); font-display: swap; font-weight: 400 700; }
 .ex { display: grid; grid-template-columns: minmax(0, 1fr) 330px; gap: clamp(22px, 4vw, 56px); align-items: start; }
 .ppr { position: relative; background: #fff; color: #07090D; border: 2px solid var(--color-ink); border-radius: 6px 22px 6px 6px; box-shadow: 12px 12px 0 var(--cy); padding: clamp(18px, 3.4vw, 46px); margin-right: 12px; }
 .ppr > header { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 20px; padding-bottom: 16px; border-bottom: 2px solid; font-weight: 700; } .ppr > header span { font-weight: 500; }

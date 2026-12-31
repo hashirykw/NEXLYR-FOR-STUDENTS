@@ -2,3 +2,4 @@
 node_modules/
 .vercel
 .hallmark/preflight.json
+scripts/node_modules
