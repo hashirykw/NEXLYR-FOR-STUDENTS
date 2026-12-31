@@ -8,6 +8,7 @@ import vm from "node:vm";
 import crypto from "node:crypto";
 import { fileURLToPath } from "node:url";
 import { bundle, tidy } from "./bundle.mjs";
+import { seo, hubs } from "./seo.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const read = (p) => fs.readFileSync(path.join(root, p), "utf8");
@@ -36,6 +37,7 @@ const blocks = {
   plans: D.plans.map((p) => K.planCard(p)).join("\n"),
 };
 
+hubs();
 const pages = [];
 (function walk(dir) {
   for (const f of fs.readdirSync(path.join(root, dir), { withFileTypes: true })) {
@@ -50,6 +52,8 @@ for (const p of pages) {
   const before = read(p);
   let after = before.replace(/<!-- nx:(\w+) -->[\s\S]*?<!-- \/nx:\1 -->/g, (m, name) =>
     name in blocks ? `<!-- nx:${name} -->\n${blocks[name]}\n<!-- /nx:${name} -->` : m);
+  // more answers for the searches students really make
+  after = seo("/" + p.replace(/\\/g, "/").replace(/\/?index\.html$/, ""), after);
   // the card people see when a page is shared: one picture per page, drawn by scripts/og.py
   const url = "/" + p.replace(/\\/g, "/").replace(/\/?index\.html$/, "").replace(/\.html$/, ""), key = url === "/" ? "home" : url.startsWith("/past-papers/") ? "pp-" + url.split("/")[2] : url.split("/")[1], pic = `assets/img/og/${key}.jpg`;
   if (after.includes("</head>") && fs.existsSync(path.join(root, pic))) {
