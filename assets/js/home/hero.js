@@ -60,14 +60,14 @@ const make = {
 };
 // kind, desktop [x, y, size], phone [x, y, size] (fractions of the screen from its centre), rotation, drift
 const SET = [
-  ['tick', [.042, .185, .1], [.24, .285, .066], [.05, -.25, .02], .1],
-  ['script', [.255, .2, .09], [-.34, -.1, .036], [-.12, -.4, -.2], .5],
-  ['planet', [.415, .235, .082], [.36, .13, .042], [.3, .2, -.3], .8],
-  ['rub', [-.4, -.1, .092], [-.1, -.085, .043], [.02, .3, -.05], .2],
-  ['pen', [-.13, -.255, .092], [.16, -.1, .036], [.25, .3, 1.02], .7],
-  ['calc', [.12, -.3, .075], [.36, -.1, .034], [-.35, -.4, .22], .9],
-  ['square', [-.21, .015, .068], [-.36, .3, .045], [.3, .35, .3], .6],
-  ['pencil', [.42, -.2, .085], [-.1, .325, .05], [.2, .2, -.55], 1.1]];
+  ['tick', [0.35, 0.18, 0.1], [.24, .285, .066], [.05, -.25, .02], .1],
+  ['script', [-0.235, -0.125, 0.074], [-.34, -.1, .036], [-.12, -.4, -.2], .5],
+  ['planet', [0.085, 0.275, 0.068], [.36, .13, .042], [.3, .2, -.3], .8],
+  ['rub', [-0.415, -0.12, 0.084], [-.1, -.085, .043], [.02, .3, -.05], .2],
+  ['pen', [-0.055, -0.3, 0.08], [.16, -.1, .036], [.25, .3, 1.02], .7],
+  ['calc', [0.1, -0.27, 0.068], [.36, -.1, .034], [-.35, -.4, .22], .9],
+  ['square', [-0.09, 0.29, 0.045], [-.36, .3, .045], [.3, .35, .3], .6],
+  ['pencil', [0.47, 0.03, 0.06], [-.1, .325, .05], [.2, .2, -.55], 1.1]];
 // a drawn shadow under everything, so the objects sit in front of the page
 const shade = new T.ShaderMaterial({ transparent: true, depthWrite: false, uniforms: { ink: { value: INK }, px: DPR }, vertexShader: 'varying vec2 u;void main(){u=uv*2.-1.;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
   fragmentShader: 'uniform vec3 ink;uniform float px;varying vec2 u;void main(){float r=length(u),a=1.-smoothstep(.25,1.,r);vec2 p=gl_FragCoord.xy/px;float s=(p.x*.75+p.y*.66)/5.,f=abs(fract(s)-.5)*2.,w=a*.8,e=max(fwidth(s)*2.,.05);gl_FragColor=vec4(ink,(1.-smoothstep(w-e,w+e,f))*step(.02,a)*.5);}' });

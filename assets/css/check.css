@@ -58,3 +58,4 @@ details.scheme{border:1.5px dashed var(--color-line)!important;border-radius:14p
 @media(max-width:980px){.result{order:-1}.result:has(#qu:not([hidden])),.result:has(#resErr:not([hidden])){order:1}}@media(max-width:520px){.qu-s{grid-template-columns:1fr 1fr;justify-content:start;gap:6px 20px}.dpt-b small{font-size:.8rem}}@media(prefers-reduced-motion:reduce){.qu-s .now::before{animation:none}.qu-b i{transition:none}}
 .st .mk{margin:0;padding:0;border:0;background:none;border-radius:0;box-shadow:none;min-height:0}
 @media(max-width:520px){.dpt-b button{padding-inline:2px}.dpt-b small{font-size:.76rem}}
+.check-form .nsel,.check-form .nsel>button{width:100%;min-width:0;max-width:100%}.check-form .nsel>button>span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
