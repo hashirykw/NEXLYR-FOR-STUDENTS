@@ -1,8 +1,8 @@
 // Questions and answers: the home page list and the helper both read from here. [who, question, answer]
 window.NX_FAQ = [
-  ['s', 'Who marks my answer?', "Y-Star, our checking model. It is AI software, set up to mark point by point in an examiner's style and to follow the mark scheme when you give one. If you're in a teacher's class, your teacher can review and change any mark."],
+  ['s', 'Who marks my answer?', "Y-Star, our checking model. It is AI software, set up to mark point by point in an examiner's style and to follow the mark scheme when you give one."],
   ['s', 'Are you Be My Examiner?', "No. Be My Examiner is a different website. This is YourExaminer, a project of Nexlyr Solutions, at yourexaminer.com."],
-  ['s', 'Can I send handwriting?', "Yes, on Student, Pro and class plans. Take a clear photo of each page. If a word can't be read, the report should say so instead of guessing."],
+  ['s', 'Can I send handwriting?', "Yes, on the Student and Pro plans. Take a clear photo of each page. If a word can't be read, the report should say so instead of guessing."],
   ['s', 'Which subjects can it mark?', 'O Level and AS & A Level syllabuses, from Mathematics and the sciences to Islamiyat, Pakistan Studies, Business and Law. Search by name or syllabus code when you start.'],
   ['s', 'What is marking depth?', 'How closely your paper is read. Quick is the fastest and easier on borderline points. Balanced decides them the way an examiner would, and is the one we recommend. Deep is strict and gives the most detail.'],
   ['s', 'What counts as one paper?', 'One upload of up to about 6 pages. A longer paper counts as two or more, and you see that before you send it.'],
@@ -15,10 +15,5 @@ window.NX_FAQ = [
   ['p', 'Will I be charged again automatically?', 'No. You pay for the months you choose. When they end, your account goes back to the Free plan and your reports stay.'],
   ['p', 'Can I renew before my plan ends?', 'Yes. The new time is added after the days you still have, so nothing is lost.'],
   ['p', 'My slip was rejected. Why?', "You'll see the reason in your portal. It's usually a different amount, an unreadable photo or a payment that hasn't arrived. Send it again or message us."],
-  ['t', 'How do I join as a teacher?', 'Message us with your subjects and the size of your class. We set up your panel with you and send your login and class code.'],
-  ['t', 'What does it cost me?', 'It depends on your class, so message us and we will send you a price. Teachers who join now get up to 50% off.'],
-  ['t', "Can other teachers see my class?", 'No. Your students, notes, lectures and marks open only for you and YourExaminer, who runs the platform.'],
-  ['t', 'Can someone copy my notes or lectures?', "Not on a laptop: class notes and lectures go black for Print Screen, snipping shortcuts and when the window loses focus. The student's ID stays across the page on every device, so a photo of the screen shows whose it is."],
-  ['t', "What if I disagree with a mark?", 'Change it and add a comment. The student is told, and your correction helps the checker mark that subject more like you.'],
-  ['h', 'What can parents see?', 'Attendance, marks, deadlines and teacher comments for each child who shares their code. Written answers and planner tasks stay private to the student.'],
+  ['h', 'What can parents see?', 'Marks, past paper practice, assignments and study days for each child who shares their code. Written answers stay private to the student.'],
   ['h', 'Is my child told what to write?', 'They write first, then get marked. The model answer comes afterwards, so they can compare it with their own.']];

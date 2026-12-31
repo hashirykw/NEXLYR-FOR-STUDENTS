@@ -39,10 +39,10 @@
     history.replaceState(null, "", "?open=" + n.id);
     openModal("reader");
     if (n.locked) {
-      body.innerHTML = `<div class="reader-msg"><h3>Members-only note</h3><p class="muted">Open it with the Student or Pro plan, or by joining ${esc(n.teacher || "this teacher")}'s class with their class code.</p><div class="row"><a class="btn btn-primary" href="/plans">See plans</a><a class="btn btn-line" href="/portal#class">I have a class code</a></div></div>`; return;
+      body.innerHTML = `<div class="reader-msg"><h3>Members-only note</h3><p class="muted">Open it with the Student or Pro plan.</p><div class="row"><a class="btn btn-primary" href="/plans">See plans</a></div></div>`; return;
     }
     const url = await api.noteUrl(n).catch(() => null);
-    if (!url) { body.innerHTML = `<div class="reader-msg"><h3>${api.live ? "File not found" : "Preview mode"}</h3><p class="muted">${api.live ? "This note's file is missing. Tell us on WhatsApp and we'll fix it." : "Sample notes have no file. Once Supabase is connected, teachers' PDFs open here page by page."}</p></div>`; return; }
+    if (!url) { body.innerHTML = `<div class="reader-msg"><h3>${api.live ? "File not found" : "Preview mode"}</h3><p class="muted">${api.live ? "This note's file is missing. Tell us on WhatsApp and we'll fix it." : "Sample notes have no file. Once Supabase is connected, PDFs open here page by page."}</p></div>`; return; }
     body.innerHTML = `<div class="skel" style="width:100%;max-width:880px;height:70vh"></div>`;
     try {
       pdfjs = pdfjs || await import("/assets/js/vendor/pdfjs/pdf.min.mjs");

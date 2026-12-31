@@ -1,10 +1,8 @@
-/* Join: student sign-up (account + optional class code + plan + payment slip) and teacher application. */
+/* Join: student sign-up (account + plan + payment slip). */
 (async function () {
   const { api, $, $$, esc, btn, qs, rs, dropZone } = window.NX;
   const sForm = $("#studentForm");
 
-  if (qs("as") === "teacher") { location.replace("/for-teachers#contact"); return; }
-  if (qs("class")) sForm.class_code.value = qs("class").toUpperCase();
 
   if (["O", "A", "Both"].includes(qs("level"))) { const l = $(`input[name=level][value=${qs("level")}]`, sForm); if (l) l.checked = true; }
 
@@ -49,14 +47,12 @@
     const fd = new FormData(sForm);
     fd.delete("proof"); const f = slip.files()[0]; if (f && paid()) fd.set("proof", f);
     if (!paid()) { ["months", "method", "reference", "note"].forEach((k) => fd.delete(k)); }
-    fd.set("class_code", (fd.get("class_code") || "").toString().trim().toUpperCase());
     let r; try { r = await api.register(fd); } catch (e) { r = { ok: false, reason: "network" }; }
     btn(b, null);
     if (!r.ok) { $("#sErr").textContent = WHY[r.reason] || "Something went wrong. Try again, or message us on WhatsApp."; $("#sErr").hidden = false; btn(b, "error", 1600); return; }
     sForm.hidden = true; const d = $("#done"); d.hidden = false;
     $("#doneH").textContent = "Your account is ready.";
     $("#doneBody").innerHTML = `<div class="idcard"><div><small class="muted">Your student ID</small><div class="mono">${esc(r.code || "")}</div></div></div>
-      ${r.teacher ? `<p>You're in <b>${esc(r.teacher)}</b>'s class. Your checks count on their class.</p>` : ""}
       ${r.pending ? `<p>Your payment slip is with YourExaminer. Your <b>${esc(plan().name)}</b> plan starts as soon as it's confirmed; you'll get a notification. Meanwhile you're on the Free plan.</p>` : `<p>You have <b>3 free checks</b> each month.</p>`}
       ${r.slip === "bad" ? `<p class="note note-warn">The slip file couldn't be read. Upload it again from your portal under Plan &amp; billing.</p>` : ""}`;
     $("#doneBody").insertAdjacentHTML("beforeend", '<div id="cfmBox"></div>'); if (api.live) window.NX_CONFIRM($("#cfmBox"), { email: fd.get("email"), sent: r.mailed });

@@ -189,7 +189,7 @@
   const api = {
     live,
     subjects: () => once("subjects", async () => live ? pub("subjects?select=id,level,code,name,papers,sort&active=eq.true&order=level.desc,sort", 0, D.subjects) : D.subjects),
-    plans: () => once("plans", async () => { if (!live) return D.plans; const L = await pub("plans?select=*&active=eq.true&order=sort", 0, D.plans); return L[0] && "deep_per_month" in L[0] ? L : D.plans; }),
+    plans: () => once("plans", async () => { if (!live) return D.plans; const L = await pub("plans?select=*&active=eq.true&order=sort", 0, D.plans); return (L[0] && "deep_per_month" in L[0] ? L : D.plans).filter((p) => p.audience !== "teacher").map((p) => ({ ...p, features: (p.features || []).filter((f) => !/lecture|class/i.test(f)) })); }),
     settings: () => once("settings", async () => live ? pub("rpc/public_settings", {}) : D.settings),
     teachers: () => once("teachers", async () => live ? pub("rpc/public_teachers", {}) : D.teachers),
     async notes(f = {}) {

@@ -577,8 +577,7 @@ window.NX_DEMO = {
    "About 6 pages a paper",
    "25 of them at Balanced or Deep",
    "Handwriting, photos and PDFs",
-   "Mistake book and progress",
-   "Recorded lectures and members-only notes, as they are added"
+   "Mistake book and progress"
   ],
   "sort": 2,
   "deep_per_month": 25
@@ -601,33 +600,10 @@ window.NX_DEMO = {
    "125% more papers than Student",
    "60 of them at Balanced or Deep",
    "Handwriting, photos and PDFs",
-   "Mistake book and progress",
-   "Recorded lectures and members-only notes, as they are added"
+   "Mistake book and progress"
   ],
   "sort": 3,
   "deep_per_month": 60
- },
- {
-  "id": "academy",
-  "name": "Academy",
-  "tagline": "For teachers and academies.",
-  "audience": "teacher",
-  "price_pkr": 0,
-  "price_note": "contact us",
-  "period_days": 30,
-  "checks_per_month": 20,
-  "max_marks_per_check": null,
-  "lectures": true,
-  "photo_answers": true,
-  "members_notes": true,
-  "features": [
-   "Papers checked for your whole class",
-   "Notes, lectures and set work",
-   "Review and correct any mark",
-   "Class dashboard and progress"
-  ],
-  "sort": 4,
-  "deep_per_month": 10
  }
 ],
  "teachers": [

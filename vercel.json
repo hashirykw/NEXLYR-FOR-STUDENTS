@@ -72,22 +72,64 @@
   "redirects": [
     {
       "source": "/teachers",
-      "destination": "/for-teachers",
-      "permanent": false
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/for-teachers",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/for-academies",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/teach-online",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/teacher-tools",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/quiz-maker",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/fee-tracker",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/class-timetable-maker",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/rubric-maker",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/quiz",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/t/:slug*",
+      "destination": "/",
+      "permanent": true
     }
   ],
   "rewrites": [
     {
       "source": "/fn/:route",
       "destination": "https://pklonzjnwvtkddksfjza.supabase.co/functions/v1/api/:route"
-    },
-    {
-      "source": "/t/:slug",
-      "destination": "/api/teacher?slug=:slug"
-    },
-    {
-      "source": "/sitemap-teachers.xml",
-      "destination": "/api/teacher?sitemap=1"
     }
   ]
 }

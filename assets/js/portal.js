@@ -101,11 +101,11 @@
     async notes() {
       const ns = (await api.notes({}).catch(() => [])).filter((n) => !n.locked && n.visibility === "members");
       $("#myNotes").innerHTML = ns.length ? ns.map((n) => K.noteRow(n, subjects.find((s) => s.id === n.subject_id))).join("")
-        : `<li class="empty">${acct.plan.id === "free" && !acct.classes.length ? "Members-only notes unlock on the Student and Pro plans, or in your teacher's class. Free notes are always in the library." : "No members-only notes yet. Free notes are always in the library."}</li>`;
+        : `<li class="empty">${acct.plan.id === "free" && !acct.classes.length ? "Members-only notes unlock on the Student and Pro plans. Free notes are always in the library." : "No members-only notes yet. Free notes are always in the library."}</li>`;
     },
     async billing() {
       const p = acct.plan;
-      $("#bPlan").textContent = p.name + (p.source === "class" ? " (your teacher's class)" : "");
+      $("#bPlan").textContent = p.name + (p.source === "class" ? "" : "");
       $("#bPlanSub").textContent = p.ends_at ? `Active until ${date(p.ends_at)}. Renew any time; it adds on to the end.` : p.id === "free" ? "3 papers a month, questions up to 10 marks." : "";
       const refreshPays = async () => { const pays = await api.payments().catch(() => []);
       $("#payList").innerHTML = pays.length ? `<div class="table-wrap"><table class="table"><thead><tr><th>Date</th><th>Plan</th><th>Amount</th><th>Status</th></tr></thead><tbody>${pays.map((x) => `<tr><td>${esc(date(x.created_at, { day: "numeric", month: "short" }))}</td><td>${esc(x.plan_id.charAt(0).toUpperCase() + x.plan_id.slice(1))} × ${esc(x.months)}</td><td class="num">${esc(rs(x.amount_pkr))}</td><td>${x.status === "approved" ? '<span class="tag tag-good">Confirmed</span>' : x.status === "rejected" ? `<span class="tag tag-bad" title="${esc(x.reject_reason || "")}">Not accepted</span>` : '<span class="tag tag-warn">Under review</span>'}</td></tr>`).join("")}</tbody></table></div>`
@@ -132,7 +132,7 @@
     async class() {
       const inC = acct.classes.length > 0; $("#joinForm").hidden = !inC; $("#classBox").hidden = !inC;
       const paint = () => {
-        $("#classList").innerHTML = acct.classes.length ? acct.classes.map((c) => `<div class="class-card"><div><b>${esc(c.teacher)}</b><p class="hint">Joined ${esc(date(c.joined))}</p></div><div class="row"><a class="btn btn-line btn-sm" href="/t/${esc(c.slug)}">Teacher's page</a><button class="btn btn-ghost btn-sm" type="button" data-leave="${esc(c.slug)}">Leave</button></div></div>`).join("")
+        $("#classList").innerHTML = acct.classes.length ? acct.classes.map((c) => `<div class="class-card"><div><b>${esc(c.teacher)}</b><p class="hint">Joined ${esc(date(c.joined))}</p></div><div class="row"><button class="btn btn-ghost btn-sm" type="button" data-leave="${esc(c.slug)}">Leave</button></div></div>`).join("")
           : `<div class="empty">You're not in a class. If your teacher is on YourExaminer, ask for their class code.</div>`;
       };
       paint();

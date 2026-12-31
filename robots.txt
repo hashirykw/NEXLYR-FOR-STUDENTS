@@ -4,4 +4,3 @@ Disallow: /portal
 Disallow: /report
 Disallow: /parent
 Sitemap: https://yourexaminer.com/sitemap.xml
-Sitemap: https://yourexaminer.com/sitemap-teachers.xml

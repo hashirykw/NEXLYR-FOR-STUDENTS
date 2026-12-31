@@ -11,13 +11,13 @@
     ["check checker mark marked model star answer essay correct grade upload send how works kaise", "Pick your subject, paste or photograph your answer, say how many marks it carries and set the marking depth. You can send several, one after another. You get a mark, notes on each line, what was missing and a model answer.", [["Open the paper checker", "/check"], ["See one marked", "/example"]]],
     ["practice question questions quiz mcq", "Practice has questions with mark schemes. Write first, then compare.", [["Practise now", "/practice"]]],
     ["notes note pdf resources", "There is a one-page sheet for every subject, free to read and print.", [["Browse notes", "/notes"]]],
-    ["planner plan week schedule timetable missed day study", "The planner spreads your week, and when you miss a day it moves the work to a lighter one. Teacher deadlines stay put.", [["Try a sample week", "/#planner"], ["My portal", "/portal"]]],
+    ["planner plan week schedule timetable missed day study", "The planner spreads your week, and when you miss a day it moves the work to a lighter one. Deadlines stay put.", [["Try a sample week", "/#planner"], ["My portal", "/portal"]]],
     ["parent parents mother father child son daughter mum dad ammi abbu", "Parents get their own login with marks, past paper practice and deadlines for each child who shares a code. Written answers stay private to the student.", [["For parents", "/for-parents"], ["See the parent demo", "/demo?as=parent"]]],
     ["teacher teachers sir miss tutor academy teach class panel register", "YourExaminer is for students and their parents. For anything else, message us and a person will reply.", [["For students", "/for-students"], ["For parents", "/for-parents"]]],
     ["login log signin sign password forgot reset account portal", "Sign in from the portal page. If you forgot your password, use the reset link there.", [["Go to my portal", "/portal"]]],
     ["human person whatsapp contact phone number email support help call talk problem complaint refund", "A person reads WhatsApp: +92 305 3687680. You can also email nexlyr.solutions@gmail.com.", []],
     ["cambridge official affiliated real caie", "YourExaminer isn't affiliated with Cambridge. The marks are careful estimates to practise with, not official results.", []],
-    ["who made makes built build owner company behind nexlyr developer website team", "YourExaminer is a project of Nexlyr Solutions, a team that builds websites, portals and tools for teachers and academies.", [["Nexlyr Solutions", "https://nexlyr.solutions", 1]]]];
+    ["who made makes built build owner company behind nexlyr developer website team", "YourExaminer is a project of Nexlyr Solutions, a team that builds websites, portals and brands.", [["Nexlyr Solutions", "https://nexlyr.solutions", 1]]]];
   const OPEN = [["How does the checker work?"], ["What does it cost?"], ["Physics past papers"], ["Talk to a person"]];
   const STOP = new Set("a an the is are am i me my you your it to of in on for and or do does can how what when who which will with if be this that have has want need please bro sir hai ka ki ke ko mujhe".split(" "));
   const words = (s) => (s.toLowerCase().match(/[a-z0-9]+/g) || []).filter((w) => !STOP.has(w)).map((w) => w.replace(/(ing|ed|es|s)$/, (m, a, i) => (i > 2 ? "" : m)));
@@ -31,7 +31,7 @@
     if (/\b(thanks|thank you|thx|shukria|jazak)/.test(low)) return ["Any time. Good luck with the paper.", []];
     const sub = subject(ask); const wantsPaper = /paper|topical|yearly|\d{4}/.test(low) || ask.length <= 2;
     if (sub.length && wantsPaper) return [`Here ${sub.length > 1 ? "are the pages" : "is the page"}, yearly and topical, with the timer.`, sub.map(([, k, s]) => [`${title(s)} ${k.slice(1)} · ${k[0]} Level`, "/past-papers/" + s])];
-    const L = [...X.map(([k, a, l]) => [score(ask, k) * 1.15, a, l]), ...Q.map((q) => [score(ask, q[1]) + score(ask, q[2]) * .3, q[2], q[0] === "p" ? [["Fees and payment", "/plans"]] : q[0] === "t" ? [["For teachers", "/for-teachers"]] : q[0] === "h" ? [["For parents", "/for-parents"]] : []])].sort((a, b) => b[0] - a[0])[0];
+    const L = [...X.map(([k, a, l]) => [score(ask, k) * 1.15, a, l]), ...Q.map((q) => [score(ask, q[1]) + score(ask, q[2]) * .3, q[2], q[0] === "p" ? [["Fees and payment", "/plans"]] : q[0] === "h" ? [["For parents", "/for-parents"]] : []])].sort((a, b) => b[0] - a[0])[0];
     if (/\b(human|person|whatsapp|call|contact)\b/.test(low)) return [X[11][1], [["Message on WhatsApp", WA + encodeURIComponent("Hi YourExaminer, I have a question."), 1]]];
     if (L && L[0] >= 2) return [L[1], L[2]];
     return ["I don't have an answer to that, and I won't guess. A person on WhatsApp can help.", [["Ask on WhatsApp", WA + encodeURIComponent("Hi YourExaminer, my question: " + text.slice(0, 300)), 1]]]; }

@@ -1,19 +1,19 @@
 {
   "name": "YourExaminer",
   "short_name": "YourExaminer",
-  "description": "AI paper checking, notes and lectures for O Level and A Level.",
+  "description": "Past papers, notes, flashcards and paper checking for O Level, IGCSE and A Level.",
   "start_url": "/portal",
   "display": "standalone",
   "background_color": "#F3F4F1",
   "theme_color": "#07090D",
   "icons": [
     {
-      "src": "/favicon-48x48.png",
+      "src": "/ye-icon-48.png",
       "sizes": "48x48",
       "type": "image/png"
     },
     {
-      "src": "/favicon-96x96.png",
+      "src": "/ye-icon-96.png",
       "sizes": "96x96",
       "type": "image/png"
     },
