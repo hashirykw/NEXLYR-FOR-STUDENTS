@@ -49,7 +49,7 @@
   }
   function stop() { flush(); clearInterval(timer); cur = 0; document.dispatchEvent(new Event("nx:watched")); clearInterval(drift); try { yt && yt.stopVideo(); } catch (e) {} $("#player").classList.remove("full"); }
 
-  document.addEventListener("DOMContentLoaded", () => {
+  addEventListener("nx-ready", () => {
     if (!$("#player")) return;
     $("#plPlay").addEventListener("click", () => { if (!yt || !yt.getPlayerState) return; yt.getPlayerState() === 1 ? yt.pauseVideo() : yt.playVideo(); });
     $("#shield").addEventListener("click", () => $("#plPlay").click());

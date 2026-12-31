@@ -197,7 +197,7 @@
         return D.notes.filter((n) => (!f.subject || n.subject_id === +f.subject) && (!f.teacher || n.teacher_slug === f.teacher)
           && (!f.level || (subs.find((s) => s.id === n.subject_id) || {}).level === f.level) && (!f.q || (n.title + " " + n.topic).toLowerCase().includes(f.q.toLowerCase())))
           .map((n) => ({ ...n, locked: n.visibility === "members" && !(demoAccount() && demoAccount().plan.id !== "free") })); }
-      return must(await (await DB()).rpc("list_notes", { p_level: f.level || null, p_subject: f.subject ? +f.subject : null, p_teacher: f.teacher || null, p_q: f.q || null }));
+      const a = { p_level: f.level || null, p_subject: f.subject ? +f.subject : null, p_teacher: f.teacher || null, p_q: f.q || null }; return known() ? must(await (await DB()).rpc("list_notes", a)) : pub("rpc/list_notes", a);
     },
     async noteUrl(n) {
       if (!live || !n.file_path) return null;
