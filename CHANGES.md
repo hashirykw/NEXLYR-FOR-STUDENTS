@@ -60,7 +60,7 @@ Newest first. Every change that goes live is added here. No passwords, keys, ban
 - Better demo page and FAQs.
 
 **Past papers stay on our site**
-- No past paper button or link opens another website. Every session, IGCSE too, opens in our paper room.
+- Every session, IGCSE too, opens inside our paper room: choose the paper number and version, with the clock and answer sheet beside it. Finish it and the mark scheme opens in the same place.
 
 **Flashcards**
 - Sample of the new full decks: O Level Physics 5054, Motion, 22 cards, by topic, each with the mistake that loses the mark.
