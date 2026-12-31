@@ -49,6 +49,16 @@ Newest first. Every change that goes live is added here. No passwords, keys, ban
 - Sample of the new full notes: O Level Physics 5054, Motion. Original wording and drawings, worked examples, where marks are lost, exam questions.
 - The writing sits on the ruled lines.
 
+**Demo and portals**
+- Teacher demo removed everywhere. Two portals now: student and parent.
+- Subjects are chosen from a dropdown with search, on the demo form, the home form and in Courses.
+- Student portal: Recordings and Live classes removed. Courses shows your chosen subjects with every past paper practised. Home shows all graphs.
+- Parent portal: Attendance removed. Home and Marks show graphs and practice. New Updates page: every 2, 3 or 4 days, week, 2 weeks (default), month, or never. In the real portal this starts once the database step is run.
+- Better demo page and FAQs.
+
+**Past papers stay on our site**
+- No past paper button or link opens another website. Every session, IGCSE too, opens in our paper room.
+
 **Flashcards**
 - Sample of the new full decks: O Level Physics 5054, Motion, 22 cards, by topic, each with the mistake that loses the mark.
 

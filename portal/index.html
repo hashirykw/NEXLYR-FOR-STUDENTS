@@ -22,16 +22,16 @@
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="preload" href="/assets/fonts/dela.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/dist/fine-056d1740.css?v=663f3df6" data-src="tokens.css,base.css,ink.css,dock.css,nav.css,help.css,btn.css,fine.css">
+<link rel="stylesheet" href="/assets/dist/fine-056d1740.css?v=8355d1c4" data-src="tokens.css,base.css,ink.css,dock.css,nav.css,help.css,btn.css,fine.css">
 <script type="speculationrules">{"prerender":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":["/portal*","/join*","/report*","/parent*","/api/*","/fn/*","/t/*","/room*","/demo*","/today*","/quiz*","/find-a-tutor*","/*\\?*","/assets/*"]}},{"not":{"selector_matches":"[download],[target=_blank]"}}]},"eagerness":"moderate"}],"prefetch":[{"where":{"href_matches":["/portal","/join","/demo","/today","/find-a-tutor","/parent"]},"eagerness":"moderate"}]}</script>
 <!-- /nx:head -->
 <title>My portal · YourExaminer</title>
 <meta name="description" content="Your courses, recordings, reports, progress and plan.">
 <meta name="robots" content="noindex">
-<link rel="stylesheet" href="/assets/dist/demo-d6d9bebe.css?v=6b80cd86" data-src="plans.css,join.css,portal.css,dash.css,demo.css">
+<link rel="stylesheet" href="/assets/dist/demo-d6d9bebe.css?v=b436c6e6" data-src="plans.css,join.css,portal.css,dash.css,demo.css">
 <!-- og --><meta property="og:type" content="website"><meta property="og:site_name" content="YourExaminer"><meta property="og:title" content="My portal · YourExaminer"><meta property="og:description" content="Your courses, recordings, reports, progress and plan."><meta property="og:url" content="https://yourexaminer.com/portal"><meta property="og:image" content="https://yourexaminer.com/assets/img/og/portal.jpg?v=c6196e41"><meta property="og:image:secure_url" content="https://yourexaminer.com/assets/img/og/portal.jpg?v=c6196e41"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="My portal, YourExaminer"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="My portal · YourExaminer"><meta name="twitter:description" content="Your courses, recordings, reports, progress and plan."><meta name="twitter:image" content="https://yourexaminer.com/assets/img/og/portal.jpg?v=c6196e41"><!-- /og -->
-<link rel="preload" as="script" href="/assets/dist/find-a0cbbdd5.js?v=a3ede9db">
-<link rel="preload" as="script" href="/assets/dist/portal-4dbc206b.js?v=108f56a1">
+<link rel="preload" as="script" href="/assets/dist/find-a0cbbdd5.js?v=010027be">
+<link rel="preload" as="script" href="/assets/dist/portal-c47d0987.js?v=8541acd0">
 </head>
 <body data-page="portal">
 <!-- nx:nav -->
@@ -87,17 +87,15 @@
     <div class="tab" id="t-progress" hidden></div>
     <div class="tab vw" id="t-planner" hidden></div>
     <div class="tab vw" id="t-work" hidden></div>
-    <div class="tab vw" id="t-live" hidden></div>
 
     <div class="tab" id="t-checks" hidden>
       <div class="ds-top" style="margin-bottom:20px"><div><h1>Reports</h1><p>Every answer you have had marked, newest first.</p></div><div class="row"><a class="btn btn-primary" href="/check">Mark an answer</a></div></div>
       <div id="checksTable"></div>
     </div>
 
-    <div class="tab" id="t-lectures" hidden></div>
 
     <div class="tab" id="t-notes" hidden>
-      <div class="ds-top" style="margin-bottom:22px"><div><h1>Notes</h1><p>Everything your teachers and your plan have unlocked.</p></div><div class="row"><a class="btn btn-line" href="/notes">Open the full library</a></div></div>
+      <div class="ds-top" style="margin-bottom:22px"><div><h1>Notes</h1><p>Everything your plan has unlocked.</p></div><div class="row"><a class="btn btn-line" href="/notes">Open the full library</a></div></div>
       <ol class="note-rows" id="myNotes"></ol>
     </div>
 
@@ -129,10 +127,10 @@
     </div>
 
     <div class="tab" id="t-class" hidden>
-      <div class="ds-top" style="margin-bottom:22px"><div><h1>Class and parents</h1><p>Your teacher's class, and the code that lets a parent follow along.</p></div></div>
+      <div class="ds-top" style="margin-bottom:22px"><div><h1>Parents</h1><p>One code lets a parent follow your progress. They never see your written answers.</p></div></div>
       <div class="bill-grid">
-        <div><h2 class="p-h">Your classes</h2><div id="classList"></div><div class="vw" id="parBox" style="margin-top:34px;padding:0"></div></div>
-        <form class="panel form" id="joinForm" novalidate>
+        <div><div id="classBox" hidden><h2 class="p-h">Your classes</h2><div id="classList"></div></div><div class="vw" id="parBox" style="padding:0"></div></div>
+        <form class="panel form" id="joinForm" novalidate hidden>
           <h2 class="p-h">Join a teacher's class</h2>
           <p class="muted">Type the 6-letter code your teacher gave you. You'll get their notes, lectures and 20 Academy checks a month, and they can review your reports.</p>
           <div class="field"><label for="jCode">Class code</label><input class="input mono code-in" id="jCode" maxlength="8" autocapitalize="characters" spellcheck="false" autocomplete="off" required minlength="6"><span class="err">Class codes are 6 letters and numbers.</span></div>
@@ -197,9 +195,9 @@
 </footer>
 <!-- /nx:foot -->
 <!-- nx:scripts -->
-<script type="text/nx" src="/assets/dist/find-a0cbbdd5.js?v=a3ede9db" data-src="config.js,demo-data.js,cards.js,core.js,confirm.js,visit.js,share.js,ink.js,dock.js,nav.js,faq.js,help.js,motion.js,live3d.js,find.js"></script>
+<script type="text/nx" src="/assets/dist/find-a0cbbdd5.js?v=010027be" data-src="config.js,demo-data.js,cards.js,core.js,confirm.js,visit.js,share.js,ink.js,dock.js,nav.js,faq.js,help.js,motion.js,live3d.js,find.js"></script>
 <!-- /nx:scripts -->
-<script type="text/nx" src="/assets/dist/portal-4dbc206b.js?v=108f56a1" data-src="accounts.js,steps.js,subject-art.js,dash.js,sample.js,player.js,portal-class.js,portal.js"></script>
+<script type="text/nx" src="/assets/dist/portal-c47d0987.js?v=8541acd0" data-src="accounts.js,steps.js,subject-art.js,pick.js,dash.js,practised.js,sample.js,player.js,portal-class.js,portal.js"></script>
 <!-- boot --><script>(function(){var on=0,go=function(){if(on++)return;var L=document.querySelectorAll('script[type="text/nx"]'),n=L.length;[].forEach.call(L,function(o,i){var s=document.createElement("script");if(i==n-1)s.onload=function(){dispatchEvent(new Event("nx-ready"))};s.src=o.getAttribute("src");s.async=false;document.body.appendChild(s)})};requestAnimationFrame(function(){setTimeout(go,0)});setTimeout(go,350)})()</script><!-- /boot -->
 </body>
 </html>

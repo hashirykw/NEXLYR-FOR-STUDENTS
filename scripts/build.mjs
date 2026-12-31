@@ -72,6 +72,8 @@ for (const p of pages) {
   after = after.replace(/<img ([^>]*?)src="\/assets\/img\/art\/(check|class|parent|plan|notes|report|lecture)\.webp"([^>]*)>/g, (m, a, n, z) => /srcset/.test(m) ? m : `<img ${a}src="/assets/img/art/${n}.webp" srcset="/assets/img/art/${n}-800.webp 800w, /assets/img/art/${n}.webp 1584w" sizes="(max-width:900px) 92vw, 50vw"${z}>`);
   after = after.replace(/src="\/assets\/img\/models\/(\w+)\.webp"(?=[^>]*width="(?:96|120)")/g, 'src="/assets/img/m3/s/$1.webp"');
   // styles and scripts: one small file each, with a fingerprint, so browsers can keep them for a year and still get every change
+  // Papers open here, never on another site: any link to a past paper archive or to Cambridge's site becomes plain text.
+  after = after.replace(/<a\b[^>]*href="https?:\/\/[^"]*(?:papacambridge|cambridgeinternational|gceguide|xtremepape)[^"]*"[^>]*>([\s\S]*?)<\/a>/g, "$1");
   after = faqs(mark(bundle(after)));
   // the picture at the top of the page starts loading with the page
   const art = (after.match(/class="page-head[^"]*\bph-(check|class|plan|parent)\b/) || [])[1]; after = after.replace(/<!-- art -->[\s\S]*?<!-- \/art -->\n?/, "");
