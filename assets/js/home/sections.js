@@ -97,8 +97,11 @@ fees();
 const Q = window.NX_FAQ.filter(x => x[0] !== 't');
 const CAT = [['', 'Everything'], ['s', 'Students'], ['h', 'Parents'], ['p', 'Payments']]; let cat = '', q = '';
 $('#fqt').innerHTML = CAT.map(([k, t]) => `<button type="button" data-c="${k}" aria-pressed="${k === ''}">${t}<span>${Q.filter(x => !k || x[0] === k).length}</span></button>`).join('');
-const faq = () => { const L = Q.filter(x => (!cat || x[0] === cat) && (!q || (x[1] + ' ' + x[2]).toLowerCase().includes(q))); $('#qa').innerHTML = L.map((x, i) => `<details ${i === 0 ? 'open' : ''}><summary>${x[1]}<i aria-hidden="true"></i></summary><p>${x[2]}</p></details>`).join('') || '<p style="padding:24px 0">Nothing matches that yet. Ask us on WhatsApp below.</p>'; };
-$('#fqt').onclick = e => { const b = e.target.closest('button'); if (!b) return; cat = b.dataset.c; $$('#fqt button').forEach(x => x.setAttribute('aria-pressed', x === b)); faq(); }; $('#fqs').oninput = e => { q = e.target.value.trim().toLowerCase(); faq(); }; faq();
-$('#qa').addEventListener('toggle', e => { if (e.target.open) $$('#qa details[open]').forEach(d => { if (d !== e.target) d.open = false; }); }, true);
+// two columns that open on their own, so an open answer never leaves a hole beside it
+let all = false; const two = matchMedia('(min-width:901px)'), FIRST = 8;
+const faq = () => { const hits = Q.filter(x => (!cat || x[0] === cat) && (!q || (x[1] + ' ' + x[2]).toLowerCase().includes(q))), L = all || q ? hits : hits.slice(0, two.matches ? FIRST : 6), n = two.matches ? 2 : 1;
+  $('#qa').innerHTML = L.length ? Array.from({ length: n }, (_, c) => `<div>${L.filter((x, i) => i % n === c).map(x => `<details><summary>${x[1]}<i aria-hidden="true"></i></summary><p>${NX_YST(x[2])}</p></details>`).join('')}</div>`).join('') : '<p>Nothing matches that yet. Ask us on WhatsApp below.</p>';
+  $('#fqm').hidden = L.length === hits.length; };
+$('#fqt').onclick = e => { const b = e.target.closest('button'); if (!b) return; cat = b.dataset.c; all = false; $$('#fqt button').forEach(x => x.setAttribute('aria-pressed', x === b)); faq(); }; $('#fqs').oninput = e => { q = e.target.value.trim().toLowerCase(); faq(); }; $('#fqm').onclick = () => { all = true; faq(); }; two.addEventListener('change', faq); faq();
 window.NXH = { select, ic, soon, $, $$ };
 }

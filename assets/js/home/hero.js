@@ -17,9 +17,9 @@ const mat = (tone = 0, base = PAP, map = null, dir = .7) => new T.ShaderMaterial
   fragmentShader: `uniform float tone,px,use,dir;uniform vec3 base,ink;uniform sampler2D map;varying vec3 n;varying vec2 u;
   float ln(float s,float w){float f=abs(fract(s)-.5)*2.,a=max(fwidth(s)*2.,.02);return w<=.02?0.:1.-smoothstep(w-a,w+a,f);}
   void main(){vec3 N=normalize(n);if(!gl_FrontFacing)N=-N;float l=dot(N,normalize(vec3(-.55,.75,.7)));float d=clamp(.42-l*.62+tone*.62+(1.-abs(N.z))*.16,0.,1.);
-  vec2 p=gl_FragCoord.xy/px;float s=(p.x*cos(dir)+p.y*sin(dir)+N.x*17.-N.y*13.)/5.2,c=(p.x*cos(dir+1.25)+p.y*sin(dir+1.25)-N.x*12.+N.y*15.)/5.6;
+  vec2 p=gl_FragCoord.xy/px;float s=(p.x*cos(dir)+p.y*sin(dir)+N.x*17.-N.y*13.)/4.3,c=(p.x*cos(dir+1.25)+p.y*sin(dir+1.25)-N.x*12.+N.y*15.)/4.7;
   float k=max(ln(s,smoothstep(.2,1.,d)*1.12),ln(c,smoothstep(.62,1.15,d)*.9));if(tone>.9)k=max(k,smoothstep(.52,.62,d));
-  vec3 b=use>.5?texture2D(map,u).rgb:base;vec3 col=mix(b*(1.-.2*smoothstep(.15,1.,d)),ink,use>.5?k*.75:k);
+  vec3 b=use>.5?texture2D(map,u).rgb:base;vec3 col=mix(b*(1.-.36*smoothstep(.12,1.,d)),ink,use>.5?k*.75:k);
   float sp=pow(max(dot(N,normalize(vec3(-.42,.6,1.1))),0.),tone>.9?38.:70.),rim=pow(1.-abs(N.z),2.)*max(dot(N,normalize(vec3(.85,-.35,.25))),0.);
   if(use<.5){col=mix(col,vec3(1.),smoothstep(.42,.6,sp)*(tone>.9?.94:.75));col=mix(col,vec3(.941,.22,.169),smoothstep(.2,.34,rim)*(tone>.9?.95:tone>.2?.7:0.));}
   gl_FragColor=vec4(col,1.);}` });
@@ -58,34 +58,33 @@ const make = {
     x.strokeStyle = '#F0382B'; x.lineWidth = 15; x.lineCap = 'round'; x.lineJoin = 'round'; [[505, 190], [500, 420], [505, 650]].forEach(([a, b]) => { x.beginPath(); x.moveTo(a, b); x.lineTo(a + 24, b + 32); x.lineTo(a + 82, b - 48); x.stroke(); }); x.beginPath(); x.ellipse(500, 82, 78, 52, -.1, 0, 7); x.stroke(); x.fillStyle = '#F0382B'; x.font = '900 62px Arial'; x.textAlign = 'center'; x.fillText('19', 500, 104);
     const t = new T.CanvasTexture(c); t.anisotropy = 4; const g = new T.Group(), mk = (m, z, r) => { const p = new T.PlaneGeometry(2.3, 3.1, 24, 24), a = p.attributes.position; for (let i = 0; i < a.count; i++) a.setZ(i, Math.sin(a.getX(i) * 1.1 + .4) * .2 + Math.pow(Math.max(0, a.getY(i) + .3), 2) * .09); p.computeVertexNormals(); const o = new T.Mesh(p, m); o.position.z = z; o.rotation.z = r; const e = new T.BufferGeometry(), q = [], P = i => q.push(a.getX(i), a.getY(i), a.getZ(i) + .006), n = 25; for (let i = 0; i < n; i++) P(i); for (let i = 1; i < n; i++) P(i * n + n - 1); for (let i = n - 2; i >= 0; i--) P((n - 1) * n + i); for (let i = n - 2; i >= 0; i--) P(i * n); e.setAttribute('position', new T.Float32BufferAttribute(q, 3)); o.add(new T.Line(e, new T.LineBasicMaterial({ color: INK }))); g.add(o); }; const blank = document.createElement('canvas'); blank.width = blank.height = 4; const bx = blank.getContext('2d'); bx.fillStyle = '#FBFBF9'; bx.fillRect(0, 0, 4, 4); mk(mat(0, PAP, new T.CanvasTexture(blank)), -.12, .12); mk(mat(-.1, PAP, t), 0, 0); return g; }
 };
-// kind, desktop [x, y, size], phone [x, y, size] (fractions of the screen from its centre), rotation, drift
+// kind, [x, y, size] as fractions of the scene from its centre, rotation, drift. One composition for every screen.
 const SET = [
-  ['tick', [0.35, 0.18, 0.1], [.24, .285, .066], [.05, -.25, .02], .1],
-  ['script', [-0.235, -0.125, 0.074], [-.34, -.1, .036], [-.12, -.4, -.2], .5],
-  ['planet', [0.085, 0.275, 0.068], [.36, .13, .042], [.3, .2, -.3], .8],
-  ['rub', [-0.415, -0.12, 0.084], [-.1, -.085, .043], [.02, .3, -.05], .2],
-  ['pen', [-0.055, -0.3, 0.08], [.16, -.1, .036], [.25, .3, 1.02], .7],
-  ['calc', [0.1, -0.27, 0.068], [.36, -.1, .034], [-.35, -.4, .22], .9],
-  ['square', [-0.09, 0.29, 0.045], [-.36, .3, .045], [.3, .35, .3], .6],
-  ['pencil', [0.47, 0.03, 0.06], [-.1, .325, .05], [.2, .2, -.55], 1.1]];
+  ['tick', [.03, .015, .152], [.04, -.2, .02], .12],
+  ['rub', [-.275, -.265, .098], [.02, .34, -.05], .3],
+  ['planet', [-.315, .285, .07], [.3, .2, -.3], .8],
+  ['script', [.325, .315, .052], [-.1, -.42, .16], .6],
+  ['pen', [.365, .0, .052], [.2, .3, -.42], .7],
+  ['calc', [-.405, .03, .052], [-.3, .42, .2], .9]];
 // a drawn shadow under everything, so the objects sit in front of the page
 const shade = new T.ShaderMaterial({ transparent: true, depthWrite: false, uniforms: { ink: { value: INK }, px: DPR }, vertexShader: 'varying vec2 u;void main(){u=uv*2.-1.;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
   fragmentShader: 'uniform vec3 ink;uniform float px;varying vec2 u;void main(){float r=length(u),a=1.-smoothstep(.25,1.,r);vec2 p=gl_FragCoord.xy/px;float s=(p.x*.75+p.y*.66)/5.,f=abs(fract(s)-.5)*2.,w=a*.8,e=max(fwidth(s)*2.,.05);gl_FragColor=vec4(ink,(1.-smoothstep(w-e,w+e,f))*step(.02,a)*.5);}' });
 // one object at a time, so the page never freezes while they are made
-const L = [], rest = () => new Promise((r) => setTimeout(r)); for (const [i, [k, d, m, r, v]] of SET.entries()) { await rest(); L.push((() => { const g = make[k](), h = new T.Group(); h.add(g); scene.add(h); const sh = new T.Mesh(new T.PlaneGeometry(2.7, 2.7), shade); sh.renderOrder = -1; scene.add(sh); return { sh, k, d, m, r, v, i, g, h, s: 0 }; })()); }
+const L = [], rest = () => new Promise((r) => setTimeout(r)); for (const [i, [k, d, r, v]] of SET.entries()) { await rest(); L.push((() => { const g = make[k](), h = new T.Group(); h.add(g); scene.add(h); const sh = new T.Mesh(new T.PlaneGeometry(2.7, 2.7), shade); sh.renderOrder = -1; scene.add(sh); return { sh, k, d, r, v, i, g, h, s: 0 }; })()); }
 
-let mxd = 9, vw = 1, vh = 1; const size = () => { vw = cv.clientWidth; vh = cv.clientHeight; const dp = Math.min(devicePixelRatio || 1, vw < 760 ? 1.75 : 2, mxd); DPR.value = dp; R.setPixelRatio(dp); R.setSize(vw, vh, false); cam.aspect = vw / vh; cam.updateProjectionMatrix(); line.uniforms.w.value = 2.1 * H / vh; };
+let mxd = 9, vw = 1, vh = 1; const size = () => { vw = cv.clientWidth; vh = cv.clientHeight; const dp = Math.min(devicePixelRatio || 1, 2, mxd); DPR.value = dp; R.setPixelRatio(dp); R.setSize(vw, vh, false); cam.aspect = vw / vh; cam.updateProjectionMatrix(); line.uniforms.w.value = 1.9 * H / vh; };
 let mx = 0, my = 0, sx = 0, sy = 0, dx = 0, spin = 0, vel = 0, down = null;
-hero.addEventListener('pointermove', e => { mx = e.clientX / vw * 2 - 1; my = -(e.clientY / vh * 2 - 1); if (down !== null) { vel = (e.clientX - down) * .006; down = e.clientX; dx += vel; } });
+hero.addEventListener('pointermove', e => { mx = e.clientX / innerWidth * 2 - 1; my = -(e.clientY / innerHeight * 2 - 1); if (down !== null) { vel = (e.clientX - down) * .006; down = e.clientX; dx += vel; } });
 cv.addEventListener('pointerdown', e => { down = e.clientX; cv.setPointerCapture(e.pointerId); }); ['pointerup', 'pointercancel'].forEach(n => cv.addEventListener(n, () => down = null));
 
 let t0 = 0;
 function frame(now) {
-  const t = (now - t0) / 1000, A = H * cam.aspect, ph = vw < 760, sc = Math.max(0, scrollY) / vh; sx += (mx - sx) * .06; sy += (my - sy) * .06; if (down === null) { dx += vel; vel *= .94; dx *= .985; }
-  L.forEach(o => { const p = ph ? o.m : o.d, e = 1, u = Math.min(ph ? vh * .62 : vh, ph ? 9e9 : vw * .62) / vh, bob = RM ? 0 : Math.sin(t * .8 + o.i * 1.7) * Math.min(1, t / 1.6);
-    o.h.position.set(p[0] * A + sx * o.v * .35 + p[0] * sc * o.v * 9, p[1] * H + bob * .07 * (o.v + .3) + sy * o.v * .2 + (1 - e) * -6 + sc * (1 + o.v * 5), o.v * .5);
-    const S = p[2] * H * u * (.6 + .4 * e); o.sh.position.set(o.h.position.x + S * (.62 - sx * .25), o.h.position.y - S * (.72 + sy * .2) - bob * .05, -2.2); o.sh.scale.setScalar(S * (1 - bob * .05)); o.sh.visible = e > .3;
-    o.h.scale.setScalar(S); const live = o.k === 'tick' || o.k === 'rub';
+  const t = (now - t0) / 1000, A = H * cam.aspect, FIT = 1 / 1.16, sc = Math.min(1.2, Math.max(0, scrollY) / innerHeight); sx += (mx - sx) * .06; sy += (my - sy) * .06; if (down === null) { dx += vel; vel *= .94; dx *= .985; }
+  L.forEach(o => { const p = o.d, bob = RM ? 0 : Math.sin(t * .8 + o.i * 1.7) * Math.min(1, t / 1.6), live = o.k === 'tick' || o.k === 'rub';
+    o.h.position.set(p[0] * FIT * A + sx * o.v * .3, p[1] * FIT * H + bob * .08 * (o.v + .25) + sy * o.v * .2 + sc * o.v * 1.3, live ? .4 : o.v * .5);
+    // only the two characters stand on something: a flat shadow under their feet
+    const S = p[2] * FIT * H; o.sh.visible = live; o.sh.position.set(o.h.position.x + S * .1, o.h.position.y - S * (o.k === 'tick' ? 1.72 : 1.5), -1.2); o.sh.scale.set(S * (o.k === 'tick' ? .92 : .8), S * .2, 1);
+    o.h.scale.setScalar(S);
     o.h.rotation.set(o.r[0] - sy * .24 + sc * o.v * 1.2, o.r[1] + sx * .5 + dx * (live ? .6 : 1) + (o.k === 'planet' && !RM ? t * .1 : 0), o.r[2] + bob * .03 + sc * o.v * (o.i % 2 ? 1 : -1));
     if (o.g.eyes) { const ex = (sx * A / 2 - o.h.position.x) * .12, ey = (sy * H / 2 - o.h.position.y) * .14, bl = !RM && t > 1 && (t + o.i) % 4.3 < .13 ? .1 : 1; o.g.eyes.forEach(q => { q.rotation.set(-Math.max(-.6, Math.min(.6, ey)), Math.max(-.7, Math.min(.7, ex)), 0); q.scale.y = bl; }); }
   });
@@ -96,4 +95,4 @@ function frame(now) {
 let fr = 0, ft = 0, lv = 0, sk = 0; const pace = (dt) => { if (lv > 2 || dt > 400) return; ft += dt; if (++fr < 45) return; const a = ft / fr; fr = ft = 0; if (a > 24) { lv++; mxd = lv === 1 ? 1.25 : 1; size(); } };
 let lastN = 0; let on = true, raf = 0; const loop = n => { raf = 0; if (lastN) pace(n - lastN); lastN = n; if (!(lv > 2 && ++sk % 2)) frame(n); if (on && !document.hidden && !RM && !window.NX_AWAY) raf = requestAnimationFrame(loop); }, kick = () => { if (!raf && t0 && !window.NX_AWAY) raf = requestAnimationFrame(loop); };
 new IntersectionObserver(e => { on = e[0].isIntersecting; lastN = 0; if (on) kick(); }).observe(hero); document.addEventListener('visibilitychange', kick); addEventListener('resize', () => { size(); kick(); }); addEventListener('nx-mode', () => { tint(); kick(); }); addEventListener('scroll', () => { if (RM) kick(); }, { passive: true });
-size(); L.forEach((o) => (o.sh.visible = true)); await rest(); if (R.compileAsync) await R.compileAsync(scene, cam).catch(() => {}); t0 = performance.now(); frame(t0); hero.classList.add('on'); kick();
+size(); await rest(); if (R.compileAsync) await R.compileAsync(scene, cam).catch(() => {}); t0 = performance.now(); frame(t0); hero.classList.add('on'); kick();

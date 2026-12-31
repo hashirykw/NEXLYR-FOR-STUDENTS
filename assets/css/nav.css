@@ -97,3 +97,7 @@ html.nb-lock :is(.dock,.hp){display:none!important}}
 .nb .ch{flex:none}@media(min-width:1081px) and (max-width:1260px){.nb{font-size:.94rem!important}.nb :is(.nb-t,.nb-l){padding:0 9px}.nb-a{gap:2px!important;margin-left:2px}.nb-b .lw svg{height:16.5px}.nb-b .lg{width:41px;height:31px}}
 
 .nf-tg{margin:0;font-weight:600;color:inherit;opacity:.86}.nf-tg b{font-weight:800}@media(max-width:620px){.nf-r{flex-wrap:wrap}.nf-tg{order:3;width:100%;padding-bottom:4px}}
+
+/* the demo has its own button at the top. On a small phone it sits in the menu and in the first screen */
+.nb-d[hidden]{display:none!important}.nb-d{display:grid;place-items:center;height:48px;padding:0 16px;border-radius:11px;font-weight:700;white-space:nowrap}@media(min-width:1081px){.nb-n .nb-dm{display:none}}@media(max-width:1260px){.nb-d{padding:0 12px}}@media(max-width:620px){.nb-d{display:none}}
+.yst{display:inline-block;height:1.02em;width:auto;margin:0 .06em;vertical-align:-.17em;stroke:none;overflow:visible}

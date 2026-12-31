@@ -47,6 +47,10 @@ const pages = [];
   }
 })("");
 
+// The checker's name is drawn as its mark, a Y with the red star at the top, wherever people read it. Titles, descriptions and data keep the words.
+const YST = '<svg class="yst" viewBox="-69.7 -78 197.6 152" role="img" aria-label="Y-Star"><path fill="currentColor" d="M66.98 -74 25.02 -74 -3.02 -21.58 -22.39 -46 -69.61 -46 -18.50 18.45 -18.50 74 18.50 74 18.50 16.64Z"/><path fill="#F0382B" d="M91.98 -59.63 74.51 -65.31 70.19 -52 87.65 -46.32 76.86 -31.46 88.19 -23.23 98.98 -38.09 109.78 -23.23 121.10 -31.46 110.31 -46.32 127.77 -52 123.45 -65.31 105.98 -59.63 105.98 -78 91.98 -78Z"/></svg>';
+const mark = (html) => { const i = html.indexOf("<body"); if (i < 0) return html; return html.slice(0, i) + html.slice(i).split(/(<(?:script|style|textarea|option|title)\b[\s\S]*?<\/(?:script|style|textarea|option|title)>)/).map((x, k) => (k % 2 ? x : x.replace(/>[^<]*Y-Star[^<]*/g, (t) => t.replace(/Y-Star/g, YST)))).join(""); };
+
 let changed = 0;
 for (const p of pages) {
   const before = read(p);
@@ -65,7 +69,7 @@ for (const p of pages) {
   after = after.replace(/<img ([^>]*?)src="\/assets\/img\/art\/(check|class|parent|plan|notes|report|lecture)\.webp"([^>]*)>/g, (m, a, n, z) => /srcset/.test(m) ? m : `<img ${a}src="/assets/img/art/${n}.webp" srcset="/assets/img/art/${n}-800.webp 800w, /assets/img/art/${n}.webp 1584w" sizes="(max-width:900px) 92vw, 50vw"${z}>`);
   after = after.replace(/src="\/assets\/img\/models\/(\w+)\.webp"(?=[^>]*width="(?:96|120)")/g, 'src="/assets/img/m3/s/$1.webp"');
   // styles and scripts: one small file each, with a fingerprint, so browsers can keep them for a year and still get every change
-  after = bundle(after);
+  after = mark(bundle(after));
   // the picture at the top of the page starts loading with the page
   const art = (after.match(/class="page-head[^"]*\bph-(check|class|plan|parent)\b/) || [])[1]; after = after.replace(/<!-- art -->[\s\S]*?<!-- \/art -->\n?/, "");
   if (art) { const n = { check: "marking", class: "teaching", plan: "planning", parent: "family" }[art]; after = after.replace("</head>", `<!-- art --><link rel="preload" as="image" href="/assets/img/m3/${n}-800.webp" media="(max-width:760px)" fetchpriority="high"><link rel="preload" as="image" href="/assets/img/m3/${n}-1100.webp" media="(min-width:760.1px)" fetchpriority="high"><!-- /art -->\n</head>`); }

@@ -1,4 +1,5 @@
 // One navbar on every page: wide picture menus on a laptop, and one small card with filters on a phone.
+window.NX_YST = (s) => s.replace(/Y-Star/g, '<svg class="yst" viewBox="-69.7 -78 197.6 152" role="img" aria-label="Y-Star"><path fill="currentColor" d="M66.98 -74 25.02 -74 -3.02 -21.58 -22.39 -46 -69.61 -46 -18.50 18.45 -18.50 74 18.50 74 18.50 16.64Z"/><path fill="#F0382B" d="M91.98 -59.63 74.51 -65.31 70.19 -52 87.65 -46.32 76.86 -31.46 88.19 -23.23 98.98 -38.09 109.78 -23.23 121.10 -31.46 110.31 -46.32 127.77 -52 123.45 -65.31 105.98 -59.63 105.98 -78 91.98 -78Z"/></svg>');
 (function () {
   const nav = document.getElementById("nav"); if (!nav) return;
   const $$ = (s) => [...nav.querySelectorAll(s)], H = document.documentElement, T = $$(".nb-t"), burger = nav.querySelector(".nb-m");
