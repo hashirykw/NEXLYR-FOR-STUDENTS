@@ -1,0 +1,32 @@
+# Notes and flashcards playbook
+
+Goal: full notes, chapter by chapter, and a full flashcard deck by topic, for all 46 subjects.
+Work on the `content` branch only. Never push to `main`: main is the live site, and Hashir approves first.
+
+## Copy this sample
+- Notes: `scripts/chapters/O5054.mjs` (Physics 5054, Motion). One file for each syllabus, one entry in `chapters` for each topic.
+- Cards: `assets/decks/O5054.json`. `{"topics":[["Title",[["front","back","where the mark goes"]]]]}`. The deck topic title must equal the chapter title.
+- Build: `cd scripts && npm install && node chapters.mjs && node build.mjs`, then delete `scripts/package-lock.json`. Commit the built files.
+- `chapters.mjs` makes the pages, the links on the subject page, the sitemap lines and the deck counts.
+- New look needed? Add to `assets/css/chapter.css`. Keep the page design as it is.
+
+## Rules for the writing
+1. Original wording, original questions, original numbers and drawings. Never copy a book, a teacher's notes, a website, a past paper question or a mark scheme. Sources are for checking coverage and facts only.
+2. First find the official Cambridge syllabus for the 2027 exam. Cover every point in the topic at that depth, and nothing from another syllabus. If the syllabus cannot be opened, write that in the log and do not guess the topic list.
+3. Every definition in the words an examiner accepts. Every calculation worked out by script before it is saved. Every fact checked.
+4. Each chapter: what you can do by the end, the ideas, a drawing where a drawing helps, a worked example with marks, where the mark goes, and 3 or more exam style questions with marks.
+5. Cards: 15 to 30 for each topic. Third field is the common mistake that loses the mark. Do not say "examiners report" unless a report was really read.
+6. Simple English. Short sentences. No invented statistics, quotes or reviews. No teacher names. Never write "AI".
+7. Islamiyat and Islamic Studies: no Quran or Hadith text or reference unless it was checked against a reliable source in that run. If not checked, leave it out and log it.
+8. Languages and Literature: skills, structure and technique. No long passages from set texts.
+
+## Order
+O5054, A9702, O4024, A9709, O2210, A9618, O5070, A9701, O5090, A9700, O4037, A9231, O1123, O2059, O2058, O7115, A9609, O7707, A9706, O2281, A9708, then the rest.
+Finish a syllabus topic by topic in syllabus order. Do 2 chapters with their cards in one run, done properly, rather than many thin ones.
+
+## Check before each commit
+- All arithmetic run in code. JSON parses. Build has no errors.
+- Open each new page at 1366 and 390 wide: no sideways scroll, no text over a line in the drawings, no script errors.
+
+## Log (newest first)
+- O5054 1.2 Motion: notes and 22 cards. The sample. Next: O5054 1.1 Physical quantities and measurement techniques, then 1.3 onwards.
