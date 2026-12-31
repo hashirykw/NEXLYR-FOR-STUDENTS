@@ -46,13 +46,18 @@ Newest first. Every change that goes live is added here. No passwords, keys, ban
 - A sample mistake you can press, with when it comes back and the messages you get.
 
 **Notes**
+- Sample of the new full notes: O Level Physics 5054, Motion. Original wording and drawings, worked examples, where marks are lost, exam questions.
 - The writing sits on the ruled lines.
+
+**Flashcards**
+- Sample of the new full decks: O Level Physics 5054, Motion, 22 cards, by topic, each with the mistake that loses the mark.
 
 **Addresses and names**
 - students.nexlyr.solutions goes to yourexaminer.com.
 - "Nexlyr for Students" replaced with "YourExaminer" in the database files.
 
 ### Next
+- Waiting for a yes on the Physics sample, then the rest subject by subject.
 - Flashcards: a full deck for each syllabus, by topic, with the common mistakes that lose marks.
 - Notes: full topic-by-topic notes for each subject, in our own words, starting with Physics and Maths.
 

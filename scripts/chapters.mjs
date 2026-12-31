@@ -1,0 +1,36 @@
+// node scripts/chapters.mjs → full notes, one page for each chapter, from scripts/chapters/*.mjs. Run after papers.mjs and before build.mjs.
+const URLS = [];
+import fs from "node:fs"; import path from "node:path"; import vm from "node:vm"; import { fileURLToPath, pathToFileURL } from "node:url";
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), ".."), box = { window: {} }; vm.createContext(box); for (const f of ["home/subjects", "home/slugs", "subject-art"]) vm.runInContext(fs.readFileSync(path.join(root, `assets/js/${f}.js`), "utf8"), box);
+const W = box.window, dir = path.join(root, "scripts/chapters"), txt = (s) => s.replace(/<[^>]+>/g, ""), id = (h) => h.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""); let n = 0;
+for (const f of fs.readdirSync(dir).filter((x) => x.endsWith(".mjs"))) { const S = (await import(pathToFileURL(path.join(dir, f)))).default, key = S.level + S.code, slug = W.NX_SLUGS[key], lv = S.level === "A" ? "A Level" : "O Level", a = W.NX_ART.get(S.level, S.code), C = S.chapters;
+  C.forEach((c, i) => { const url = `/notes/${slug}/${c.slug}`, t = `${c.title}: ${lv} ${S.name} ${S.code} Notes | YourExaminer`, d = `${c.title} notes for ${lv} ${S.name} ${S.code}: definitions, graphs, worked examples, common mistakes and exam questions with answers.`, ld = { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [["Home", "/"], ["Notes", "/notes"], [`${S.name} ${S.code}`, "/notes/" + slug], [c.title, url]].map(([x, u], k) => ({ "@type": "ListItem", position: k + 1, name: x, item: "https://yourexaminer.com" + u })) };
+    fs.mkdirSync(path.join(root, url), { recursive: true }); fs.writeFileSync(path.join(root, url, "index.html"), `<!doctype html>
+<html lang="en">
+<head>
+<!-- nx:head -->
+<!-- /nx:head -->
+<title>${t}</title>
+<meta name="description" content="${d}">
+<link rel="canonical" href="https://yourexaminer.com${url}">
+<link rel="stylesheet" href="/assets/css/papers.css"><link rel="stylesheet" href="/assets/css/chapter.css">
+<script type="application/ld+json">${JSON.stringify(ld)}</script>
+</head>
+<body data-page="notes">
+<!-- nx:nav -->
+<!-- /nx:nav -->
+<main id="main" class="wrap cht"><nav class="crumb" aria-label="Breadcrumb"><a href="/notes">Notes</a><span aria-hidden="true">/</span><a href="/notes/${slug}">${S.name} ${S.code}</a><span aria-hidden="true">/</span><span>${c.title}</span><button class="btn btn-line btn-sm" type="button" onclick="print()">Print or save as PDF</button></nav>
+<header class="chh"><div><p>${lv} ${S.name} ${S.code}, topic ${c.n}</p><h1>${c.title}</h1><p>${c.line}</p></div><img src="${a.src}" alt="" width="560" height="560"></header>
+<div class="chg"><aside><nav aria-label="In this chapter"><b>${c.time}</b><ol>${c.parts.map((p) => `<li><a href="#${id(p.h)}">${p.h}</a></li>`).join("")}<li><a href="#exam-questions">Exam questions</a></li></ol></nav><a class="btn btn-primary" href="/cards?s=${S.level}-${S.code}">Learn it as ${c.deck} cards</a><a class="btn btn-line" href="/check?subject=${S.level}-${S.code}">Check an answer</a></aside>
+<article class="chp"><section class="need"><h2>By the end you can</h2><ul>${c.need.map((x) => `<li>${x}</li>`).join("")}</ul></section>${c.parts.map((p, k) => `<section id="${id(p.h)}"><h2><i>${k + 1}</i>${p.h}</h2>${p.b}</section>`).join("")}<section id="exam-questions"><h2><i>${c.parts.length + 1}</i>Exam questions</h2><p>Written by us in the style of the paper. Answer first, then open the marks.</p>${c.quiz.map(([q, m, A]) => `<details class="xq"><summary><span>${q}</span><b>[${m}]</b></summary><ol>${A.map((x) => `<li>${x}<em>1 mark</em></li>`).join("")}</ol></details>`).join("")}</section></article></div>
+<nav class="chn">${C[i - 1] ? `<a href="/notes/${slug}/${C[i - 1].slug}">Before: ${C[i - 1].title}</a>` : ""}${C[i + 1] ? `<a href="/notes/${slug}/${C[i + 1].slug}">Next: ${C[i + 1].title}</a>` : `<a href="/notes/${slug}">All ${S.name} notes</a>`}</nav><p class="srcl">Written and drawn by YourExaminer. Not a Cambridge document.</p></main>
+<!-- nx:foot -->
+<!-- /nx:foot -->
+<!-- nx:scripts -->
+<!-- /nx:scripts -->
+</body>
+</html>
+`); n++; URLS.push(url); });
+  const p = path.join(root, "notes", slug, "index.html"); let h = fs.readFileSync(p, "utf8").replace(/<!-- ch -->[\s\S]*?<!-- \/ch -->/g, ""); h = h.replace(/(<main[^>]*>\s*<nav class="crumb"[\s\S]*?<\/nav>)/, `$1<!-- ch --><section class="chl"><h2>Full notes, chapter by chapter</h2><div>${C.map((c) => `<a href="/notes/${slug}/${c.slug}"><i>${c.n}</i><span><b>${c.title}</b>${c.line}</span></a>`).join("")}</div></section><!-- /ch -->`); fs.writeFileSync(p, h); }
+{ const sm = path.join(root, "sitemap.xml"); let x = fs.readFileSync(sm, "utf8"); for (const u of URLS) if (!x.includes("https://yourexaminer.com" + u + "<")) x = x.replace("</urlset>", `  <url><loc>https://yourexaminer.com${u}</loc><lastmod>${new Date().toISOString().slice(0, 10)}</lastmod><priority>0.7</priority></url>\n</urlset>`); fs.writeFileSync(sm, x); }
+console.log("chapters: " + n);
