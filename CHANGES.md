@@ -7,6 +7,7 @@ Newest first. Every change that goes live is added here. No passwords, keys, ban
 ### Live
 **Home page**
 - Hero: old design put back. Only two changes kept: smaller background shapes so they don't cut through the words, and a proper space in "TOPPERS USE".
+- The message card in the hero has a close button. It stays closed for the rest of the day.
 - "Watch it lose one mark" scrolls slower and smoother.
 - The four big cards (Check, Plan, Class, Parent) each fit on one screen, laptop and phone.
 - The two ribbons sit closer together.
@@ -30,6 +31,16 @@ Newest first. Every change that goes live is added here. No passwords, keys, ban
 - Date cards across the full width, so there is no empty space beside a long box.
 - O Level, IGCSE and A Level lists open and close.
 
+**Fees page**
+- Plans are now tickets like the home page. Student is "Recommended", Pro is "Best value".
+
+**Past papers**
+- Removed: One-page notes button, "Straight from Cambridge", "Every file on the source page", "What each file is" and the topical link.
+- Exam timer moved to the top right.
+- Every session has a clear Open button. The tick box is only for "done".
+- Opening a paper is two big buttons: get the paper, then open it here.
+- Sources are one small line at the bottom.
+
 **Mistake book**
 - A sample mistake you can press, with when it comes back and the messages you get.
 
@@ -41,7 +52,6 @@ Newest first. Every change that goes live is added here. No passwords, keys, ban
 - "Nexlyr for Students" replaced with "YourExaminer" in the database files.
 
 ### Next
-- Past paper pages: remove the extra buttons, move the timer up, make it clear how to open a paper, and move source names to one small line at the bottom.
 - Flashcards: a full deck for each syllabus, by topic, with the common mistakes that lose marks.
 - Notes: full topic-by-topic notes for each subject, in our own words, starting with Physics and Maths.
 

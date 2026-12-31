@@ -12,6 +12,8 @@
       : p.price_pkr === 0
         ? `<a class="btn btn-line" href="/join?plan=free">Start free</a>`
         : `<a class="btn ${hi ? "btn-primary" : "btn-line"}" href="${opts.signedIn ? "/portal#billing" : "/join?plan=" + esc(p.id)}">Choose ${esc(p.name)}</a>`;
+    if (!teacher) { const n = p.checks_per_month || 0, tag = { student: ["Recommended", "Start here if you practise every week."], pro: ["Best value", "125% more papers for twice the price."] }[p.id], F = (p.features || []).filter((f) => !/papers checked a month|more papers than/i.test(f));
+      return `<article class="tkt tkt-${esc(p.id)}" id="${esc(p.id)}"><div class="tkt-a"><p class="tkt-t">${tag ? `<b>${tag[0]}</b>` : "<b>No card needed</b>"}</p><h3>${esc(p.name)}</h3><p class="tkt-p"><strong>${money(p.price_pkr)}</strong><span>${esc(p.price_note || "")}</span></p></div><div class="tkt-b"><p class="tkt-n"><b>${n}</b><span>${p.price_pkr ? "papers checked<br>a month, at most" : "papers checked<br>a month"}</span></p><p class="tkt-w">${esc(tag ? tag[1] : p.tagline || "")}</p><ul>${F.map((f) => `<li>${esc(f)}</li>`).join("")}</ul>${cta.replace("btn-line", p.id === "student" ? "btn-primary" : "btn-line")}</div></article>`; }
     return `<article class="plan${hi ? " plan-hi" : ""}${teacher ? " plan-teacher" : ""}" id="${esc(p.id)}">
       <div class="plan-top">
         <h3 class="plan-name">${esc(p.name)}${hi ? ' <span class="tag tag-accent">Best value</span>' : ""}${teacher ? ' <span class="tag">For teachers</span>' : ""}</h3>
