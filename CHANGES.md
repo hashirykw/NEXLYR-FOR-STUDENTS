@@ -1,0 +1,50 @@
+# YourExaminer: list of changes
+
+Newest first. Every change that goes live is added here. No passwords, keys, bank details or private numbers in this file.
+
+## 1 January 2027
+
+### Live
+**Home page**
+- Hero: old design put back. Only two changes kept: smaller background shapes so they don't cut through the words, and a proper space in "TOPPERS USE".
+- "Watch it lose one mark" scrolls slower and smoother.
+- The four big cards (Check, Plan, Class, Parent) each fit on one screen, laptop and phone.
+- The two ribbons sit closer together.
+- "Go on. Answer this." has an even red glow.
+- New make-your-own planner: add work, repeat it, week or month view, drag, "I missed today", undo.
+- Gallery frame a little smaller.
+- Plans, slider and total fit on one laptop screen.
+- Note sheets: the writing sits on the lines.
+
+**Every page**
+- "Try the demo" button in the top bar.
+- One question-and-answer design, two columns, plus and minus icons.
+- "Y-Star" is shown as the logo mark, a Y with the red star at the top.
+
+**Exam timetable**
+- All 207 zone 4 dates checked against Cambridge's final timetable (version 1, November 2026). None were wrong.
+- Added: Computer Science 9618 Paper 4, ICT and IT practicals, and 11 more subjects.
+- A Level split into AS, A2 or both. Mathematics 9709 asks which applied papers you take.
+- Core or Extended, and practical or alternative, can be chosen.
+- New heading: "Only the papers you sit."
+- Date cards across the full width, so there is no empty space beside a long box.
+- O Level, IGCSE and A Level lists open and close.
+
+**Mistake book**
+- A sample mistake you can press, with when it comes back and the messages you get.
+
+**Notes**
+- The writing sits on the ruled lines.
+
+**Addresses and names**
+- students.nexlyr.solutions goes to yourexaminer.com.
+- "Nexlyr for Students" replaced with "YourExaminer" in the database files.
+
+### Next
+- Past paper pages: remove the extra buttons, move the timer up, make it clear how to open a paper, and move source names to one small line at the bottom.
+- Flashcards: a full deck for each syllabus, by topic, with the common mistakes that lose marks.
+- Notes: full topic-by-topic notes for each subject, in our own words, starting with Physics and Maths.
+
+### Waiting for Hashir
+- Supabase: connect the account that owns the project. Needed for the paper checker file, IGCSE in the checker and automatic marking.
+- Pictures of notes, bank details, and a time for Google Search Console.
