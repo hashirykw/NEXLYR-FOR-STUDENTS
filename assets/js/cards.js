@@ -6,7 +6,7 @@
 
   function planCard(p, opts = {}) {
     const teacher = p.audience === "teacher";
-    const hi = p.id === "student";
+    const hi = p.id === "pro";
     const cta = teacher
       ? `<a class="btn btn-line" href="/for-teachers#contact">Talk to us</a>`
       : p.price_pkr === 0
@@ -14,7 +14,7 @@
         : `<a class="btn ${hi ? "btn-primary" : "btn-line"}" href="${opts.signedIn ? "/portal#billing" : "/join?plan=" + esc(p.id)}">Choose ${esc(p.name)}</a>`;
     return `<article class="plan${hi ? " plan-hi" : ""}${teacher ? " plan-teacher" : ""}" id="${esc(p.id)}">
       <div class="plan-top">
-        <h3 class="plan-name">${esc(p.name)}${hi ? ' <span class="tag tag-accent">For weekly practice</span>' : ""}${teacher ? ' <span class="tag">For teachers</span>' : ""}</h3>
+        <h3 class="plan-name">${esc(p.name)}${hi ? ' <span class="tag tag-accent">Best value</span>' : ""}${teacher ? ' <span class="tag">For teachers</span>' : ""}</h3>
         <p class="plan-tag">${esc(p.tagline || "")}</p>
       </div>
       <p class="plan-price">${teacher ? "<b>Up to 50% off</b><span>for now, message us for a price</span>" : `<b>${money(p.price_pkr)}</b><span>${esc(p.price_note || "")}</span>`}</p>

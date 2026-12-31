@@ -24,7 +24,7 @@ const select = (el, opts, val, on) => { let at = opts.findIndex(o => o[0] === va
 
 // ── for students: the list changes the picture beside it
 const ROWS = [
-  ['AI checker', 'Marks, margin notes and a model answer, laid out like an examiner report.', '/check', 'check', 'Every lost mark, explained.', 'M4 13l5 6L20 5'],
+  ['Paper checker', 'Marks, margin notes and a model answer, laid out like an examiner report.', '/check', 'check', 'Every lost mark, explained.', 'M4 13l5 6L20 5'],
   ['One-page notes', 'A clear sheet for every subject, free to read and print.', '/notes', 'notes', 'The whole topic, one page.', 'M5 3h10l4 4v14H5z|M8 12h8M8 16h6'],
   ['Recorded lectures', 'Added subject by subject. Watch them inside your portal.', '/portal', 'lecture', 'Class, on your clock.', 'M3 5h18v14H3z|M10 9l5 3-5 3z'],
   ['Your reports', 'Every answer you have sent, with marks and teacher reviews, in one place.', '/portal', 'report', 'See yourself improve.', 'M4 20V10M10 20V4M16 20v-8M22 20H2'],
@@ -41,7 +41,7 @@ const kp = L => `<div class="kp">${L.map(([a, b]) => `<div><b>${a}</b><span>${b}
 const st = { p: [['Ali R.', 'Q3(b), Electricity', '3 / 4'], ['Sara K.', 'Q5, Forces', '6 / 9'], ['Hamza I.', 'Q2(a), Waves', '4 / 5']].map(x => [...x, 0]), n: [['Electricity, full notes', 'Everyone', 1], ['Forces, worked examples', 'Your class only', 1], ['Waves, one-page recall', 'Everyone', 0]] };
 const TABS = { Overview: () => '<h3>Your class this month</h3>' + kp([['24', 'students'], ['186', 'answers checked'], ['68%', 'average mark'], ['3', 'papers to review']]) + `<div class="tpc"><p>Average mark by topic</p>${[['Waves', 82], ['Forces', 71], ['Energy', 64], ['Electricity', 49]].map(([a, v]) => `<div class="${v < 50 ? 'lo' : ''}"><span>${a}</span><i style="--w:${v}%"></i><b>${v}%</b></div>`).join('')}</div>` + '<p>Your class code</p><p class="cc">PHY7Q2</p><div class="ls"><div><span>Students type this when they join.<small>Sample code</small></span><button type="button" data-do="code">Copy code</button></div></div>',
   Students: () => '<h3>Your students</h3>' + ls([['Ali R.', 'NX-10001', '74%'], ['Sara K.', 'NX-10002', '61%'], ['Hamza I.', 'NX-10003', '82%'], ['Zainab A.', 'NX-10004', '57%']].map(([a, b, c]) => `<div><span>${a}<small>${b}</small></span><b>${c}</b></div>`)),
-  Papers: () => '<h3>Marked by AI, waiting for you</h3>' + ls(st.p.map(([a, b, c, d], i) => `<div><span>${a}<small>${b}</small></span><b>${c}</b>${d ? '<span class="ok">Reviewed</span>' : `<button type="button" data-do="p${i}">Agree with mark</button>`}</div>`)),
+  Papers: () => '<h3>Marked, waiting for you</h3>' + ls(st.p.map(([a, b, c, d], i) => `<div><span>${a}<small>${b}</small></span><b>${c}</b>${d ? '<span class="ok">Reviewed</span>' : `<button type="button" data-do="p${i}">Agree with mark</button>`}</div>`)),
   Notes: () => '<h3>Notes you publish</h3>' + ls(st.n.map(([a, b, c], i) => `<div><span>${a}<small>${b}</small></span><b>${c ? 'Live' : 'Hidden'}</b><button type="button" data-do="n${i}">${c ? 'Hide' : 'Publish'}</button></div>`)) };
 const TI = {'Overview': 'M4 13h7V4H4z|M13 20h7V4h-7zM4 20h7v-4H4z', 'Students': 'M8 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6z|M17 12a2.5 2.5 0 1 0 0-5M2 20c0-4 3-6 6-6s6 2 6 6M16 15c3 0 5 2 5 5', 'Papers': 'M6 3h12v18H6z|M9 9l2 2 4-4M9 16h6', 'Notes': 'M5 3h10l4 4v14H5z|M8 12h8M8 16h6', 'x': ''};
 let tab = 'Overview'; const side = $('#pt'), pw = $('#pw');
@@ -62,7 +62,7 @@ const GAL = [
   ['Parent portal', 'Attendance, marks and deadlines.', 'parent', GP + 'parent.webp', PAPR, 1],
   ['One-page notes', 'A sheet for each of the 46 subjects.', 'student', GP + 'notes.webp', PAPR, 1],
   ['Live from the television', 'Tick teaches, Rub takes notes, the owl has a question.', 'art', IMG + 'class.webp', PAPR],
-  ['Marks to review', 'The AI marks first. The teacher has the last word.', 'teacher', GP + 'review.webp', PAPR, 1],
+  ['Marks to review', 'The first mark is done for you. The teacher has the last word.', 'teacher', GP + 'review.webp', PAPR, 1],
   ['The staircase', 'One book at a time.', 'art', IMG + 'parent.webp', INKY]];
 let show = GAL.map((_, i) => i), cur = 0; const mz = $('#mz'), lb = $('#lb'), stg = $('#gs'), pic = (g, a) => `<img class="${g[5] ? 'sc' : ''}" src="${g[3]}" alt="${a ? g[0] : ''}" loading="lazy" decoding="async">`, skin = (el, g) => { el.style.setProperty('--b', g[4][0]); el.style.setProperty('--f', g[4][1]); };
 const put = first => { const g = GAL[show[cur]]; stg.innerHTML = pic(g, 1) + `<span class="zo" aria-hidden="true">${ic('M8 3H3v5M16 3h5v5M8 21H3v-5M16 21h5v-5')}</span>`; skin(stg, g); $('#gc').innerHTML = `<b>${g[0]}</b><span>${g[1]}</span>`; $('#gn').textContent = `${cur + 1} of ${show.length}`; $$('.tl', mz).forEach((t, i) => t.setAttribute('aria-pressed', i === cur)); const t = $$('.tl', mz)[cur]; if (!first && t) mz.scrollTo({ left: t.offsetLeft - mz.clientWidth / 2 + t.offsetWidth / 2, behavior: 'smooth' }); if (lb.open) view(); };
@@ -79,23 +79,23 @@ lb.onkeydown = e => { if (e.key === 'ArrowRight') turn(1); if (e.key === 'ArrowL
 let sx = null; lb.onpointerdown = e => sx = e.clientX; lb.onpointerup = e => { if (sx !== null && Math.abs(e.clientX - sx) > 60) turn(e.clientX < sx ? 1 : -1); sx = null; };
 
 // ── fees (same numbers as the database plans)
-const P = [['free', 'Free', 0, 3, 'Questions of any length, typed answers, one-page notes'], ['student', 'Student', 999, 25, 'Any length, handwriting, lectures, members-only notes'], ['pro', 'Pro', 2499, 80, 'Everything in Student, full papers, priority checking']];
+const P = [['free', 'Free', 0, 3, 'Quick marking, typed answers, one-page notes'], ['student', 'Student', 2500, 80, 'Handwriting, photos and PDFs, 25 papers at Balanced or Deep'], ['pro', 'Pro', 5000, 180, '125% more papers for twice the price, 60 at Balanced or Deep']];
 let pl = 1, mon = 1; const ns = $('#ns'), nt = $('#nt'), pct = r => r.style.setProperty('--v', (r.value - r.min) / (r.max - r.min) * 100 + '%');
-$('#tix').innerHTML = P.map((p, i) => `<button class="tk1" type="button" data-p="${i}"><i class="rd" aria-hidden="true"></i><span><b>${p[1]}</b><small>${p[4]}</small></span><span><span class="p">${p[2] ? rs(p[2]) : 'Rs 0'}</span><small>${p[3]} checks a month</small></span></button>`).join('');
+$('#tix').innerHTML = P.map((p, i) => `<button class="tk1" type="button" data-p="${i}"><i class="rd" aria-hidden="true"></i><span><b>${p[1]}</b><small>${p[4]}</small></span><span><span class="p">${p[2] ? rs(p[2]) : 'Rs 0'}</span><small>${p[2] ? "Up to " : ""}${p[3]} papers a month</small></span></button>`).join('');
 const fees = () => { const p = P[pl], n = +ns.value, free = !p[2], m = free ? 1 : mon; pct(ns); $('#nv').textContent = n; $$('.tk1').forEach((b, i) => b.setAttribute('aria-pressed', i === pl));
-  $('#nn').textContent = n > p[3] ? `${p[1]} covers ${p[3]} of these` : free ? 'covered by the Free plan' : `covered by ${p[1]}, about ${rs(Math.round(p[2] / p[3]))} an answer if you use them all`;
+  $('#nn').textContent = n > p[3] ? `${p[1]} covers ${p[3]} of these` : free ? 'covered by the Free plan' : `covered by ${p[1]}, about ${rs(Math.round(p[2] / p[3]))} a paper if you use them all`;
   $('#bn').textContent = free ? 'Free, for as long as you like' : `${p[1]}, ${rs(p[2])} a month`; $('#mo').hidden = free; $('#bt').textContent = rs(p[2] * m); const g = $('#bg'); g.href = free ? '/join' : `/join?plan=${p[0]}&months=${m}`; label(g, free ? 'Start free' : `Choose ${p[1]}`); };
 select($('#mo'), [[1, '1 month'], [3, '3 months'], [6, '6 months'], [12, '12 months']], 1, v => { mon = v; fees(); });
-ns.oninput = () => { const n = +ns.value; pl = n <= 3 ? 0 : n <= 25 ? 1 : 2; fees(); }; $('#tix').onclick = e => { const b = e.target.closest('.tk1'); if (b) { pl = +b.dataset.p; fees(); } };
+ns.oninput = () => { const n = +ns.value; pl = n <= 3 ? 0 : n <= 80 ? 1 : 2; fees(); }; $('#tix').onclick = e => { const b = e.target.closest('.tk1'); if (b) { pl = +b.dataset.p; fees(); } };
 
 if ($('#sg')) $('#sg').onclick = e => { const b = e.target.closest('button'); if (!b) return; const t = b === $('#sg').lastElementChild; $('#sg').classList.toggle('t', t); $$('#sg button').forEach(x => x.setAttribute('aria-pressed', x === b)); $('#fs').hidden = t; $('#ft').hidden = !t; };
 const Y = '<span class="y">Yes</span>', N = 'No';
-$('#ct').innerHTML = `<thead><tr><th></th>${['Free', 'Student', 'Pro'].map(x => `<th scope="col">${x}</th>`).join('')}</tr></thead><tbody>${[['Price', 'Rs 0', 'Rs 999 a month', 'Rs 2,499 a month'], ['AI checks a month', '3', '25', '80'], ['Longest question', 'Any', 'Any', 'Any'], ['Handwriting', N, Y, Y], ['Recorded lectures', N, Y, Y], ['Members-only notes', N, Y, Y], ['One-page notes', Y, Y, Y]].map(r => `<tr><th scope="row">${r[0]}</th>${r.slice(1).map(c => `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody>`;
+$('#ct').innerHTML = `<thead><tr><th></th>${['Free', 'Student', 'Pro'].map(x => `<th scope="col">${x}</th>`).join('')}</tr></thead><tbody>${[['Price', 'Rs 0', 'Rs 2,500 a month', 'Rs 5,000 a month'], ['Papers checked a month', '3', 'Up to 80', 'Up to 180'], ['Balanced or Deep', N, '25', '60'], ['Handwriting', N, Y, Y], ['Recorded lectures', N, Y, Y], ['Members-only notes', N, Y, Y], ['One-page notes', Y, Y, Y]].map(r => `<tr><th scope="row">${r[0]}</th>${r.slice(1).map(c => `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody>`;
 fees();
 
 // ── questions
-const Q = window.NX_FAQ;
-const CAT = [['', 'Everything'], ['s', 'Students'], ['t', 'Teachers'], ['h', 'Parents'], ['p', 'Payments']]; let cat = '', q = '';
+const Q = window.NX_FAQ.filter(x => x[0] !== 't');
+const CAT = [['', 'Everything'], ['s', 'Students'], ['h', 'Parents'], ['p', 'Payments']]; let cat = '', q = '';
 $('#fqt').innerHTML = CAT.map(([k, t]) => `<button type="button" data-c="${k}" aria-pressed="${k === ''}">${t}<span>${Q.filter(x => !k || x[0] === k).length}</span></button>`).join('');
 const faq = () => { const L = Q.filter(x => (!cat || x[0] === cat) && (!q || (x[1] + ' ' + x[2]).toLowerCase().includes(q))); $('#qa').innerHTML = L.map((x, i) => `<details ${i === 0 ? 'open' : ''}><summary>${x[1]}<i aria-hidden="true"></i></summary><p>${x[2]}</p></details>`).join('') || '<p style="padding:24px 0">Nothing matches that yet. Ask us on WhatsApp below.</p>'; };
 $('#fqt').onclick = e => { const b = e.target.closest('button'); if (!b) return; cat = b.dataset.c; $$('#fqt button').forEach(x => x.setAttribute('aria-pressed', x === b)); faq(); }; $('#fqs').oninput = e => { q = e.target.value.trim().toLowerCase(); faq(); }; faq();

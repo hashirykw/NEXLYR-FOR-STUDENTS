@@ -1,6 +1,6 @@
-/* AI checker page. */
+/* Paper checker page. */
 (async function () {
-  const { api, $, $$, esc, btn, toast, openModal, closeModal, dropZone, user, qs, wait } = window.NX;
+  const { api, $, $$, esc, btn, toast, openModal, closeModal, dropZone, user, qs } = window.NX;
   const form = $("#checkForm"), subjectSel = $("#subject"), paperSel = $("#paper");
   const DRAFT = "nx-check-draft";
   let subjects = [], account = null;
@@ -73,15 +73,13 @@
   form.addEventListener("input", script); form.addEventListener("change", () => setTimeout(script, 60));
   $(".mk").onclick = (e) => { const b = e.target.closest("[data-mk]"); if (!b) return; form.max_marks.value = b.dataset.mk; clearInvalid(form.max_marks.closest(".field")); window.NX_SOUND && NX_SOUND("tick"); script(); saveDraft(); };
   script();
-  (async () => { if (!api.live || !(await user())) return; const L = (await api.checks().catch(() => [])).filter((c) => c.status === "done").slice(0, 3); if (!L.length) return; const X = window.NX_DASH, lab = await Promise.all(L.map((c) => window.NX.subjectLabel(c.subject_id))); $("#recentL").innerHTML = L.map((c, i) => { const p = Math.round((c.marks_awarded / c.max_marks) * 100); return `<a class="dp d-row" href="/report?id=${esc(c.id)}"><span class="d-mini">${X.ring(p / 100, 54, 6)}<b>${p}</b></span><span><b>${esc(lab[i])}</b><small>${esc([c.question_label, X.day(c.created_at)].filter(Boolean).join(", "))}</small></span><span class="n">${esc(c.marks_awarded)} / ${esc(c.max_marks)}</span></a>`; }).join(""); $("#recent").hidden = false; })();
-
   // ───────── plan & quota ─────────
   async function paintQuota() {
     account = await api.account().catch(() => null);
     const q = $("#quotaText"), bar = $("#quotaBar"), up = $("#quotaUp");
-    if (!account) { q.textContent = api.live ? "Sign in to use your free checks" : "Preview mode: checks are not counted"; bar.style.width = "0"; up.hidden = !api.live; return; }
+    if (!account) { q.textContent = api.live ? "Sign in to use your free papers" : "Preview mode: papers are not counted"; bar.style.width = "0"; up.hidden = !api.live; return; }
     const p = account.plan, left = Math.max(0, p.checks_limit - account.checks_used);
-    q.innerHTML = `<b>${left}</b> of ${p.checks_limit} checks left this month, ${esc(p.name)} plan`;
+    q.innerHTML = `<b>${left}</b> of ${p.checks_limit} papers left this month, ${esc(p.name)} plan`;
     bar.style.width = (left / Math.max(1, p.checks_limit)) * 100 + "%";
     up.hidden = p.id === "pro" || left > 3;
   }
@@ -102,66 +100,96 @@
     return ok;
   }
 
-  // ───────── states ─────────
-  const show = (k) => { $("#resEmpty").hidden = k !== "empty"; $("#resWait").hidden = k !== "wait"; $("#resErr").hidden = k !== "err"; $("#resActions").hidden = k !== "done"; if (k !== "done") $("#resReport").innerHTML = ""; };
-  let stepTimer;
-  function runSteps() {
-    const li = $$(".steps-live li"); let i = 0; li.forEach((x) => (x.className = ""));
-    li[0].className = "now";
-    clearInterval(stepTimer);
-    stepTimer = setInterval(() => { if (i < li.length - 1) { li[i].className = "done"; li[++i].className = "now"; } }, 3200);
+  // ───────── marking depth ─────────
+  const dep = $("#depth"), Z = (d) => (d <= 40 ? "q" : d <= 70 ? "b" : "d"), LV = { q: ["Quick", "Fastest. Easier on borderline points."], b: ["Balanced", "Decides borderline points the way an examiner would."], d: ["Deep", "Strict, with the most detail."] };
+  let mk = { on: false }, noDeep = false;
+  function depth() {
+    const v = +dep.value, z = Z(v); $("#dpt").dataset.z = z; dep.style.setProperty("--v", ((v - 1) / 99) * 100 + "%"); $("#dpN").textContent = v + "%"; $("#dpT").textContent = LV[z][0];
+    $("#dpD").textContent = LV[z][1] + (mk.on && z !== "q" ? " Usually back in 15 minutes." : ""); dep.setAttribute("aria-valuetext", `${v}%, ${LV[z][0]}`);
+    $$(".dpt-b button").forEach((b) => b.setAttribute("aria-pressed", Z(+b.dataset.d) === z));
+    const h = $("#dpH"), left = Math.max(0, (mk.deep_limit || 0) - (mk.deep_used || 0)); noDeep = z !== "q" && !!account && api.live && !mk.deep_open; h.hidden = z === "q" || !account || !api.live;
+    h.innerHTML = noDeep ? (mk.deep_limit ? `You've used this month's Balanced and Deep papers. Quick still works.` : `Balanced and Deep are on the Student and Pro plans. <a class="link" href="/plans">See the plans</a>`) : `${left} Balanced or Deep paper${left === 1 ? "" : "s"} left this month.`;
   }
+  dep.addEventListener("input", depth); $(".dpt-b").onclick = (e) => { const b = e.target.closest("[data-d]"); if (b) { dep.value = b.dataset.d; window.NX_SOUND && NX_SOUND("tick"); depth(); } };
+  async function limits() { mk = (await api.marking()) || { on: false }; depth(); }
+  depth();
+
+  // ───────── how many papers an upload counts as ─────────
+  async function pagesOf(files) { let n = 0; for (const f of files) { if (f.type !== "application/pdf") { n++; continue; } let k = 0; try { k = ((await f.text()).match(/\/Type\s*\/Page(?![a-zA-Z])/g) || []).length; } catch (e) {} n += k || Math.max(1, Math.min(20, Math.ceil(f.size / 3e5))); } return n; }
+  const unitsOf = (pages, text) => Math.min(20, Math.max(1, Math.ceil(pages / 6), Math.ceil(text.length / 15000)));
+  async function counts() { const photo = form.ansMode.value === "photo", n = photo ? unitsOf(await pagesOf(aDrop.files()), "") : unitsOf(0, form.answer.value); $("#goH").textContent = n > 1 ? `This is a long one, so it counts as ${n} papers.` : "You can send the next one straight away."; }
+  form.addEventListener("input", () => { clearTimeout(counts.t); counts.t = setTimeout(counts, 400); }); form.addEventListener("change", () => setTimeout(counts, 80));
+
+  // ───────── what went wrong ─────────
+  const plans = '<div class="row"><a class="btn btn-primary btn-sm" href="/plans">See the plans</a></div>';
   const REASON = {
-    too_big: () => "Those files are too heavy together. Send fewer pages at a time, or photos in place of a scan.",
     confirm_email: () => '<div id="cfmC"></div>',
-    not_ready: () => `AI marking isn't switched on yet. Your answer is saved here and no check was used. Until then, sit a <a class="link" href="/past-papers">YourExaminer paper</a> and mark it with its own mark scheme.`,
-    quota: (r) => `You've used all ${r.limit} checks on the ${esc(r.plan)} plan this month. <div class="row"><a class="btn btn-primary btn-sm" href="/portal#billing">Upgrade</a><a class="btn btn-ghost btn-sm" href="/plans">Compare plans</a></div>`,
-    too_long: (r) => `The ${esc(r.plan)} plan marks questions up to ${r.max} marks. Split the question into parts, or upgrade for full-length answers. <div class="row"><a class="btn btn-primary btn-sm" href="/portal#billing">Upgrade</a></div>`,
-    photos: (r) => `Handwritten answers are on the Student and Pro plans. Type your answer instead, or upgrade. <div class="row"><a class="btn btn-primary btn-sm" href="/portal#billing">Upgrade</a></div>`,
-    paused: (r) => esc(r.message || "The checker is paused for an upgrade. Try again soon."),
+    soon: () => `Sending opens very soon. Your answer stays saved on this device. Until then, sit a <a class="link" href="/past-papers">past paper</a> and mark it with its own mark scheme.`,
+    quota: (r) => r.needs > 1 && r.used < r.limit ? `This one counts as ${r.needs} papers, and you have ${r.limit - r.used} left this month. ${plans}` : `You've used all ${r.limit} papers on the ${esc(r.plan)} plan this month. ${plans}`,
+    deep: (r) => r.limit ? `You've used this month's Balanced and Deep papers. Move the bar to Quick to send this one, or wait for next month.` : `Balanced and Deep are on the Student and Pro plans. Move the bar to Quick to send this one free. ${plans}`,
+    photos: () => `Handwritten answers are on the Student and Pro plans. Type your answer instead, or pick a plan. ${plans}`,
+    paused: (r) => esc(r.message || "Paper checking is paused for a short while. Try again soon."),
     suspended: () => "Your account is paused. Message us on WhatsApp to sort it out.",
-    slow_down: () => "That was quick. Wait a few seconds, then try again.",
-    upload: () => "The photos didn't upload. Check your connection and try again.",
-    network: () => "No connection. Your answer is saved here; try again when you're back online.",
-    ai_error: () => "The examiner couldn't finish this one. It hasn't been counted. Try again in a minute.",
-    question: () => "Add the question so the examiner knows what you were answering.",
+    slow_down: () => "That was quick. Wait a minute, then send the next one.",
+    upload: () => "The pages didn't upload. Check your connection and try again.",
+    network: () => "No connection. Your answer is saved here. Try again when you're back online.",
+    question: () => "Add the question so Y-Star knows what you were answering.",
     answer: () => "Add your answer first."
   };
 
+  // ───────── sending ─────────
   async function submit() {
     if (!validate()) return;
     if (api.live && !(await user())) { openModal("signinModal"); return; }
-    const go = $("#go"); btn(go, "loading"); show("wait"); runSteps();
-    if (window.innerWidth < 980) $("#result").scrollIntoView({ behavior: "smooth", block: "start" });
-    const s = subjects.find((x) => x.id === +subjectSel.value);
-    const photo = form.ansMode.value === "photo";
-    const payload = { subject_id: +subjectSel.value, paper: paperSel.value, question_label: form.question_label.value.trim(), max_marks: +form.max_marks.value,
+    const go = $("#go"), er = $("#resErr"), photo = form.ansMode.value === "photo"; btn(go, "loading"); er.hidden = true;
+    const files = photo ? aDrop.files() : [], pages = await pagesOf(files);
+    const payload = { subject_id: +subjectSel.value, paper: paperSel.value, question_label: form.question_label.value.trim(), max_marks: +form.max_marks.value, depth: +dep.value, pages,
       question: form.question.value.trim(), mark_scheme: form.mark_scheme.value.trim(), task, answer: photo ? "" : form.answer.value };
-    let r;
-    try { r = await api.runCheck(payload, { answer: photo ? aDrop.files() : [], question: qDrop.files() }); } catch (e) { r = { ok: false, reason: "network" }; }
-    clearInterval(stepTimer); btn(go, null);
+    let r; try { r = await api.sendPaper(payload, { answer: files, question: qDrop.files() }); } catch (e) { r = { ok: false, reason: "network" }; }
     if (!r || !r.ok) {
-      show("err"); const f = REASON[r && r.reason] || (() => "Something went wrong. Your answer is saved; try again.");
-      $("#resErr").innerHTML = `<b>Not marked yet.</b><div>${f(r || {})}</div>`; const cb = $("#cfmC"); if (cb) { const a = await api.account().catch(() => null); window.NX_CONFIRM(cb, { email: a && a.email }); } btn(go, "error", 1600); return;
+      btn(go, "error", 1600); er.innerHTML = `<b>Not sent yet.</b><div>${(REASON[r && r.reason] || (() => "Something went wrong. Your answer is saved, so try again."))(r || {})}</div>`; er.hidden = false;
+      const cb = $("#cfmC"); if (cb) { const a = await api.account().catch(() => null); window.NX_CONFIRM(cb, { email: a && a.email }); }
+      er.scrollIntoView({ behavior: "smooth", block: "center" }); return;
     }
-    $$(".steps-live li").forEach((x) => (x.className = "done")); await wait(250);
-    show("done");
-    window.NX_REPORT.render($("#resReport"), { ...payload, id: r.id, report: r.report, answer_text: payload.answer, subject: s ? `${s.level === "A" ? "A Level" : "O Level"} ${s.name} ${s.code}` : "", created_at: new Date().toISOString(), student_code: account && account.code, is_demo: r.demo });
-    $("#openBtn").href = api.live ? "/report?id=" + r.id : "/portal#checks";
-    $("#result").scrollIntoView({ behavior: "smooth", block: "start" });
-    paintQuota();
+    btn(go, "success", 1400); if ("on" in r) mk.on = r.on;
+    // ready for the next one: the subject stays, the rest clears
+    form.answer.value = ""; form.question.value = ""; form.mark_scheme.value = ""; form.question_label.value = ""; aDrop.clear(); qDrop.clear(); wc(); saveDraft(); script(); counts();
+    toast("Sent. Add the next one whenever you're ready."); if (mk.on) api.nudge(r.id).then(refresh); paintQuota().then(limits); await refresh();
+    if (innerWidth < 980) $("#qu").scrollIntoView({ behavior: "smooth", block: "start" });
   }
   form.addEventListener("submit", (e) => { e.preventDefault(); submit(); });
-  $("#printBtn").addEventListener("click", () => window.print());
-  $("#againBtn").addEventListener("click", () => {
-    form.answer.value = ""; form.question.value = ""; form.mark_scheme.value = ""; form.question_label.value = ""; aDrop.clear(); qDrop.clear(); wc(); saveDraft(); script(); show("empty");
-    form.scrollIntoView({ behavior: "smooth" }); form.question.focus({ preventScroll: true });
-  });
+
+  // ───────── your papers, live ─────────
+  // The steps come from the paper's real status. Between two steps the bar moves with the time, and never reaches the end by itself.
+  const STEP = ["Received", "Being read", "Being marked", "Ready"], AT = { queued: 0, received: 0, marking: 1, checking: 2, done: 3 }, busy = (c) => c.status in AT && c.status !== "done";
+  let list = [], seen = null, poll = 0;
+  const mins = (c) => Math.max(0, (Date.now() - new Date(c.created_at)) / 60000), clock = (d) => d.toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
+  function line(c) {
+    if (c.status === "done") return "";
+    if (c.status === "failed") return "This one came back unmarked. It wasn't counted, so please send it again.";
+    if (!mk.on) return "It's with us. You'll be told here and in your portal when it's marked.";
+    if ((c.depth || 40) <= 40) return mins(c) < 3 ? "Quick papers are first in line." : "Taking a little longer than usual. It's still being marked.";
+    const m = mins(c); return m < 15 ? `Usually back in 15 minutes, around ${clock(new Date(+new Date(c.created_at) + 9e5))}.` : `Taking a little longer. Expect it by ${clock(new Date(+new Date(c.created_at) + 18e5))}. If it can't be marked, it comes back uncounted.`;
+  }
+  const fill = (c) => { const s = AT[c.status] || 0; if (s === 3) return 100; if (!mk.on) return 8; const T = (c.depth || 40) <= 40 ? 1 : 12, base = [6, 34, 67][s]; return Math.min([30, 63, 95][s], base + (1 - Math.exp(-mins(c) / T)) * 28); };
+  function draw() {
+    $("#qu").hidden = !list.length; $("#resEmpty").classList.toggle("sm", !!list.length);
+    $("#quL").innerHTML = list.map((c) => { const s = subjects.find((x) => x.id === +c.subject_id), i = AT[c.status], ok = c.status === "done", z = LV[Z(c.depth || 40)][0];
+      return `<li class="${ok ? "ok" : c.status === "failed" ? "no" : "go"}"><div class="qu-h"><span><b>${esc(s ? s.name : "Paper")}</b><small>${esc([c.question_label ? "Question " + c.question_label.replace(/^Q/i, "") : c.paper, z, clock(new Date(c.created_at))].filter(Boolean).join(", "))}</small></span>${ok ? `<strong>${esc(c.marks_awarded)}<i>/ ${esc(c.max_marks)}</i></strong>` : ""}</div>${c.status === "failed" ? "" : `<div class="qu-b" role="progressbar" aria-label="Progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(fill(c))}"><i style="width:${fill(c)}%"></i></div><ol class="qu-s">${STEP.map((n, k) => `<li class="${k < i || ok ? "done" : k === i ? "now" : ""}">${n}</li>`).join("")}</ol>`}${ok ? `<a class="btn btn-line btn-sm" href="/report?id=${esc(c.id)}">Open the report</a>` : `<p>${line(c)}</p>`}</li>`; }).join("");
+  }
+  async function refresh() {
+    if (api.live && !(await user())) return; let L; try { L = await api.papers(); } catch (e) { return; } list = L;
+    const done = L.filter((c) => c.status === "done").map((c) => c.id); if (seen) L.filter((c) => c.status === "done" && !seen.has(c.id)).forEach((c) => { const m = `Marked: ${c.marks_awarded} out of ${c.max_marks}.`; $("#quS").textContent = m; toast(m); window.NX_SOUND && NX_SOUND("tick"); }); seen = new Set(done);
+    draw(); clearTimeout(poll); if (list.some(busy)) poll = setTimeout(async () => { if (!document.hidden && mk.on) await Promise.all(list.filter(busy).slice(0, 4).map((c) => api.nudge(c.id))); refresh(); }, mk.on ? 15000 : 60000);
+  }
+  setInterval(() => { if (!document.hidden && list.some(busy) && mk.on) draw(); }, 5000);
+  document.addEventListener("visibilitychange", () => { if (!document.hidden && list.some(busy)) refresh(); });
+  limits().then(refresh);
 
   $("#signinForm").addEventListener("submit", async (e) => {
     e.preventDefault(); const b = e.submitter || e.target.querySelector("button[type=submit]"); btn(b, "loading");
     const r = await api.signIn($("#siEmail").value.trim(), $("#siPass").value); btn(b, null);
     if (!r.ok) { $("#siErr").hidden = false; return; }
-    closeModal(); await paintQuota(); submit();
+    closeModal(); await paintQuota(); await limits(); submit();
   });
 })();

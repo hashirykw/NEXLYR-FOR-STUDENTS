@@ -20,3 +20,4 @@
 .ac-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-lg); margin-bottom: var(--space-lg); color: var(--color-ink-2); }
 .ac-grid b { color: var(--color-ink); }
 @media (max-width: 860px) { .pay, .ac-grid { grid-template-columns: minmax(0, 1fr); } }
+@media(min-width:900px){#plansGrid.plans{grid-template-columns:repeat(3,minmax(0,1fr))}}

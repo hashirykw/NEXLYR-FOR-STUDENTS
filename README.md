@@ -11,7 +11,7 @@ Static multi-page site, no build step needed to deploy. Every page sits in its o
 | URL | What it is |
 |---|---|
 | `/` | Home: engraved 3D hero, an answer marked as you scroll, the four character cards, a working sample planner, teacher theme gallery, plans, FAQ. "Start free" picks level, session and subjects, builds a sample week, then hands over to `/join`. |
-| `/check` | The AI checker. Pick level, subject and paper, then paste the question (and mark scheme). Type the answer or add photos. The report appears beside the form. The draft is kept while you sign in. |
+| `/check` | The paper checker (Y-Star). Subject, question, answer, then the marking depth bar (Quick to 40%, Balanced to 70%, Deep above). Papers are sent one after another and show their real stage in "Your papers". |
 | `/report?id=…` | One examiner report, printable. `?id=sample` is the public sample. |
 | `/notes` | Notes library: search, level, subject and teacher filters; PDFs open page by page in the browser (PDF.js, works on phones). Members-only notes show a lock. |
 | `/teachers` · `/teachers?t=slug` | Teacher directory and each teacher's public page with their notes |
@@ -84,3 +84,8 @@ Designed and built by Nexlyr Solutions. Not affiliated with Cambridge University
 - `assets/js/tools.js` runs `/quiz-maker`, `/quiz`, `/fee-tracker`, `/class-timetable-maker` and `/rubric-maker`. Nothing is sent to a server. A quiz is packed into the part of its link after the `#`.
 - `/ar/igcse` uses `assets/fonts/kufi-ar.woff2` (Noto Kufi Arabic, OFL).
 - Other Nexlyr Solutions projects: `scripts/nexlyr.json`. Set `show` to `true`, run `node scripts/build.mjs`, and they appear on the three teacher pages.
+
+## January 2027
+- Public wording: "paper checker", "checking model" and "Y-Star". "AI" stays only in the questions about who marks and on the privacy page.
+- Plans: Student Rs 2,500 (80 papers, 25 at Balanced or Deep), Pro Rs 5,000 (180, 60). The same numbers live in `demo-data.js`, `home/sections.js` and the database. Until the database update is run, `core.js` shows the ones in `demo-data.js`.
+- Teacher pages are out of the menu and footer but still online.

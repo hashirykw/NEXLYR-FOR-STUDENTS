@@ -1,13 +1,15 @@
 // Questions and answers: the home page list and the helper both read from here. [who, question, answer]
 window.NX_FAQ = [
-  ['s', 'Who marks my answer?', "AI, told to mark point by point in an examiner's style and to follow the mark scheme when you give one. If you're in a teacher's class, your teacher can review and change any mark."],
+  ['s', 'Who marks my answer?', "Y-Star, our checking model. It is AI software, set up to mark point by point in an examiner's style and to follow the mark scheme when you give one. If you're in a teacher's class, your teacher can review and change any mark."],
   ['s', 'Are you Be My Examiner?', "No. Be My Examiner is a different website. This is YourExaminer, a project of Nexlyr Solutions, at yourexaminer.com."],
   ['s', 'Can I send handwriting?', "Yes, on Student, Pro and class plans. Take a clear photo of each page. If a word can't be read, the report should say so instead of guessing."],
   ['s', 'Which subjects can it mark?', 'O Level and AS & A Level syllabuses, from Mathematics and the sciences to Islamiyat, Pakistan Studies, Business and Law. Search by name or syllabus code when you start.'],
-  ['s', 'What if a check fails?', "It doesn't count. If the checker hits an error, that check goes back to you and you can send the answer again."],
+  ['s', 'What is marking depth?', 'How closely your paper is read. Quick is the fastest and easier on borderline points. Balanced decides them the way an examiner would, and is the one we recommend. Deep is strict and gives the most detail.'],
+  ['s', 'What counts as one paper?', 'One upload of up to about 6 pages. A longer paper counts as two or more, and you see that before you send it.'],
+  ['s', 'What if a paper fails?', "It doesn't count. If a paper can't be marked, it goes back to you and you can send it again."],
   ['s', 'Is the mark the same as my real grade?', "No. It's a careful estimate to practise with, not an official result. YourExaminer isn't affiliated with Cambridge."],
-  ['s', 'Do unused checks carry over?', 'No. Your checks start again each calendar month.'],
-  ['s', 'Can I open more than one free account?', 'No. One email, one phone number and one device get one free account, and you confirm your email before your first check. A brother or sister on the same phone can message us.'],
+  ['s', 'Do unused papers carry over?', 'No. Your papers start again each calendar month.'],
+  ['s', 'Can I open more than one free account?', 'No. One email, one phone number and one device get one free account, and you confirm your email before your first paper. A brother or sister on the same phone can message us.'],
   ['s', 'How are English and Islamiyat marked?', 'By question type. English compositions, directed writing and summaries are marked by level for content and for language, with every basic error listed. Islamiyat is marked in part (a) and part (b), with wrong names, dates and events pointed out.'],
   ['p', 'How do I pay?', 'By bank transfer. Send the amount to the account shown on the fees page, upload the slip or type the transaction ID, and your plan starts once we confirm it.'],
   ['p', 'Will I be charged again automatically?', 'No. You pay for the months you choose. When they end, your account goes back to the Free plan and your reports stay.'],
@@ -17,6 +19,6 @@ window.NX_FAQ = [
   ['t', 'What does it cost me?', 'It depends on your class, so message us and we will send you a price. Teachers who join now get up to 50% off.'],
   ['t', "Can other teachers see my class?", 'No. Your students, notes, lectures and marks open only for you and YourExaminer, who runs the platform.'],
   ['t', 'Can someone copy my notes or lectures?', "Not on a laptop: class notes and lectures go black for Print Screen, snipping shortcuts and when the window loses focus. The student's ID stays across the page on every device, so a photo of the screen shows whose it is."],
-  ['t', "What if I disagree with the AI's mark?", 'Change it and add a comment. The student is told, and your correction helps the checker mark that subject more like you.'],
+  ['t', "What if I disagree with a mark?", 'Change it and add a comment. The student is told, and your correction helps the checker mark that subject more like you.'],
   ['h', 'What can parents see?', 'Attendance, marks, deadlines and teacher comments for each child who shares their code. Written answers and planner tasks stay private to the student.'],
   ['h', 'Is my child told what to write?', 'They write first, then get marked. The model answer comes afterwards, so they can compare it with their own.']];

@@ -145,12 +145,12 @@
     const words = (answer || "").trim().split(/\s+/).filter(Boolean);
     const got = Math.max(0, Math.min(max, Math.round(max * Math.min(0.85, 0.3 + words.length / 220))));
     const half = Math.ceil(max / 2), gh = Math.ceil(got / 2);
-    return { demo: true, marks_awarded: got, max_marks: max, band: "Preview — AI not connected yet",
-      key_messages: ["This is a preview report. Real marking starts once the AI key is added in the admin panel.", "The layout, annotations and score show exactly how real reports will look."],
+    return { demo: true, marks_awarded: got, max_marks: max, band: "Preview",
+      key_messages: ["This is a preview report. It shows how a real report is laid out.", "The layout, annotations and score show exactly how real reports will look."],
       general_comment: `Preview marking based only on length (${words.length} words). Real reports read the question, the mark scheme and every line of the answer.`,
       criteria: [{ name: "Knowledge and understanding", awarded: gh, max: half, comment: "Preview value." }, { name: "Application and analysis", awarded: got - gh, max: max - half, comment: "Preview value." }],
       annotations: words.length > 10 ? [{ excerpt: words.slice(0, 6).join(" "), mark: "tick", note: "Preview annotation." }, { excerpt: words.slice(Math.min(words.length - 6, 10), Math.min(words.length - 6, 10) + 6).join(" "), mark: "caret", note: "A real examiner note goes here." }] : [],
-      credited: ["Preview: a credited marking point"], missed: ["Preview: a point needed for more marks"], improve: ["Connect Supabase and the AI key to switch on real marking."],
+      credited: ["Preview: a credited marking point"], missed: ["Preview: a point needed for more marks"], improve: ["This is sample advice."],
       model_answer: "A full-mark model answer appears here in real reports.", transcript: "", confidence: "low", flags: ["preview"] };
   }
 
@@ -189,7 +189,7 @@
   const api = {
     live,
     subjects: () => once("subjects", async () => live ? pub("subjects?select=id,level,code,name,papers,sort&active=eq.true&order=level.desc,sort", 0, D.subjects) : D.subjects),
-    plans: () => once("plans", async () => live ? pub("plans?select=*&active=eq.true&order=sort", 0, D.plans) : D.plans),
+    plans: () => once("plans", async () => { if (!live) return D.plans; const L = await pub("plans?select=*&active=eq.true&order=sort", 0, D.plans); return L[0] && "deep_per_month" in L[0] ? L : D.plans; }),
     settings: () => once("settings", async () => live ? pub("rpc/public_settings", {}) : D.settings),
     teachers: () => once("teachers", async () => live ? pub("rpc/public_teachers", {}) : D.teachers),
     async notes(f = {}) {
@@ -243,7 +243,7 @@
       const proof = form.get("proof"); if (proof && proof.size) form.set("proof", await shrink(proof));
       return fn("payment", form, true);
     },
-    async payments() { if (!live) { const u = demoUser(); return u && u.pending ? [{ id: 1, plan_id: "student", months: 1, amount_pkr: 999, method: "JazzCash", status: "pending", created_at: new Date().toISOString() }] : []; }
+    async payments() { if (!live) { const u = demoUser(); return u && u.pending ? [{ id: 1, plan_id: "student", months: 1, amount_pkr: 2500, method: "JazzCash", status: "pending", created_at: new Date().toISOString() }] : []; }
       return must(await (await DB()).from("payments").select("id, plan_id, months, amount_pkr, method, reference, status, reject_reason, created_at").order("created_at", { ascending: false }).limit(20)); },
     async checks() {
       if (!live) { await wait(150); return demoChecks(); }
@@ -262,14 +262,14 @@
     async rpc(name, args) { if (!live) throw new Error("preview"); return must(await (await DB()).rpc(name, args || {})); },
     db: null,   // the login client itself, set as soon as it is loaded (signed-in pages use it directly)
     async upload(list) { const u = await user(), out = []; for (const f of list) { const small = await shrink(f, 2000, 0.85), path = `${u.id}/${Date.now()}-${Math.random().toString(36).slice(2, 8)}.jpg`; const { error } = await (await DB()).storage.from("answers").upload(path, small, { contentType: "image/jpeg" }); if (error) throw new Error("upload"); out.push(path); } return out; },
-    async runCheck(p, photos = {}) {
+    async sendPaper(p, photos = {}) {
       if (!live) {
-        await wait(1600);
+        await wait(700);
         const report = demoReport(p.max_marks, p.answer || "");
         const subs = await api.subjects(), s = subs.find((x) => x.id === +p.subject_id);
-        const c = { id: "demo-" + Date.now().toString(36), created_at: new Date().toISOString(), subject_id: +p.subject_id, subject: s ? `${s.level === "A" ? "A Level" : "O Level"} ${s.name} ${s.code}` : "", paper: p.paper, question_label: p.question_label, question: p.question, answer_text: p.answer, max_marks: p.max_marks, marks_awarded: report.marks_awarded, status: "done", is_demo: true, report };
+        const c = { id: "demo-" + Date.now().toString(36), created_at: new Date().toISOString(), subject_id: +p.subject_id, subject: s ? `${s.level === "A" ? "A Level" : "O Level"} ${s.name} ${s.code}` : "", paper: p.paper, question_label: p.question_label, question: p.question, answer_text: p.answer, max_marks: p.max_marks, marks_awarded: report.marks_awarded, status: "done", depth: p.depth, is_demo: true, report };
         const all = demoChecks(); all.unshift(c); sessionStorage.setItem("nx-demo-checks", JSON.stringify(all.slice(0, 30)));
-        return { ok: true, id: c.id, report, demo: true };
+        return { ok: true, id: c.id, demo: true };
       }
       const u = await user(); if (!u) return { ok: false, reason: "signin" };
       const up = async (list) => {
@@ -283,8 +283,16 @@
         return out;
       };
       try { p.answer_paths = await up(photos.answer); p.question_paths = await up(photos.question); } catch (e) { return { ok: false, reason: "upload" }; }
-      return fn("ai-check", p);
+      try { return await api.rpc("send_paper", { p }); } catch (e) { return { ok: false, reason: /PGRST202|42883/.test(e.code || "") ? "soon" : "server" }; }
     },
+    // papers on their way, and the ones finished in the last day
+    async papers() {
+      if (!live) return demoChecks().slice(0, 6);
+      const r = await (await DB()).from("checks").select("id, created_at, subject_id, paper, question_label, max_marks, marks_awarded, status, depth, units").gt("created_at", new Date(Date.now() - 864e5).toISOString()).order("created_at", { ascending: false }).limit(12);
+      return r.error ? [] : r.data;
+    },
+    async nudge(id) { if (live) try { await fn("ai-check", { id }); } catch (e) {} },     // moves a waiting paper forward; safe to call often
+    async marking() { if (!live) return { on: true, deep_limit: 25, deep_used: 0, deep_open: true }; try { return (await user()) ? await api.rpc("my_marking") : await pub("rpc/my_marking", {}, { on: false }); } catch (e) { return { on: false }; } },
     async lectures() { if (!live) { await wait(150); const a = demoAccount(); return D.lectures.map((l) => ({ ...l, can_play: !!a && (a.plan.lectures || (a.classes.length > 0 && l.teacher_slug === "sample-physics")) })); } return must(await (await DB()).rpc("list_lectures", { p_subject: null })); },
     async lecture(id) {
       if (!live) return { t: (D.lectures.find((l) => l.id === id) || {}).title, v: null };
