@@ -30,12 +30,26 @@
 .nb .nb-w>.nb-fl,.nb .nb-w>.nb-k{display:none}.nb .nb-w>[data-g][hidden]{display:grid!important}.nb-w>[data-g]{align-content:start;gap:2px}.nb-w>[data-g]+[data-g]{border-left:1px solid var(--nl);padding-left:14px}
 .nb-w h3{display:block;margin:4px 8px 10px;font:400 1.02rem/1.2 "Dela Gothic One",sans-serif}.nb-s h3{margin-left:11px}.nb-s a{min-height:36px}.nb-r small{font-size:.84rem}
 .nb-w>.nb-sf{grid-column:1/-1;margin:0 0 12px 8px;max-width:340px}.nb-w>.nb-no{grid-column:1/-1}
-.nb-c{position:relative;isolation:isolate;display:flex;flex-direction:column;justify-content:space-between;gap:12px;min-height:296px;padding:22px 20px 0;border-radius:15px;overflow:hidden}.nb-c.ink{background:#07090D radial-gradient(70% 60% at 100% 100%,rgba(240,56,43,.34),transparent 70%);color:#F3F4F1!important;box-shadow:inset 0 0 0 1px rgba(243,244,241,.16)}.nb-c.pa{background:radial-gradient(circle at 74% 92%,#FFC4BB 0 46%,transparent 46.4%) #F3F4F1;color:#07090D!important}.nb-c.two{background:radial-gradient(circle at 50% 104%,#FFC4BB 0 44%,transparent 44.4%) #F3F4F1}
+.nb-c{position:relative;isolation:isolate;display:flex;flex-direction:column;justify-content:space-between;gap:12px;min-height:296px;padding:22px 20px 0;border-radius:15px;overflow:hidden}.nb-c.ink{background:#07090D radial-gradient(70% 60% at 100% 100%,rgba(240,56,43,.34),transparent 70%);color:#F3F4F1!important;box-shadow:inset 0 0 0 1px rgba(243,244,241,.16)}.nb-c:is(.pa,.nbpp){background:radial-gradient(circle at 74% 92%,#FFC4BB 0 46%,transparent 46.4%) #F3F4F1;color:#07090D!important}.nb-c.nbpp{background:radial-gradient(circle at 50% 88%,#FFC4BB 0 46%,transparent 46.4%) #F3F4F1}
 .nb-c::after{content:"";position:absolute;z-index:-1;inset:0;background:radial-gradient(circle,currentColor .9px,transparent 1.2px) 0 0/9px 9px;opacity:.16;-webkit-mask:linear-gradient(200deg,#000,transparent 55%);mask:linear-gradient(200deg,#000,transparent 55%)}
 .nb-c b{display:block;font:400 1.5rem/1.06 "Dela Gothic One",sans-serif;text-wrap:balance}.nb-c small{display:flex;align-items:center;gap:7px;margin-top:10px;font-size:.96rem;font-weight:700}.nb-c small svg{width:18px;transition:transform .4s var(--e)}.nb-c img{display:block;width:calc(100% + 42px);max-width:none;height:auto;margin:auto -21px 0;transition:transform .7s var(--e)}.nb-c.ink img{mix-blend-mode:lighten}@media(hover:hover){.nb-c:hover img{transform:scale(1.045) translateY(-4px) rotate(-.6deg)}.nb-c:hover small svg{transform:translateX(5px)}}
 .nb-t[aria-expanded=true]+.nb-p :is(.nb-r,.nb-s a,.nb-c){animation:nbu .45s var(--e) both}.nb-p :is(.nb-r,.nb-s a):nth-child(3){animation-delay:.02s!important}.nb-p :is(.nb-r,.nb-s a):nth-child(n+4){animation-delay:.045s!important}.nb-p :is(.nb-r,.nb-s a):nth-child(n+6){animation-delay:.07s!important}.nb-p .nb-c{animation-delay:.05s!important}}
 @media(min-width:1081px) and (max-width:1200px){.nb-in{grid-template-columns:minmax(0,1fr) 250px}}
-@media(min-width:1081px) and (max-height:640px){.nb-in{max-height:calc(100dvh - 100px);overflow-y:auto}}
+/* smaller drop-downs: every one fits a laptop screen with room to spare */
+@media(min-width:1081px){
+.nb-in{grid-template-columns:minmax(0,1fr) 274px;gap:18px;padding:10px 10px 10px 14px;border-radius:20px}
+.nb-w{padding:4px 0 2px}
+.nb-w>.nb-sf{height:38px;margin:0 0 6px 4px;max-width:300px}
+.nb-w h3{margin:4px 8px 4px;font-size:.98rem}.nb-s h3{margin-left:10px}
+.nb-w>[data-g]{gap:0}.nb-s a{min-height:31px;padding:0 10px}.nb-s .nb-all{min-height:34px;margin-top:5px}
+.nb-c{min-height:0;padding:18px 18px 0}.nb-c b{font-size:1.32rem}.nb-c small{margin-top:7px}
+.nb-c img{width:calc(100% + 36px);margin:auto -18px 0}
+:is(#nb-stu,#nb-tea) .nb-c{min-height:0}:is(#nb-stu,#nb-tea) .nb-w{padding:0}
+.nb-g>.nb-r{gap:9px;padding:6px 6px 8px;border-radius:14px}.nb-g>.nb-r i{min-height:128px;border-radius:11px}.nb-g>.nb-r span{min-height:64px}
+.nb-c.nbpp{justify-content:flex-start}.nb-c.nbpp img{width:calc(100% + 104px);margin:auto -52px 4px}
+}
+@media(min-width:1081px) and (max-width:1200px){.nb-in{grid-template-columns:minmax(0,1fr) 228px}.nb-c b{font-size:1.18rem}}
+@media(min-width:1081px) and (max-height:540px){.nb-in{max-height:calc(100dvh - 100px);overflow-y:auto}}
 @keyframes nbu{from{opacity:0;transform:translateY(9px)}}
 /* phones: the menu is a card in the corner, not a full page */
 @media(max-width:1080px){
