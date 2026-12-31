@@ -15,7 +15,7 @@ for (const f of fs.readdirSync(dir).filter((x) => x.endsWith(".mjs"))) { const S
 <title>${t}</title>
 <meta name="description" content="${d}">
 <link rel="canonical" href="https://yourexaminer.com${url}">
-<link rel="stylesheet" href="/assets/css/papers.css"><link rel="stylesheet" href="/assets/css/chapter.css">
+<link rel="stylesheet" href="/assets/css/papers.css"><link rel="stylesheet" href="/assets/css/chapter.css"><link rel="stylesheet" href="/assets/css/labs.css">
 <script type="application/ld+json">${JSON.stringify(ld)}</script>
 </head>
 <body data-page="notes">
@@ -30,9 +30,14 @@ for (const f of fs.readdirSync(dir).filter((x) => x.endsWith(".mjs"))) { const S
 <!-- /nx:foot -->
 <!-- nx:scripts -->
 <!-- /nx:scripts -->
+<script defer src="/assets/js/labs-data.js"></script>
+<script defer src="/assets/js/labs.js"></script>
 </body>
 </html>
 `); n++; URLS.push(url); });
   const p = path.join(root, "notes", slug, "index.html"); let h = fs.readFileSync(p, "utf8").replace(/<!-- ch -->[\s\S]*?<!-- \/ch -->/g, ""); h = h.replace(/(<main[^>]*>\s*<nav class="crumb"[\s\S]*?<\/nav>)/, `$1<!-- ch --><section class="chl"><h2>Full notes, chapter by chapter</h2><div>${C.map((c) => `<a href="/notes/${slug}/${c.slug}"><i>${c.n}</i><span><b>${c.title}</b>${c.line}</span></a>`).join("")}</div></section><!-- /ch -->`); fs.writeFileSync(p, h); }
 { const sm = path.join(root, "sitemap.xml"); let x = fs.readFileSync(sm, "utf8"); for (const u of URLS) if (!x.includes("https://yourexaminer.com" + u + "<")) x = x.replace("</urlset>", `  <url><loc>https://yourexaminer.com${u}</loc><lastmod>${new Date().toISOString().slice(0, 10)}</lastmod><priority>0.7</priority></url>\n</urlset>`); fs.writeFileSync(sm, x); }
+{ const SIM = { O4024: "quad", O4037: "tangent", O4040: "spread", O5054: "circuit", O5070: "mole", O5090: "enzyme", O2210: "bits", O7115: "even", O2281: "market", O2217: "flood", A9709: "area", A9702: "shm", A9701: "half", A9609: "npv", A9706: "stock", A9708: "extern", A9696: "flood" };
+  for (const [k, sl] of Object.entries(W.NX_SLUGS)) { const p = path.join(root, "notes", sl, "index.html"); if (!fs.existsSync(p)) continue; let h = fs.readFileSync(p, "utf8").replace(/<!-- lab -->[\s\S]*?<!-- \/lab -->/g, ""); if (!h.includes("/assets/css/labs.css")) h = h.replace("</head>", '<link rel="stylesheet" href="/assets/css/labs.css">\n</head>').replace("</body>", '<script defer src="/assets/js/labs-data.js"></script>\n<script defer src="/assets/js/labs.js"></script>\n</body>');
+    h = h.replace("</main>", `<!-- lab --><section class="labs"><h2>Now try it.</h2><div>${SIM[k] ? `<div data-lab="${SIM[k]}"></div>` : ""}<div data-lab="${k[0]}-${k.slice(1)}"></div></div></section><!-- /lab --></main>`); fs.writeFileSync(p, h); } }
 console.log("chapters: " + n);

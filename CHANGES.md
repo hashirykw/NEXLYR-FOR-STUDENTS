@@ -46,6 +46,9 @@ Newest first. Every change that goes live is added here. No passwords, keys, ban
 - A sample mistake you can press, with when it comes back and the messages you get.
 
 **Notes**
+- All 46 subjects: an interactive activity written for that subject's own topic (sort, or put in order).
+- 17 of them also have a working simulator: circuits, quadratics, tangents, moles, enzymes, binary, break-even, demand and supply, integration, SHM, half-life, NPV, costing, externalities, storm hydrographs and averages.
+- Motion notes: drive a train and jump with a skydiver.
 - Sample of the new full notes: O Level Physics 5054, Motion. Original wording and drawings, worked examples, where marks are lost, exam questions.
 - The writing sits on the ruled lines.
 
