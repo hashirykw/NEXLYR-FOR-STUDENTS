@@ -6,6 +6,9 @@ Newest first. Every change that goes live is added here. No passwords, keys, ban
 
 ### Live
 
+**Parent page cards open (23:15)**
+- On /for-parents every card now opens something, wherever it is clicked. Exam words: past papers, mark scheme, examiner report, grade thresholds, subject codes, mock exam. The three steps, both portals, the four fees and the sample report open too.
+
 **Home page curve, joins and scroll bar (23:10)**
 - The lower shape on the first screen now closes in its own curve and is never cut while it floats. Where a light and a dark section meet, the colour fade is very short and the round engraving is one red piece across both sides. The scroll bar follows the theme on every page and in the admin panel: page colour behind, red handle.
 
