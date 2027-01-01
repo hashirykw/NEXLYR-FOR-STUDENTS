@@ -1,0 +1,6 @@
+/* key notes: the whole syllabus on one page */
+.ks{padding:18px 0;border-top:1px solid rgba(7,9,13,.14)}.chp h2+.ks{border-top:0;padding-top:4px}.ks h3,.kc h3{display:flex;gap:12px;align-items:baseline;margin:0 0 8px;font:750 1.16rem/1.3 var(--font-body);letter-spacing:0;color:inherit}.ks h3 span{flex:none;color:#BE261A;font-variant-numeric:tabular-nums}
+.ks ul{list-style:disc;margin:0 0 12px;padding:0 0 0 20px;max-width:72ch}.ks li{display:list-item;padding:3px 0;line-height:1.5}.ks li::marker{color:#F0382B}.ks b{font-weight:750}
+.kq{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:8px;margin:0 0 12px}.kq div{padding:11px 14px;border-radius:12px;background:#F3F4F1;min-width:0}.kq dt{font-weight:750;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}.kq dd{margin:2px 0 0;font-size:.95rem;line-height:1.4}
+.chp .kt{margin:0 0 10px;padding:11px 15px;border-radius:12px;background:#FFE7E4;max-width:none;line-height:1.5}.kt b{color:#BE261A}.kc{padding-top:18px;border-top:2.5px solid #F0382B}.kn .xq p{margin:0;padding:12px 18px 14px}.kn sup,.kn sub{font-size:.72em;line-height:0}.kn h2 i:empty{display:none}
+@media print{.kn>section{break-inside:auto!important}.ks{break-inside:avoid}.kn .xq p{display:block}.kn .xq::details-content{content-visibility:visible;block-size:auto}}

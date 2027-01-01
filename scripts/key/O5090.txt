@@ -1,0 +1,247 @@
+O5090 | 2026 to 2028
+## 1 Cells
+# 1.1 Cell structure and function
+- Nucleus: holds DNA and controls the cell. Cell membrane: controls what goes in and out. Cytoplasm: where reactions happen. Mitochondria: aerobic respiration. Ribosomes: make proteins.
+- Only plant cells: cellulose cell wall (support), chloroplasts (photosynthesis), large sap vacuole (keeps the cell firm).
+- Bacterial cell: cell wall, membrane, cytoplasm, ribosomes, circular DNA and plasmids. **No nucleus and no mitochondria.**
+- Stain plant cells with iodine, animal cells with methylene blue.
+= magnification = image size ÷ actual size | use the same unit for both. 1 mm = 1000 µm
+# 1.2 Specialised cells, tissues and organs
+- **Tissue**: a group of similar cells working together. **Organ**: different tissues working together. **Organ system**: organs working together for body functions.
+- Red blood cell: no nucleus, biconcave, full of haemoglobin. Root hair cell: long extension for a large surface area. Ciliated cell: cilia move mucus. Palisade cell: many chloroplasts.
+! Mixing units in a magnification sum.
+? A cell drawn 40 mm wide is really 0.020 mm wide. Find the magnification. | 40 ÷ 0.020 = ×2000.
+## 2 Classification
+# 2.1 Concept and use
+- **Species**: organisms that can reproduce to produce fertile offspring. Name in two parts: genus (capital letter) then species, such as Homo sapiens, underlined or in italics.
+- A **dichotomous key** has pairs of choices that lead to a name. Use features you can see, not size.
+# 2.2 Features of organisms
+- Five kingdoms: animal (no cell wall, feed on others), plant (cellulose walls, chloroplasts), fungus (walls not of cellulose, spores, feed by saprophytic or parasitic means), prokaryote (no nucleus), protoctist (mostly single cells with a nucleus).
+- Vertebrates: mammals (fur, milk), birds (feathers, beak), reptiles (dry scaly skin), amphibians (moist skin, young in water), fish (wet scales, gills, fins).
+- Arthropods: insects 3 pairs of legs, arachnids 4 pairs, crustaceans 2 pairs of antennae, myriapods many segments with legs on each.
+- Ferns have spores and no flowers. Monocotyledons: one cotyledon, parallel veins, flower parts in threes. Dicotyledons: two cotyledons, branching veins, parts in fours or fives.
+- Viruses: a protein coat round genetic material. They can only copy themselves inside living cells.
+? Give two ways a bacterium differs from a plant cell. | It has no nucleus (circular DNA and plasmids instead), and no chloroplasts or mitochondria.
+## 3 Movement into and out of cells
+# 3.1 Diffusion and osmosis
+- **Diffusion**: net movement of particles from higher to lower concentration, down a concentration gradient, by random movement.
+- Faster with a larger surface area, higher temperature, steeper gradient and shorter distance.
+- **Osmosis**: net movement of water molecules from higher to lower **water potential**, through a partially permeable membrane.
+- Plant cell in water: water enters, the cell is **turgid** and the wall stops it bursting. In strong solution: water leaves, it goes **flaccid**, then the membrane pulls from the wall. This is **plasmolysis**.
+- Animal cell in water bursts. In strong solution it shrinks.
+# 3.2 Active transport
+- **Active transport**: movement of particles through a cell membrane from lower to higher concentration, against the gradient, using energy from respiration.
+- Root hairs take up mineral ions this way.
+! Saying "water concentration". Write "water potential".
+? A potato strip gets lighter in salt solution. Why? | The solution has a lower water potential than the cells, so water leaves by osmosis through the partially permeable membranes.
+## 4 Biological molecules
+# 4.1 Molecules and food tests
+- Carbohydrates and lipids: carbon, hydrogen, oxygen. Proteins also have nitrogen (some sulfur). DNA also has nitrogen and phosphorus.
+- Starch, glycogen and cellulose are made from glucose. Proteins from amino acids. Lipids from fatty acids and glycerol. DNA from nucleotides.
+- Starch: iodine solution, brown to blue-black. Reducing sugar: heat with Benedict's, blue to green, yellow, then brick red. Protein: biuret, blue to purple. Lipid: shake with ethanol, pour into water, cloudy white.
+! Forgetting to heat the Benedict's test.
+? Which elements are in protein but not in starch? | Nitrogen, and in some proteins sulfur.
+## 5 Enzymes
+# 5.1 Enzyme action
+- **Enzyme**: a protein that works as a biological catalyst. It speeds up a reaction and is not changed by it.
+- The substrate fits the **active site** because the shapes are complementary. Together they make an enzyme–substrate complex, then products leave. One enzyme, one substrate.
+# 5.2 Temperature and pH
+- Warmer, up to the optimum: more kinetic energy, more frequent successful collisions.
+- Too hot, or the wrong pH: the active site changes shape and the substrate no longer fits. The enzyme is **denatured**.
+! Saying an enzyme is "killed". It was never alive.
+? Why is an enzyme slow at 5 °C but not damaged? | Molecules have little kinetic energy, so collisions are rare. The active site keeps its shape, so it works again when warmed.
+## 6 Plant nutrition
+# 6.1 Photosynthesis
+= 6CO₂ + 6H₂O → C₆H₁₂O₆ + 6O₂ | needs light and chlorophyll
+- Chlorophyll turns light energy into chemical energy.
+- Glucose is used for respiration, stored as starch, made into cellulose for walls, and moved as sucrose.
+- Starch test on a leaf: boil in water, then in ethanol in a water bath (removes chlorophyll), rinse, add iodine.
+- To show a factor is needed, keep a control: a variegated leaf for chlorophyll, foil for light, soda lime for carbon dioxide.
+- **Limiting factor**: the one in shortest supply, which holds back the rate. Light, carbon dioxide or temperature.
+- Hydrogencarbonate indicator: yellow with more carbon dioxide, red in normal air, purple with less.
+# 6.2 Leaf structure
+- Large and thin: more light, short distance for diffusion. Waxy cuticle stops water loss. Clear epidermis lets light in. Palisade cells at the top are packed with chloroplasts. Air spaces let gases diffuse. Stomata open and close with guard cells. Xylem brings water, phloem takes sugar away.
+# 6.3 Mineral nutrition
+- Nitrate: makes amino acids, then proteins. Lack of it gives poor growth and yellow older leaves. Magnesium: makes chlorophyll. Lack of it gives yellow leaves.
+? At high light the rate graph goes flat. Why? | Light is no longer limiting. Carbon dioxide or temperature is now the limiting factor.
+## 7 Transport in flowering plants
+# 7.1 Water and ions
+- Path: root hair, root cortex, xylem, mesophyll cells. A stem left in coloured water shows dye in the xylem.
+# 7.2 Transpiration and translocation
+- **Transpiration**: loss of water vapour from leaves. Water evaporates from mesophyll cells into air spaces, then diffuses out through stomata.
+- Faster when hot, windy, dry or bright. Slower when humid.
+- Water is pulled up the xylem as a column because water molecules hold together (cohesion) and evaporation pulls from the top.
+- Xylem: dead, hollow, no end walls, thick walls with lignin. Carries water and ions, and supports.
+- **Translocation**: movement of sucrose and amino acids in the phloem from **source** (where made or released) to **sink** (where used or stored).
+- Wilting: water is lost faster than it is taken in, so cells lose turgor.
+- In a root the xylem is a star in the centre. In a stem the bundles make a ring, with xylem inside and phloem outside.
+! Saying water evaporates from the stomata. It evaporates from cell surfaces inside the leaf.
+? Why does wind speed up transpiration? | It blows water vapour away from the leaf, which keeps the diffusion gradient steep.
+## 8 Human nutrition
+# 8.1 Diet
+- Carbohydrate: energy. Fat: energy store, insulation. Protein: growth and repair. Fibre: helps food move along. Water: solvent.
+- Vitamin C: lack gives scurvy. Vitamin D and calcium: rickets. Iron: anaemia, because haemoglobin needs it.
+- **Balanced diet**: all the nutrients in the right amounts for a person's age, sex and activity.
+# 8.2 Digestive system
+- **Physical digestion**: smaller pieces, no chemical change, larger surface area for enzymes. **Chemical digestion**: large insoluble molecules into small soluble ones.
+- Teeth: incisors cut, canines tear, premolars and molars grind. Enamel on the outside, dentine under it, pulp with nerves and blood inside, cement holds the root.
+- Amylase: starch to maltose. Maltase: maltose to glucose, on the lining of the small intestine. Protease: protein to amino acids. Lipase: lipids to fatty acids and glycerol.
+- Stomach acid kills bacteria and gives the low pH its protease needs. **Bile** from the liver neutralises acid and emulsifies fat into small drops. It is not an enzyme.
+- **Peristalsis**: waves of muscle contraction that push food along.
+# 8.3 Absorption and assimilation
+- Nutrients and most water are absorbed in the small intestine. **Assimilation**: cells take in and use them.
+- Villi and microvilli give a large surface area. Each villus has a wall one cell thick, blood capillaries, and a lacteal for fats.
+- The hepatic portal vein takes absorbed food to the liver.
+! Saying bile digests fat. It only breaks it into droplets.
+? How does bile help lipase? | It makes small droplets, giving a larger surface area, and makes the mixture alkaline, near the best pH for lipase.
+## 9 Human gas exchange
+# 9.1 Breathing and the lungs
+- Good exchange surface: large area, thin, good blood supply, good air supply. Alveoli have all of these.
+- Breathed in: about 21% oxygen, 0.04% carbon dioxide. Breathed out: about 16% oxygen, 4% carbon dioxide, more water vapour. Limewater shows the carbon dioxide.
+- Breathing in: external intercostals contract, ribs go up and out, diaphragm contracts and flattens, volume up, pressure down, air enters.
+- Exercise raises the rate and depth, because more carbon dioxide is made and the brain senses it.
+- Goblet cells make mucus that traps dust and microbes. Cilia sweep it up and away.
+? Explain how air leaves the lungs at rest. | The diaphragm and external intercostals relax, so chest volume falls, pressure rises above the air outside, and air is pushed out.
+## 10 Respiration
+# 10.1 Respiration
+- **Respiration**: chemical reactions in cells that break down nutrient molecules and release energy. Used for muscle contraction, making proteins, cell division, active transport, growth, nerve impulses and body heat.
+# 10.2 Aerobic
+= C₆H₁₂O₆ + 6O₂ → 6CO₂ + 6H₂O | a lot of energy per glucose
+# 10.3 Anaerobic
+- Muscles: glucose → lactic acid. Yeast: glucose → alcohol + carbon dioxide. Much less energy per glucose.
+- After exercise the heart and breathing stay fast: blood takes lactic acid to the liver, and extra oxygen breaks it down. This is the **oxygen debt**.
+! Writing that energy is "made". It is released.
+? Why does a sprinter breathe hard after the race? | To take in extra oxygen that breaks down the lactic acid made by anaerobic respiration.
+## 11 Transport in humans
+# 11.1 Circulatory system
+- **Double circulation**: blood goes through the heart twice in one circuit. Low pressure to the lungs protects them. High pressure to the body gives fast delivery.
+# 11.2 Heart
+- Right side pumps blood without much oxygen to the lungs. Left side pumps oxygenated blood to the body. The left ventricle wall is thickest. The septum keeps them apart.
+- Atria contract, blood goes through the atrioventricular valves. Ventricles contract, those valves shut, semilunar valves open.
+- Check the heart by ECG, pulse, or listening to valves closing.
+- Coronary heart disease: fatty deposits narrow the coronary arteries, so heart muscle gets less oxygen. Risks: fatty diet, no exercise, stress, smoking, genes, age, being male.
+# 11.3 Blood vessels
+- Artery: thick muscular and elastic wall, small lumen, high pressure. Vein: thin wall, wide lumen, valves. Capillary: wall one cell thick, for exchange.
+- Lungs: pulmonary artery in, pulmonary vein out. Kidney: renal artery and vein. Liver: hepatic artery and hepatic portal vein in, hepatic vein out.
+# 11.4 Blood
+- Red cells carry oxygen with haemoglobin. Phagocytes engulf pathogens. Lymphocytes make antibodies. Platelets help fibrinogen turn to fibrin, which makes a mesh and a clot. Plasma carries cells, glucose, amino acids, urea, carbon dioxide, ions and hormones.
+! Saying all arteries carry oxygenated blood. The pulmonary artery does not.
+? Why is the left ventricle wall thicker than the right? | It pumps blood all round the body at high pressure. The right only pumps to the lungs.
+## 12 Disease and immunity
+# 12.1 Disease
+- **Pathogen**: an organism that causes disease. **Transmissible disease**: the pathogen can pass from one host to another, directly (blood, body fluids) or indirectly (surfaces, food, animals, air).
+- Barriers: skin, nose hairs, mucus, stomach acid.
+- Malaria: a parasite carried by mosquitoes, the **vector**. Control: nets, repellents, drain still water, insecticide.
+- HIV: a virus passed by sex without a condom, shared needles, blood, and mother to baby. It can lead to AIDS.
+- Cholera: bacteria in dirty water. The toxin makes the gut secrete chloride ions, water follows by osmosis, and the person gets diarrhoea and loses water and salts.
+- Alcohol: a depressant, slows reactions, less self-control, harms the liver. Tobacco: nicotine is addictive and raises heart rate, tar causes cancer, carbon monoxide lowers the oxygen carried.
+# 12.2 Antibiotics
+- **Drug**: a substance taken into the body that changes chemical reactions in it. Antibiotics kill bacteria, **not viruses**. Use them only when needed, to slow resistance such as MRSA.
+# 12.3 Immunity
+- **Antigens** on a pathogen have a special shape. Lymphocytes make **antibodies** with a complementary shape, which destroy the pathogen or mark it for phagocytes.
+- **Active immunity**: your body makes the antibodies, after infection or vaccination. Slow but lasting, because of memory cells.
+- **Passive immunity**: ready-made antibodies, from the placenta or breast milk. Fast but short, no memory cells.
+- HIV lowers the number of lymphocytes, so fewer antibodies are made.
+? Why does a vaccinated person not fall ill later? | Memory cells recognise the antigen and quickly make many antibodies before the pathogen multiplies.
+## 13 Excretion
+# 13.1 Excretion
+- **Excretion**: removal of waste products of metabolism and substances in excess. Carbon dioxide through the lungs. Urea, excess water and ions through the kidneys.
+# 13.2 Urinary system
+- Kidney, ureter, bladder, urethra, in that order.
+- Glomerulus: high pressure filters water, glucose, urea and ions out of the blood. Cells and proteins stay. Then all the glucose, most of the water and some ions are reabsorbed. What is left is urine.
+- **Deamination** in the liver: the nitrogen part of extra amino acids is removed and made into urea. Urea is toxic.
+! Saying urea is made in the kidney. It is made in the liver.
+? Why is glucose in the filtrate but not in healthy urine? | It is small enough to be filtered, and then all of it is reabsorbed into the blood.
+## 14 Coordination and control
+# 14.1 Nervous system
+- Central: brain and spinal cord. Peripheral: nerves.
+- Reflex arc: stimulus, receptor, sensory neurone, relay neurone, motor neurone, effector, response. A reflex is fast and automatic and protects you.
+- Synapse: the impulse makes vesicles release a neurotransmitter, it diffuses across the gap and binds to receptors, and a new impulse starts. This makes impulses go one way only.
+# 14.2 Sense organs
+- Cornea bends light. Iris controls light. Lens focuses. Retina has the receptors. Fovea gives the sharpest sight. The optic nerve carries impulses. No receptors at the blind spot.
+- Bright light: circular muscles contract, radial muscles relax, pupil gets smaller.
+- Near object: ciliary muscles contract, ligaments go slack, lens gets fatter. Far object: the opposite.
+# 14.3 Hormones
+- **Hormone**: a chemical made by a gland and carried by the blood, which alters the activity of target organs.
+- Adrenaline (adrenal), insulin and glucagon (pancreas), FSH and LH (pituitary), testosterone (testes), oestrogen and progesterone (ovaries).
+- Nerves are fast and short. Hormones are slower and last longer.
+# 14.4 Homeostasis
+- Keeping a constant internal environment. **Negative feedback**: a change away from the set point starts a response that brings it back.
+# 14.5 Temperature control
+- Too hot: sweat evaporates and takes heat away, and **vasodilation** sends more blood near the skin. Too cold: shivering, and **vasoconstriction**. The hypothalamus is in control.
+# 14.6 Blood glucose
+- Too high: insulin makes the liver change glucose to glycogen. Too low: glucagon makes it change glycogen to glucose.
+- Type 1 diabetes: the pancreas does not make enough insulin. Glucose is high in blood and appears in urine. Treated with insulin injections and care with diet.
+! Mixing up glucagon and glycogen. Glucagon is the hormone.
+? Explain vasodilation. | Arterioles near the skin get wider, more blood flows near the surface, and more heat is lost.
+## 15 Coordination and response in plants
+# 15.1 Tropisms
+- **Gravitropism**: growth towards or away from gravity. **Phototropism**: growth towards or away from light.
+- **Auxin** is made in the shoot tip and moves down. In one-sided light more gathers on the shaded side. Those cells elongate more, so the shoot bends to the light.
+? A shoot with its tip cut off does not bend to light. Why? | Auxin is made in the tip, so there is none to make cells elongate unequally.
+## 16 Reproduction
+# 16.1 Nuclear division
+- **Haploid**: one set of chromosomes (23 in humans). **Diploid**: two sets (46).
+- **Mitosis**: two genetically identical diploid cells. For growth, repair, replacement and asexual reproduction. **Meiosis**: haploid, genetically different cells. Makes gametes.
+- **Stem cells** are not specialised and can divide to make many cell types. Cancer: cells divide without control.
+# 16.2 Asexual and sexual
+- Asexual: one parent, identical offspring, quick, but one disease can kill all. Sexual: nuclei of two gametes join, offspring vary, can adapt, but slower and needs a mate.
+# 16.3 Plants
+- Insect-pollinated: bright petals, nectar, sticky pollen, stigma inside. Wind-pollinated: small dull petals, lots of light pollen, feathery stigma and anthers hanging out.
+- **Pollination**: pollen moves from anther to stigma. Then a pollen tube grows down the style and the nuclei fuse in the ovule. Ovule becomes seed, ovary becomes fruit.
+- Cross-pollination gives more variation. Self-pollination does not need another plant or pollinator.
+- Seed: radicle, plumule, cotyledons, testa. Germination needs water, oxygen and warmth. Enzymes break down the food store.
+- Dispersal by wind (wings, hairs) or animals (hooks, tasty fruit) stops crowding and reaches new places.
+# 16.4 Humans
+- Testes make sperm and testosterone. Ovaries make eggs, oestrogen and progesterone. Fertilisation is in the oviduct. The ball of cells implants in the uterus lining.
+- Sperm: tail, many mitochondria, acrosome enzymes, tiny, many. Egg: large, energy store, jelly coat that changes after fertilisation.
+- Cycle: FSH makes an egg mature, oestrogen repairs the lining, LH causes release, progesterone keeps the lining.
+- Placenta: oxygen and nutrients go to the baby, carbon dioxide and urea go to the mother. The two bloods do not mix. Some viruses can cross.
+- Amniotic fluid protects the baby from knocks.
+! Confusing pollination with fertilisation.
+? Give two differences between mitosis and meiosis. | Mitosis makes identical diploid cells. Meiosis makes genetically different haploid cells.
+## 17 Inheritance
+# 17.1 Variation
+- **Continuous**: a range, such as height. Genes and environment. **Discontinuous**: clear groups, such as blood group. Mostly genes.
+# 17.2 DNA
+- Double helix of nucleotides. A pairs with T, C with G. **Gene**: a length of DNA that codes for a protein. Base order sets the amino acid order, which sets the protein's shape.
+# 17.3 Inheritance
+- **Allele**: a version of a gene. **Genotype**: the alleles. **Phenotype**: what you can observe. **Homozygous**: two the same. **Heterozygous**: two different.
+- Aa × Aa gives 3 : 1. Aa × aa gives 1 : 1. Real numbers differ from the ratio because fertilisation is random and samples are small.
+- Blood groups: Iᴬ and Iᴮ are **codominant**, Iᴼ is recessive. Sex: XX female, XY male.
+- **Mutation**: a change in a gene (sickle cell anaemia) or chromosomes (Down syndrome, one extra). Radiation and some chemicals raise the rate.
+# 17.4 Selection
+- **Natural selection**: variation, many offspring, competition, the best adapted survive, breed and pass on their alleles. Resistant bacteria are an example.
+- **Artificial selection**: people choose parents with a wanted feature, cross them, choose the best offspring and repeat for many generations.
+! Saying organisms "choose" to adapt or adapt in one lifetime.
+? Parents of blood groups A (IᴬIᴼ) and B (IᴮIᴼ). What is the chance of a group O child? | One in four, 25%. The child needs Iᴼ from both.
+## 18 Biotechnology and genetic modification
+# 18.1 Biotechnology
+- Yeast respires without oxygen: carbon dioxide makes bread rise, ethanol is a fuel.
+- Bacteria are useful: they multiply fast, make complex molecules, raise few ethical worries and have plasmids.
+- Fermenter: control temperature, pH, oxygen and nutrients, and remove waste.
+- Enzymes: protease and lipase in washing powder, pectinase for clear juice, lactase for lactose-free milk.
+# 18.2 Genetic modification
+- **Genetic modification**: changing genetic material by removing, changing or inserting genes.
+- Insulin: cut out the human gene, cut a plasmid with the same enzyme, join them, put it in bacteria, grow them in a fermenter.
+- Crops: resist herbicide, resist insects, added vitamins. For: more yield, less spraying. Against: cost, genes spreading to wild plants, less variety.
+? Why is the same restriction enzyme used on the gene and the plasmid? | It leaves matching sticky ends, so the two can join.
+## 19 Organisms and the environment
+# 19.1 Energy flow
+- The Sun is the source. Producers, primary consumers, secondary consumers. Arrows show energy moving.
+- Energy is lost at each level by respiration, heat, movement, waste and parts not eaten, so chains are short. Eating crops wastes less than feeding them to animals.
+- A pyramid of energy is always widest at the bottom. A pyramid of numbers may not be.
+# 19.2 Nutrient cycles
+- Carbon: photosynthesis takes carbon dioxide out. Respiration, decay and burning put it back.
+- Nitrogen: decomposers make ammonium, nitrifying bacteria make nitrate, plants absorb nitrate, fixing bacteria in root nodules and lightning bring nitrogen in, denitrifying bacteria send it back to the air.
+# 19.3 Ecosystems
+- **Population**: one species in one area at one time. **Community**: all the populations. **Ecosystem**: the community and its environment. **Biodiversity**: the number of different species in an area.
+# 19.4 Human effects
+- Deforestation: lost habitats, extinction, soil erosion, floods, more carbon dioxide.
+- **Eutrophication**: fertiliser or sewage enters water, algae grow and block light, plants die, bacteria decompose them and use up the oxygen in respiration, fish die.
+- Carbon dioxide and methane trap heat. Plastic does not rot and harms animals. Insecticides kill useful insects too.
+# 19.5 Conservation
+- **Sustainable resource**: made as fast as it is used, so it does not run out.
+- Forests: education, protected areas, quotas, replanting. Fish: closed seasons, protected areas, larger mesh, quotas, monitoring.
+! In eutrophication, saying the algae use up the oxygen. It is the decomposing bacteria.
+? Why do food chains rarely have more than five levels? | Energy is lost at each level, so too little is left to support another.

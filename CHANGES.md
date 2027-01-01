@@ -13,6 +13,10 @@ Newest first. Every change that goes live is added here. No passwords, keys, ban
 - Each paper has a full mark scheme, a print version with answer lines, and a print version with the mark scheme. Paper 1 marks itself.
 - Estimated grade thresholds on every paper, marked "Our estimate, not official" and based on the June 2026 thresholds. Type a mark to see the estimated grade.
 - The older short papers stay. Their print version no longer leaves out questions you have not scrolled to.
+**Key notes: the whole syllabus in short points**
+- New page for each subject, such as /notes/o-level-physics-5054/key-notes: every syllabus topic in order, key terms, formulas, where marks are lost, and quick questions with answers. Written in our own words after reading the official syllabus for the 2027 exam.
+- Live so far: O Level Physics, Chemistry, Biology, Mathematics D and Computer Science. More subjects follow.
+- On the Notes page they are the first line under the subject, and the site search finds them.
 
 **Light first, and the brand made clear to Google (01 Jan, 23:46)**
 - Instagram in the footer and on the About page is now YourExaminer's own page, instagram.com/yourexaminer_, with the YouTube channel youtube.com/@YourExaminer beside it. Search engines are told both belong to the site.
