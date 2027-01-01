@@ -15,3 +15,4 @@
 .chg>*,.chp>*,.chp>section>*,.figs>*,.eqs>*{min-width:0;max-width:100%}.cmp2{overflow-x:auto;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}.eq{overflow-wrap:anywhere}
 @media(max-width:640px){.cht .crumb{flex-wrap:wrap;row-gap:6px}.cht .crumb .btn{flex:none}.cmp2 :is(th,td){padding:10px 9px;font-size:.95rem}}
 @media(max-width:640px){.cmp2 table{min-width:0}.cmp2:has(td:nth-child(4)) table{min-width:440px}.cmp2 td,.cmp2 th{overflow-wrap:break-word}}
+.chh h1{font-size:min(clamp(2.2rem,7vw,5.4rem),calc((100vw - 90px)/(var(--n,8)*.62)));overflow-wrap:normal}
