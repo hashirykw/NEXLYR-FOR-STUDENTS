@@ -1,0 +1,504 @@
+# psy-1 | A | 9990 | Psychology | YourExaminer Paper 1 | 60
+= 1
+In the study by Andrade on doodling, describe what the participants had to do, and state the main result.
+- 1 | They listened to a dull recorded telephone message about a party and noted the names of people who were coming
+- 1 | One group shaded printed shapes while listening; the other did not
+- 1 | The doodling group remembered more, about 29% more in all
+= 2
+Explain one strength and one weakness of the sample in the study by Bandura and others on aggression.
+- 1 | Strength: equal numbers of boys and girls (36 of each), so differences between them could be studied
+- 1 | Weakness: all the children came from one university nursery
+- 1 | so the results may not apply to children from other backgrounds
+= 3
+Explain the difference between a directional and a non-directional hypothesis. Write one of each for this idea: does listening to music change how many words people remember?
+- 1 | Directional says which way the result will go; non-directional only says there will be a difference
+- 1 | Directional, such as: people who listen to music will recall fewer words from a list of 20 than people in silence
+- 1 | Non-directional, such as: there will be a difference in the number of words recalled from a list of 20 with and without music
+= 4
+A researcher tests the music idea with the same 20 people in both conditions.
+(i) Name this design. (ii) Explain one problem and how to reduce it.
+- 1 | Repeated measures
+- 1 | Order effects, such as practice or tiredness
+- 1 | Counterbalancing: half do silence first and half do music first
+= 5
+Scores in the silent condition were 8, 9, 9, 10, 12, 12, 17.
+Find (i) the median (ii) the range. Explain why the median may be better than the mean here.
+- 1 | 10
+- 1 | 9
+- 1 | 17 is much higher than the rest and would pull the mean up
+= 6
+Describe two ethical guidelines that were a concern in Milgram's study of obedience, and explain why.
+- 2 | Deception: participants believed the shocks were real, so they could not give informed consent
+- 2 | Protection from harm or right to withdraw: many showed severe stress, and were told to go on when they wanted to stop
+= 7
+Compare the biological approach and the learning approach to explaining behaviour. Use one study for each.
+- 2 | Biological: behaviour comes from genes, brain and hormones, with a suitable study such as Dement and Kleitman
+- 2 | Learning: behaviour comes from conditioning or imitation, with a suitable study such as Bandura and others
+- 1 | A point of comparison, such as nature and nurture, or how each collects data
+= 8
+Design a study to find out whether students revise better in the morning or in the evening. Give the method, the sample, the controls and how you will measure the result.
+- 1 | A suitable method, such as a field experiment
+- 1 | Who takes part and how they are chosen
+- 1 | Controls, such as the same notes, the same time spent and the same test
+- 1 | A clear measure, such as marks out of 20 on a test a day later
+- 1 | One weakness of the design, with an improvement
+# soc-2 | A | 9699 | Sociology | YourExaminer Paper 1 | 60
+= 1
+Describe two ways in which age is socially constructed.
+- 2 | Ideas of childhood differ between times and places, for example children working in some societies and protected from work in others
+- 2 | Old age may bring high status in one society and low status in another, with different rules and rites of passage
+= 2
+Explain two strengths and one limitation of participant observation.
+- 1 | The researcher sees what people do, not just what they say
+- 1 | Meanings can be understood from the inside, so validity is high
+- 1 | The observer's presence may change behaviour, or it cannot be repeated, so reliability is low
+= 3
+Explain the difference between positivist and interpretivist views of sociology.
+- 1 | Positivists look for social facts, patterns and causes
+- 1 | so they prefer quantitative methods such as surveys
+- 1 | Interpretivists look for the meanings people give to actions
+- 1 | so they prefer qualitative methods such as unstructured interviews
+= 4
+Explain two reasons for the growth of family diversity in many societies.
+- 2 | Changes in law and attitudes: divorce, cohabitation and remarriage are easier, which gives more reconstituted and single-parent families
+- 2 | Women's wider role in paid work, migration, or longer lives creating multi-generation families
+= 5
+"The family benefits men more than women." Evaluate this view.
+- 2 | Support: feminist ideas such as the dual burden and the triple shift, or unequal power over money
+- 2 | Against: functionalists see roles that benefit everyone; some families are becoming more equal
+- 1 | Recognises differences by class, culture or type of family
+- 1 | A conclusion
+= 6
+Explain how material factors at home can affect a child's progress at school.
+- 1 | Poor diet or housing leads to illness and absence
+- 1 | No quiet place, internet or books for study
+- 1 | A need to work, or parents unable to pay for extra lessons
+= 7
+Evaluate the view that schools mainly exist to prepare workers for capitalism.
+- 2 | Marxist support: correspondence between school and work, and the hidden curriculum
+- 2 | Functionalist challenge: shared values, skills and selection by merit
+- 1 | Another view, such as students who resist school, or feminist concern with gender
+- 1 | A judgement
+# geo-2 | A | 9696 | Geography | YourExaminer Paper 1 | 60
+= 1
+Define (i) infiltration (ii) base flow (iii) lag time.
+- 1 | Water soaking from the surface into the soil
+- 1 | The part of a river's flow that comes from groundwater
+- 1 | The time between peak rainfall and peak discharge
+= 2
+A river channel is 8.0 m wide with a mean depth of 1.5 m. The mean speed of the water is 0.60 m s⁻¹.
+Calculate its discharge.
+- 1 | Cross-sectional area 12 m²
+- 1 | 12 × 0.60
+- 1 | 7.2 m³ s⁻¹, or cumecs
+= 3
+Explain how building a new housing estate changes the storm hydrograph of a nearby river.
+- 1 | Hard surfaces reduce infiltration, so overland flow increases
+- 1 | Drains carry water to the river quickly
+- 1 | so the lag time is shorter
+- 1 | and the peak discharge is higher, which raises the risk of flooding
+= 4
+Explain the formation of an urban heat island.
+- 1 | Concrete, brick and tarmac store heat by day and release it at night
+- 1 | Heat is given off by traffic, buildings and factories
+- 1 | There is less cooling by evaporation because there are fewer plants and less open water
+= 5
+Explain how slopes can become unstable after heavy rain. Suggest two ways to make them safer.
+- 1 | Water adds weight and raises pore water pressure, which lowers friction
+- 1 | so shear stress is greater than shear strength
+- 1 | One of: drainage, netting, rock bolts, planting, making the slope less steep
+- 1 | A second of these
+= 6
+A country has a birth rate of 34 per 1,000, a death rate of 9 per 1,000, and a net migration rate of −3 per 1,000.
+Calculate (i) the rate of natural increase as a percentage (ii) the overall growth rate as a percentage.
+- 1 | 34 − 9 = 25 per 1,000
+- 1 | 2.5%
+- 1 | 2.2%
+= 7
+Describe the changes in birth and death rates in stages 2 and 3 of the demographic transition model, and explain one reason for each.
+- 2 | Stage 2: the death rate falls fast while the birth rate stays high, because of better food, clean water and health care
+- 2 | Stage 3: the birth rate falls, because of contraception, educated women, or children costing more than they earn
+= 8
+"Migration always benefits the country people leave." How far do you agree?
+- 2 | For: money sent home, skills brought back, less pressure on jobs
+- 2 | Against: loss of young and skilled workers, older population left behind, families divided
+- 1 | Named examples
+- 1 | A judgement that deals with "always"
+# his-2 | A | 9489 | History | YourExaminer Paper 1 | 60
+= Read
+Both sources were written for this paper. They are not real documents.
+
+Source A. From a letter by a British supporter of the League of Nations, November 1935: "For the first time the League has acted. Fifty nations have agreed to sanctions against Italy. If we hold firm, the aggressor must give way, and the world will see that law is stronger than bombs."
+
+Source B. From the diary of a diplomat in Geneva, December 1935: "Sanctions, yes, but not on oil. Everyone in the corridor knows that oil is the only one Mussolini fears. Paris and London whisper that they need Italy as a friend against Germany. We have built a fine umbrella and forgotten the cloth."
+= 1
+Compare what Sources A and B say about the sanctions against Italy.
+- 1 | Both agree that sanctions were agreed
+- 1 | A believes they will work
+- 1 | B thinks they will fail, because oil is left out
+- 1 | Uses details from both sources
+= 2
+How useful is Source B to a historian studying why the League failed over Abyssinia?
+- 1 | Useful: an insider's view, naming the missing oil sanction
+- 1 | It fits what we know: Britain and France wanted Italy as an ally against Germany
+- 1 | A private diary may be frank
+- 1 | But it is one person's opinion, based partly on gossip
+= 3
+"The League of Nations failed over Abyssinia because of Britain and France." How far do the sources and your own knowledge support this view?
+- 2 | Support: no oil sanctions, the Suez Canal left open, and the Hoare–Laval Pact of December 1935
+- 2 | Other causes: the USA was not a member, sanctions were slow, and members feared for their trade
+- 1 | Uses both sources as evidence, not only for information
+- 1 | A judgement
+= 4
+Explain why the USA did not join the League of Nations.
+- 2 | The Senate refused to ratify the Treaty of Versailles; Republicans opposed Wilson
+- 2 | Isolationism: many Americans feared being drawn into more foreign wars by Article 10
+= 5
+Explain why the Dawes Plan of 1924 mattered to Europe.
+- 1 | It lowered yearly reparations payments to match what Germany could pay
+- 1 | It brought American loans, which helped German industry recover
+- 1 | France agreed to leave the Ruhr, so relations improved
+- 1 | But it tied Europe's recovery to the American economy
+= 6
+"The Locarno Treaties brought real peace to Europe in the late 1920s." How far do you agree?
+- 2 | For: Germany accepted its western borders, and joined the League in 1926
+- 2 | Against: eastern borders were not guaranteed, and peace depended on prosperity
+- 1 | Links to what came next, such as the Depression or Manchuria
+- 1 | A clear judgement
+= 7
+Assess why Japan invaded Manchuria in 1931.
+- 2 | Economic need: raw materials, markets and the effect of the Depression on exports such as silk
+- 2 | The army's power and nationalism: the Mukden incident was used as an excuse
+- 1 | Weakness of China and of the League
+- 1 | Decides which cause mattered most, with a reason
+# law-1 | A | 9084 | Law | YourExaminer Paper 1 | 60
+= 1
+Explain the literal rule and the golden rule of statutory interpretation. Use one case for each.
+- 1 | Literal: words are given their ordinary meaning, even if the result is odd
+- 1 | For example Whiteley v Chappell (1868): a dead person was not "entitled to vote"
+- 1 | Golden: the literal meaning is changed to avoid an absurd result
+- 1 | For example Adler v George (1964): "in the vicinity of" included inside
+= 2
+State one advantage and one disadvantage of the literal rule.
+- 1 | Respects Parliament's words and gives certainty
+- 1 | Can lead to unfair results, or words may have more than one meaning
+= 3
+Explain the difference between ratio decidendi and obiter dicta.
+- 1 | Ratio: the legal reason for the decision
+- 1 | It binds lower courts in later cases with similar facts
+- 1 | Obiter: other comments by the judge, which persuade but do not bind
+= 4
+Describe two ways a court can avoid following an earlier precedent.
+- 1 | Distinguishing: the facts are different enough
+- 1 | Overruling: a higher court decides that the earlier rule was wrong
+- 1 | Explains either with an example, or adds the Practice Statement 1966
+= 5
+This problem was invented for this paper.
+Bilal puts a bicycle in his shop window with a card: "$100. Bargain." Hina walks in and says, "I'll take it." Bilal says the price should be $1,000 and refuses to sell.
+Advise Hina. Is there a contract?
+- 1 | Goods in a shop window are an invitation to treat, not an offer
+- 1 | Fisher v Bell (1961)
+- 1 | Hina made the offer, and Bilal is free to refuse it
+- 1 | So there is no contract
+= 6
+This problem was invented for this paper.
+A company advertises: "Use our hair oil for 30 days. If your hair does not grow, we will pay you $500. We have put $10,000 in the bank to show we mean it." Omar uses it for 30 days and his hair does not grow.
+Advise Omar.
+- 1 | An advert is usually an invitation to treat, but this is a unilateral offer to the whole world
+- 1 | Carlill v Carbolic Smoke Ball Co (1893)
+- 1 | The money in the bank shows an intention to be bound
+- 1 | Omar accepted by doing what was asked, and did not need to tell the company first
+- 1 | Omar can claim the $500, if he can prove he used it as told
+= 7
+Discuss whether lay people should take part in deciding criminal cases.
+- 2 | For: juries bring common sense, public confidence, and protection against the state
+- 2 | Against: trials may be hard to follow, there is a risk of bias, and juries give no reasons
+- 1 | Considers magistrates as well as juries, or a possible reform
+- 1 | A conclusion
+# isl-2 | A | 9488 | Islamic Studies | YourExaminer Paper 1 | 60
+= 1
+Describe conditions in Arabia before the coming of Islam under two headings: (i) social life (ii) religious life.
+- 2 | Social: loyalty to the tribe, feuds, a code of generosity and courage, and low status for many women and slaves
+- 2 | Religious: worship of many idols around the Ka'ba, with Jewish and Christian communities and a few hanifs who believed in one God
+= 2
+Explain why the Hijra was a turning point for the Muslim community.
+- 1 | Muslims moved from being persecuted to being free to practise
+- 1 | The community became a state, with an agreement between the groups of Madina
+- 1 | Brotherhood was made between the emigrants and the helpers
+- 1 | The Islamic calendar begins from this year
+= 3
+Explain the difference between surahs revealed in Makka and those revealed in Madina, in their themes and style.
+- 1 | Makkan themes: belief in one God, the Day of Judgement, and earlier prophets
+- 1 | Madinan themes: law, family, community and relations with others
+- 1 | Makkan passages are often shorter with strong rhythm, and Madinan ones are often longer
+- 1 | Links the difference to what each community needed
+= 4
+Explain the roles of ijma and qiyas as sources of Islamic law.
+- 1 | Ijma: the agreement of qualified scholars on a question
+- 1 | Qiyas: reasoning from a known ruling to a new case with the same cause
+- 1 | Both are used after the Quran and Sunna, and must not go against them
+- 1 | An example, such as extending the ban on wine to other intoxicants
+= 5
+Compare the approaches of two of the four Sunni schools of law.
+- 1 | Correctly names two schools and their founders
+- 1 | Hanafi: wide use of reasoning and opinion; or Maliki: gives weight to the practice of the people of Madina
+- 1 | Shafi'i: a clear order of sources; or Hanbali: keeps closest to texts
+- 1 | A direct comparison, not two separate descriptions
+= 6
+"The work of al-Shafi'i was the most important step in the growth of Islamic law." Discuss.
+- 2 | Support: he set out the sources of law in order, and gave method to scholars who disagreed
+- 2 | Other steps: the earlier work of Abu Hanifa and Malik, and the collecting of Hadith
+- 1 | Explains why agreement on method mattered
+- 1 | A judgement
+= 7
+How can ijtihad help Muslims with questions that did not exist in the past? Use one example.
+- 1 | Ijtihad: effort by a qualified scholar to reach a ruling
+- 1 | An example, such as organ donation, online banking or fasting on long flights
+- 1 | Shows how principles are applied to it
+- 1 | Recognises that scholars may reach different answers
+# urd-2 | A | 9686 | Urdu (Pakistan only) | YourExaminer Paper 1 | 60
+= 1
+نیچے دی گئی عبارت پڑھیں اور سوال 1 سے 4 کے جواب اپنے الفاظ میں لکھیں۔
+
+شہروں میں درخت کم ہوتے جا رہے ہیں اور عمارتیں بڑھتی جا رہی ہیں۔ ماہرین کہتے ہیں کہ جس سڑک پر سایہ دار درخت ہوں، وہاں گرمیوں میں درجہ حرارت نمایاں طور پر کم رہتا ہے۔ اس کے باوجود جب سڑک چوڑی کرنی ہو تو سب سے پہلے درخت ہی کاٹے جاتے ہیں۔ بعض ادارے ہر کٹے ہوئے درخت کے بدلے دس پودے لگانے کا اعلان کرتے ہیں، لیکن پودا لگانا آسان ہے، اسے درخت بنانا مشکل۔ پانی نہ ملنے کی وجہ سے زیادہ تر پودے پہلے ہی سال سوکھ جاتے ہیں۔ اصل ضرورت تصویریں کھنچوانے کی نہیں بلکہ دیکھ بھال کی ہے۔
+
+درختوں کا شہر کی گرمی سے کیا تعلق بتایا گیا ہے؟
+- 1 | سایہ دار درختوں والی سڑک پر درجہ حرارت کم رہتا ہے
+- 1 | اس لیے درخت کٹنے سے شہر میں گرمی بڑھتی ہے
+= 2
+"پودا لگانا آسان ہے، اسے درخت بنانا مشکل۔" اس جملے کی وضاحت کریں۔
+- 1 | پودا لگانے میں تھوڑا وقت لگتا ہے
+- 1 | اسے کئی سال پانی اور حفاظت چاہیے
+- 1 | دیکھ بھال نہ ہونے سے زیادہ تر پودے سوکھ جاتے ہیں
+= 3
+"تصویریں کھنچوانے" کے ذکر سے مصنف کس رویے پر تنقید کر رہا ہے؟
+- 1 | لوگ یا ادارے صرف دکھاوے کے لیے پودے لگاتے ہیں
+- 1 | بعد میں کوئی ذمہ داری نہیں لیتا
+= 4
+نیچے دیے گئے الفاظ کو اپنے جملوں میں اس طرح استعمال کریں کہ معنی واضح ہو جائیں: (i) نمایاں (ii) باوجود (iii) دیکھ بھال
+- 1 | نمایاں: ایسا جملہ جس میں "صاف نظر آنے والا" کا مفہوم ہو
+- 1 | باوجود: ایسا جملہ جس میں دو مخالف باتیں ہوں
+- 1 | دیکھ بھال: ایسا جملہ جس میں خیال رکھنے کا مفہوم ہو
+= 5
+عبارت کا خلاصہ تقریباً 50 الفاظ میں لکھیں۔
+- 1 | شہروں میں درخت کم ہو رہے ہیں
+- 1 | درخت گرمی کم کرتے ہیں، پھر بھی کاٹے جاتے ہیں
+- 1 | نئے پودے دیکھ بھال کے بغیر سوکھ جاتے ہیں
+- 1 | اپنے الفاظ اور مناسب طوالت
+= 6
+"شہر کو خوبصورت بنانا حکومت کی نہیں، شہریوں کی ذمہ داری ہے۔" اس موضوع پر تقریباً 250 الفاظ کا مضمون لکھیں۔
+- 3 | واضح رائے، دونوں پہلوؤں پر بات اور مثالیں
+- 2 | تعارف، مربوط پیراگراف اور نتیجہ
+- 3 | درست املا اور قواعد
+- 2 | معیاری اور متنوع الفاظ، محاورے کا درست استعمال
+# gpr-1 | A | 9239 | Global Perspectives & Research | YourExaminer Paper 1 | 60
+= Read
+Both documents were written for this paper. The people, places and figures are invented.
+
+Document 1, by a teacher and blogger: "Homework should be banned in primary schools. I have taught for twenty years and I have never met a child who loved it. In Norvia homework was removed in 2019 and test scores rose by 4% in two years. Childhood is short. Evenings belong to families, not to worksheets. Those who defend homework simply want schools to look strict."
+
+Document 2, by a researcher in education: "We followed 1,200 pupils aged 8 to 11 for three years. Those given about 20 minutes of reading a night made more progress in reading than those given none. We found no clear effect in mathematics. Families who agreed to take part may already value reading, so our results should be treated with care. Long homework was linked with tiredness."
+= 1
+Identify two reasons the author of Document 1 gives for banning homework.
+- 1 | Children do not love it, or evenings should be for families
+- 1 | Scores rose in Norvia after it was removed
+= 2
+Explain why the Norvia figure does not prove that removing homework raises test scores.
+- 1 | Two things happening together does not show that one caused the other
+- 1 | Other changes, such as new teachers or an easier test, may explain it
+- 1 | We are not told where the figure comes from, or which pupils it covers
+= 3
+Identify one weakness in the last sentence of Document 1, and explain it.
+- 1 | It attacks the motives of people who disagree
+- 1 | instead of answering their arguments
+= 4
+Assess the strength of the evidence in Document 2.
+- 1 | A large sample followed for three years
+- 1 | The author reports results that do not support homework as well as those that do
+- 1 | The author admits a possible bias in who took part
+- 1 | But it covers one age group, and we do not know where
+- 1 | A judgement on overall strength
+= 5
+Does Document 2 or Document 1 give the more convincing argument? Compare reasoning, evidence and tone.
+- 2 | Compares evidence: a study with limits stated, against personal experience and one figure
+- 2 | Compares reasoning and tone: careful claims, against strong claims and an attack on opponents
+- 1 | Recognises a strength in Document 1, such as experience or concern for families
+- 1 | A supported conclusion
+= 6
+You want to research this question: "Should governments limit school homework by law?"
+Suggest two different perspectives you would look for, one good source for each, and how you would check it.
+- 2 | One perspective with a suitable source, such as children's health, from a medical study
+- 2 | A contrasting one, such as parents in exam-focused systems, from a survey in another country
+- 1 | A check on the source, such as author, date, method or funding
+# med-1 | A | 9607 | Media Studies | YourExaminer Paper 1 | 50
+= 1
+Explain the difference between denotation and connotation. Use a red rose in a film as an example.
+- 1 | Denotation: what is actually shown, a red flower
+- 1 | Connotation: what it suggests, such as love or danger
+- 1 | The meaning depends on the scene and the culture of the audience
+= 2
+Describe how each of these could make a viewer feel a character is weak: (i) camera angle (ii) lighting (iii) sound.
+- 1 | A high angle looks down and makes the character look small
+- 1 | Low-key light or deep shadow hides or surrounds the character
+- 1 | Silence, or loud sounds from off screen, such as heavy footsteps
+= 3
+Plan the first 30 seconds of a thriller set in an empty school. Describe four shots, with the sound for each.
+- 1 | An establishing shot that sets time and place
+- 1 | Different shot sizes or angles, each with a purpose
+- 1 | Sound that builds tension, on and off screen
+- 1 | An enigma that makes the audience want to go on
+= 4
+Explain two ways a small film company could use social media to market a low-budget film.
+- 2 | Short clips or behind-the-scenes posts aimed at a clear target audience, at little cost
+- 2 | Getting audiences to take part, such as a challenge or poster vote, so that fans spread it
+= 5
+How has streaming changed the way media products are made and watched?
+- 1 | Audiences choose when and where to watch
+- 1 | Whole series are released together, so stories run across episodes
+- 1 | Data on viewing helps to decide what is made
+- 1 | Income moves from tickets and adverts to subscriptions
+= 6
+Choose one media text you have studied. Explain how it represents one social group.
+- 2 | Precise examples from camera, editing, sound or setting
+- 2 | Explains whether it uses or challenges a stereotype
+- 1 | Links to audience or to the people who made it
+= 7
+"Audiences today have more power than media companies." How far do you agree?
+- 2 | For: audiences create, comment, share and choose
+- 2 | Against: a few companies own the platforms, and algorithms decide what is seen
+- 1 | Uses a theory or a real example
+- 1 | A judgement
+# tra-1 | A | 9395 | Travel & Tourism | YourExaminer Paper 1 | 55
+= 1
+Identify the main reason for travel in each case: (i) a family going to the sea for a week (ii) a surgeon going to a conference (iii) a student staying with her cousins.
+- 1 | Leisure
+- 1 | Business
+- 1 | Visiting friends and relatives
+= 2
+An island had 240,000 visitors last year and 300,000 this year. They stayed for an average of 4 nights and spent $75 a night.
+Calculate (i) the percentage rise in visitors (ii) total spending this year.
+- 1 | 60,000 ÷ 240,000
+- 1 | 25%
+- 1 | 300,000 × 4 × 75
+- 1 | $90 million
+= 3
+Explain the multiplier effect of tourism, with an example.
+- 1 | Money spent by tourists is spent again in the local economy
+- 1 | For example, a hotel pays a local cook, who spends in local shops
+- 1 | Leakage, such as profits sent abroad or imported food, makes it smaller
+= 4
+Describe two negative effects that tourism can have on a mountain village, and suggest how each could be managed.
+- 2 | Litter or worn paths, managed by marked trails, permits or a limit on numbers
+- 2 | Loss of culture or rising prices, managed by local guides, community ownership or homestays
+= 5
+Explain why good customer service matters to an airline.
+- 1 | Passengers return and recommend it, including in online reviews
+- 1 | It gives an advantage over rivals with the same routes and prices
+- 1 | Fewer complaints, which cost time and money
+= 6
+A new eco-lodge in northern Pakistan wants to attract guests.
+Suggest and justify a suitable approach for each of the four Ps.
+- 1 | Product: small cabins, guided walks, local food
+- 1 | Price: premium or off-season offers, with a reason
+- 1 | Place: direct booking online and through specialist tour operators
+- 1 | Promotion: photos and short videos aimed at people who like hiking and nature
+= 7
+"Large hotels do more for a destination than small guesthouses." How far do you agree?
+- 2 | For: many jobs, training, conference visitors, international brands
+- 2 | Against: more leakage, greater use of water and land, seasonal low-paid work
+- 1 | Examples of real places
+- 1 | A judgement
+# eng-2 | A | 9093 | English Language | YourExaminer Paper 1 | 60
+= Read
+This text was written for this paper. It is the opening of a travel blog.
+
+"Let me be honest: I hate mountains. I hate the way they stand there, smug as headmasters, waiting for you to fail. So why, at four in the morning, was I sitting on a cold rock at 3,000 metres, sharing a boiled egg with a goat?
+
+Blame my sister. 'You'll love it,' she said. (She also said this about tax law.) We climbed for six hours. My boots squeaked. My lungs filed a complaint. Our guide, Rahim, sixty-four, walked ahead in plastic sandals, humming.
+
+And then the dark went thin. A line of gold ran along the edge of the world, quick as gossip, and every peak caught fire, one after another, as if somebody were lighting candles down a very long table.
+
+Nobody spoke. Even the goat stopped chewing."
+= 1
+Identify three features that make this text sound like a blog, with an example of each.
+- 1 | Direct address, such as "Let me be honest"
+- 1 | Informal or personal voice, such as an aside in brackets
+- 1 | First person, short sentences or a question to the reader
+= 2
+Analyse how the writer creates humour in the first two paragraphs.
+- 2 | Simile and personification: mountains "smug as headmasters", or lungs that "filed a complaint", which mixes office language with pain
+- 2 | Contrast and bathos: the height and hour against a boiled egg and a goat; or the breathless writer against the humming guide
+- 1 | Comments on how this makes the reader trust or like the writer
+= 3
+How do the language and structure change in the last two paragraphs, and why?
+- 2 | Longer, flowing sentence with light imagery: gold, fire, candles
+- 1 | "And then" marks the turn from complaint to wonder
+- 1 | Two short last sentences slow the pace and bring silence
+- 1 | The goat returns, so humour stays but is softer
+= 4
+Rewrite the climb as a diary entry by Rahim, the guide, in 150 to 200 words. Keep close to the facts but change the voice.
+- 2 | A believable voice: calm, experienced, perhaps amused
+- 2 | Uses details from the text from his point of view
+- 1 | Suits a diary: private, first person, reflective
+- 2 | Controlled, accurate expression
+= 5
+Explain two choices you made in your diary entry and the effect you wanted.
+- 2 | One choice of word or sentence, named with a correct term, and its effect
+- 2 | A second, compared with the blog
+= 6
+Read these two invented lines of speech. Child aged 2 years 6 months: "I goed park. Daddy pushed I." Parent: "You went to the park? And Daddy pushed you!"
+Analyse what they show about how children learn language.
+- 1 | "Goed": overgeneralises the -ed rule, so the child has learnt a rule and not only copied
+- 1 | "I" used for "me": pronoun case is still developing
+- 1 | The parent recasts the sentence correctly without criticism
+- 1 | Links to a theory, such as Chomsky, Skinner or Bruner, used with care
+# lit-2 | A | 9695 | Literature in English | YourExaminer Paper 1 | 60
+= Read
+This extract was written for this paper. It is from an imaginary play.
+
+(A kitchen. Evening. NADIA is packing plates in newspaper. Her father, YUSUF, sits by the window with his coat on.)
+
+YUSUF: You've wrapped the blue one.
+NADIA: I've wrapped them all, Baba.
+YUSUF: The blue one's for guests.
+NADIA: (gently) There aren't any guests.
+YUSUF: There were. (Pause.) Your mother laid that table for thirty once. The rain came in and nobody moved.
+NADIA: The van's at eight.
+YUSUF: Thirty people. Holding their plates over their heads. Laughing.
+(She stops. She unwraps the blue plate and sets it on the bare table in front of him.)
+NADIA: There. Now you're a guest.
+YUSUF: (after a moment) Then I should take off my coat.
+(He does not move.)
+= 1
+What do we learn about what is happening in this family, and how does the writer let us know without telling us directly?
+- 1 | They are leaving their home, and the mother is no longer there
+- 1 | Shown by the packing, the van and the past tense
+- 1 | The writer leaves the audience to work it out
+= 2
+Analyse how the dialogue shows two people avoiding the same subject.
+- 1 | Yusuf talks about plates and the past
+- 1 | Nadia answers with practical facts, such as the van
+- 1 | Short lines that do not reply to each other
+- 1 | The pause carries what neither will say
+= 3
+Discuss the importance of the blue plate.
+- 1 | It stands for the mother, hospitality and happier times
+- 1 | Unwrapping it reverses the packing for a moment
+- 1 | It lets Nadia show love when words would fail
+= 4
+Comment on the effect of the last stage direction.
+- 1 | His words say he will stay, but his body shows he cannot settle
+- 1 | The coat suggests he is ready to go, or unwilling to accept
+- 1 | The stillness leaves an audience with an unresolved ending
+= 5
+Discuss how a novelist you have studied uses setting to do more than provide a background.
+- 3 | Close reference to at least two settings, with short quotations
+- 3 | Analysis of methods, such as imagery, contrast and point of view
+- 2 | Links setting to character and to the concerns of the whole novel
+- 2 | A clear argument in formal, fluent writing
+= 6
+"Poems about loss are really poems about love." Discuss with reference to two poems you have studied.
+- 2 | Takes a position on the quotation
+- 3 | Detailed analysis of form, sound and image in both poems
+- 2 | Compares the two throughout, not one after the other
+- 1 | Recognises another reading

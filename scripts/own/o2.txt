@@ -1,0 +1,346 @@
+# lit-1 | O | 2010 | Literature in English | YourExaminer Paper 1 | 60
+= Read
+This poem was written for this paper.
+
+The Tailor's Window
+
+All day the needle climbs and falls,
+a small bright bird that never sings.
+He sews the sleeves of other men
+and mends their weddings and their kings.
+
+His own coat hangs behind the door,
+one button gone, the elbow thin.
+"Tomorrow," says the yellow lamp,
+and lets another evening in.
+
+But once, when rain had closed the street,
+he measured air, and cut it wide,
+and danced a suit that no one bought
+with nobody at all inside.
+= 1
+What do we learn about the tailor's own life from the second verse? Give two details.
+- 1 | His own coat is worn: a button is missing and the elbow is thin
+- 1 | He keeps putting himself off until "tomorrow", so his days repeat
+= 2
+"a small bright bird that never sings"
+How does this image help you picture the needle, and what does it suggest about his work?
+- 1 | "Small bright bird" shows quick, light, shining movement
+- 1 | "Never sings" suggests silence, or work without joy
+- 1 | Links the two: the work is skilful and even beautiful, but lonely
+= 3
+Explore how the poet makes you feel sorry for the tailor in the first two verses.
+- 2 | The contrast between what he makes for others and what he has himself
+- 2 | Close comment on words, such as "never sings", "one button gone" or the lamp that speaks for him
+- 1 | A clear personal response
+= 4
+How does the mood change in the last verse? Refer closely to the language.
+- 1 | "But once" marks a break from routine
+- 1 | "Danced" and "cut it wide" bring freedom and play
+- 1 | "No one bought" and "nobody at all inside" keep the sadness in view
+- 1 | Sees that the ending is mixed: joyful and lonely at the same time
+= 5
+How does the regular rhyme and rhythm suit the subject of the poem?
+- 1 | The steady beat is like the needle going up and down
+- 1 | It suggests days that repeat
+- 1 | Comments on effect, not just naming the rhyme scheme
+= 6
+Choose one novel or short story you have studied. Explore how the writer makes one character change in an interesting way.
+- 3 | Detailed knowledge: two or three well-chosen moments, not a retelling of the story
+- 3 | Short quotations, with comment on the writer's words and methods
+- 2 | Understanding of why the character changes, and what it means in the whole text
+- 2 | An argument that stays on the question from start to finish
+= 7
+Choose one play you have studied. How does the playwright make one scene so tense on stage?
+- 2 | A scene that really is tense, placed clearly in the play
+- 3 | Dramatic methods: entrances, pauses, stage directions, or the audience knowing more than a character
+- 2 | Short quotations with close comment
+- 1 | The effect on an audience watching, not only on a reader
+# gp-1 | O | 2069 | Global Perspectives | YourExaminer Paper 1 | 50
+= Read
+These sources were written for this paper. The people, town and figures are invented.
+
+Source 1. From a town newsletter: "Last year Riverton used 4 million plastic bags. In the three months since shops began charging for them, use has fallen by 60%. The river clean-up team says it now collects fewer bags."
+
+Source 2. Mr Dar, who owns a plastic bag factory: "This charge is a disaster. Everyone I speak to hates it. My cousin's shop lost customers in the first week, so clearly the charge is killing local business. If we allow this, soon the council will charge us to breathe."
+
+Source 3. Dr Iqbal, who studies waste at a university: "Our survey of 800 households found that 71% now carry a cloth bag. But we only asked people in the town centre. Cloth bags also take far more energy to make, so they help only if they are used many times."
+= 1
+From Source 1, state what happened to the use of plastic bags after the charge.
+- 1 | It fell by 60% in three months
+= 2
+Identify one fact and one opinion in the sources. Explain how you can tell them apart.
+- 1 | Fact: for example, the survey asked 800 households
+- 1 | Opinion: for example, "This charge is a disaster"
+- 1 | A fact can be checked; an opinion is a judgement or feeling
+= 3
+Explain two weaknesses in Mr Dar's argument in Source 2.
+- 2 | Weak evidence: one cousin's shop, for one week, cannot prove that local business is being killed
+- 2 | Exaggeration or a slippery slope, such as charging people to breathe. Accept: "everyone" is a generalisation
+= 4
+How might Mr Dar's job affect what he says?
+- 1 | He earns money from plastic bags, so he has a vested interest
+- 1 | That may make him leave out the benefits, although he does know the industry
+= 5
+Which is more reliable, Source 2 or Source 3? Give reasons.
+- 1 | Source 3 uses a survey of 800 households and gives a figure
+- 1 | Dr Iqbal has relevant expertise and admits a limit of the survey
+- 1 | But only the town centre was asked, so it may not stand for everyone
+- 1 | A judgement comparing both sources
+= 6
+What further information would you need before deciding whether the charge is a success? Suggest two things and say how each would help.
+- 2 | One useful piece of information, such as shop sales before and after across the town, with a reason
+- 2 | A second, such as how often each cloth bag is reused, with a reason
+= 7
+Should every country charge for plastic bags? Write a balanced answer. Look at the issue from a local or national view and from a global view, and give your own conclusion.
+- 2 | Arguments for, with evidence or examples
+- 2 | Arguments against, including effects on poorer people or jobs
+- 2 | More than one level: personal, national and global
+- 2 | A reasoned conclusion that follows from the arguments
+# csc-1 | O | 5129 | Combined Science | YourExaminer Paper 1 | 45
+= 1(a)
+A car travels 180 m in 12 s at a steady speed.
+Calculate its speed.
+- 1 | 180 ÷ 12
+- 1 | 15 m/s
+= 1(b)
+The car's mass is 900 kg. Calculate the resultant force needed to give it an acceleration of 2.0 m/s².
+- 1 | F = ma = 900 × 2.0
+- 1 | 1800 N
+= 2
+A lamp is connected to a 12 V battery. The current in the lamp is 1.5 A.
+Calculate (i) the resistance of the lamp (ii) its power.
+- 1 | R = V ÷ I
+- 1 | 8.0 Ω
+- 1 | P = IV = 18 W
+= 3
+Explain why a metal spoon left in hot tea feels hot at the handle, but a wooden spoon does not.
+- 1 | Metal is a good conductor of thermal energy; wood is a poor one
+- 1 | Free electrons in the metal carry energy quickly along the spoon
+= 4(a)
+An atom has 11 protons and 12 neutrons.
+State (i) its nucleon number (ii) its electronic configuration.
+- 1 | 23
+- 1 | 2,8,1
+= 4(b)
+This element reacts with chlorine. Describe what happens to the electrons, and name the type of bond formed.
+- 1 | Each sodium atom loses one electron
+- 1 | Each chlorine atom gains one electron
+- 1 | Ionic bond: attraction between oppositely charged ions
+= 5
+Dilute hydrochloric acid is added to solid calcium carbonate.
+(i) Write the word equation. (ii) Describe the test for the gas given off. (iii) State two ways to make the reaction faster.
+- 1 | Calcium carbonate + hydrochloric acid → calcium chloride + water + carbon dioxide
+- 1 | Bubble the gas through limewater, which turns milky
+- 1 | One of: a higher temperature, a higher concentration of acid, powdered solid
+- 1 | A second one from the same list
+= 6
+Magnesium burns in oxygen: 2Mg + O₂ → 2MgO. (Ar: Mg = 24, O = 16)
+Calculate the mass of magnesium oxide made from 6.0 g of magnesium.
+- 1 | Moles of Mg = 6.0 ÷ 24 = 0.25
+- 1 | Moles of MgO = 0.25
+- 1 | 0.25 × 40 = 10 g
+= 7(a)
+Write the word equation for photosynthesis, and name the green substance that absorbs light.
+- 1 | Carbon dioxide + water → glucose + oxygen
+- 1 | Chlorophyll
+= 7(b)
+A student covers part of a leaf with foil and leaves the plant in the light for a day. Then she tests the leaf with iodine solution.
+Describe and explain the result.
+- 1 | The uncovered part turns blue-black
+- 1 | The covered part stays brown
+- 1 | Light is needed to make starch
+= 8
+Describe how the blood carries oxygen from the lungs to a muscle.
+- 1 | Oxygen diffuses from the alveoli into the blood
+- 1 | It joins with haemoglobin in red blood cells
+- 1 | The left side of the heart pumps it through arteries to the capillaries of the muscle
+# sta-1 | O | 4040 | Statistics | YourExaminer Paper 1 | 60
+= 1
+State whether each variable is qualitative, discrete or continuous: (i) the number of goals in a match (ii) the mass of a mango (iii) the colour of a car.
+- 1 | Discrete
+- 1 | Continuous
+- 1 | Qualitative
+= 2
+The ages of seven players are 14, 16, 15, 19, 14, 17, 17.
+Find (i) the median (ii) the mean (iii) the range.
+- 1 | In order: 14, 14, 15, 16, 17, 17, 19
+- 1 | Median 16
+- 1 | Mean 112 ÷ 7 = 16
+- 1 | Range 5
+= 3(a)
+Times taken by 40 students to finish a puzzle:
+0 to under 10 minutes: 6 students
+10 to under 20 minutes: 14 students
+20 to under 30 minutes: 12 students
+30 to under 50 minutes: 8 students
+Estimate the mean time.
+- 1 | Midpoints 5, 15, 25 and 40
+- 1 | Sum of f × x = 30 + 210 + 300 + 320 = 860
+- 1 | 860 ÷ 40
+- 1 | 21.5 minutes
+= 3(b)
+A histogram is drawn for these times. Calculate the frequency density of the last class, and say why frequency density is needed.
+- 1 | 8 ÷ 20 = 0.4
+- 1 | The classes have different widths, so area must stand for frequency
+= 3(c)
+Estimate the median time by interpolation.
+- 1 | The 20th value is needed, and 6 are below 10 minutes
+- 1 | 10 + (14 ÷ 14) × 10
+- 1 | 20 minutes
+= 4
+A bag holds 5 red and 3 green counters. Two are taken out without replacement.
+Find the probability that (i) both are red (ii) the two are different colours.
+- 1 | 5/8 × 4/7
+- 1 | 5/14
+- 1 | 5/8 × 3/7 + 3/8 × 5/7
+- 1 | 15/28
+= 5
+In 2024 the price index for a basket of food, with 2022 as base, was 130. The basket cost Rs 4,000 in 2022.
+(i) Find its cost in 2024. (ii) The cost rose by another 10% in 2025. Find the 2025 index with 2022 as base.
+- 1 | 4,000 × 1.30
+- 1 | Rs 5,200
+- 1 | 130 × 1.10
+- 1 | 143
+= 6
+Town A has 2 age groups.
+Under 40: population 6,000, deaths 12. 40 and over: population 4,000, deaths 60.
+The standard population has 70% under 40 and 30% aged 40 and over.
+Calculate (i) the crude death rate per thousand (ii) the standardised death rate per thousand.
+- 1 | 72 ÷ 10,000 × 1,000 = 7.2 per thousand
+- 1 | Group rates: 2 per thousand and 15 per thousand
+- 1 | 0.7 × 2 + 0.3 × 15
+- 1 | 5.9 per thousand
+= 7
+Sales in thousands of rupees for four quarters, then the first quarter of the next year, are 20, 36, 44, 28, 28.
+Calculate the first centred 4-point moving average.
+- 1 | First total 128, average 32
+- 1 | Second total 136, average 34
+- 1 | Centred value 33
+= 8
+A headteacher wants to choose 50 students from 1,000. There are 600 girls and 400 boys.
+Explain how to take a stratified sample, and give one advantage over a simple random sample.
+- 1 | 30 girls and 20 boys
+- 1 | Chosen at random within each group
+- 1 | Girls and boys are represented in the right proportion
+# env-1 | O | 5014 | Environmental Management | YourExaminer Paper 1 | 45
+= 1
+Name two renewable and two non-renewable sources of energy.
+- 1 | Two of: solar, wind, hydro-electric, tidal, wave, geothermal, biofuel
+- 1 | Two of: coal, oil, natural gas, nuclear (uranium)
+= 2
+A mining company wants to open a surface mine in a forest.
+Describe two effects on the environment, and two ways the land could be restored when mining ends.
+- 1 | Loss of habitat when trees and topsoil are cleared
+- 1 | Water pollution from toxic run-off, or noise and dust
+- 1 | Refill the hole and replace the topsoil
+- 1 | Plant trees, or make a lake or nature reserve
+= 3(a)
+A farmer adds too much nitrogen fertiliser to a field beside a lake.
+Put in order, and explain, what happens in the lake.
+- 1 | Nitrates are washed into the lake
+- 1 | Algae grow fast and block the light
+- 1 | Plants below die, and bacteria decompose them
+- 1 | The bacteria use up dissolved oxygen, so fish die
+= 3(b)
+Suggest two ways the farmer could reduce this problem without losing much yield.
+- 1 | Apply less, at the right time, and not before rain
+- 1 | Use crop rotation with legumes, or organic manure, or leave a strip of plants beside the water
+= 4
+A city has smog on still, sunny days.
+(i) Name two pollutants found in smog. (ii) Explain how a temperature inversion makes it worse.
+- 1 | Two of: nitrogen oxides, ozone, particulates, volatile organic compounds
+- 1 | A layer of warm air sits above cooler air near the ground
+- 1 | so the polluted air cannot rise and is trapped
+= 5
+A student counts trees in five 100 m² plots and gets 4, 7, 5, 6 and 3.
+(i) Calculate the mean per plot. (ii) Estimate the number of trees in a forest of 20,000 m². (iii) Suggest how to make the estimate more reliable.
+- 1 | 25 ÷ 5 = 5
+- 1 | 20,000 ÷ 100 = 200 plots
+- 1 | 1,000 trees
+- 1 | Use more plots, placed at random
+= 6
+Explain why earthquakes of the same size can kill far more people in one country than in another.
+- 1 | Building quality: some buildings are designed to resist shaking
+- 1 | Population density near the epicentre
+- 1 | Preparation: drills, warning systems, emergency services
+- 1 | Time of day, or depth, or landslides and tsunamis afterwards
+= 7
+A government can spend money on either a large desalination plant or on fixing leaking water pipes.
+Which should it choose? Give reasons for and against each.
+- 1 | Desalination: a reliable supply even in drought
+- 1 | But costly, uses much energy and makes salty waste
+- 1 | Pipes: saves water already treated, and costs less to run
+- 1 | But does not add supply if sources are running dry
+- 1 | A conclusion linked to the situation of the country
+# ara-1 | O | 3180 | Arabic | YourExaminer Paper 1 | 50
+= 1
+اقرأ النص ثم أجب عن الأسئلة من 1 إلى 4 باللغة العربية.
+
+تسكن ليلى في قرية صغيرة قرب الجبل. كل صباح تمشي إلى المدرسة مع أخيها سامي. في الشتاء الماضي سقط الثلج بكثرة، فأُغلق الطريق ثلاثة أيام. لم تذهب ليلى إلى المدرسة، لكنها لم تضيع وقتها، فقد قرأت كتابين وساعدت جدتها في صنع الخبز. وعندما فُتح الطريق، أخذت ليلى خبزًا لمعلمتها. قالت المعلمة: «تعلمتِ في البيت درسًا جميلًا».
+
+أين تسكن ليلى؟ ومع من تذهب إلى المدرسة؟
+- 1 | تسكن في قرية صغيرة قرب الجبل
+- 1 | تذهب مع أخيها سامي
+= 2
+لماذا لم تذهب ليلى إلى المدرسة ثلاثة أيام؟
+- 1 | لأن الثلج سقط بكثرة
+- 1 | فأُغلق الطريق
+= 3
+ماذا فعلت ليلى في البيت؟ اذكر شيئين.
+- 1 | قرأت كتابين
+- 1 | ساعدت جدتها في صنع الخبز
+= 4
+ما معنى كلام المعلمة في رأيك؟
+- 1 | التعلم لا يكون في المدرسة فقط
+- 1 | مساعدة العائلة والعمل درس مفيد أيضًا
+= 5
+Translate into Arabic:
+"Yesterday I visited my friend in the hospital. I took him some fruit and a book. He was tired, but he was very happy when he saw me."
+- 2 | First sentence: past tense زرتُ, with أمس and في المستشفى
+- 2 | Second sentence: past tense, with both objects joined by و
+- 2 | Third sentence: كان with متعبًا, then لكنه and عندما رآني
+- 2 | Agreement, word order and spelling
+= 6
+اكتب رسالة إلى صديقك في حوالي 120 كلمة. اذكر فيها: هوايتك المفضلة؛ متى بدأت هذه الهواية؛ لماذا تنصح صديقك بها.
+- 3 | النقاط الثلاث كلها مع التفاصيل
+- 2 | شكل الرسالة: التحية والبداية والخاتمة
+- 3 | قواعد صحيحة وكلمات متنوعة
+# fre-1 | O | 3015 | French | YourExaminer Paper 1 | 50
+= 1
+Lisez le texte, puis répondez aux questions 1 à 4 en français.
+
+Karim a seize ans et il habite à Lyon avec sa mère et sa petite sœur. Le samedi, il travaille dans une boulangerie près de la gare. Il commence à six heures du matin, ce qui est difficile en hiver. Au début, il voulait seulement gagner de l'argent pour acheter un vélo. Maintenant, il a son vélo, mais il continue à travailler parce qu'il adore parler avec les clients. Le mois dernier, le patron lui a appris à faire des croissants. L'année prochaine, Karim voudrait étudier la cuisine.
+
+Où travaille Karim, et quand commence-t-il ?
+- 1 | Il travaille dans une boulangerie près de la gare
+- 1 | Il commence à six heures du matin, le samedi
+= 2
+Pourquoi a-t-il commencé à travailler ?
+- 1 | Pour gagner de l'argent
+- 1 | pour acheter un vélo
+= 3
+Pourquoi continue-t-il maintenant ?
+- 1 | Parce qu'il adore parler avec les clients
+= 4
+Vrai ou faux ? Corrigez la phrase si elle est fausse. « Karim a appris à faire des croissants l'année dernière. »
+- 1 | Faux
+- 1 | Il a appris le mois dernier
+= 5
+Mettez les verbes au passé composé : (i) Je (manger) une pomme. (ii) Elle (aller) au marché. (iii) Nous (finir) le travail. (iv) Elles (partir) tôt.
+- 1 | J'ai mangé
+- 1 | Elle est allée
+- 1 | Nous avons fini
+- 1 | Elles sont parties
+= 6
+Traduisez en français :
+"Last weekend we went to the beach. The weather was nice, so we ate outside. Tomorrow I am going to help my father in the garden."
+- 2 | Le week-end dernier, nous sommes allés à la plage
+- 2 | Il faisait beau, alors nous avons mangé dehors
+- 2 | Demain, je vais aider mon père dans le jardin
+= 7
+Écrivez un courriel de 130 à 140 mots à un ami français. Parlez de : votre école ; ce que vous avez fait pendant les dernières vacances ; vos projets pour l'année prochaine ; votre opinion sur l'apprentissage du français.
+- 4 | Les quatre points, avec des détails
+- 3 | Le passé, le présent et le futur, bien formés
+- 2 | Des opinions avec des raisons (parce que, car)
+- 2 | Un vocabulaire varié, une orthographe et des accords corrects
