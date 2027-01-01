@@ -6,6 +6,10 @@ Newest first. Every change that goes live is added here. No passwords, keys, ban
 
 ### Live
 
+**Ready for Easypaisa and JazzCash (20:28)**
+- The fees page, sign-up and help answers now say you pay to our Easypaisa or JazzCash account, from a wallet or any bank app.
+- In the admin panel, Settings opens with an Easypaisa row and a JazzCash row ready to fill in.
+
 **Buttons no longer look empty while they work (20:26)**
 - Outlined buttons now show the turning circle while they are busy, in light and dark, on the site and in the admin panel.
 - The first real test email was sent from the new sender address.
