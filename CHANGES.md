@@ -16,7 +16,7 @@ Newest first. Every change that goes live is added here. No passwords, keys, ban
 - The older short papers stay. Their print version no longer leaves out questions you have not scrolled to.
 **Key notes: the whole syllabus in short points**
 - New page for each subject, such as /notes/o-level-physics-5054/key-notes: every syllabus topic in order, key terms, formulas, where marks are lost, and quick questions with answers. Written in our own words after reading the official syllabus for the 2027 exam.
-- Live so far: O Level Physics, Chemistry, Biology, Mathematics D and Computer Science. More subjects follow.
+- Live so far: O Level Physics, Chemistry, Biology, Mathematics D, Computer Science, Pakistan Studies, Business (7081, the code that replaces 7115), Accounting, Economics and Additional Mathematics. More subjects follow.
 - On the Notes page they are the first line under the subject, and the site search finds them.
 
 **Light first, and the brand made clear to Google (01 Jan, 23:46)**

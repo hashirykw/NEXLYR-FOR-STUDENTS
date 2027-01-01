@@ -1,0 +1,116 @@
+O7707 | 2027 to 2029
+## 1 The fundamentals of accounting
+# 1.1 The purpose of accounting
+- **Book-keeping**: recording transactions every day. **Accounting**: using those records to prepare statements and help decisions.
+- Owners measure profit to see how the business is doing, plan, pay tax and get loans.
+# 1.2 The accounting equation
+= assets = owner's equity + liabilities | always in balance
+- **Assets**: things owned or owed to the business. **Liabilities**: what it owes. **Owner's equity**: what it owes the owner.
+? Assets are $48 000 and liabilities $15 500. Find the owner's equity. | $32 500.
+## 2 Sources and recording of data
+# 2.1 Double entry
+- Debit: assets, expenses and drawings go up. Credit: liabilities, income and capital go up. Every debit has an equal credit.
+- Sales ledger: credit customers. Purchases ledger: credit suppliers. Nominal ledger: everything else.
+# 2.2 Business documents
+- **Invoice**: sent by the seller for goods on credit. **Debit note**: the buyer asks for a reduction. **Credit note**: the seller agrees to it. **Statement of account**: the month's dealings and what is owed.
+- Cheque counterfoil, paying-in slip and receipt give entries for the cash book.
+# 2.3 Books of prime entry
+- Sales journal (credit sales), purchases journal (credit purchases), two returns journals, cash book, petty cash book, general journal (everything else).
+- **Trade discount** is taken off before recording and never shown in the ledger. **Cash discount** is for quick payment and is recorded: allowed is an expense, received is income.
+- **Imprest system**: petty cash is topped up to the same amount each time. Top-up = amount spent.
+- The cash book is a book of prime entry **and** part of the ledger.
+! Putting cash sales in the sales journal. Only credit sales go there.
+? Goods have a list price of $800, trade discount 25%, cash discount 2%. Find the invoice total and the amount paid in time. | Invoice $600. Paid 600 − 12 = $588.
+## 3 Verification of accounting records
+# 3.1 The trial balance
+- A list of ledger balances that checks if debits equal credits.
+- Errors it does **not** show: omission, commission (wrong person), principle (wrong type of account), original entry (wrong amount in both), complete reversal, compensating.
+# 3.2 Correction of errors
+- One-sided errors go through a **suspense account** until found. Steps: what was done, what should be done, the entry that puts it right.
+- Then correct the profit: an expense left out lowers it, an overstated expense raises it.
+# 3.3 Bank reconciliation
+- First update the cash book: bank charges, interest, direct debits, standing orders, credit transfers, dishonoured cheques.
+- Then: balance on the statement + deposits not yet credited − unpresented cheques = updated cash book balance.
+# 3.4 Control accounts
+- Sales ledger control. Debit: opening balance, credit sales, dishonoured cheques, interest charged, refunds. Credit: receipts, discount allowed, returns, irrecoverable debts, contra.
+- Purchases ledger control is the mirror image. Use the books of prime entry, not the ledger. Totals check the ledgers and help stop fraud.
+! Putting cash sales, or the allowance for irrecoverable debts, in a control account.
+? The bank statement shows $2400. Unpresented cheques are $350 and uncredited deposits $500. Find the cash book balance. | 2400 + 500 − 350 = $2550.
+? Opening receivables $5000, credit sales $42 000, receipts $39 000, discount allowed $600, returns $400. Find the closing balance. | 5000 + 42 000 − 39 000 − 600 − 400 = $7000.
+## 4 Accounting procedures
+# 4.1 Capital and revenue
+- **Capital expenditure**: buying or improving non-current assets, with delivery and fitting. **Revenue expenditure**: daily running costs.
+- Treating a machine as an expense makes profit too low and assets too low.
+# 4.2 Depreciation and disposal
+- **Depreciation**: spreading the cost of a non-current asset over its useful life. Causes: wear, age, out of date, running out.
+= straight line = (cost − residual value) ÷ years | the same each year
+= reducing balance = rate × net book value | more in early years
+= revaluation = opening value + additions − closing value | for small tools
+- Entry: debit income statement, credit provision for depreciation.
+- Disposal account: cost on the debit. Depreciation so far and the money received on the credit. The difference is profit or loss.
+# 4.3 Accruals and prepayments
+- Expense for the year = paid − owing at start + owing at end + prepaid at start − prepaid at end.
+- Expense owing: current liability. Expense prepaid: current asset. Income owing: asset. Income received early: liability.
+# 4.4 Irrecoverable debts
+- **Irrecoverable debt**: a customer will never pay. Debit irrecoverable debts, credit the customer. A **recovered** debt is income.
+- **Allowance**: an estimate of debts that may not be paid. Only the **change** goes to profit or loss. It is prudent.
+# 4.5 Inventory valuation
+- Lower of **cost** and **net realisable value**. Net realisable value = selling price − costs to finish and sell.
+- Closing inventory too high: profit too high, assets too high.
+! Charging the whole allowance each year. Charge only the increase.
+? A van costs $20 000 and loses 20% a year by reducing balance. Find the net book value after 2 years. | 20 000, 16 000, then $12 800.
+? Receivables are $30 000, the allowance is 5% and last year it was $1200. What goes in the profit or loss? | New allowance $1500. Charge the increase, $300.
+## 5 Preparation of financial statements
+# 5.1 Sole traders
+= cost of sales = opening inventory + purchases − closing inventory | add carriage inwards, take away returns
+- Gross profit + other income − expenses = profit for the year. Carriage inwards is in cost of sales, carriage outwards is an expense.
+- Goods taken by the owner: take from purchases, add to drawings.
+- Closing capital = opening capital + capital added + profit − drawings.
+# 5.2 Partnerships
+- An agreement sets shares, interest and salaries. It avoids arguments.
+- Appropriation: profit + interest on drawings − interest on capital − salaries = profit to share.
+- Interest on a partner's **loan** is an expense, not an appropriation. Capital accounts stay fixed. Current accounts take salary, interest, share and drawings.
+# 5.3 Limited companies
+- Shareholders have **limited liability**. Ordinary shares: dividend can change, have votes. Preference shares: fixed dividend, paid first. Debentures: loans with fixed interest.
+- Issued: shares sold. Called-up: what has been asked for. Paid-up: what has been received.
+- Statement of changes in equity: share capital, general reserve, retained earnings. Dividends and transfers show here.
+# 5.4 Manufacturing accounts
+- **Prime cost** = direct materials + direct labour + direct expenses. Add factory overheads, add opening and take away closing work in progress. This gives the **cost of production**.
+# 5.5 Clubs and societies
+- Receipts and payments: a cash book summary. **Income and expenditure**: like profit or loss, gives a surplus or deficit. The **accumulated fund** is the club's capital.
+- Subscriptions for the year: adjust for owing and paid early, at the start and the end.
+# 5.6 Incomplete records
+- Profit = closing capital − opening capital + drawings − capital added.
+- Credit sales = receipts + closing receivables − opening receivables, plus discounts, returns and debts written off.
+- Margin is on sales, mark-up is on cost. Mark-up of 25% is a margin of 20%.
+! Putting work in progress in the prime cost.
+? Opening capital $40 000, closing $47 000, drawings $9000, capital added $5000. Find the profit. | 47 000 − 40 000 + 9000 − 5000 = $11 000.
+? Cost of sales is $60 000 and the mark-up is 25%. Find sales and the margin. | Sales $75 000. 15 000 ÷ 75 000 = 20%.
+## 6 Analysis and interpretation
+# 6.1 Ratios
+= gross margin = gross profit ÷ revenue × 100 | %
+= mark-up = gross profit ÷ cost of sales × 100 | %
+= profit margin = profit ÷ revenue × 100 | %
+= ROCE = profit before interest ÷ capital employed × 100 | %
+= current ratio = current assets ÷ current liabilities | as x : 1
+= acid test = (current assets − inventory) ÷ current liabilities | as x : 1
+= inventory turnover = cost of sales ÷ average inventory | times a year
+= receivables days = receivables ÷ credit sales × 365 | days
+= payables days = payables ÷ credit purchases × 365 | days
+# 6.2 and 6.3 Interpretation and comparing businesses
+- Gross margin falls: lower prices, dearer purchases, theft, or a change in goods sold. Raise it with better suppliers or prices.
+- Low liquidity: sell extra inventory, chase customers, add capital, delay buying assets.
+- Only compare businesses of the same type and size that use the same methods.
+# 6.4 and 6.5 Users and limits
+- Owners: profit. Bank: can the loan be paid back. Suppliers: will we be paid. Staff: job safety. Government: tax.
+- Statements leave out staff skill, location and the economy, and use old costs.
+! Saying a ratio is "good" with nothing to compare it to.
+? Receivables $6000, credit sales $73 000. Find the collection period. | 6000 ÷ 73 000 × 365 = 30 days.
+## 7 Accounting concepts and modern practice
+# 7.1 Concepts
+- **Business entity**: owner and business are separate. **Duality**: two sides to each transaction. **Going concern**: it will carry on. **Historic cost**: record at cost. **Matching**: income with the costs of the same period. **Prudence**: do not overstate profit or assets. **Consistency**: same method each year. **Materiality**: small items do not need full treatment. **Money measurement**: only what has a money value. **Realisation**: record the sale when goods pass to the customer.
+# 7.2 Ethics
+- Integrity, objectivity, professional competence and due care, confidentiality, professional behaviour. They let people trust the accounts.
+# 7.3 Technology and sustainability
+- Digital records are fast, accurate and easy to search, but need training, backups and passwords. Cloud storage can be reached anywhere and saves paper.
+? Which concept supports an allowance for irrecoverable debts? | Prudence. It stops receivables and profit being overstated. Matching also supports it.
