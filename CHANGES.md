@@ -11,6 +11,7 @@ Newest first. Every change that goes live is added here. No passwords, keys, ban
 - O Level Mathematics 4024 added the same night: Paper 1 (non-calculator, 100 marks) and Paper 2 (calculator, 100 marks).
 - O Level Chemistry 5070 added: Paper 1 (40 marks), Paper 2 (80) and Paper 4 (40).
 - O Level Biology 5090 added: Paper 1 (40 marks), Paper 2 (80) and Paper 4 (40).
+- O Level Computer Science 2210 added: Paper 1 (75 marks) and Paper 2 (75). Every program in the mark scheme was run to check it.
 - Every question, number and drawing is our own, written for the current syllabus. Nothing is copied from Cambridge.
 - Each paper has a full mark scheme, a print version with answer lines, and a print version with the mark scheme. Paper 1 marks itself.
 - Estimated grade thresholds on every paper, marked "Our estimate, not official" and based on the June 2026 thresholds. Type a mark to see the estimated grade.

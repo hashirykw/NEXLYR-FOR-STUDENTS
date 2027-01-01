@@ -1,5 +1,6 @@
 // More sums for check.mjs: the other subjects.
 import { cf } from "./O4024.mjs";
+import { run } from "./pseudo.mjs"; import { programs as cs } from "./O2210.mjs";
 export default (near, S, A) => { const C = (d) => S(90 - d), pi = Math.PI, k = (n, g, w, t) => near("4024 " + n, g, w, t), gcd = (a, b) => (b ? gcd(b, a % b) : a), all = (n, f, g) => [-2.5, -.7, .3, 1.9, 4.2].forEach((x) => k(n + " at " + x, f(x), g(x), 1e-9));
   // Paper 1
   k("1/1a", 7.2 - 4.2, 3); k("1/1b", 5 / 6 - 3 / 8, 11 / 24); k("1/3a", 4 * 3 * 7, 84); k("1/3b", gcd(84, 126), 42); k("1/3c", (84 * 126) / 42, 252); k("1/4", 300 / .2, 1500); k("1/5b", 6e7 * 4e-3, 2.4e5); k("1/6", 360 / 24, 15); k("1/7", 185 / 175, 37 / 35); k("1/8a", 5 * 6 - 7, 2 * 6 + 11);
@@ -28,4 +29,12 @@ export default (near, S, A) => { const C = (d) => S(90 - d), pi = Math.PI, k = (
   { const b = (n, g, w, t) => near("5090 " + n, g, w, t); b("1/2", 45 / .09, 500); b("1/39", 20000 * .1 * .1, 200); b("2/1c", (60 / 750) * 1000, 80); b("2/5c", 32 * .75, 24); b("2/5c", 22 + 10, 32); b("2/3a O", 6 * 2 + 6, 6 + 12); b("4/2b", 84 / 56, 1.5);
     [[5, 5.9, 18], [5, 5.4, 8], [5.2, 5.1, -1.9], [4.8, 4.2, -12.5], [5, 4.1, -18]].forEach(([x, y, w]) => b("4/1a", +(((y - x) / x) * 100).toFixed(1), w)); b("4/1c", .2 + (8 / 9.9) * .2, .36, .01);
     [[31, 48, 28, 135], [25, 37, 24, 108], [20, 26, 21, 84], [17, 22, 18, 71], [15, 17, 15, 59]].forEach(([x, y, z, w]) => b("threshold", x * 1.5 + y * 1.25 + z, w, .01)); }
+  // Computer Science 2210: same() is for text answers. Every printed program is run
+  { const c = (n, g, w, t) => near("2210 " + n, g, w, t), same = (n, g, w) => { if (String(g) !== String(w)) console.error("2210", n, "got", g, "want", w); c(n, String(g) === String(w) ? 1 : 0, 1); };
+    same("1/1ai", (183).toString(2), "10110111"); same("1/1aii", (183).toString(16).toUpperCase(), "B7"); same("1/1b", (0b01101110 + 0b00111011).toString(2), "10101001"); same("1/1c", (256 - 45).toString(2), "11010011"); same("1/1d", (0b10110100 >> 2).toString(2).padStart(8, 0), "00101101"); c("1/1d", 0b10110100 / 4, 45); c("1/2a", (1024 * 512 * 24) / 8 / 1024 / 1024, 1.5); c("1/3c", [..."1011001"].filter((x) => x === "1").length, 4);
+    const t = [12, -3, 7.5, 20, 0, 4, 9, -8, 15, 3.5]; same("2/3", run(cs.good, { input: t }).out, ["Average 6", "Lowest -8"]); same("2/4", run(cs.digits, { input: [4729] }).out, "22"); same("2/5b", run(cs.count, { call: 'CountLetter("banana", "a")' }).value, 3); same("2/5b none", run(cs.count, { call: 'CountLetter("", "a")' }).value, 0); const S1 = "Computer Science"; c("2/5a", S1.length, 16); same("2/5a", S1.substr(9, 7), "Science");
+    const arr = () => ({ 1: 7, 2: 3, 3: 9, 4: 2, 5: 5, 6: 1 }); const r = run(cs.sort, { vars: { Number: arr() } }); same("2/6b", Object.values(r.vars.Number), [1, 2, 3, 5, 7, 9]); const a = Object.values(arr()); for (let i = 0; i < 5; i++) if (a[i] > a[i + 1]) [a[i], a[i + 1]] = [a[i + 1], a[i]]; same("2/6a", a, [3, 7, 2, 5, 1, 9]);
+    same("2/8b", [0, 1, 2, 3, 4, 5, 6, 7].map((n) => { const A1 = n >> 2, B = (n >> 1) & 1, D = n & 1; return (A1 & (1 - B)) | (B ^ D); }), [0, 1, 1, 0, 1, 1, 1, 0]);
+    const names = {}, inp = []; let under = 0; for (let i = 1; i <= 30; i++) { names[i] = "S" + i; const v = [0, 1, 2, 3, 4].map((k) => 45 + i + k * (i % 3)); if (i === 17) v[2] = 31.5; if (v.reduce((p, q) => p + q, 0) / 5 < 60) under++; if (i === 4) inp.push(19.9, 201, 5); inp.push(...v); } inp.splice(0, 1, 250, 46); const w = run(cs.swim, { input: inp, vars: { SwimmerName: names, RaceTime: {} } }); same("2/9 end", w.out.slice(-2), ["Swimmers with an average under 60 seconds: " + under, "Fastest: S17 with 31.5 seconds"]); same("2/9 all read", w.left, 0); same("2/9 first", w.out.find((x) => /^S1 best/.test(x)), "S1 best 46 average 48");
+    [[46, 47, 93], [34, 33, 67], [23, 21, 44], [19, 17, 36], [15, 14, 29]].forEach(([x, y, z]) => c("threshold", x + y, z)); }
 };
