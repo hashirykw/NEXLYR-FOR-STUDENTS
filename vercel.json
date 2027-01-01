@@ -60,7 +60,7 @@
       ]
     },
     {
-      "source": "/(portal|report|parent)(.*)",
+      "source": "/(portal|report|parent|offers)(.*)",
       "headers": [
         {
           "key": "X-Robots-Tag",

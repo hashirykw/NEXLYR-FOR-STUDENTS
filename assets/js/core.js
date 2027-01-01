@@ -176,7 +176,7 @@
     if (t) headers.Authorization = "Bearer " + t;
     if (!isForm) headers["Content-Type"] = "application/json";
     let res, out = null;
-    try { res = await fetch((await road()).replace(...(/^(register|payment|password)$/.test(name) ? [/\/(api|fn)\/$/, (m, a) => (a === "api" ? "/account/" : "/fn-account/")] : ["", ""])) + name, { method: "POST", headers, body: isForm ? body : JSON.stringify(body) }); } catch (e) { return { ok: false, reason: "network" }; }
+    try { res = await fetch((await road()).replace(...(/^(register|payment|password|offers)$/.test(name) ? [/\/(api|fn)\/$/, (m, a) => (a === "api" ? "/account/" : "/fn-account/")] : ["", ""])) + name, { method: "POST", headers, body: isForm ? body : JSON.stringify(body) }); } catch (e) { return { ok: false, reason: "network" }; }
     try { out = await res.json(); } catch (e) {}
     return out || { ok: false, reason: res.status >= 500 ? "network" : "server" };
   }
@@ -256,6 +256,9 @@
       const proof = form.get("proof"); if (proof && proof.size) form.set("proof", await shrink(proof));
       return fn("payment", form, true);
     },
+    // a price the admin sent this student by email. Read fresh from the sign-in record, so it is there on the first visit: { plan, price, until, at }
+    async offer() { const u = live ? (await user()) && (await (await DB()).auth.getUser()).data.user : { app_metadata: { offer: (demoUser() || {}).offer } }, o = u && u.app_metadata && u.app_metadata.offer; return o && o.until >= new Date(Date.now() + 18e6).toISOString().slice(0, 10) ? o : null; },
+    async offersMail(b) { if (!live) { await wait(400); return { ok: true, on: !!b.on }; } return fn("offers", b); },
     // mock exam weekend: open to everyone, free seats are decided by the database from the signed-in plan
     async bookMock(p) { if (!live) { await wait(600); return { ok: true, price: 750 }; } try { return known() && (await user()) ? must(await (await DB()).rpc("book_mock", { p })) : await pub("rpc/book_mock", { p }); } catch (e) { return { ok: false, reason: "network" }; } },
     async payments() { if (!live) { const u = demoUser(); return u && u.pending ? [{ id: 1, plan_id: "student", months: 1, amount_pkr: 2500, method: "JazzCash", status: "pending", created_at: new Date().toISOString() }] : []; }

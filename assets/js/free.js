@@ -27,9 +27,9 @@
       <div class="fc-top"><div class="fc-lv" role="radiogroup" aria-label="Level"><button type="button" role="radio" data-lv="O">O Level</button><button type="button" role="radio" data-lv="A">A Level</button></div>
         <div class="fc-sb"><button type="button" class="fc-sel" aria-haspopup="listbox" aria-expanded="false"><span>Choose your subject</span>${ic("dn")}</button><div class="fc-pop" hidden><input type="search" placeholder="Type a name or code" aria-label="Find your subject" autocomplete="off"><ul role="listbox" aria-label="Subjects"></ul></div></div></div>
       <div class="fc-drop"><div class="fc-e"><span class="fc-pg" aria-hidden="true"><i></i><i></i><i>${ic("up")}</i></span><b data-dt>Add your paper</b><small data-cap></small><p><button type="button" class="fc-k" data-files>${ic("up")}Choose files</button><button type="button" class="fc-k alt" data-cam>${ic("cam")}Take a photo</button><button type="button" class="fc-k go" data-cont hidden>Continue${ic("go")}</button></p><button type="button" class="fc-u" data-type>or type your answer</button></div></div>
-      <p class="fc-er" role="alert" hidden></p></section>
+      <p class="fc-er" role="alert" hidden></p><p class="fc-had" hidden>Already have a free account? <a href="/portal?to=check">Sign in</a></p></section>
     <section class="fc-l" aria-label="Your papers"><h3>Your papers</h3><ol></ol></section></div>
-    <div class="fc-lock" hidden><span>${ic("lock")}</span><h3></h3><p></p><div><a class="fc-go" href="/plans"><span>Unlock now</span><i>${ic("go")}</i></a><a class="fc-k" href="/join" data-reg>Register</a></div><a class="fc-in" href="/portal" data-reg>I have an account</a></div></div>
+    <div class="fc-lock" hidden><span>${ic("lock")}</span><h3></h3><p></p><div><a class="fc-go" href="/plans"><span>Unlock now</span><i>${ic("go")}</i></a><a class="fc-k" href="/join" data-reg>Register</a></div><a class="fc-in" href="/portal?to=check" data-reg>Already have a free account? Sign in</a></div></div>
     <input type="file" data-in accept="image/*,application/pdf" multiple hidden><input type="file" data-incam accept="image/*" capture="environment" hidden></div>
   <dialog class="fc fcd" aria-labelledby="fcdT"><form novalidate><header><div><h2 id="fcdT" tabindex="-1" autofocus></h2><p data-sub></p></div><button type="button" class="fc-x" data-x aria-label="Close">${ic("x")}</button></header>
     <ul class="fc-th"></ul><p class="fc-tip" data-tip>Is the question on these pages too? If not, add that page.</p>
@@ -50,6 +50,7 @@
 
   // ── painting
   function head() {
+    $(".fc-had").hidden = full();
     const n = full() ? plan && plan.name : me.name; $(".fc-hi").textContent = n ? `Hi ${first(n)}. ${left ? "What are we checking today?" : "You've been busy."}` : "Send a paper. See every mark you lost.";
     $(".fc-left b").textContent = `${left} of ${limit} left`; $(".fc-pips").innerHTML = limit <= 6 ? Array.from({ length: limit }, (_, i) => `<i class="${i < left ? "on" : ""}"></i>`).join("") : `<em><i style="width:${(left / limit) * 100}%"></i></em>`;
     const out = left < 1, L = $(".fc-lock"); card.classList.toggle("out", out); L.hidden = !out; $(".fc-a").inert = out; if (out) { L.querySelector("h3").textContent = `You've used your ${limit} papers.`; L.querySelector("p").textContent = signed ? "Get more usage now, or wait for your next month." : "Get more usage to send the next one. Your marked papers stay here."; L.querySelectorAll("[data-reg]").forEach((a) => (a.hidden = signed)); }

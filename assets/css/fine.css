@@ -204,3 +204,6 @@ html body :is(table.cmp,.table,.gtb,.spt) thead tr{background:var(--tx-grain),li
 html[data-mode=dark] body .dp.ik{background:var(--tx-red)!important;background-size:100% 100%,420px 420px,128px 128px,100% 100%!important;background-position:0 0,calc(100% + 170px) calc(100% + 170px),0 0,0 0!important;background-repeat:no-repeat,no-repeat,repeat,no-repeat!important}
 @media(max-width:760px){html body .nf{--tx-s:0px}}
 html body #cards>.card.c{background-blend-mode:normal}
+/* sign-up: offers, and a way to say no. /offers: the stop link in an offer */
+.ofr{display:grid;gap:2px}.ofr p{font-size:.95rem;color:var(--color-ink-2)}.ofr label{display:inline-flex;align-items:center;gap:10px;min-height:44px;width:fit-content;font-weight:600;cursor:pointer}.ofr input{width:20px;height:20px;margin:0;accent-color:#F0382B}
+.ofp{display:grid;justify-items:start;align-content:center;gap:18px;max-width:620px;min-height:56vh;padding-block:60px}.ofp h1{font:400 clamp(2rem,5vw,3.2rem)/1.08 var(--font-display)}.ofp p{max-width:46ch;font-size:1.1rem}

@@ -115,15 +115,19 @@
       $("#bPlan").textContent = p.name + (p.source === "class" ? "" : "");
       $("#bPlanSub").textContent = p.ends_at ? `Active until ${date(p.ends_at)}. ${p.whole_period ? `${p.checks_limit} papers in all. Use them whenever you like.` : "Want another month? Pay for it any time. It starts when this one ends, so you never lose a day."}` : p.id === "free" ? "3 papers a month, up to 4 pages each." : "";
       paintFriend();
-      const refreshPays = async () => { const pays = await api.payments().catch(() => []);
+      let offer = null;
+      const refreshPays = async () => { const [pays, o] = await Promise.all([api.payments().catch(() => []), api.offer().catch(() => null)]);
+      offer = o && !pays.some((x) => x.status === "approved" && x.plan_id === o.plan && Date.parse(x.created_at) >= Date.parse(o.at)) ? o : null;   // one offer, one payment
       $("#payList").innerHTML = pays.length ? `<div class="table-wrap"><table class="table"><thead><tr><th>Date</th><th>Plan</th><th>Amount</th><th>Status</th></tr></thead><tbody>${pays.map((x) => `<tr><td>${esc(date(x.created_at, { day: "numeric", month: "short" }))}</td><td>${esc(x.plan_id.charAt(0).toUpperCase() + x.plan_id.slice(1))}${x.plan_id === "season" ? " pass" : ` × ${esc(x.months)}`}</td><td class="num">${esc(rs(x.amount_pkr))}</td><td>${x.status === "approved" ? '<span class="tag tag-good">Confirmed</span>' : x.status === "rejected" ? `<span class="tag tag-bad" title="${esc(x.reject_reason || "")}">Not accepted</span>` : '<span class="tag tag-warn">Under review</span>'}</td></tr>`).join("")}</tbody></table></div>`
         : `<div class="empty">No payments yet.</div>`; };
       await refreshPays();
       const plans = (await api.plans()).filter((x) => x.audience === "student" && x.price_pkr > 0);
-      $("#payPlans").innerHTML = plans.map((x, i) => `<label class="pp"><input type="radio" name="plan" value="${esc(x.id)}" ${x.id === (NX.qs("pay") || (p.source === "plan" ? p.id : "student")) ? "checked" : ""}><span><b>${esc(x.name)}</b><small>${esc((x.features || []).slice(0, 2).join(" · "))}</small></span><span class="price">${rs(x.price_pkr)}<small>${x.whole_period ? " once" : " /mo"}</small></span></label>`).join("");
+      $("#payPlans").innerHTML = plans.map((x, i) => `<label class="pp"><input type="radio" name="plan" value="${esc(x.id)}" ${x.id === (NX.qs("pay") || (offer && offer.plan) || (p.source === "plan" ? p.id : "student")) ? "checked" : ""}><span><b>${esc(x.name)}</b><small>${esc((x.features || []).slice(0, 2).join(" · "))}</small></span><span class="price">${rs(x.price_pkr)}<small>${x.whole_period ? " once" : " /mo"}</small></span></label>`).join("");
       const f = $("#payForm"), slip = dropZone($("#pSlipField .drop"));
       const ex = $("#pExam"), iso = (n) => new Date(Date.now() + n * 864e5).toLocaleDateString("en-CA"); ex.min = iso(1); ex.max = iso(240); if (/^\d{4}-\d\d-\d\d$/.test(NX.qs("exam") || "")) ex.value = NX.qs("exam");
-      const total = () => { const x = plans.find((y) => y.id === f.plan.value), once = !!(x && x.whole_period); $("#pExamBox").hidden = !once; $("#pMonthsBox").hidden = once; $("#pTotal").textContent = x ? rs(x.price_pkr * (once ? 1 : +f.months.value)) : "—"; };
+      const total = () => { const x = plans.find((y) => y.id === f.plan.value), once = !!(x && x.whole_period); $("#pExamBox").hidden = !once; $("#pMonthsBox").hidden = once; const off = x && offer && offer.plan === x.id ? Math.max(0, x.price_pkr - offer.price) : 0, n = once ? 1 : +f.months.value, box = $("#pOffer"); box.hidden = !off;
+        if (off) box.innerHTML = `<span><b>Your offer: ${esc(rs(offer.price))}${once ? "" : " for the first month"}</b>, instead of ${esc(rs(x.price_pkr))}. Send your slip by ${esc(date(offer.until + "T12:00:00"))}.</span>`;
+        $("#pTotal").textContent = x ? rs(x.price_pkr * n - off) : "—"; };
       f.addEventListener("change", total); total();
       window.NX_ACCOUNTS.paint($("#accounts"));
       f.addEventListener("submit", async (e) => {
@@ -136,7 +140,7 @@
         const r = await api.pay(fd).catch(() => ({ ok: false, reason: "network" })); btn(b, null);
         if (!r.ok) { $("#pErr").textContent = { already_pending: "You already have a slip under review. We'll confirm it soon.", proof: "Add the slip, or type the transaction ID.", file_type: "That file couldn't be read. Use a photo or PDF.", too_many: "Too many tries. Wait a while, or message us on WhatsApp." }[r.reason] || "Couldn't send it. Try again."; $("#pErr").hidden = false; return; }
         btn(b, "success", 2000); slip.clear(); f.reset(); total(); toast("Slip sent. Your plan starts when it's confirmed.");
-        acct = await api.account(); refreshPays();
+        acct = await api.account(); await refreshPays(); total();
       });
     },
     async class() {},
@@ -173,6 +177,7 @@
     if (acct.role === "parent") { location.replace("/parent"); return; }
     if (acct.role !== "student") { show("staff"); $("#staffLink").href = C.ADMIN_URL; return; }
     if (acct.login === "temp") { show("signin"); inForm.hidden = true; const f = $("#resetForm"); f.hidden = false; $("h1", f).textContent = "Choose your password."; $("#firstP").hidden = false; $("#newPass").focus(); return; }
+    if (NX.qs("to") === "check") { location.replace("/check"); return; }   // signed in from the checker: back to it
     subjects = await api.subjects().catch(() => []);
     show("app"); paintHead(); tab();
   }

@@ -6,6 +6,15 @@ Newest first. Every change that goes live is added here. No passwords, keys, ban
 
 ### Live
 
+**Free accounts and offers (22:25)**
+- The free account stays. The checker and sign-up now say "Already have a free account? Sign in". The same email and password works on another device, 2 at a time, and the free papers left are the same there. Signing in from the checker goes back to the checker.
+- One account per email and per phone number, however the number is written. Names can repeat.
+- Sign-up says we may email or message about plans, with a "Don't send me offers" box. Privacy page updated.
+- Admin, Students: a "Show" list with Free accounts, Paid plans and Waiting for approval. Free accounts shows name, email, phone, level and papers used, most papers first.
+- Admin: pick some, the first few or all of the free students, then "Send an offer": plan, amount off or the normal price, last date, own message, and the email shown before sending. Up to 100 a day. People who said no, and emails not confirmed, are skipped.
+- The offer price shows in the student's billing tab, counts for the first payment, and is the amount on the slip, marked as an offer.
+- Every offer email has a "Stop these emails" link.
+
 **Home page sections blend (21:12)**
 - Where a dark section meets a light one, the colour now fades on both sides instead of stopping at a line. The engraved grid runs across the join and is printed on both colours. Same in light and dark mode, and into the footer.
 - The white line above "See it working." is gone.
