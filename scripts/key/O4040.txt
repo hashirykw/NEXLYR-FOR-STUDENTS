@@ -1,0 +1,65 @@
+O4040 | 2025 to 2027. The last exam is in November 2027
+## Collecting and showing data
+# 1 Data and its collection
+- Two papers, each 2 hours 15 minutes and 100 marks, in November only. After that, Cambridge replaces it with IGCSE Statistics 0479.
+- **Population**: everyone of interest. **Census**: asks all. **Sample**: some. Qualitative: words. Quantitative: numbers. **Discrete**: counted. **Continuous**: measured.
+- Simple random: each has an equal chance, use random numbers. Systematic: every kth. **Stratified**: same share of each group. Quota: fill numbers, not random, so can be biased.
+= stratified number = group size ÷ population × sample size | for each group
+# 2 Showing data
+- Pie: angle = part ÷ total × 360°. **Comparative pies**: areas match totals, so radii go with the square root of the totals.
+- Sectional bar: parts of a total. Percentage bar: compares shares. Dual bar: two sets side by side. Stem-and-leaf: needs a key, keeps each value. Box plot: minimum, Q₁, median, Q₃, maximum.
+! Comparing pie charts by radius in place of area.
+? Totals are 400 and 900. The first pie has radius 4 cm. Find the second radius. | 4 × √(900 ÷ 400) = 6 cm.
+? A school has 320 boys and 480 girls. How many girls are in a stratified sample of 50? | 480 ÷ 800 × 50 = 30.
+## Frequency and averages
+# 3 Frequency distributions
+- Class 10 to 19 to the nearest whole number has boundaries 9.5 and 19.5, width 10, mid-point 14.5.
+= frequency density = frequency ÷ class width | height in a histogram
+# 4 Cumulative frequency
+- Plot against the **upper class boundary**. Median at n ÷ 2, quartiles at n ÷ 4 and 3n ÷ 4.
+# 5 Measures
+= mean = Σfx ÷ Σf | mid-points for grouped data, so it is an estimate
+= standard deviation = √(Σfx² ÷ Σf − mean²) | variance is the square
+= median = L + (n ÷ 2 − F) ÷ f × w | L lower boundary, F frequency before, f in the class, w width
+= combined mean = (n₁x̄₁ + n₂x̄₂) ÷ (n₁ + n₂) | never just average two means
+- Median and interquartile range suit data with extreme values. Mean and standard deviation use every value.
+# 6 Transformations
+- Add a: mean + a, standard deviation the **same**. Multiply by b: both × b.
+= y = (x − mean) ÷ SD × new SD + new mean | scaling marks
+! Plotting cumulative frequency at mid-points.
+? Mean 60, SD 8. Scale to mean 50, SD 10. What does 72 become? | (72 − 60) ÷ 8 × 10 + 50 = 65.
+? Σf = 20, Σfx = 100, Σfx² = 580. Find the standard deviation. | √(29 − 25) = 2.
+? Class 20 to 30 has 16 values, with 22 before it. n = 60. Estimate the median. | 20 + 8 ÷ 16 × 10 = 25.
+## Rates and index numbers
+# 7 Crude and standardised rates
+= crude rate = deaths ÷ population × 1000 | per thousand
+= standardised rate = Σ(group rate × standard population) ÷ total standard population | fair when age groups differ
+- Use the standardised rate to compare two towns: one may have more old people.
+# 8 Index numbers
+= price relative = price now ÷ price in base year × 100 | 100 means no change
+= weighted index = Σ(relative × weight) ÷ Σ weights | more important items count more
+- Limits: weights get old, tastes change, new goods are left out.
+! Saying an index of 115 means a price of $115. It means 15% more than in the base year.
+? Relatives are 120, 105 and 90 with weights 5, 3 and 2. Find the index. | (600 + 315 + 180) ÷ 10 = 109.5.
+## Links and time
+# 9 Scatter diagrams
+- Positive, negative or no correlation, strong or weak. Correlation does not prove a cause.
+- **Semi-averages**: sort by x, split into two halves, find the mean point of each, join them. The line also goes through the overall mean. Find y = mx + c. Predict only inside the data.
+# 10 Time series
+- **Moving average** over one full cycle removes the seasons. If the cycle has an even number, **centre** it: average two next to each other.
+= seasonal variation = actual − trend | average for each season, adjust so they add to 0
+= prediction = trend value + seasonal component | less safe further ahead
+? Semi-average points are (4, 10) and (12, 26). Find the line. | m = 16 ÷ 8 = 2. y = 2x + 2.
+? The trend reads 84 for next spring and spring's component is −6. Predict. | 78.
+## Probability
+# 11 Elementary probability
+= P(A or B) = P(A) + P(B) | mutually exclusive
+= P(A and B) = P(A) × P(B) | independent
+- Without replacement, the second fraction changes, top and bottom. "At least one" = 1 − none.
+# 12 Probability distributions
+- All probabilities add to 1.
+= E(X) = Σ x p(x) | long-run average
+- A game is **fair** when the expected profit is 0.
+! Forgetting to take away the cost of playing.
+? 3 red and 5 blue. Two are taken without replacement. Find P(both red). | 3/8 × 2/7 = 3/28.
+? Pay $2. Win $10 with chance 0.15, or $1 with chance 0.3. Find the expected profit. | 1.5 + 0.3 − 2 = −$0.20, so not fair.

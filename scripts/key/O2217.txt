@@ -1,0 +1,93 @@
+O2217 | 2027 to 2029
+## 1 Changing river environments
+# 1.1 Basins and processes
+- Source, tributary, confluence, watershed, mouth. Basin water: interception, infiltration, percolation, overland flow, throughflow, groundwater flow.
+- **Bradshaw model**: downstream, width, depth, discharge, speed and load amount go up. Load size, roughness and slope go down.
+- Erosion: hydraulic action, abrasion, attrition, solution. Transport: traction, saltation, suspension, solution. Deposition when energy falls.
+# 1.2 Landforms
+- **Waterfall**: hard rock over soft, soft is undercut, overhang falls, it moves back and leaves a gorge. V-shaped valley, interlocking spurs, potholes.
+- **Meander**: fast outside bend erodes (river cliff), slow inside deposits (slip-off slope). Neck cut: **oxbow lake**. Floodplain, levees, delta.
+# 1.3 Floods and pollution
+- Flood causes: heavy rain, snow melt, steep land, hard ground, cut trees, towns. Hard: dams, embankments, straight channels. Soft: planting trees, land zoning, warnings.
+- Pollution: farm chemicals, sewage, factories. Answer: treatment, laws, less fertiliser. **Learn two examples**: one flood, one polluted river.
+= discharge = cross-section area × speed | m³ per second
+! Giving a landform with no processes named.
+? Width 6 m, average depth 0.5 m, speed 0.8 m/s. Find the discharge. | 3 × 0.8 = 2.4 m³/s.
+## 2 Changing coastal environments
+# 2.1 Waves and landforms
+- **Constructive**: low, strong swash, build beaches. **Destructive**: tall, strong backwash, erode.
+- **Longshore drift**: swash at the angle of the wind, backwash straight down. Makes beaches, spits, bars, tombolos.
+- Headland and bay: hard and soft rock side by side (**discordant**). Concordant: same rock along the coast. Crack, cave, arch, stack, stump. Cliff retreats and leaves a wave-cut platform.
+# 2.2 Living with the coast
+- Hard: sea wall, groynes, rock armour, gabions. Soft: beach nourishment, dunes, managed retreat.
+- **Tropical storms**: sea over about 27 °C, 5° to 20° from the Equator, low wind shear. Damage by wind, **storm surge**, rain. Warnings, shelters, strong homes.
+- **Coral** needs warm, shallow, clear, salt water. Threats: bleaching, fishing, tourism. **Mangroves** protect coasts and are fish nurseries.
+? Why can groynes cause erosion further along? | They trap sand, so beaches down the coast get less and protect the cliff less.
+## 3 Changing ecosystems
+# 3.1 Antarctica
+- Cold, dry, windy, mostly ice. Food web rests on krill. Penguins: fat, thick feathers, huddling. Threats: tourism, fishing, research bases, climate change. The Antarctic Treaty keeps it for peace and science.
+# 3.2 Tropical rainforest
+- Near the Equator, hot (about 27 °C) and wet all year. Layers: emergents, canopy, under canopy, shrub layer. Buttress roots, drip tips, lianas. Poor soil: nutrients are in the plants and recycle fast.
+- Cleared for farming, ranches, logging, mines, roads, dams. Effects: soil erosion, lost species, more CO₂, lost homes. Manage by selective logging, reserves, ecotourism, replanting.
+! Saying rainforest soil is rich.
+? Why does crop land fail a few years after clearing? | No leaves fall to feed the soil, and heavy rain washes the nutrients out.
+## 4 Tectonic hazards
+# 4.1 Plates
+- Crust, mantle, outer core, inner core. **Constructive**: plates part, new crust, gentle volcanoes. **Destructive**: ocean plate sinks, trench, strong earthquakes, explosive volcanoes. **Collision**: fold mountains. **Conservative**: slide past, earthquakes, no volcanoes.
+- Focus: inside. Epicentre: on the surface above. Shield: runny lava, wide. Composite: sticky lava, steep.
+# 4.2 Impacts and management
+- Primary: direct, such as falling buildings. Secondary: fire, tsunami, disease. Worse when shallow, near cities, at night, in poorer places.
+- People stay for fertile soil, minerals, geothermal energy, tourism, family. Volcanoes give signs, earthquakes almost none. Protect: strong buildings, drills, planning.
+? Why does a weaker earthquake sometimes kill more people? | It may be shallow, near a crowded city with weak buildings and slow rescue.
+## 5 Climate change
+# 5.1 Evidence, causes, effects
+- Evidence: ice cores, tree rings, shrinking glaciers, temperature records, sea level. Natural: orbit, sunspots, volcanic dust. Human: **enhanced greenhouse effect** from CO₂ (fuels, clearing forest) and methane (cattle, rice).
+- Effects: sea level, storms, drought, moving farms, lost species.
+# 5.2 Responses
+- **Mitigation**: cut the cause, such as renewables and trees. **Adaptation**: live with it, such as sea walls and new crops. Countries make agreements, but not all keep them.
+! Mixing up global warming and the ozone hole.
+? Is a flood wall mitigation or adaptation? | Adaptation. It does not cut greenhouse gases.
+## 6 Changing populations
+# 6.1 Growth and structure
+= natural increase = birth rate − death rate | per 1000, ÷ 10 for %
+- Growth: better health care, food, water. Births fall with education of women, contraception, cost of children, later marriage.
+- **Demographic transition**: 1 both high. 2 deaths fall. 3 births fall. 4 both low. 5 births under deaths.
+- Pyramid: wide base is youthful, wide top is ageing. Youthful: schools and jobs needed. Ageing: pensions and care, fewer workers. Anti-natalist policies cut births, pro-natalist raise them.
+= dependency ratio = (under 15 + over 64) ÷ (15 to 64) × 100 | dependants per 100 workers
+# 6.2 Migration
+- Economic migrant, refugee, asylum seeker. **Push** and **pull**. Source: money sent home, but loses young skilled people. Host: workers and culture, but pressure on services.
+? Births 32 and deaths 9 per 1000. Find natural increase. | 23 per 1000, or 2.3%.
+## 7 Changing towns and cities
+# 7.1 Urban growth
+- **Urbanisation**: a rising share of people live in towns. By rural to urban migration and natural increase. Fastest in LICs.
+- Good: jobs, schools, health care. Bad: squatter settlements, traffic, waste, dirty air and water, crime.
+- **Urban sprawl**: spread over the countryside. Green belts, brownfield building, public transport, self-help housing, site and service schemes. **Learn one named city.**
+! Saying urbanisation means cities get bigger. It is about the **share** of people.
+? Why do self-help schemes often work better than clearing slums? | People stay near jobs and friends, improve homes as they can pay, and it is cheap for the city.
+## 8 Development
+# 8.1 and 8.2 Measures and ways forward
+- GNI per person, literacy, life expectancy, infant deaths, doctors per person. **HDI**: income, education, life expectancy, from 0 to 1. An average hides gaps inside a country.
+- Uneven because of climate, trade, debt, conflict, colonial past, government. **Sustainable**: meets needs now and leaves enough for later. Close the gap by fair trade, aid, debt relief, investment.
+? Why is GNI per person not enough to show quality of life? | It is an average in money. It says nothing about who gets it, health, schooling or freedom.
+## 9 Changing economies
+# 9.1 to 9.3 Industry, TNCs, tourism
+- Primary, secondary, tertiary, quaternary. Development: primary falls, tertiary grows. Location: raw material, power, labour, market, transport, flat land, government.
+- **TNC**: works in several countries. Jobs, skills and tax, but low pay, pollution, profit leaves. Globalisation: cheaper transport, internet, free trade.
+- Tourism grows with income, paid holidays, cheap flights. **Butler model**: exploration, involvement, development, consolidation, stagnation, then decline or rejuvenation. Ecotourism: small, local, careful.
+? At which Butler stage would a resort most need new ideas? | Stagnation, when numbers stop rising, to avoid decline.
+## 10 Resource provision
+# 10.1 Food
+- Farm system: inputs, processes, outputs. Commercial or subsistence, intensive or extensive, arable, pastoral, mixed. Food shortage: drought, war, poverty, pests, population.
+- Help: irrigation, better seeds, food aid (quick but can create dependence). **Desertification**: overgrazing, overfarming, cut trees. Fight with tree belts, stone lines, contour ploughing.
+# 10.2 Energy
+- Non-renewable: coal, oil, gas, nuclear fuel. Renewable: wind, solar, hydro, geothermal, tidal, biofuel. **Energy security**: enough, all the time, at a fair price. **Learn one country's mix.**
+? Give one advantage and one problem of solar energy. | No fuel cost and no CO₂ in use. No power at night without storage.
+## Skills and Paper 3
+# Maps, graphs, numbers
+- Grid reference: eastings first. Six figures find a point. Gradient = height ÷ distance, in the same units. Close contours: steep.
+- Graph answers: **trend, figures with units, anything odd**. Mean, median, mode, range. Scatter graphs: positive, negative, none.
+# Fieldwork
+- Order: question, **hypothesis**, risk assessment, collect, present, analyse, conclude, evaluate. Sampling: random, systematic, stratified.
+- Improve it: more sites, more times, repeat and average, check the equipment.
+! "Do it better" as an improvement. Say exactly what to change and why.
+? Two places are 4 cm apart on a 1 : 50 000 map and differ by 100 m in height. Find the gradient. | 2 km = 2000 m. 100 ÷ 2000 = 1 in 20.

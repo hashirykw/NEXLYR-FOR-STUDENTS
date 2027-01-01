@@ -19,13 +19,14 @@ Newest first. Every change that goes live is added here. No passwords, keys, ban
 - O Level Mathematics 4024 added the same night: Paper 1 (non-calculator, 100 marks) and Paper 2 (calculator, 100 marks).
 - O Level Chemistry 5070 added: Paper 1 (40 marks), Paper 2 (80) and Paper 4 (40).
 - O Level Biology 5090 added: Paper 1 (40 marks), Paper 2 (80) and Paper 4 (40).
+- O Level Computer Science 2210 added: Paper 1 (75 marks) and Paper 2 (75). Every program in the mark scheme was run to check it.
 - Every question, number and drawing is our own, written for the current syllabus. Nothing is copied from Cambridge.
 - Each paper has a full mark scheme, a print version with answer lines, and a print version with the mark scheme. Paper 1 marks itself.
 - Estimated grade thresholds on every paper, marked "Our estimate, not official" and based on the June 2026 thresholds. Type a mark to see the estimated grade.
 - The older short papers stay. Their print version no longer leaves out questions you have not scrolled to.
 **Key notes: the whole syllabus in short points**
 - New page for each subject, such as /notes/o-level-physics-5054/key-notes: every syllabus topic in order, key terms, formulas, where marks are lost, and quick questions with answers. Written in our own words after reading the official syllabus for the 2027 exam.
-- Live so far: O Level Physics, Chemistry, Biology, Mathematics D, Computer Science, Pakistan Studies, Business (7081, the code that replaces 7115), Accounting, Economics and Additional Mathematics. A Level Mathematics, Physics, Chemistry, Biology, Computer Science, Business, Accounting and Economics. More subjects follow.
+- Live so far: O Level Physics, Chemistry, Biology, Mathematics D, Computer Science, Pakistan Studies, Business (7081, the code that replaces 7115), Accounting, Economics and Additional Mathematics. A Level Mathematics, Physics, Chemistry, Biology, Computer Science, Business, Accounting and Economics. O Level English Language, Urdu (3248), Islamiyat, Commerce, Sociology, History, Geography, Literature in English, Global Perspectives, Statistics, Environmental Management, Combined Science, Arabic and French: every O Level subject on the site. More A Level subjects follow.
 - On the Notes page they are the first line under the subject, and the site search finds them.
 
 **Light first, and the brand made clear to Google (01 Jan, 23:46)**

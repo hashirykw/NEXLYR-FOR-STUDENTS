@@ -1,0 +1,71 @@
+O5014 | 2027 to 2029
+## 1 Natural resources
+# 1.1 Rocks
+- Two papers, each 1 hour 45 minutes and 80 marks. Paper 2 gives you data and sources to judge.
+- **Igneous**: cooled magma (granite, basalt). **Sedimentary**: pressed layers (limestone, sandstone, shale). **Metamorphic**: changed by heat and pressure (marble, slate). The rock cycle joins them. Permeable rocks let water through, such as sandstone.
+# 1.2 and 1.3 Mining and managing minerals
+- Surface: open-cast, strip. Below: shafts, tunnels. Biological: **phytomining** (plants take up metal), **bioleaching** (bacteria free it).
+- Decide by size, depth, quality, price, transport. Harm: lost habitat, noise, dust, water pollution, waste heaps. Help: jobs, tax, roads. After: make it a lake, farm, or nature reserve.
+- Reduce, reuse, recycle, use other materials, pass laws.
+# 1.4 to 1.6 Energy
+- Fossil fuels: dead living things under heat and pressure for millions of years. Steam or flowing fluid turns a turbine, which turns a generator.
+- Non-renewable: coal, oil, gas, nuclear. Renewable: wind, solar, hydro, tidal, wave, geothermal, biofuel.
+- **Green hydrogen**: made with renewable power. **Blue**: from gas, with the CO₂ captured. Heat pumps take heat from ground or air. Save: insulation, better machines.
+- **Fracking**: water, sand and chemicals crack shale to free gas. More fuel, but uses water and may pollute it.
+! Calling nuclear fuel renewable.
+? Why is hydro power not free of harm? | Dams flood land and homes, stop fish and hold back silt.
+## 2 Land
+# 2.1 Soil
+- Mineral bits, organic matter, air, water. Sand drains fast, clay holds water. **Loam** is a mix: best. Plants need nitrogen, phosphorus, potassium, and the right pH.
+# 2.2 Farming
+- Arable, pastoral, mixed, subsistence, commercial. Raise yield: irrigation, fertiliser, pest control, better seeds, glasshouses, crop rotation.
+- Harm: **salinisation**, too much fertiliser, pests that resist spray, worn-out soil.
+# 2.3 Soil erosion
+- Causes: cutting trees, overgrazing, ploughing down slopes, wind, heavy rain. Stop it: terraces, contour ploughing, wind breaks, plant cover, bunds, mixed crops.
+? Why does irrigation sometimes ruin soil? | Water evaporates and leaves salt behind, so roots cannot take in water.
+## 3 Water
+# 3.1 Supply
+- Cycle: evaporation, transpiration, condensation, precipitation, infiltration, run-off. Most water is salty, and much fresh water is ice.
+- Treatment: screen, settle, filter, chlorinate. **Desalination**: costly, uses energy, leaves brine. Big dams: power, water, flood control, but lost land.
+# 3.2 and 3.3 Pollution and disease
+- **Eutrophication**: fertiliser, algae grow, light blocked, plants die, bacteria use oxygen, fish die. **Bioaccumulation**: poison builds up in one body. **Biomagnification**: grows up the food chain.
+- **Malaria**: Plasmodium carried by female Anopheles. Nets, spray, draining, medicine. **Cholera**: dirty water. Clean water, toilets, hand washing.
+# 3.4 to 3.6 Seas, oil, plastic
+- Overfishing: use quotas, net size, closed seasons, protected areas. Fish farms: waste, disease, escape. Oil spills: booms, skimmers, dispersant, double hulls. Microplastics enter food chains. Biodegradable plastics need the right conditions.
+! Skipping the bacteria in eutrophication. They use up the oxygen, not the algae.
+? Why do top predators have the most mercury? | They eat many animals that already hold some, and it does not break down, so it builds up.
+## 4 The atmosphere
+# 4.1 and 4.2 Air and climate
+- Troposphere, stratosphere (holds ozone), mesosphere, thermosphere. About 78% nitrogen, 21% oxygen.
+- Natural greenhouse effect keeps Earth warm. The **enhanced** one: more CO₂, methane, nitrous oxide. Ice melts, seas rise, storms, moving pests. Cut: renewables, trees, less waste, transport. Adapt: sea walls, new crops.
+# 4.3 and 4.4 Acid rain and ozone
+- Acid rain: SO₂ and NOₓ dissolve. Harms trees, lakes, stone. Use low-sulfur fuel, scrubbers, catalytic converters. **Ozone**: CFCs release chlorine, more UV, skin cancer, eye damage. Montreal Protocol.
+! Saying the ozone hole causes global warming.
+? How does a scrubber cut acid rain? | It takes SO₂ out of chimney gas before it reaches the air.
+## 5 Ecosystems and fieldwork
+# 5.1 Ecosystems
+- Population, community, habitat, niche. Biotic: living. Abiotic: light, heat, water, pH. Only about 10% of energy passes to the next level, so chains are short.
+- Photosynthesis takes in CO₂, respiration and burning give it out.
+# 5.2 and 5.3 Forests and biodiversity
+- Forests store carbon, hold soil, make rain, give homes and medicine. Cleared for farms, timber, roads, mines. Manage: selective logging, replanting, agroforestry, certification.
+- Protect: national parks, wildlife corridors, captive breeding, seed banks, laws on trade, ecotourism.
+# 5.4 Fieldwork
+- **Random**: even area, no bias. **Systematic**: along a line, shows change. Quadrat: plants. Pitfall trap: crawling insects. Pooter: small ones. Sweep net: in grass. Transect: from sea to dune.
+= estimated total = mean per quadrat × area ÷ quadrat area | for plants
+! "Throw the quadrat" as random. Use random numbers as coordinates.
+? 10 quadrats of 1 m² hold 45 plants in a field of 800 m². Estimate the total. | 4.5 × 800 = 3600.
+## 6 Natural hazards
+# 6.1 Earthquakes and volcanoes
+- Plates meet, part or slide. Falling buildings, fire, tsunami, ash, lava. Strong buildings, drills, monitoring, plans. Volcanoes also give rich soil, minerals, heat, tourism.
+# 6.2 to 6.4 Cyclones, floods, drought
+- Cyclone: sea over about 27 °C, near but not on the Equator. Wind, storm surge, rain. Flood: rain, melting snow, cleared land, hard surfaces, but leaves rich silt. Drought: no rain, lost crops, hunger, fires. Store water, save water, tough crops.
+? Why do poorer countries often lose more lives to the same hazard? | Weaker buildings, fewer warnings, and slower rescue and medical help.
+## 7 Human population
+# 7.1 and 7.2 Structure and size
+- Low-income: wide base, short life. High-income: narrow base, many old people.
+= growth = birth rate − death rate + net migration | per 1000
+- High births: children work, few pensions, little contraception, many babies die. Growth strains food, water, housing, land.
+# 7.3 Managing it
+- Education of girls, family planning, health care, policies to lower or raise births, control of migration.
+! Reading a pyramid from the wrong side. Check the key for male and female and if it is % or number.
+? Births 28, deaths 8, and net migration is −3 per 1000. Find the growth. | 17 per 1000, or 1.7%.
