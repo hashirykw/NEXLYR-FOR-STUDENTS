@@ -13,5 +13,6 @@ window.NX_CONFIG = {
   WHATSAPP_LABEL: "+92 305 3687680",
   EMAIL: "nexlyr.solutions@gmail.com",
   INSTAGRAM: "https://www.instagram.com/yourexaminer_",
+  YOUTUBE: "https://www.youtube.com/@YourExaminer",
   LINKEDIN: "https://www.linkedin.com/in/nexlyr-solutions/"
 };
