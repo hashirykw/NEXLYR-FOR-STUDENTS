@@ -4,6 +4,8 @@
    before the backend is connected. The publishable key is safe in the browser: the database guards
    every row itself. Never put the service-role key or the Anthropic key in this file. */
 window.NX_CONFIG = {
+  // Cambridge papers show inside the paper room. false turns that off at once: every paper becomes a plain link to the site that holds it.
+  PAPERS_INSIDE: true,
   SUPABASE_URL: "https://iwqponrkelgqhhtzykpy.supabase.co",
   SUPABASE_KEY: "sb_publishable_gB8XEOUZqLUYo705AK0TxA_IOJSsl0D",
   SITE_NAME: "YourExaminer",
