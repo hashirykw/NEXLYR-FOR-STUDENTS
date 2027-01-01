@@ -13,4 +13,4 @@ html a.btn-primary:not([data-state]):not(.btn-sm){justify-content:space-between;
 @media(prefers-reduced-motion:reduce){html :is(.btn,.nb-go,.nf-al,.sb,.nb-x),html a.btn-primary::after{transition:none!important}}
 /* long button text wraps on narrow phones */
 @media(max-width:420px){html :is(.btn-lg,.cta .btn){white-space:normal;line-height:1.2;padding-block:10px;max-width:100%}}
-@media(max-width:400px){.row:has(#pl){flex-wrap:wrap}html :is(#pl,#nx,#al).btn{flex:1 0 max-content;min-width:max-content}}
+@media(max-width:400px){html .row:has(#pl){flex-wrap:wrap!important}html :is(#pl,#nx,#al).btn{flex:1 0 max-content;min-width:max-content}}
