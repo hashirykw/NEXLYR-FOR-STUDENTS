@@ -64,18 +64,18 @@ lb.onkeydown = e => { if (e.key === 'ArrowRight') turn(1); if (e.key === 'ArrowL
 let sx = null; lb.onpointerdown = e => sx = e.clientX; lb.onpointerup = e => { if (sx !== null && Math.abs(e.clientX - sx) > 60) turn(e.clientX < sx ? 1 : -1); sx = null; };
 
 // ── fees (same numbers as the database plans)
-const P = [['student', 'Student', 2500, 80, 'Handwriting, photos and PDFs, 25 papers at Balanced or Deep'], ['pro', 'Pro', 5000, 180, '125% more papers for twice the price, 60 at Balanced or Deep']];
-let pl = 0, mon = 1; const ns = $('#ns'), nt = $('#nt'), pct = r => r.style.setProperty('--v', (r.value - r.min) / (r.max - r.min) * 100 + '%');
-$('#tix').innerHTML = P.map((p, i) => `<button class="tk1" type="button" data-p="${i}"><i class="rd" aria-hidden="true"></i><span><b>${p[1]}</b><small>${p[4]}</small></span><span><span class="p">${rs(p[2])}</span><small>Up to ${p[3]} papers a month</small></span></button>`).join('');
-const fees = () => { const p = P[pl], n = +ns.value, m = mon; pct(ns); $('#nv').textContent = n; $$('.tk1').forEach((b, i) => b.setAttribute('aria-pressed', i === pl));
-  $('#nn').textContent = n > p[3] ? `${p[1]} covers ${p[3]} of these` : `covered by ${p[1]}, up to ${p[3]} papers a month`;
-  $('#bn').textContent = `${p[1]}, ${rs(p[2])} a month`; $('#bt').textContent = rs(p[2] * m); const g = $('#bg'); g.href = `/join?plan=${p[0]}&months=${m}`; label(g, `Choose ${p[1]}`); };
+const P = [['free', 'Free', 0, 3, 'Photos, handwriting and PDFs, up to 4 pages a paper'], ['student', 'Student', 2500, 80, 'Handwriting, photos and PDFs, 25 papers at Balanced or Deep'], ['pro', 'Pro', 5000, 180, '125% more papers for twice the price, 60 at Balanced or Deep']];
+let pl = 1, mon = 1; const ns = $('#ns'), nt = $('#nt'), pct = r => r.style.setProperty('--v', (r.value - r.min) / (r.max - r.min) * 100 + '%');
+$('#tix').innerHTML = P.map((p, i) => `<button class="tk1" type="button" data-p="${i}"><i class="rd" aria-hidden="true"></i><span><b>${p[1]}</b><small>${p[4]}</small></span><span><span class="p">${p[2] ? rs(p[2]) : 'Rs 0'}</span><small>${p[2] ? "Up to " : ""}${p[3]} papers a month</small></span></button>`).join('');
+const fees = () => { const p = P[pl], n = +ns.value, free = !p[2], m = free ? 1 : mon; pct(ns); $('#nv').textContent = n; $$('.tk1').forEach((b, i) => b.setAttribute('aria-pressed', i === pl));
+  $('#nn').textContent = n > p[3] ? `${p[1]} covers ${p[3]} of these` : free ? 'covered by the Free plan' : `covered by ${p[1]}, up to ${p[3]} papers a month`;
+  $('#bn').textContent = free ? 'Free, for as long as you like' : `${p[1]}, ${rs(p[2])} a month`; $('#mo').hidden = free; $('#bt').textContent = rs(p[2] * m); const g = $('#bg'); g.href = free ? '/join' : `/join?plan=${p[0]}&months=${m}`; label(g, free ? 'Start free' : `Choose ${p[1]}`); };
 select($('#mo'), [[1, '1 month'], [3, '3 months'], [6, '6 months'], [12, '12 months']], 1, v => { mon = v; fees(); });
-ns.oninput = () => { const n = +ns.value; pl = n <= 80 ? 0 : 1; fees(); }; $('#tix').onclick = e => { const b = e.target.closest('.tk1'); if (b) { pl = +b.dataset.p; fees(); } };
+ns.oninput = () => { const n = +ns.value; pl = n <= 3 ? 0 : n <= 80 ? 1 : 2; fees(); }; $('#tix').onclick = e => { const b = e.target.closest('.tk1'); if (b) { pl = +b.dataset.p; fees(); } };
 
 if ($('#sg')) $('#sg').onclick = e => { const b = e.target.closest('button'); if (!b) return; const t = b === $('#sg').lastElementChild; $('#sg').classList.toggle('t', t); $$('#sg button').forEach(x => x.setAttribute('aria-pressed', x === b)); $('#fs').hidden = t; $('#ft').hidden = !t; };
-const Y = '<span class="y">Yes</span>';
-$('#ct').innerHTML = `<thead><tr><th></th>${['Student', 'Pro', 'Season pass'].map(x => `<th scope="col">${x}</th>`).join('')}</tr></thead><tbody>${[['Price', 'Rs 2,500 a month', 'Rs 5,000 a month', 'Rs 9,900 once'], ['Papers checked', 'Up to 80 a month', 'Up to 180 a month', '500 until your last exam'], ['Balanced or Deep', '25', '60', '160'], ['Pages in one paper', 'About 6', 'About 6', 'About 6'], ['Handwriting, photos and PDFs', Y, Y, Y], ['Examiner-style report', Y, Y, Y], ['One-page notes', Y, Y, Y]].map(r => `<tr><th scope="row">${r[0]}</th>${r.slice(1).map(c => `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody>`;
+const Y = '<span class="y">Yes</span>', N = 'No';
+$('#ct').innerHTML = `<thead><tr><th></th>${['Free', 'Student', 'Pro', 'Season pass'].map(x => `<th scope="col">${x}</th>`).join('')}</tr></thead><tbody>${[['Price', 'Rs 0', 'Rs 2,500 a month', 'Rs 5,000 a month', 'Rs 9,900 once'], ['Papers checked', '3 a month', 'Up to 80 a month', 'Up to 180 a month', '500 until your last exam'], ['Balanced or Deep', N, '25', '60', '160'], ['Pages in one paper', 'Up to 4', 'About 6', 'About 6', 'About 6'], ['Handwriting, photos and PDFs', Y, Y, Y, Y], ['Examiner-style report', Y, Y, Y, Y], ['One-page notes', Y, Y, Y, Y]].map(r => `<tr><th scope="row">${r[0]}</th>${r.slice(1).map(c => `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody>`;
 fees();
 
 // ── questions

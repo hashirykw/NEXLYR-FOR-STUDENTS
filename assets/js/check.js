@@ -77,7 +77,7 @@
   async function paintQuota() {
     account = await api.account().catch(() => null);
     const q = $("#quotaText"), bar = $("#quotaBar"), up = $("#quotaUp");
-    if (!account) { q.textContent = api.live ? "Sign in to use your papers" : "Preview mode: papers are not counted"; bar.style.width = "0"; up.hidden = !api.live; return; }
+    if (!account) { q.textContent = api.live ? "Sign in to use your free papers" : "Preview mode: papers are not counted"; bar.style.width = "0"; up.hidden = !api.live; return; }
     const p = account.plan, left = Math.max(0, p.checks_limit - account.checks_used);
     q.innerHTML = `<b>${left}</b> of ${p.checks_limit} papers left${p.whole_period ? "" : p.id === "free" ? " this month" : " in this 30 days"}, ${esc(p.name)}${p.whole_period ? "" : " plan"}`;
     bar.style.width = (left / Math.max(1, p.checks_limit)) * 100 + "%";

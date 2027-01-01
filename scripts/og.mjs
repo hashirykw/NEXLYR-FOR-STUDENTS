@@ -15,10 +15,10 @@ for-parents|Know how it's going.|The parent portal is free|toon-family|A|*
 parent|Parent portal|Marks, papers and deadlines|toon-parent|A|*
 report|Your report|Every lost mark, explained|check|8|10
 example|See one marked.|Line by line, 16 out of 20|check|16|20
-join|Join YourExaminer.|Your login comes by email|toon-student|A|*
+join|Start free.|3 papers checked every month|toon-student|A|*
 portal|Your portal|Papers, planner and progress|toon-student|A|*
 demo|Try the demo.|As a student or as a parent|toon-family|A|*
-plans|Simple fees|Pay for the months you choose|coins|80|180
+plans|Simple fees|Start free. Upgrade when you need to|coins|80|180
 mock-exam|Mock exam weekend|10 and 11 April 2027|clock|10|11
 past-papers|Past papers|74 subjects, with a timer|clock|74|A*
 o-level-past-papers|O Level past papers|Every subject, 2001 to 2026|books|O|L

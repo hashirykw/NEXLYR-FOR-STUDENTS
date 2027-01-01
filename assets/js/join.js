@@ -7,11 +7,11 @@
   if (["O", "A", "Both"].includes(qs("level"))) { const l = $(`input[name=level][value=${qs("level")}]`, sForm); if (l) l.checked = true; }
 
   // ───────── student ─────────
-  const plans = (await api.plans().catch(() => [])).filter((p) => p.audience === "student" && p.price_pkr > 0);      // accounts open after payment
-  const want = qs("plan") && plans.some((p) => p.id === qs("plan")) ? qs("plan") : "student";
+  const plans = (await api.plans().catch(() => [])).filter((p) => p.audience === "student");
+  const want = qs("plan") && plans.some((p) => p.id === qs("plan")) ? qs("plan") : "free";
   $("#planPick").innerHTML = plans.map((p) => `<label class="pp"><input type="radio" name="plan" value="${esc(p.id)}" ${p.id === want ? "checked" : ""}>
     <span><b>${esc(p.name)}</b><small>${esc((p.features || []).slice(0, 3).join(" · "))}</small></span><span class="price">${p.price_pkr ? rs(p.price_pkr) + `<small>${p.whole_period ? " once" : " /mo"}</small>` : "Free"}</span></label>`).join("");
-  const plan = () => plans.find((p) => p.id === (sForm.plan ? sForm.plan.value : "student")) || plans[0];
+  const plan = () => plans.find((p) => p.id === (sForm.plan ? sForm.plan.value : "free")) || plans[0];
   const exam = $("#sExam"), iso = (n) => new Date(Date.now() + n * 864e5).toLocaleDateString("en-CA"); exam.min = iso(1); exam.max = iso(240); if (/^\d{4}-\d\d-\d\d$/.test(qs("exam") || "")) exam.value = qs("exam");
   // a friend's link: kept on this device until the account is made
   let from = ""; try { from = (qs("from") || localStorage.getItem("nx-from") || "").replace(/[^a-z0-9-]/gi, "").slice(0, 20); if (from) localStorage.setItem("nx-from", from); } catch (e) {} if (from) { $("#fromBox").hidden = false; }
@@ -19,7 +19,7 @@
   function total() {
     const p = plan(), once = !!p.whole_period, m = once ? 1 : +sForm.months.value || 1;
     $("#monthsBox").hidden = !paid() || once; $("#examBox").hidden = !once; exam.required = once;
-    $("#planTotal").textContent = once ? `One payment of ${rs(p.price_pkr)}. ${p.checks_per_month} papers until your last exam.` : paid() ? `Total ${rs(p.price_pkr * m)} for ${m} month${m > 1 ? "s" : ""}.` : "";
+    $("#planTotal").textContent = once ? `One payment of ${rs(p.price_pkr)}. ${p.checks_per_month} papers until your last exam.` : paid() ? `Total ${rs(p.price_pkr * m)} for ${m} month${m > 1 ? "s" : ""}.` : "Free forever. Upgrade any time from your portal.";
     $("#payAmount").textContent = paid() ? rs(p.price_pkr * m) : "";
     steps.paint && steps.paint();
   }
@@ -27,7 +27,7 @@
   const slip = dropZone($("#slipField .drop"));
   const steps = window.NX_STEPS(sForm, {
     skip: (s) => (s.hasAttribute("data-paid") && !paid()) || (s.hasAttribute("data-free") && paid()),   // paid: we email the password after the slip is confirmed
-    finalLabel: () => "Send my slip",
+    finalLabel: () => (paid() ? "Send my slip" : "Create my free account"),
     validate: (s) => {
       if (s.hasAttribute("data-paid") && !slip.files().length && !sForm.reference.value.trim()) { $("#slipField").classList.add("invalid"); return $("#slipField input"); }
       return null;
@@ -40,7 +40,7 @@
   window.NX_ACCOUNTS.paint($("#accounts"));
 
   const WHY = {
-    email_taken: "That email already has an account. Sign in instead, or reset the password from the sign-in page.", phone_taken: "That phone number already has an account. Sign in to it, or message us if the number is shared.", device_taken: "This device already has an account. Sign in to it. If a brother or sister uses the same device, message us and we'll open a second one.",
+    email_taken: "That email already has an account. Sign in instead, or reset the password from the sign-in page.", phone_taken: "That phone number already has an account. Sign in to it, or message us if the number is shared.", device_taken: "This device already has a free account. Sign in to it. If a brother or sister uses the same device, message us and we'll open a second one.",
     too_many: "Too many tries from this connection. Wait an hour, or message us on WhatsApp.",
     email: "Check the email address.", phone: "Check the WhatsApp number.", name: "Check your name.", password: "Use a password of 8 to 72 characters.",
     waiting: "This email already has a payment being confirmed. We'll email your login as soon as it's done. Need help? Message us on WhatsApp.", waiting_phone: "This email is registered with a different number. Use the same number as before, or message us on WhatsApp.", file_type: "That file couldn't be read. Use a photo or PDF up to 8 MB.",
