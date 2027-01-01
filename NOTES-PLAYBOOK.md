@@ -30,5 +30,6 @@ Finish a syllabus topic by topic in syllabus order. Do 2 chapters with their car
 - Open each new page at 1366 and 390 wide: no sideways scroll, no text over a line in the drawings, no script errors.
 
 ## Log (newest first)
+- 1 Jan 2027, later: O2281 2.1 to 2.10. O7707 3.3, 4.2 to 4.4. O4037 1, 6, 7.4, 12. O7115 written to Business 7081: 2.4, 4.4, 5.2. A9700 3, 6. A9701 5, 7. O1123 directed writing and comprehension. Points checked against Cambridge's syllabus files, except 1123. Accounting now says "statement of profit or loss", the term in the 2027 syllabus.
 - 1 Jan 2027: O5054 1.5, 1.6, 3.1, 4.2 and 4.3. O5070 2.4 to 2.7, 3, 6.2. O2210 1 and 10. O5090 3, 5, 6. O4024 2.5, 6.2 and 6.3. A9709 1.1, 1.7, 1.8. A9702 2, 3, 17. O2059 Paper 1, 1905 to 1947. Syllabus points checked against Cambridge's own syllabus files, except 2059 (numbering not checked, so none is shown).
 - O5054 1.2 Motion: notes and 22 cards. The sample. Next: O5054 1.1 Physical quantities and measurement techniques, then 1.3 onwards.
