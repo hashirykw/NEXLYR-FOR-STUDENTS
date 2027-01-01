@@ -12,6 +12,7 @@ Newest first. Every change that goes live is added here. No passwords, keys, ban
 - PapaCambridge does not allow its files inside other sites, so papers only it has (before 2018, 2026 and a few subjects) open there in a new tab.
 - Before a paper shows, the site asks if the file is up. If the first site is down, the student gets the other one.
 - One switch turns the in-page view off: PAPERS_INSIDE in assets/js/config.js.
+- O Level Pakistan Studies 2059 added: Paper 1 history (75 marks) and Paper 2 environment (75). Students choose questions as in the real exam.
 - The list of files is in assets/papers. Nothing is copied to or passed through our site.
 
 **Full-length practice papers, Physics first (2 Jan)**

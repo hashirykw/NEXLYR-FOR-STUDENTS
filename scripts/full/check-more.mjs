@@ -1,6 +1,6 @@
 // More sums for check.mjs: the other subjects.
 import { cf } from "./O4024.mjs";
-import { run } from "./pseudo.mjs"; import { programs as cs } from "./O2210.mjs";
+import { run } from "./pseudo.mjs"; import { data as ps } from "./O2059.mjs"; import { programs as cs } from "./O2210.mjs";
 export default (near, S, A) => { const C = (d) => S(90 - d), pi = Math.PI, k = (n, g, w, t) => near("4024 " + n, g, w, t), gcd = (a, b) => (b ? gcd(b, a % b) : a), all = (n, f, g) => [-2.5, -.7, .3, 1.9, 4.2].forEach((x) => k(n + " at " + x, f(x), g(x), 1e-9));
   // Paper 1
   k("1/1a", 7.2 - 4.2, 3); k("1/1b", 5 / 6 - 3 / 8, 11 / 24); k("1/3a", 4 * 3 * 7, 84); k("1/3b", gcd(84, 126), 42); k("1/3c", (84 * 126) / 42, 252); k("1/4", 300 / .2, 1500); k("1/5b", 6e7 * 4e-3, 2.4e5); k("1/6", 360 / 24, 15); k("1/7", 185 / 175, 37 / 35); k("1/8a", 5 * 6 - 7, 2 * 6 + 11);
@@ -37,4 +37,6 @@ export default (near, S, A) => { const C = (d) => S(90 - d), pi = Math.PI, k = (
     same("2/8b", [0, 1, 2, 3, 4, 5, 6, 7].map((n) => { const A1 = n >> 2, B = (n >> 1) & 1, D = n & 1; return (A1 & (1 - B)) | (B ^ D); }), [0, 1, 1, 0, 1, 1, 1, 0]);
     const names = {}, inp = []; let under = 0; for (let i = 1; i <= 30; i++) { names[i] = "S" + i; const v = [0, 1, 2, 3, 4].map((k) => 45 + i + k * (i % 3)); if (i === 17) v[2] = 31.5; if (v.reduce((p, q) => p + q, 0) / 5 < 60) under++; if (i === 4) inp.push(19.9, 201, 5); inp.push(...v); } inp.splice(0, 1, 250, 46); const w = run(cs.swim, { input: inp, vars: { SwimmerName: names, RaceTime: {} } }); same("2/9 end", w.out.slice(-2), ["Swimmers with an average under 60 seconds: " + under, "Fastest: S17 with 31.5 seconds"]); same("2/9 all read", w.left, 0); same("2/9 first", w.out.find((x) => /^S1 best/.test(x)), "S1 best 46 average 48");
     [[46, 47, 93], [34, 33, 67], [23, 21, 44], [19, 17, 36], [15, 14, 29]].forEach(([x, y, z]) => c("threshold", x + y, z)); }
+  // Pakistan Studies 2059
+  { const c = (n, g, w, t) => near("2059 " + n, g, w, t); c("2/1 range", Math.max(...ps.te) - Math.min(...ps.te), 21); c("2/1 hottest", ps.te.indexOf(34), 5); c("2/1 driest", ps.ra.indexOf(Math.min(...ps.ra)), 10); c("2/3", 58 + 26 + 10 + 6, 100); c("2/3aii", .26 * 140000, 36400); c("2/4", 28 - 49, -21); c("2/4", 24 - 50, -26); c("2/5 pyramid", ps.pyramid.reduce((a, x) => a + x[1] + x[2], 0), 100, 1e-6); [[44, 49, 93], [36, 40, 76], [29, 31, 60], [23, 25, 48], [18, 20, 38]].forEach(([x, y, z]) => c("threshold", x + y, z)); }
 };
