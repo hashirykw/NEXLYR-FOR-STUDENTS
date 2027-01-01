@@ -18,7 +18,7 @@ html a.btn-primary:not([data-state]):not(.btn-sm){justify-content:space-between;
 /* people who set larger text: long words and long buttons stay inside their box */
 .ppg aside,.chg aside,.shp .sha{grid-template-columns:minmax(0,1fr)}
 :is(.ppg aside,.chg aside,.sha,.bank,.td-a,.crumb) .btn{white-space:normal;line-height:1.15;min-width:0;text-align:center}
-.crumb .btn{flex:none;max-width:46%}
+.crumb .btn{flex:none;max-width:100%}
 .chl a>span,.chx a>span{min-width:0}:is(.chl,.chx) a :is(b,span){overflow-wrap:anywhere}
 .pph h1,.pph h1 span{overflow-wrap:anywhere}
 #for-students .ttl .wd{max-width:100%;overflow-wrap:anywhere}

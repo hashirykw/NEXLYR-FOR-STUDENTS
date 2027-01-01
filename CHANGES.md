@@ -69,11 +69,51 @@ Newest first. Every change that goes live is added here. No passwords, keys, ban
 - students.nexlyr.solutions goes to yourexaminer.com.
 - "Nexlyr for Students" replaced with "YourExaminer" in the database files.
 
+## 1 January 2027, overnight
+
+**Notes: 53 full chapters, each with its own flashcards**
+- O Level: Physics 9, Chemistry 6, Maths 5, Biology 3, Computer Science 2, Pakistan Studies 2, English 2, Economics 3, Accounting 3, Additional Maths 3, Business 3.
+- A Level: Maths 3, Physics 3, Chemistry 2, Biology 2, Computer Science 2.
+- Every sum was worked out by program. Topics were checked against Cambridge's 2027 syllabuses, except English 1123 and Pakistan Studies 2059.
+- The Notes page lists every chapter. Your O Level or A Level choice is remembered.
+
+**Practice papers**
+- 46 original papers, one for every subject, with mark schemes, a clock and a print view.
+
+**Exam facts for 2027**
+- Geography 2217, Statistics 4040 and Combined Science 5129 have no June exam in 2027. The site now says so.
+- A Level Urdu 9686 is now 9866. Its June 2027 dates are in the timetable.
+- Arabic 3180 and French 3015 have ended. Their pages now say so.
+- Accounting uses the new 2027 words, such as "statement of profit or loss".
+
+**New pages**
+- Past papers by year, 2018 to 2026. Cambridge syllabus changes. Revision plan 2027.
+
+**Search**
+- Understands short forms, bad spelling and topics inside chapters, such as "blast furnace" or "motor".
+
+**Speed and phones**
+- Weak computers get still pictures in place of 3D, so nothing freezes.
+- Tested from 320 to 1440 pixels wide, and with large text. Tables fit phones.
+- A small cookie strip that does not cover buttons.
+
+**Checked by 500 virtual students**
+- 488 of 500 finished everything they came to do. The list of problems is in the ideas document.
+
+**When our server is away**
+- Sign-up, sign-in and the checker now say so honestly and keep your work.
+
+**Search engines**
+- Sitemap has every page. Bing and others are told about new pages.
+
+**Teacher side**
+- Every teacher page, tool and link is gone.
+
 ### Next
-- Waiting for a yes on the Physics sample, then the rest subject by subject.
-- Flashcards: a full deck for each syllabus, by topic, with the common mistakes that lose marks.
-- Notes: full topic-by-topic notes for each subject, in our own words, starting with Physics and Maths.
+- More chapters: A Level Further Maths, Business, Economics and Accounting, then the rest of each syllabus.
 
 ### Waiting for Hashir
-- Supabase: connect the account that owns the project. Needed for the paper checker file, IGCSE in the checker and automatic marking.
-- Pictures of notes, bank details, and a time for Google Search Console.
+- **Restore the Supabase project.** Sign-up, sign-in and the paper checker need it.
+- Then: paper checker file, IGCSE in the checker, and the parent updates table.
+- Make the admin repository private.
+- Sir Mehboob Khan's okay, pictures of notes, bank details, and a time for Google Search Console with your Chrome open.

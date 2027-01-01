@@ -10,5 +10,5 @@ export const eqs = (...L) => `<div class="eqs">${L.map(([e, s]) => `<div><p clas
 export const wx = (q, m, S, h = "Worked example") => `<div class="wx"><h4>${h}</h4><p class="q">${q} <b>[${m}]</b></p><ol>${S.map((s) => `<li>${Array.isArray(s) ? `${s[0]} <em>${s[1]} mark${s[1] > 1 ? "s" : ""}</em>` : `${s} <em>1 mark</em>`}</li>`).join("")}</ol></div>`;
 export const tr = (t) => `<div class="tr"><h4>Where the mark goes</h4><p>${t}</p></div>`;
 export const stp = (L) => `<ol class="stp">${L.map(([a, b]) => `<li><b>${a}</b> ${b}</li>`).join("")}</ol>`;
-export const tab = (H, R) => `<div class="cmp2"><table><thead><tr>${H.map((h) => `<th>${h}</th>`).join("")}</tr></thead><tbody>${R.map((r) => `<tr>${r.map((c, i) => (i ? `<td>${c}</td>` : `<th>${c}</th>`)).join("")}</tr>`).join("")}</tbody></table></div>`;
+export const tab = (H, R) => `<div class="cmp2"><table style="--c:${H.length}"><thead><tr>${H.map((h) => `<th>${h}</th>`).join("")}</tr></thead><tbody>${R.map((r) => `<tr>${r.map((c, i) => (i ? `<td>${c}</td>` : `<th>${c}</th>`)).join("")}</tr>`).join("")}</tbody></table></div>`;
 export const lab = (k) => `<div data-lab="${k}"></div>`;
