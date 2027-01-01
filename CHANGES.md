@@ -6,6 +6,10 @@ Newest first. Every change that goes live is added here. No passwords, keys, ban
 
 ### Live
 
+**Buttons no longer look empty while they work (20:26)**
+- Outlined buttons now show the turning circle while they are busy, in light and dark, on the site and in the admin panel.
+- The first real test email was sent from the new sender address.
+
 **Admin: send yourself a test email (20:20)**
 - Settings has a "Send a test email" button. It sends you the email new students get when they register, and says what to fix if it can't be sent.
 
