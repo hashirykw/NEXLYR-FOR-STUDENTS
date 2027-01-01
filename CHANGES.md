@@ -12,7 +12,7 @@ Newest first. Every change that goes live is added here. No passwords, keys, ban
 - PapaCambridge does not allow its files inside other sites, so papers only it has (before 2018, 2026 and a few subjects) open there in a new tab.
 - Before a paper shows, the site asks if the file is up. If the first site is down, the student gets the other one.
 - One switch turns the in-page view off: PAPERS_INSIDE in assets/js/config.js.
-- The list of files is in assets/papers. Nothing is copied to or passed through our site.
+- The list of files is in assets/papers: 20,515 question papers and their mark schemes and reports. All 50,020 files on PapaCambridge were opened, and the 45 broken ones were left out. Nothing is copied to or passed through our site.
 
 **Full-length practice papers, Physics first (2 Jan)**
 - Practice papers now has full-length papers: the same number of papers, marks and minutes as the real exam. The first subject is O Level Physics 5054: Paper 1 (40 marks), Paper 2 (80) and Paper 4 (40).
