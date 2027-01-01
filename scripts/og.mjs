@@ -8,7 +8,8 @@ globalThis.window = {}; for (const f of ["demo-data", "subject-art"]) (0, eval)(
 const slugs = JSON.parse(fs.readFileSync(path.join(ROOT, "assets/js/home/slugs.js"), "utf8").match(/NX_SLUGS\s*=\s*(\{[\s\S]*?\});/)[1]), subs = window.NX_DEMO.subjects;
 
 // key, title, line under it, picture, hollow letters left and right
-const PAGES = `home|What toppers use.|And never tell.|toon-home|A|*
+const PAGES = `about|This is YourExaminer.|Papers checked, every lost mark explained|check|A|*
+home|What toppers use.|And never tell.|toon-home|A|*
 check|Paper checker|Every lost mark, explained|check|19|20
 for-students|Study less blindly.|Papers, notes and a paper checker|toon-student|A|*
 for-parents|Know how it's going.|The parent portal is free|toon-family|A|*

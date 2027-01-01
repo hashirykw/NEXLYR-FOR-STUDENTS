@@ -1,5 +1,6 @@
 // Questions and answers: the home page list and the helper both read from here. [who, question, answer]
 window.NX_FAQ = [
+  ['s', 'What is YourExaminer?', "YourExaminer is a website for O Level, A Level and IGCSE students. It checks a written paper or answer and explains every lost mark, and it has past papers, notes, flashcards and a study planner. Parents get their own free portal."],
   ['s', 'Who marks my answer?', "Y-Star, our checking model. It is AI software, set up to mark point by point in an examiner's style and to follow the mark scheme when you give one."],
   ['s', 'Are you Be My Examiner?', "No. Be My Examiner is a different website. This is YourExaminer, a project of Nexlyr Solutions, at yourexaminer.com."],
   ['s', 'Can I send handwriting?', "Yes, on every plan. Send photos or a PDF: up to 4 pages a paper on Free, about 6 on Student and Pro. Take a clear photo of each page. If a word can't be read, the report should say so instead of guessing."],

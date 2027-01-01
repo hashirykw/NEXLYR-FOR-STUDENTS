@@ -6,6 +6,12 @@ Newest first. Every change that goes live is added here. No passwords, keys, ban
 
 ### Live
 
+**Light first, and the brand made clear to Google (01 Jan, 23:46)**
+- New visitors see the light theme, whatever their phone or laptop is set to. Anyone who picked dark keeps dark. Same in the admin panel. The phone browser's top bar follows the theme.
+- The home page title and description now start with the name YourExaminer. Before, the title did not have the name at all.
+- New page /about: what YourExaminer is, who makes it, and that it is not a testing agency, Be My Examiner, The Examiner or Cambridge. Linked from the home page, the footer and the site search.
+- The hidden company details for search engines now say what YourExaminer does. The site map shows the real date for pages that changed, so they can be read again.
+
 **Parent page cards open (23:15)**
 - On /for-parents every card now opens something, wherever it is clicked. Exam words: past papers, mark scheme, examiner report, grade thresholds, subject codes, mock exam. The three steps, both portals, the four fees and the sample report open too.
 
