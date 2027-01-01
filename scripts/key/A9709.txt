@@ -1,0 +1,147 @@
+A9709 | 2026 and 2027
+## 1 Pure Mathematics 1
+# 1.1 Quadratics
+= ax² + bx + c = a(x + p)² + q | vertex (−p, q)
+- b² − 4ac: positive, two real roots. Zero, one repeated root. Negative, no real roots. Tangent to a curve means zero.
+- Inequality: find the critical values, sketch, then write the region. Quadratic in something else, such as x⁴ − 5x² + 4 = 0: let u = x².
+# 1.2 Functions
+- **One-one**: each output comes from one input. Only these have an inverse. gf exists only if the range of f lies in the domain of g.
+- f⁻¹ is f reflected in y = x. Domain of f⁻¹ = range of f.
+- f(x) + a moves up a. f(x + a) moves **left** a. af(x) stretches by a in the y-direction. f(ax) stretches by 1/a in the x-direction.
+# 1.3 Coordinate geometry
+= y − y₁ = m(x − x₁) | line. Perpendicular: m₁m₂ = −1
+= (x − a)² + (y − b)² = r² | circle
+- A radius meets a tangent at 90°. The perpendicular from the centre bisects a chord. The angle in a semicircle is 90°.
+# 1.4 Circular measure
+= s = rθ, A = ½r²θ | θ in radians
+# 1.5 Trigonometry
+= tan θ = sin θ ÷ cos θ, sin²θ + cos²θ = 1 | the two identities of Paper 1
+- Exact values: sin 30° = ½, cos 30° = √3/2, tan 30° = 1/√3, sin 45° = 1/√2, tan 60° = √3.
+- sin⁻¹ and tan⁻¹ give −90° to 90°. cos⁻¹ gives 0° to 180°.
+# 1.6 Series
+= (a + b)ⁿ: term = ⁿCᵣ aⁿ⁻ʳ bʳ | n a positive integer
+= AP: uₙ = a + (n − 1)d, Sₙ = ½n(2a + (n − 1)d) | arithmetic
+= GP: uₙ = arⁿ⁻¹, Sₙ = a(1 − rⁿ) ÷ (1 − r), S∞ = a ÷ (1 − r) | S∞ needs |r| < 1
+# 1.7 Differentiation
+= d/dx (ax + b)ⁿ = an(ax + b)ⁿ⁻¹ | chain rule
+- dy/dx = 0 at a stationary point. d²y/dx² > 0 minimum, < 0 maximum. Increasing: dy/dx > 0.
+- Connected rates: dy/dt = dy/dx × dx/dt.
+# 1.8 Integration
+= ∫(ax + b)ⁿ dx = (ax + b)ⁿ⁺¹ ÷ (a(n + 1)) + c | n ≠ −1
+= V = π∫y² dx | about the x-axis. About the y-axis: π∫x² dy
+- Improper integral: put in a letter for the limit and say what it tends to.
+! Writing f(x + 2) as a move to the right, and squaring the difference of two curves in place of taking the difference of two squares in a volume.
+? Find the set of k for which y = kx − 3 meets y = x² + 1 at two points. | x² − kx + 4 = 0, k² − 16 > 0, so k < −4 or k > 4.
+? A GP has first term 12 and sum to infinity 18. Find r. | 12 ÷ (1 − r) = 18, so r = 1/3.
+## 2 Pure Mathematics 2
+# 2.1 Algebra
+- |x| < a means −a < x < a. |ax + b| = |cx + d|: square both sides.
+- Remainder when p(x) is divided by (ax − b) is p(b/a). Zero means a factor.
+# 2.2 Logarithmic and exponential functions
+= ln xy = ln x + ln y, ln(x/y) = ln x − ln y, ln xⁿ = n ln x | laws
+- y = kxⁿ: ln y against ln x has gradient n. y = k(aˣ): ln y against x has gradient ln a. Intercept ln k in both.
+- Dividing by ln 0.5 turns the inequality round, because it is negative.
+# 2.3 Trigonometry
+= sec²θ = 1 + tan²θ, cosec²θ = 1 + cot²θ | identities
+= sin(A ± B) = sin A cos B ± cos A sin B | cos(A ± B) = cos A cos B ∓ sin A sin B
+= sin 2A = 2 sin A cos A, cos 2A = 2cos²A − 1 = 1 − 2sin²A | double angles
+- a sin θ + b cos θ = R sin(θ + α), R = √(a² + b²), tan α = b/a. Greatest value R.
+# 2.4 Differentiation
+- eᵃˣ → aeᵃˣ, ln f → f′/f, sin → cos, cos → −sin, tan → sec². Product: u′v + uv′. Quotient: (u′v − uv′)/v².
+- Parametric: dy/dx = (dy/dt) ÷ (dx/dt). Implicit: the derivative of y² is 2y dy/dx.
+# 2.5 Integration
+- 1/(ax + b) → (1/a) ln|ax + b|. sec²(ax + b) → (1/a) tan(ax + b). For sin²x use ½(1 − cos 2x).
+= trapezium rule: ½h(y₀ + 2(y₁ + … + yₙ₋₁) + yₙ) | too big if the curve bends up (like a U)
+# 2.6 Numerical solution of equations
+- Change of sign between a and b, and a continuous curve, means a root between them. Iterate xₙ₊₁ = F(xₙ) and show enough decimals.
+- To prove a root to 2 d.p., test the sign at the ends, such as 1.235 and 1.245.
+! Calculator in degrees for iteration or calculus with trig. Use radians.
+? Write 3 sin θ + 4 cos θ as R sin(θ + α). | R = 5, α = tan⁻¹(4/3) = 53.13°.
+## 3 Pure Mathematics 3
+# 3.1 to 3.3 Algebra, logarithms and trigonometry
+- Same as Paper 2 topics 2.1 to 2.3, plus two more things.
+- **Partial fractions**: (ax + b)(cx + d)(ex + f) gives A, B, C. A squared factor needs A/(ax + b) + B/(cx + d) + C/(cx + d)². A factor (cx² + d) needs (Bx + C) on top.
+= (1 + x)ⁿ = 1 + nx + n(n − 1)x²/2! + … | n rational, valid for |x| < 1
+- (2 + x)ⁿ = 2ⁿ(1 + x/2)ⁿ, valid for |x| < 2.
+# 3.4 and 3.5 Calculus
+= d/dx tan⁻¹x = 1 ÷ (1 + x²) | and ∫1/(x² + a²) dx = (1/a) tan⁻¹(x/a)
+= ∫u (dv/dx) dx = uv − ∫v (du/dx) dx | by parts. Let u = ln x when there is one
+- ∫f′(x)/f(x) dx = ln|f(x)|. With a substitution, change dx **and** the limits.
+# 3.6 Numerical solution
+- Same as 2.6.
+# 3.7 Vectors
+= r = a + tb | line through a in direction b
+= a·b = |a||b| cos θ | scalar product. Zero means perpendicular
+- Two lines: put them equal. All three equations agree, they meet. Same direction, parallel. Neither, **skew**.
+- Foot of the perpendicular: the vector to a general point · direction = 0.
+# 3.8 Differential equations
+- "Rate is proportional to" gives dx/dt = kx. Separate, integrate both sides, add c **once**, use the given values, then make the subject.
+# 3.9 Complex numbers
+- z = x + iy, |z| = √(x² + y²), arg z from the positive real axis, between −π and π. Conjugate x − iy. Roots of real equations come in conjugate pairs.
+- Multiply: moduli multiply, arguments add. Divide: moduli divide, arguments subtract.
+- |z − a| = r is a circle. |z − a| = |z − b| is a perpendicular bisector. arg(z − a) = α is a half-line from a.
+! Forgetting to check the quadrant when finding an argument.
+? Expand (1 − 2x)⁻¹ up to x², and say when it is valid. | 1 + 2x + 4x², for |x| < ½.
+? Find ∫x eˣ dx. | x eˣ − eˣ + c.
+? Find the modulus and argument of −1 + i. | √2 and 3π/4.
+## 4 Mechanics
+# 4.1 Forces and equilibrium
+- Draw every force. Resolve in two directions at right angles. In equilibrium each total is zero.
+= F ≤ μR | F = μR only when it is moving or about to
+- On a slope: mg sin θ down it, mg cos θ into it.
+# 4.2 Motion in a straight line
+= v = u + at, s = ut + ½at², v² = u² + 2as, s = ½(u + v)t | only for constant acceleration
+- Otherwise use calculus: v = ds/dt, a = dv/dt. Distance: split where v = 0.
+# 4.3 Momentum
+= m₁u₁ + m₂u₂ = m₁v₁ + m₂v₂ | choose a positive direction first
+# 4.4 Newton's laws
+= F = ma | F is the resultant force. g = 10 m/s²
+- Pulley: same tension on both sides and same size of acceleration. Write one equation for each particle.
+# 4.5 Energy, work and power
+= W = Fd cos θ, KE = ½mv², PE = mgh, P = Fv | joules and watts
+- Work done by the driving force = gain in KE + gain in PE + work against resistance.
+! Using constant acceleration formulas when the acceleration depends on t.
+? A 5 kg block is pulled along a rough floor by 30 N, μ = 0.4. Find its acceleration. | R = 50, friction 20. a = 10 ÷ 5 = 2 m/s².
+? A car's engine gives 24 kW at 20 m/s on a level road at a steady speed. Find the resistance. | 24 000 ÷ 20 = 1200 N.
+## 5 Probability and Statistics 1
+# 5.1 Representation of data
+= mean = Σx ÷ n, variance = Σx² ÷ n − mean² | standard deviation is the square root
+- Coded: Σ(x − a) ÷ n + a gives the mean. The spread does not change when you subtract a.
+- Histogram: frequency density = frequency ÷ class width. Box plot: minimum, quartiles, median, maximum. Mention one average and one spread to compare.
+# 5.2 Permutations and combinations
+- n! ÷ (p! q!) for repeated letters. Together: one block. Apart: put the others first, then use the gaps.
+# 5.3 Probability
+= P(A given B) = P(A and B) ÷ P(B) | conditional
+- Independent: P(A and B) = P(A) × P(B). Exclusive: P(A and B) = 0.
+# 5.4 Discrete random variables
+= E(X) = Σxp, Var(X) = Σx²p − E(X)² | probabilities add to 1
+= B(n, p): P(r) = ⁿCᵣ pʳ(1 − p)ⁿ⁻ʳ, mean np, variance np(1 − p) | fixed n, two results, constant p, independent
+= Geo(p): P(r) = p(1 − p)ʳ⁻¹, mean 1/p | trials up to the first success. P(X > r) = (1 − p)ʳ
+# 5.5 The normal distribution
+= z = (x − μ) ÷ σ | always draw the curve
+- Use it for a binomial when np > 5 and n(1 − p) > 5, with a **continuity correction**: P(X ≥ 12) becomes P(X > 11.5).
+! Dividing by the variance in place of the standard deviation.
+? X ~ B(8, 0.25). Find P(X = 2). | 28 × 0.0625 × 0.75⁶ = 0.311.
+? X ~ N(50, 16). Find P(X < 56). | z = 1.5, so 0.933.
+## 6 Probability and Statistics 2
+# 6.1 The Poisson distribution
+= P(r) = e^{−λ} λʳ ÷ r! | mean = variance = λ
+- Events are random, independent and at a constant average rate. Change λ to match the time.
+- Use it for a binomial when n > 50 and np < 5. Use a normal for a Poisson when λ > 15, with a continuity correction.
+# 6.2 Linear combinations
+= E(aX + bY) = aE(X) + bE(Y) | always
+= Var(aX + bY) = a²Var(X) + b²Var(Y) | if independent. Variances **add**, even for X − Y
+- 3X is one value times 3 (variance 9σ²). X₁ + X₂ + X₃ is three values (variance 3σ²).
+# 6.3 Continuous random variables
+- Total area under f(x) is 1. P = area. E(X) = ∫x f(x) dx. Var = ∫x² f(x) dx − E(X)². Median: area 0.5.
+# 6.4 Sampling and estimation
+= X̄ ~ N(μ, σ²/n) | for a large n by the Central Limit Theorem, whatever the population
+= s² = (Σx² − (Σx)²/n) ÷ (n − 1) | unbiased estimate of variance
+= x̄ ± z σ/√n | confidence interval. 95%: z = 1.96
+= p ± z √(p(1 − p)/n) | interval for a proportion
+# 6.5 Hypothesis tests
+- State H₀ and H₁, the level, the test value, compare, then conclude **in the words of the question**: "there is enough evidence that…".
+- **Type I**: reject H₀ when it is true. **Type II**: accept H₀ when it is false.
+! Saying "H₀ is true". Say there is not enough evidence to reject it.
+? Calls come at 3 an hour. Find the probability of none in 30 minutes. | λ = 1.5. e^{−1.5} = 0.223.
+? n = 100, x̄ = 20, σ = 5. Find a 95% confidence interval for μ. | 20 ± 1.96 × 0.5, so 19.0 to 21.0.

@@ -1,0 +1,120 @@
+A9708 | 2026 to 2028
+## 1 Basic economic ideas
+# 1.1 to 1.4 Scarcity, method, factors, systems
+- Scarce resources and unlimited wants force choice. **Opportunity cost**: next best alternative given up. Positive statements can be tested, normative ones are opinions. **Ceteris paribus**: other things equal.
+- Land (rent), labour (wages), capital (interest), enterprise (profit). Specialisation raises output but brings boredom and dependence.
+- Market: price decides. Planned: government decides. Mixed: both.
+# 1.5 and 1.6 PPC and types of goods
+- Straight PPC: constant opportunity cost. Bowed out: increasing, because resources are not equally good at everything.
+- **Public good**: non-excludable and non-rival. **Merit good**: under-consumed because people lack information. **Demerit good**: over-consumed.
+! Calling schools and hospitals public goods. They are merit goods.
+? Why is a lighthouse not provided by the market? | Ships cannot be stopped from using it, so they free ride and no firm can charge.
+## 2 The price system
+# 2.1 Demand and supply
+- Price moves along a curve, other causes shift it. Demand: income, other prices, taste, population. Supply: costs, tax, subsidy, technology, weather.
+# 2.2 Elasticity of demand
+= PED = %ΔQd ÷ %ΔP | size over 1 elastic
+= YED = %ΔQd ÷ %ΔY | negative inferior, over 1 income-elastic
+= XED = %ΔQd of A ÷ %ΔP of B | positive substitutes, negative complements
+- On a straight demand curve PED falls from infinity at the top to 0 at the bottom, and is 1 in the middle, where revenue is highest.
+# 2.3 Price elasticity of supply
+= PES = %ΔQs ÷ %ΔP | depends on time, stocks, spare capacity, mobility
+# 2.4 and 2.5 Equilibrium and surplus
+- Joint demand, alternative demand, derived demand, joint supply. Prices ration, signal and give incentives.
+- **Consumer surplus**: above price, under demand. **Producer surplus**: below price, above supply.
+? XED between tea and coffee is +0.5. Coffee rises 10%. What happens to tea? | Demand rises 5%. They are substitutes.
+## 3 Government microeconomic intervention
+# 3.1 to 3.3 Reasons, methods, inequality
+- Specific tax: supply moves up by the tax. Consumers pay more of it when demand is inelastic. Subsidy: the opposite.
+- Maximum price below equilibrium: shortage, queues, black market. Minimum above: surplus. **Buffer stock**: buy when cheap, sell when dear. Storage costs and lack of funds can end it.
+- Income is a flow, wealth a stock. Gini 0 is equal, 1 is one person has all. Policies: minimum wage, transfer payments, progressive and inheritance tax, state services.
+! Saying a tax is always paid by the consumer.
+? When does a tax on cigarettes raise much revenue but cut smoking little? | When demand is price inelastic, as it is with addiction.
+## 4 The macroeconomy
+# 4.1 and 4.2 National income and circular flow
+= GNI = GDP + net income from abroad | NNI = GNI − depreciation
+- Basic prices = market prices − indirect taxes + subsidies. Injections I + G + X, leakages S + T + M. Equal at equilibrium.
+# 4.3 AD and AS
+= AD = C + I + G + (X − M) | total planned spending at each price level
+- SRAS shifts with costs. LRAS shifts with quantity and quality of resources. Near full capacity, more AD gives mostly inflation.
+# 4.4 to 4.6 Growth, unemployment, prices
+- Real GDP removes inflation. Unemployment: frictional, structural, cyclical, seasonal, technological. Claimant count or labour force survey.
+- **Disinflation**: inflation falls but prices still rise. Cost-push: SRAS left. Demand-pull: AD right.
+= real value = nominal ÷ price index × 100 | at base-year prices
+? Nominal GDP is $660bn and the price index 110. Find real GDP. | $600bn.
+## 5 Government macroeconomic intervention
+# 5.1 to 5.4 Fiscal, monetary, supply-side
+- Fiscal: government spending and tax. A budget deficit adds to the national debt. Progressive: average rate rises with income, so MRT > ART.
+- Monetary: interest rates, money supply, credit rules. Higher rates lower C and I and raise the currency.
+- Supply-side: training, infrastructure, technology. LRAS moves right: growth without inflation, but slow.
+! Mixing up a budget deficit with a current account deficit.
+? Explain how lower interest rates raise AD. | Loans cost less and saving pays less, so C and I rise. The currency may fall, so X − M rises.
+## 6 International economic issues
+# 6.1 Reasons for trade
+- **Absolute advantage**: makes it with fewer resources. **Comparative**: makes it at lower opportunity cost. Trade pays if the terms lie between the two opportunity costs.
+= terms of trade = export price index ÷ import price index × 100 | up is an improvement
+# 6.2 Protectionism
+- Tariff, quota, export subsidy, embargo, red tape. For: infant and declining industries, dumping, jobs. Against: higher price, less choice, retaliation.
+# 6.3 to 6.5 Current account and exchange rates
+- Goods, services, primary income, secondary income. Floating rate: demand from exports and inflows, supply from imports and outflows.
+- Depreciation: AD up, and import costs push SRAS left: both raise prices.
+? In one day country A makes 10 cars or 20 tonnes of rice, B makes 4 cars or 16 tonnes. Who should make cars? | A gives up 2 tonnes for a car, B gives up 4. A has the comparative advantage in cars.
+## 7 Microeconomy, A Level
+# 7.1 and 7.2 Utility and indifference curves
+= MUₐ ÷ Pₐ = MUᵦ ÷ Pᵦ | best spending: equi-marginal principle
+- Marginal utility falls as more is used. Budget line: same spending. Best point: where it touches the highest indifference curve.
+- Substitution effect always goes towards the cheaper good. Income effect: positive for normal, negative for inferior. **Giffen**: negative income effect beats substitution.
+# 7.3 and 7.4 Efficiency, externalities
+- Productive: lowest ATC (MC = ATC). Allocative: P = MC. Pareto: no one can gain without another losing. Dynamic: better over time.
+= MSC = MPC + MEC, MSB = MPB + MEB | best output where MSC = MSB
+- Deadweight loss triangle points to the best output. Asymmetric information: one side knows more. **Moral hazard**: more risk because someone else pays.
+# 7.5 Costs, revenue, production
+- Diminishing returns in the short run. MC cuts AVC and ATC at their lowest. Economies of scale are long run. **Minimum efficient scale**: lowest output at lowest LRAC.
+- Normal profit: TR = TC, including opportunity cost. Profit is greatest where MC = MR.
+# 7.6 Market structures
+- Perfect competition: many firms, same product, P = MR = AR, normal profit in the long run. Monopolistic: differences, normal profit in the long run. **Oligopoly**: few, depend on each other, kinked demand, collusion, Prisoner's Dilemma. Monopoly: high barriers.
+- Shutdown in the short run: P < AVC. **Contestable**: low entry and exit costs keep prices down.
+# 7.7 and 7.8 Growth and objectives
+- Horizontal, vertical, conglomerate. Principal–agent: managers' aims differ from owners'. Other aims: revenue (MR = 0), sales (AR = AC), satisficing.
+- **Price discrimination**: different PED, separate markets, no resale. Limit pricing keeps out, predatory pricing drives out.
+! Drawing supernormal profit in the long run for perfect competition.
+? At MR = MC, price is $12, ATC $9, output 200. Find the supernormal profit. | 3 × 200 = $600.
+## 8 Government microeconomic intervention, A Level
+# 8.1 Tackling market failure
+- Taxes, subsidies, rules, tradable permits, property rights, information, **nudges**. **Government failure**: the policy makes things worse, through poor information, cost or side effects.
+# 8.2 Equity
+- Equity is fairness, equality is sameness. Poverty trap: earning more means losing benefits. Negative income tax, means-tested or universal benefits, basic income.
+# 8.3 Labour markets
+= MRP = marginal product × marginal revenue | demand for labour. Hire until MRP = wage
+- **Monopsony**: one buyer, MC of labour above supply, lower wage and fewer jobs. A minimum wage can raise both there.
+- Transfer earnings: the least to keep a worker in the job. **Economic rent**: anything above. Inelastic supply means more rent.
+? A worker earns $900 and would stay for $650. Find the economic rent. | $250.
+## 9 The macroeconomy, A Level
+# 9.1 The multiplier
+= k = 1 ÷ (1 − MPC) = 1 ÷ MPS | closed, no government
+= k = 1 ÷ (MPS + MRT + MPM) | open with government
+- Accelerator: investment depends on the **change** in income. Inflationary gap: AD over full employment. Deflationary: under.
+# 9.2 and 9.3 Growth and employment
+- Actual growth uses capacity, potential growth adds it. Automatic stabilisers: tax and benefits. **Natural rate**: unemployment when the labour market is in equilibrium. Hysteresis: long unemployment makes people harder to employ.
+# 9.4 Money and banking
+= MV = PT | quantity theory: if V and T are constant, M decides P
+= bank multiplier = 1 ÷ reserve ratio | most credit that can be created
+- Liquidity preference: transactions, precautionary, speculative. Quantitative easing: the central bank buys assets to raise money supply.
+? MPS 0.1, MRT 0.2, MPM 0.2. G rises by $50m. Find the change in income. | k = 2. $100m.
+## 10 Government macroeconomic intervention, A Level
+# 10.1 to 10.3 Objectives, links, policies
+- **Phillips curve**: lower unemployment, higher inflation in the short run. In the long run it is vertical at the natural rate, as people expect inflation.
+- Laffer: above some rate, higher tax brings in less. Fiscal policy may crowd out private investment. Monetary policy has time lags and is weak when confidence is low.
+! Saying what a policy does with no limits. Evaluate: size, time, side effects, other countries.
+? Give one conflict between objectives. | Raising AD cuts unemployment but may raise inflation and imports.
+## 11 International issues, A Level
+# 11.1 and 11.2 Balance of payments and exchange rates
+- Current, capital, financial accounts. **Expenditure-switching**: devaluation, tariffs. **Expenditure-reducing**: higher tax or interest.
+- **Marshall–Lerner**: devaluation helps if PED of exports + PED of imports > 1. **J-curve**: it gets worse first, as contracts take time.
+= real exchange rate = nominal × domestic prices ÷ foreign prices | competitiveness
+# 11.3 and 11.4 Development and countries
+- GNI per head at purchasing power parity. HDI, MPI, MEW. Kuznets: inequality rises then falls. **Lorenz curve**: further from the line, less equal. Gini = A ÷ (A + B).
+# 11.5 and 11.6 Aid, multinationals, globalisation
+- Aid helps but may bring dependence. FDI brings jobs and capital, but profits leave. IMF: short loans for balance of payments trouble. World Bank: long loans for development.
+- Free trade area: no internal tariffs. Customs union: also a common external tariff. Monetary union: one currency. **Trade creation**: to a cheaper member. **Trade diversion**: away from a cheaper outsider.
+? PED of exports is 0.4 and of imports 0.5. Will devaluation help? | No. The sum, 0.9, is under 1, so the current account gets worse.
