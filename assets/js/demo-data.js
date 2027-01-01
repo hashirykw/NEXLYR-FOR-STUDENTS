@@ -601,10 +601,36 @@ window.NX_DEMO = {
    "125% more papers than Student",
    "60 of them at Balanced or Deep",
    "Handwriting, photos and PDFs",
-   "Mistake book and progress"
+   "Mistake book and progress",
+   "Mock exam weekend included"
   ],
   "sort": 3,
   "deep_per_month": 60
+ },
+ {
+  "id": "season",
+  "name": "Exam season pass",
+  "tagline": "One payment until your last exam.",
+  "audience": "student",
+  "price_pkr": 9900,
+  "price_note": "until your last exam",
+  "period_days": 30,
+  "whole_period": true,
+  "checks_per_month": 500,
+  "max_marks_per_check": null,
+  "lectures": true,
+  "photo_answers": true,
+  "members_notes": true,
+  "features": [
+   "500 papers, use them any time",
+   "160 of them at Balanced or Deep",
+   "About 6 pages a paper",
+   "Handwriting, photos and PDFs",
+   "Mock exam weekend included",
+   "Mistake book and progress"
+  ],
+  "sort": 4,
+  "deep_per_month": 160
  }
 ],
  "teachers": [

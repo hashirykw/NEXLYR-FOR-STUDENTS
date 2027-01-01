@@ -110,3 +110,5 @@ html.nb-lock :is(.dock,.hp){display:none!important}}
 @media(max-height:480px) and (min-width:561px){.ckc{left:10px;right:10px;bottom:10px;width:auto;display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:10px;padding:10px 14px;font-size:.94rem;border-radius:18px}.ckc svg.ckb,.ckc h2{display:none}.ckc-h{grid-template-columns:1fr;padding:0}.ckc-b{padding:0!important;grid-template-columns:auto auto!important}.ckc-m{width:auto;min-height:44px;padding:0 4px}.ckc:not(.set) .ckc-s{display:none}.ckc.set .ckc-s{grid-column:1/-1;order:5}}
 
 @media(min-width:1081px) and (max-width:1180px){.nb-a [data-auth-out].nb-d,.nb .nb-b .lw{letter-spacing:0}.nb :is(.nb-t,.nb-l){padding:0 7px!important}}
+/* eight tiles in the Students menu: two rows of four */
+@media(min-width:1081px){.nb #nb-stu .nb-g{grid-template-columns:repeat(4,minmax(0,1fr))}.nb #nb-stu .nb-g>.nb-r i{min-height:104px}.nb #nb-stu .nb-g>.nb-r span{min-height:0}}

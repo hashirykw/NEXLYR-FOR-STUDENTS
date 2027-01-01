@@ -5,8 +5,18 @@ Newest first. Every change that goes live is added here. No passwords, keys, ban
 ## 1 January 2027
 
 ### Live
-### 13:20
-- Free checker on the home page and on /check: 3 papers without an account. Name, phone and email are asked at upload. When the papers are used up it locks, with "Unlock now".
+**Season pass, mock weekend, friends (13:30)**
+- Exam season pass: Rs 9,900 once. The student types the date of the last exam and gets 500 papers until then, 160 of them at Balanced or Deep. It is on the home page, the fees page, sign-up and in the portal.
+- Renew early: the next month starts when the current one ends. The portal reminds students in the last 7 days.
+- Mock exam weekend page, 10 and 11 April 2027, with seat booking. Included with Pro and the season pass, Rs 750 for everyone else.
+- Bring a friend: each student has a link in the portal. Both get 5% more papers once the friend confirms their email.
+- JazzCash and Easypaisa are named as ways to pay.
+- Parent portal is shown on the home page, the fees page and in the menu.
+- Papers on monthly plans now count every 30 days from the day the plan starts, not by calendar month.
+- www.yourexaminer.com now goes to yourexaminer.com.
+
+**Free checker (13:10)**
+- Checker on the home page and on the paper checker page: 3 papers without an account. Name, phone and email are asked at upload. When the papers are used up it locks, with "Unlock now".
 - Signed-in students see their own plan's checker in the same place.
 - Visitors can open their marked paper from a private link.
 - After 20 minutes on the site, a small box asks for the student's area. The browser asks for permission. Only the rough area is kept.

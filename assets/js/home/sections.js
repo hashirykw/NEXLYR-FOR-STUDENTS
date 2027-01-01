@@ -75,7 +75,7 @@ ns.oninput = () => { const n = +ns.value; pl = n <= 3 ? 0 : n <= 80 ? 1 : 2; fee
 
 if ($('#sg')) $('#sg').onclick = e => { const b = e.target.closest('button'); if (!b) return; const t = b === $('#sg').lastElementChild; $('#sg').classList.toggle('t', t); $$('#sg button').forEach(x => x.setAttribute('aria-pressed', x === b)); $('#fs').hidden = t; $('#ft').hidden = !t; };
 const Y = '<span class="y">Yes</span>', N = 'No';
-$('#ct').innerHTML = `<thead><tr><th></th>${['Free', 'Student', 'Pro'].map(x => `<th scope="col">${x}</th>`).join('')}</tr></thead><tbody>${[['Price', 'Rs 0', 'Rs 2,500 a month', 'Rs 5,000 a month'], ['Papers checked a month', '3', 'Up to 80', 'Up to 180'], ['Balanced or Deep', N, '25', '60'], ['Pages in one paper', 'Up to 4', 'About 6', 'About 6'], ['Handwriting, photos and PDFs', Y, Y, Y], ['Examiner-style report', Y, Y, Y], ['One-page notes', Y, Y, Y]].map(r => `<tr><th scope="row">${r[0]}</th>${r.slice(1).map(c => `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody>`;
+$('#ct').innerHTML = `<thead><tr><th></th>${['Free', 'Student', 'Pro', 'Season pass'].map(x => `<th scope="col">${x}</th>`).join('')}</tr></thead><tbody>${[['Price', 'Rs 0', 'Rs 2,500 a month', 'Rs 5,000 a month', 'Rs 9,900 once'], ['Papers checked', '3 a month', 'Up to 80 a month', 'Up to 180 a month', '500 until your last exam'], ['Balanced or Deep', N, '25', '60', '160'], ['Pages in one paper', 'Up to 4', 'About 6', 'About 6', 'About 6'], ['Handwriting, photos and PDFs', Y, Y, Y, Y], ['Examiner-style report', Y, Y, Y, Y], ['One-page notes', Y, Y, Y, Y]].map(r => `<tr><th scope="row">${r[0]}</th>${r.slice(1).map(c => `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody>`;
 fees();
 
 // ── questions

@@ -138,7 +138,7 @@
     if (plan.id === "free" && u.classes && u.classes.length) plan = D.plans.find((p) => p.id === "academy");
     return { id: "demo", code: u.code, role: "student", name: u.name, email: u.email, phone: u.phone, country: u.country, level: u.level, school: u.school || "",
       plan: { id: plan.id, name: plan.name, source: u.classes && u.classes.length ? "class" : plan.id === "free" ? "free" : "plan", ends_at: plan.id === "free" ? null : new Date(Date.now() + 26 * 864e5).toISOString(),
-        checks_limit: plan.checks_per_month, max_marks: plan.max_marks_per_check, lectures: plan.lectures, photo_answers: plan.photo_answers },
+        checks_limit: plan.checks_per_month, max_marks: plan.max_marks_per_check, lectures: plan.lectures, photo_answers: plan.photo_answers, whole_period: !!plan.whole_period },
       checks_used: demoChecks().length, classes: u.classes || [], pending_payments: u.pending ? 1 : 0 };
   }
   function demoReport(max, answer) {
@@ -177,7 +177,7 @@
     if (t) headers.Authorization = "Bearer " + t;
     if (!isForm) headers["Content-Type"] = "application/json";
     let res, out = null;
-    try { res = await fetch((await road()) + name, { method: "POST", headers, body: isForm ? body : JSON.stringify(body) }); } catch (e) { return { ok: false, reason: "network" }; }
+    try { res = await fetch((await road()).replace(...(/^(register|payment)$/.test(name) ? [/\/(api|fn)\/$/, (m, a) => (a === "api" ? "/account/" : "/fn-account/")] : ["", ""])) + name, { method: "POST", headers, body: isForm ? body : JSON.stringify(body) }); } catch (e) { return { ok: false, reason: "network" }; }
     try { out = await res.json(); } catch (e) {}
     return out || { ok: false, reason: res.status >= 500 ? "network" : "server" };
   }
@@ -243,8 +243,10 @@
       const proof = form.get("proof"); if (proof && proof.size) form.set("proof", await shrink(proof));
       return fn("payment", form, true);
     },
+    // mock exam weekend: open to everyone, free seats are decided by the database from the signed-in plan
+    async bookMock(p) { if (!live) { await wait(600); return { ok: true, price: 750 }; } try { return known() && (await user()) ? must(await (await DB()).rpc("book_mock", { p })) : await pub("rpc/book_mock", { p }); } catch (e) { return { ok: false, reason: "network" }; } },
     async payments() { if (!live) { const u = demoUser(); return u && u.pending ? [{ id: 1, plan_id: "student", months: 1, amount_pkr: 2500, method: "JazzCash", status: "pending", created_at: new Date().toISOString() }] : []; }
-      return must(await (await DB()).from("payments").select("id, plan_id, months, amount_pkr, method, reference, status, reject_reason, created_at").order("created_at", { ascending: false }).limit(20)); },
+      return must(await (await DB()).from("payments").select("id, plan_id, months, exam_date, amount_pkr, method, reference, status, reject_reason, created_at").order("created_at", { ascending: false }).limit(20)); },
     async checks() {
       if (!live) { await wait(150); return demoChecks(); }
       return must(await (await DB()).from("checks").select("id, created_at, max_marks, marks_awarded, status, question_label, paper, subject_id, is_demo").order("created_at", { ascending: false }).limit(100));

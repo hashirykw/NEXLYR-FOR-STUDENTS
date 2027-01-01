@@ -31,6 +31,12 @@
   });
 
   // ───────── tabs ─────────
+  // bring a friend: a link with this student's own code. 5% more papers for both once the friend's email is confirmed.
+  function paintFriend() {
+    const url = location.origin + "/join?from=" + encodeURIComponent(acct.code), n = acct.friends || 0, msg = "I get my past papers marked on YourExaminer. Join from my link and we both get 5% more papers: " + url, el = $("#frBox");
+    el.innerHTML = `<section class="frd"><h2>Bring a friend.</h2><p>${acct.friend_bonus ? `You have the 5% bonus. Your plan gives you ${acct.plan.checks_limit} papers.` : "When a friend opens an account from your link and confirms their email, you both get 5% more papers."}</p><div><input readonly value="${esc(url)}" aria-label="Your link"><button type="button" data-cp>Copy link</button><a href="https://wa.me/?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">Send on WhatsApp</a></div>${n ? `<small>${n} friend${n > 1 ? "s" : ""} joined so far.</small>` : ""}</section>`;
+    el.querySelector("[data-cp]").onclick = async (e) => { try { await navigator.clipboard.writeText(url); e.target.textContent = "Copied"; setTimeout(() => (e.target.textContent = "Copy link"), 1600); } catch (x) { el.querySelector("input").select(); } };
+  }
   const TABS = ["overview", "courses", "progress", "planner", "work", "checks", "notes", "billing", "class", "profile"];
   const GROUPS = [["", [["overview", "Home", "home"], ["courses", "Courses", "courses"], ["check", "Paper checker", "check", "/check"], ["checks", "Reports", "reports"], ["progress", "Progress", "stats"]]], ["This week", [["planner", "Planner", "planner"], ["work", "Assignments", "work"], ["notes", "Notes", "notes"]]], ["Account", [["class", "Parents", "people"], ["billing", "Plan and billing", "card"], ["profile", "Profile", "user"]]]];
   api.live && (async () => { for (let i = 0; i < 40 && $("#app").hidden; i++) await new Promise((r) => setTimeout(r, 500)); if ($("#app").hidden || await api.emailOk()) return; const c = $("#cfm"), a = await api.account().catch(() => null); if (!a || a.role !== "student") return; c.hidden = false; window.NX_CONFIRM(c, { email: a.email, done: () => setTimeout(() => (c.hidden = true), 2600) }); })();
@@ -82,7 +88,8 @@
       $("#hKeep").innerHTML = mine.length ? `<section class="dp"><header><h2>Past papers practised</h2><a class="link" href="#courses">All courses</a></header><div class="pp-l">${mine.map((c) => PP.strip(c.k, c.rows)).join("")}</div></section>` : "";
       const done = checks.filter((c) => c.status === "done").slice(0, 5), labs = await Promise.all(done.map((c) => subjectLabel(c.subject_id)));
       $("#hRep").innerHTML = done.length ? done.map((c, i) => { const p = Math.round((c.marks_awarded / c.max_marks) * 100); return `<a class="d-row" href="/report?id=${esc(c.id)}"><span class="d-mini">${D.ring(p / 100, 46, 5)}<b>${p}</b></span><span><b>${esc(labs[i])}</b><small>${esc([c.question_label || c.paper, date(c.created_at, { day: "numeric", month: "short" })].filter(Boolean).join(", "))}</small></span><span class="n">${esc(c.marks_awarded)} / ${esc(c.max_marks)}</span></a>`; }).join("") : D.empty("No reports yet.", "Send one paper and the full report is saved here.", '<a class="btn btn-line btn-sm" href="/check">Check a paper</a>');
-      const ups = [...(acct.pending_payments ? [{ title: "Payment slip under review", body: "Your plan starts when it's confirmed.", created_at: new Date().toISOString() }] : []), ...nots];
+      const endIn = acct.plan.ends_at ? Math.ceil((new Date(acct.plan.ends_at) - Date.now()) / 864e5) : 99;
+      const ups = [...(endIn <= 7 && !acct.plan.whole_period ? [{ title: `Your plan ends in ${endIn} day${endIn === 1 ? "" : "s"}`, body: "Pay for the next month now. It starts when this one ends.", link: "/portal#billing", created_at: new Date().toISOString() }] : []), ...(acct.pending_payments ? [{ title: "Payment slip under review", body: "Your plan starts when it's confirmed.", created_at: new Date().toISOString() }] : []), ...nots];
       $("#hUps").innerHTML = ups.length ? ups.slice(0, 5).map((x) => `<div class="d-row">${D.ic("bell")}<span><b>${esc(x.title)}</b><small>${x.body ? esc(x.body) + " " : ""}${esc(ago(x.created_at))}</small></span></div>`).join("") : D.empty("All quiet.", "Marked work and payment confirmations land here.");
       api.readNotifications(nots.filter((x) => !x.read_at).map((x) => x.id));
     },
@@ -106,23 +113,26 @@
     async billing() {
       const p = acct.plan;
       $("#bPlan").textContent = p.name + (p.source === "class" ? "" : "");
-      $("#bPlanSub").textContent = p.ends_at ? `Active until ${date(p.ends_at)}. Renew any time; it adds on to the end.` : p.id === "free" ? "3 papers a month, questions up to 10 marks." : "";
+      $("#bPlanSub").textContent = p.ends_at ? `Active until ${date(p.ends_at)}. ${p.whole_period ? `${p.checks_limit} papers in all. Use them whenever you like.` : "Want another month? Pay for it any time. It starts when this one ends, so you never lose a day."}` : p.id === "free" ? "3 papers a month, up to 4 pages each." : "";
+      paintFriend();
       const refreshPays = async () => { const pays = await api.payments().catch(() => []);
-      $("#payList").innerHTML = pays.length ? `<div class="table-wrap"><table class="table"><thead><tr><th>Date</th><th>Plan</th><th>Amount</th><th>Status</th></tr></thead><tbody>${pays.map((x) => `<tr><td>${esc(date(x.created_at, { day: "numeric", month: "short" }))}</td><td>${esc(x.plan_id.charAt(0).toUpperCase() + x.plan_id.slice(1))} × ${esc(x.months)}</td><td class="num">${esc(rs(x.amount_pkr))}</td><td>${x.status === "approved" ? '<span class="tag tag-good">Confirmed</span>' : x.status === "rejected" ? `<span class="tag tag-bad" title="${esc(x.reject_reason || "")}">Not accepted</span>` : '<span class="tag tag-warn">Under review</span>'}</td></tr>`).join("")}</tbody></table></div>`
+      $("#payList").innerHTML = pays.length ? `<div class="table-wrap"><table class="table"><thead><tr><th>Date</th><th>Plan</th><th>Amount</th><th>Status</th></tr></thead><tbody>${pays.map((x) => `<tr><td>${esc(date(x.created_at, { day: "numeric", month: "short" }))}</td><td>${esc(x.plan_id.charAt(0).toUpperCase() + x.plan_id.slice(1))}${x.plan_id === "season" ? " pass" : ` × ${esc(x.months)}`}</td><td class="num">${esc(rs(x.amount_pkr))}</td><td>${x.status === "approved" ? '<span class="tag tag-good">Confirmed</span>' : x.status === "rejected" ? `<span class="tag tag-bad" title="${esc(x.reject_reason || "")}">Not accepted</span>` : '<span class="tag tag-warn">Under review</span>'}</td></tr>`).join("")}</tbody></table></div>`
         : `<div class="empty">No payments yet.</div>`; };
       await refreshPays();
       const plans = (await api.plans()).filter((x) => x.audience === "student" && x.price_pkr > 0);
-      $("#payPlans").innerHTML = plans.map((x, i) => `<label class="pp"><input type="radio" name="plan" value="${esc(x.id)}" ${i === 0 ? "checked" : ""}><span><b>${esc(x.name)}</b><small>${esc((x.features || []).slice(0, 2).join(" · "))}</small></span><span class="price">${rs(x.price_pkr)}<small> /mo</small></span></label>`).join("");
+      $("#payPlans").innerHTML = plans.map((x, i) => `<label class="pp"><input type="radio" name="plan" value="${esc(x.id)}" ${x.id === (NX.qs("pay") || (p.source === "plan" ? p.id : "student")) ? "checked" : ""}><span><b>${esc(x.name)}</b><small>${esc((x.features || []).slice(0, 2).join(" · "))}</small></span><span class="price">${rs(x.price_pkr)}<small>${x.whole_period ? " once" : " /mo"}</small></span></label>`).join("");
       const f = $("#payForm"), slip = dropZone($("#pSlipField .drop"));
-      const total = () => { const x = plans.find((y) => y.id === f.plan.value); $("#pTotal").textContent = x ? rs(x.price_pkr * +f.months.value) : "—"; };
+      const ex = $("#pExam"), iso = (n) => new Date(Date.now() + n * 864e5).toLocaleDateString("en-CA"); ex.min = iso(1); ex.max = iso(240); if (/^\d{4}-\d\d-\d\d$/.test(NX.qs("exam") || "")) ex.value = NX.qs("exam");
+      const total = () => { const x = plans.find((y) => y.id === f.plan.value), once = !!(x && x.whole_period); $("#pExamBox").hidden = !once; $("#pMonthsBox").hidden = once; $("#pTotal").textContent = x ? rs(x.price_pkr * (once ? 1 : +f.months.value)) : "—"; };
       f.addEventListener("change", total); total();
       window.NX_ACCOUNTS.paint($("#accounts"));
       f.addEventListener("submit", async (e) => {
         e.preventDefault(); $("#pErr").hidden = true;
         if (!slip.files().length && !f.reference.value.trim()) { $("#pSlipField").classList.add("invalid"); return; }
         $("#pSlipField").classList.remove("invalid");
+        const once = (plans.find((y) => y.id === f.plan.value) || {}).whole_period; if (once && !(ex.value >= ex.min && ex.value <= ex.max)) { $("#pErr").textContent = "Choose the date of your last exam, in the next eight months."; $("#pErr").hidden = false; ex.focus(); return; }
         const b = f.querySelector("[type=submit]"); btn(b, "loading");
-        const fd = new FormData(); ["plan", "months", "method", "reference"].forEach((k) => fd.set(k, f[k].value)); if (slip.files()[0]) fd.set("proof", slip.files()[0]);
+        const fd = new FormData(); ["plan", "months", "method", "reference"].forEach((k) => fd.set(k, f[k].value)); if (once) fd.set("exam_date", ex.value); if (slip.files()[0]) fd.set("proof", slip.files()[0]);
         const r = await api.pay(fd).catch(() => ({ ok: false, reason: "network" })); btn(b, null);
         if (!r.ok) { $("#pErr").textContent = { already_pending: "You already have a slip under review. We'll confirm it soon.", proof: "Add the slip, or type the transaction ID.", file_type: "That file couldn't be read. Use a photo or PDF.", too_many: "Too many tries. Wait a while, or message us on WhatsApp." }[r.reason] || "Couldn't send it. Try again."; $("#pErr").hidden = false; return; }
         btn(b, "success", 2000); slip.clear(); f.reset(); total(); toast("Slip sent. Your plan starts when it's confirmed.");

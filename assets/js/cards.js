@@ -4,7 +4,13 @@
   const esc = (t) => String(t == null ? "" : t).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
   const money = (n) => "Rs " + Number(n).toLocaleString("en-US");
 
+  const ARW = '<i class="of-a" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></i>';
+  // the season pass: one wide ticket, with a date box that says how many papers a week that is
+  function seasonCard(p, opts = {}) {
+    return `<article class="ssn" id="season" data-season="${opts.signedIn ? "in" : ""}" data-n="${esc(p.checks_per_month)}"><div class="ssn-a"><h3>${esc(p.name)}</h3><p class="ssn-w">Pay once. Send ${esc(p.checks_per_month)} papers any time until your last exam.</p><ul>${(p.features || []).slice(1).map((f) => `<li>${esc(f)}</li>`).join("")}</ul></div><div class="ssn-c"><b class="ssn-n" aria-hidden="true">${esc(p.checks_per_month)}</b><label>When is your last exam?<input type="date" data-exam></label><p data-say aria-live="polite">25% more papers than five months of Student.</p></div><div class="ssn-b"><p><strong>${money(p.price_pkr)}</strong><span>one payment</span></p><a class="of-b" data-go href="${opts.signedIn ? "/portal?pay=season#billing" : "/join?plan=season"}">Get the pass${ARW}</a></div></article>`;
+  }
   function planCard(p, opts = {}) {
+    if (p.id === "season" || p.whole_period) return seasonCard(p, opts);
     const teacher = p.audience === "teacher";
     const hi = p.id === "pro";
     const cta = teacher

@@ -79,7 +79,7 @@
     const q = $("#quotaText"), bar = $("#quotaBar"), up = $("#quotaUp");
     if (!account) { q.textContent = api.live ? "Sign in to use your free papers" : "Preview mode: papers are not counted"; bar.style.width = "0"; up.hidden = !api.live; return; }
     const p = account.plan, left = Math.max(0, p.checks_limit - account.checks_used);
-    q.innerHTML = `<b>${left}</b> of ${p.checks_limit} papers left this month, ${esc(p.name)} plan`;
+    q.innerHTML = `<b>${left}</b> of ${p.checks_limit} papers left${p.whole_period ? "" : p.id === "free" ? " this month" : " in this 30 days"}, ${esc(p.name)}${p.whole_period ? "" : " plan"}`;
     bar.style.width = (left / Math.max(1, p.checks_limit)) * 100 + "%";
     up.hidden = p.id === "pro" || left > 3;
   }
@@ -108,7 +108,7 @@
     $("#dpD").textContent = LV[z][1] + (mk.on && z !== "q" ? " Usually back in 15 minutes." : ""); dep.setAttribute("aria-valuetext", `${v}%, ${LV[z][0]}`);
     $$(".dpt-b button").forEach((b) => b.setAttribute("aria-pressed", Z(+b.dataset.d) === z));
     const h = $("#dpH"), left = Math.max(0, (mk.deep_limit || 0) - (mk.deep_used || 0)); noDeep = z !== "q" && !!account && api.live && !mk.deep_open; h.hidden = z === "q" || !account || !api.live;
-    h.innerHTML = noDeep ? (mk.deep_limit ? `You've used this month's Balanced and Deep papers. Quick still works.` : `Balanced and Deep are on the Student and Pro plans. <a class="link" href="/plans">See the plans</a>`) : `${left} Balanced or Deep paper${left === 1 ? "" : "s"} left this month.`;
+    h.innerHTML = noDeep ? (mk.deep_limit ? `You've used your Balanced and Deep papers for now. Quick still works.` : `Balanced and Deep are on the Student and Pro plans. <a class="link" href="/plans">See the plans</a>`) : `${left} Balanced or Deep paper${left === 1 ? "" : "s"} left this month.`;
   }
   dep.addEventListener("input", depth); $(".dpt-b").onclick = (e) => { const b = e.target.closest("[data-d]"); if (b) { dep.value = b.dataset.d; window.NX_SOUND && NX_SOUND("tick"); depth(); } };
   async function limits() { mk = (await api.marking()) || { on: false }; depth(); }
@@ -125,8 +125,8 @@
   const REASON = {
     confirm_email: () => '<div id="cfmC"></div>',
     soon: () => `Sending opens very soon. Your answer stays saved on this device. Until then, sit a <a class="link" href="/past-papers">past paper</a> and mark it with its own mark scheme.`,
-    quota: (r) => r.needs > 1 && r.used < r.limit ? `This one counts as ${r.needs} papers, and you have ${r.limit - r.used} left this month. ${plans}` : `You've used all ${r.limit} papers on the ${esc(r.plan)} plan this month. ${plans}`,
-    deep: (r) => r.limit ? `You've used this month's Balanced and Deep papers. Move the bar to Quick to send this one, or wait for next month.` : `Balanced and Deep are on the Student and Pro plans. Move the bar to Quick to send this one free. ${plans}`,
+    quota: (r) => r.needs > 1 && r.used < r.limit ? `This one counts as ${r.needs} papers, and you have ${r.limit - r.used} left. ${plans}` : `You've used all ${r.limit} papers on your plan: ${esc(r.plan)}. ${plans}`,
+    deep: (r) => r.limit ? `You've used your Balanced and Deep papers for now. Move the bar to Quick to send this one.` : `Balanced and Deep are on the Student and Pro plans. Move the bar to Quick to send this one free. ${plans}`,
     pages: (r) => `A paper can be up to ${r.limit} pages on ${esc(r.plan)}. Send fewer pages, or pick a bigger plan. ${plans}`,
     photos: () => `Handwritten answers are on the Student and Pro plans. Type your answer instead, or pick a plan. ${plans}`,
     paused: (r) => esc(r.message || "Paper checking is paused for a short while. Try again soon."),
