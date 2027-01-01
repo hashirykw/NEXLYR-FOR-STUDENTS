@@ -1,0 +1,74 @@
+O2251 | 2025 to 2027
+## 1 Research methods
+# 1.1 Approaches
+- **Positivism**: study society like a science, large numbers, patterns, social facts. High **reliability** (repeat it, same result).
+- **Interpretivism**: understand people's own meanings, small scale, depth. High **validity** (a true picture). **Verstehen**: see it as the person sees it.
+- **Triangulation**: several methods together. **Longitudinal**: the same people over time.
+- Problems: bias, interviewer effect, Hawthorne effect (people change when watched), not representative, so you cannot generalise.
+# 1.2 Data
+- Primary: you collect it. Secondary: others did. Quantitative: numbers. Qualitative: words. Official statistics are cheap and large, but may leave things out. Diaries are rich, but personal.
+# 1.3 Doing research
+- Aim, hypothesis, target population, method, **operationalise** (turn an idea into something you can measure), **pilot study**, main study.
+- Sampling: random, systematic (every tenth), stratified (same shares as the population), quota, **snowball** (one leads to the next, for hidden groups).
+- Questionnaires: cheap, low response. Structured interviews: easy to compare. Unstructured: depth. Observation: participant or not, **covert** or **overt**.
+- Ethics: informed consent, privacy, no harm, no lies, legal.
+! Mixing reliability and validity.
+? Why might covert observation give more valid data? | People do not know that they are watched, so they act as they normally do.
+## 2 Identity: self and society
+# 2.1 Learning identity
+- Culture, **norms** (rules of behaviour), **values** (beliefs on what matters), roles, status. **Ascribed**: born with. **Achieved**: earned.
+- Primary socialisation: family. Secondary: school, peers, media, religion, work. By copying, rewards, canalisation (steering to certain toys or interests).
+- Feral children are used to argue for nurture. Functionalists: shared values. Marxists: teaches workers to obey. Feminists: teaches gender roles.
+# 2.2 Social control
+- **Formal**: law, police, courts, prison, army. **Informal**: a look, praise, gossip, being left out. Positive and negative **sanctions**.
+- Resistance: protest, subcultures.
+# 2.3 Social identity
+- Age, gender, ethnicity, class. Online people can build a digital self: freedom, but pressure and false images.
+- Globalisation: **hybrid** identities, one global culture, or **cultural defence** of local ways. Postmodernists: we pick and mix who we are.
+! Writing about personality. Sociology looks at groups and society.
+? Give one way that the hidden curriculum teaches norms. | Bells and deadlines teach pupils to be on time and to obey rules.
+## 3 Stratification and inequality
+# 3.1 What it is
+- Society in layers. **Closed**: caste, ascribed. **Open**: class, movement is possible. **Meritocracy**: rewards for talent and effort. **Social mobility**: moving up or down.
+- **Life chances**: health, schooling, housing, work, length of life. **Intersectionality**: class, gender, ethnicity and age act together.
+- Marxists: owners exploit workers, a **reserve army of labour** keeps wages low. Labelling: a label can become a **master status** and a self-fulfilling prophecy.
+# 3.2 Reducing it
+- Progressive tax, benefits, minimum wage, equality laws, welfare state, universal basic income, NGOs.
+- New Right: welfare makes people depend on it. Marxists: welfare only hides the unfair system. Feminists: laws do not change attitudes.
+# 3.3 Between societies
+- Migration: push and pull factors. Transnational companies, climate change, pollution. Explained by colonialism, capitalism and patriarchy.
+? Why might a law on equal pay not end the pay gap? | Women may still do more unpaid care, work part time, or be passed over for senior jobs.
+## 4 Family
+# 4.1 Types
+- Nuclear, extended (**beanpole**: many generations, few in each), reconstituted, lone parent, childless, empty nest. Also friends as family, shared and single households.
+- Marriage: arranged, love, empty shell, monogamy, serial monogamy. New Right: the nuclear family is best. Postmodernists: many types, all by choice.
+# 4.2 What it does
+- **Functionalists**: socialises children, gives care and money. Parsons's **warm bath**: home relaxes the worker. Some functions have gone to schools and hospitals.
+- **Marxists**: makes the next workers, buys goods, passes on ideas that suit the rich. **Feminists**: patriarchy, violence, **triple shift** (job, housework, emotional care).
+# 4.3 Change
+- Fewer births, longer lives, later parenthood, more divorce: easier law, less stigma, women earn, less religion. More living together.
+- **Symmetrical family**: roles similar. Sandwich generation: care for parents and children. Boomerang children: come back home.
+! Giving only one side in a 15 mark answer. Argue both, then decide.
+? Give two reasons why divorce has gone up in many countries. | The law makes it easier, and more women have their own income so can leave an unhappy marriage.
+## 5 Education
+# 5.1 Schooling
+- Formal: taught and tested. Informal: learned in life. **Hidden curriculum**: values learned without being taught as a lesson.
+- State, private, selective, single-sex, co-ed, faith, international. Also home, online, vocational and progressive schooling.
+# 5.2 What it is for
+- Functionalists: shared values, skills, **role allocation** by merit. Marxists: merit is a **myth**, schools make workers who obey. Feminists: patriarchy through subjects, role models and expectations.
+# 5.3 Why results differ
+- **Class**: money, space, **cultural capital** (knowledge and taste that schools reward), language, labels. **Ethnicity**: racism, ethnocentric curriculum, language, few role models. **Gender**: socialisation, expectations, subcultures. **Global**: poverty, distance, girls kept at home.
+- Compensatory education gives extra help to poorer pupils.
+! Saying all pupils from one group do badly. These are patterns, not rules.
+? What is a self-fulfilling prophecy at school? | A teacher labels a pupil as weak, treats them so, and the pupil believes it and does badly.
+## 6 Crime, deviance and social control
+# 6.1 Meaning and measuring
+- **Crime** breaks the law. **Deviance** breaks norms. Both change with time and place.
+- White-collar, corporate, green, cyber, hate, organised, violent, property. Police figures miss the **dark figure**: crime not reported or recorded. Victim surveys and self-report studies find more, but people may forget or lie.
+# 6.2 Patterns and explanations
+- More often recorded: young, male, working class, some minority groups. Partly real, partly because of where police look.
+- **Strain** (Merton): goals without legal means. **Status frustration** (Cohen). **Labelling** (Becker): an act is deviant when people call it so. Moral panic: media alarm. **Marxists**: laws protect the rich. **Feminists**: girls are more controlled. **Chivalry thesis**: women are treated more softly.
+# 6.3 Dealing with crime
+- Aims: protect, deter, **retribution** (pay for it), **incapacitation** (remove the chance), **rehabilitation** (change the person).
+- Prison, fines, community work, tagging, curfews, probation, and in some countries corporal or capital punishment. Community policing builds trust, military style can lose it.
+? Give one strength and one limit of labelling theory. | It shows how police and media can create more crime. But it does not say why the person broke the rule the first time.

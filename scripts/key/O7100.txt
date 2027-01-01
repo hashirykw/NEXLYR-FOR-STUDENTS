@@ -1,0 +1,84 @@
+O7100 | 2026 to 2028
+## 1 Production and trade
+# 1.1 Trade and commerce
+- **Trade**: buying and selling. **Commerce**: trade plus the aids to trade. Home trade: retail, wholesale. International: imports, exports.
+- **Aids to trade**: communications, transport, warehousing, advertising, banking, insurance. Logistics plans the movement and storage of goods.
+- E-commerce: online. M-commerce: by phone. S-commerce: through social media.
+# 1.2 Production
+- Primary: takes from nature. Secondary: makes or builds. Tertiary: services, commercial or direct. Quaternary: digital and knowledge.
+- **Specialisation**: more output and skill, but boredom and depending on others.
+- In-house: control of quality and secrets. Outsourced: lower cost, experts. Domestic supply chain: quick. Global: cheap but risky.
+- Intermediaries: wholesaler, retailer, **agent** (never owns the goods, earns commission), **factor** (holds the goods and sells in its own name).
+- EDI: computers of two firms swap documents. Costs: commission, customs duties, packaging, transport, utilities and more.
+! Saying trade and commerce are the same.
+? An agent sells goods for $8000 at 5% commission. How much does the agent earn? | $400.
+## 2 Commercial operations
+# 2.1 Commercial enterprises
+- **Sole trader**: easy, all profit, unlimited liability. **Partnership**: shared capital and work. **Co-operative**: owned and run by members. **Private limited**: limited liability, shares sold privately. **Public limited**: shares to the public. **Public corporation**: owned by the state, for a service everyone needs.
+- **Multinational**: works in several countries. Jobs, skills and tax for the host, but profit leaves and local firms suffer.
+- **Franchise**: pay to use a known name and system. Less risk, but fees and rules.
+- Location: labour, market, transport, power, raw materials, suppliers, rivals, government help. An online firm needs internet, warehouse space, technical staff and logistics.
+# 2.2 Outsourcing
+- Growing in manufacturing and in logistics: another firm makes, stores or delivers.
+# 2.3 Retailing
+- Market stall, itinerant trader, vending machine, independent shop, speciality, multiple chain, supermarket, hypermarket, department store, online.
+- Small shops live on through long hours, location, personal service and informal credit.
+- Techniques: branding, own brands, self-service, barcodes, loyalty schemes, after-sales service. Trends: omnichannel, click and collect, self-checkout, QR codes, **dropshipping** (the supplier sends the goods straight to the customer).
+# 2.4 Wholesaling
+- Breaks bulk, stores, gives credit, offers choice and advice. Cash and carry and voluntary chains help small shops to compete.
+# 2.5 Documents
+- Home, in order: enquiry, quotation, order, delivery note, invoice, credit note, statement of account, receipt.
+- **Credit note**: lowers what the buyer owes, for returns or an overcharge. **Bill of lading**: sea, shows who owns the goods. **Air waybill**: air, not a document of ownership. **Certificate of origin**: where made. **Documentary credit**: a bank promises to pay.
+# 2.6 Communication
+- Letter, phone, face to face, videoconference, email, web chat, social media, posters. Choose by urgency, cost, security, distance, need for a record.
+! Mixing an invoice (asks for payment for one order) with a statement (all dealings in the month).
+? Goods arrive damaged and are sent back. Which document does the seller send? | A credit note.
+## 3 Globalisation of trade
+# 3.1 International trade
+- Good: more choice, cheaper goods, jobs, investment. Hard: distance, language, payment, documents, duties, exchange rates, laws.
+= balance of trade = exports of goods − imports of goods | visible trade
+= balance of payments = money in − money out | goods, services and more
+- **Tariff**: a tax on imports. **Quota**: a limit on amount. **Embargo**: a ban. Trading bloc: no or low tariffs between members, but less freedom and more rivals.
+- Governments help exporters with trade fairs, cheap loans and insurance guarantees.
+# 3.2 Global supply chains
+- Upstream: suppliers. Enterprise: the firm. Downstream: to the customer. Risks: weather, disasters, money, ethics, technology, politics. Assess risk and keep a second supplier.
+? Exports of goods $60m, imports $74m. Services bring in $20m more than they cost. Find both balances. | Trade: −$14m. Goods and services together: +$6m.
+## 4 Logistics in commerce
+# 4.1 Transport
+- **Road**: door to door, traffic. **Rail**: heavy loads far over land. **Air**: fast, costly, for light, dear or fresh goods. **Sea**: cheap for bulk, slow. **Pipeline**: oil, gas, water, high cost to build.
+- **Containers**: less handling, damage and theft, quick change between ships and lorries, but costly equipment and empty returns. Transshipment: moving goods from one ship to another on the way.
+# 4.2 Warehousing
+- Holds goods made in one season for use all year, protects them, steadies prices. **Bonded**: duty is not paid until goods leave. Cold storage, cash and carry, regional distribution centres.
+- Robots, sorting and voice picking: fewer errors, lower wages, better stock control, but a high first cost.
+! "It is fast" with no link to the goods in the question.
+? Which transport suits fresh flowers to another continent, and why? | Air. They rot quickly and are light for their value.
+## 5 Aids to trade
+# 5.1 Advertising
+- Informative, persuasive, **collective** (a whole industry), competitive. Media: TV, radio, press, posters, online, social. Choose by audience, cost, coverage, law and culture, timing.
+- Appeals: emotion, fear, humour, ambition, celebrity. **Sales promotion**: short-term push, such as coupons, samples, loss leaders, competitions.
+# 5.2 Banking
+- Current account for payments, savings account for interest. **Standing order**: fixed amount, you set it. **Direct debit**: amount can change, the receiver asks for it. Loan: fixed sum. Overdraft: take out more than you have, interest on what you use.
+- Digital: any time, quick, but fraud, no internet, closed branches.
+# 5.3 Insurance
+- Many pay premiums into a **pool** that pays the few who lose. It gives confidence to trade. Proposal form, cover note, policy, claim. A **broker** finds the best cover.
+- Risks: fire, theft, motor, premises, employer's liability (staff), public liability (visitors), **consequential loss** (profit lost after a fire).
+# 5.4 Finance
+- Short term: trade credit, overdraft, factoring, hire purchase, leasing. Long term: shares, loans, debentures, venture capital, crowdfunding, retained profit.
+= revenue = price × units sold | before any costs
+= gross profit = revenue − cost of sales | net profit = gross profit − expenses
+= gross profit margin = gross profit ÷ revenue × 100 | %
+= mark-up = (selling price − unit cost) ÷ unit cost × 100 | %
+= working capital = current assets − current liabilities | for daily needs
+- **Trade discount**: for buying in bulk. **Cash discount**: for paying early.
+! Dividing by revenue for mark-up. Divide by **cost**.
+? Goods of $500, trade discount 20%, then cash discount 5%. What is paid? | $400, then $380.
+? Revenue $90 000, cost of sales $54 000, expenses $21 000. Find the gross margin and net profit. | 40%. $15 000.
+? Premium is $3 for each $1000 of cover. Find the premium for $250 000. | $750.
+## 6 Sustainability and ethics
+# 6.1 Sustainable supply chains
+- Less packaging, clean materials, fuller lorries, recycling, free repairs, selling used goods, fewer returns, care with water.
+# 6.2 Ethics
+- Doing what is right, not only what is legal. **Fair trade**: a fair price and good conditions for growers. Bad: misleading adverts, unsafe dumping.
+# 6.3 Consumer protection
+- Laws stop false claims, unsafe goods, wrong weights. The buyer keeps the receipt, complains to the seller, then to a consumer body. The seller repairs, replaces or refunds.
+? Give one cost and one gain for a shop that cuts packaging. | It may pay to redesign packs, but it then saves on materials and transport and wins customers who care.
