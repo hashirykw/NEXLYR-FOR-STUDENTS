@@ -1,0 +1,55 @@
+A9607 | 2027
+## The course and the key concepts
+# Four components
+- **1** Foundation Portfolio, 50 marks: a film opening (up to 2 minutes) or a magazine, a blog, a creative reflection. **2** Media Texts and Contexts, 2 hours, 50 marks. **3** Advanced Portfolio, 50: a campaign in three forms. **4** Critical Perspectives, 2 hours, 60.
+# Language, representation, industry, audience
+- **Language**: signs. Denotation is what we see, connotation what it suggests. Codes: technical, symbolic, written. Genre: patterns that we expect, repeated and changed.
+- **Representation**: media do not show the world, they **build** a version. Who is shown, how, by whom, who is missing?
+- **Industry**: who makes, pays, shares. **Audience**: who is it for, how do they respond?
+# Useful theory
+- Barthes (signs, codes), Todorov (balance, problem, new balance), Propp (character roles), Lévi-Strauss (opposites), **Hall** (encoding and decoding: preferred, negotiated, oppositional), **Mulvey** (male gaze), Gauntlett (identity), Blumler and Katz (uses and gratifications), Curran and Seaton (power of owners), Jenkins (fans). The syllabus names none, so use those that help.
+! Naming a theorist with no link to the text.
+? A hero walks out of shadow into white light. Give denotation and connotation. | Denotation: a figure moves from dark to light. Connotation: hope, truth or rebirth.
+## Component 2, TV drama extract
+# Camera
+- Shots: establishing, long, mid, close-up, two-shot, over-the-shoulder, point of view, aerial. Angles: high (weak), low (strong), canted (unease). Moves: pan, tilt, track, crane, steadicam, hand-held, zoom. Framing: rule of thirds, deep or shallow focus, focus pull.
+# Sound
+- **Diegetic**: in the story world. Non-diegetic: added. Synchronous, sound bridge, motif, ambient, voiceover, silence.
+# Mise-en-scène
+- Setting, costume, make-up, props, **lighting** (high key, low key), colour, position of people.
+# Editing
+- Shot/reverse shot, eyeline match, match on action, jump cut, crosscutting, cutaway, dissolve, fade, slow motion, ellipsis. Fast cuts: tension. Long take: real time.
+# The answer
+- Example, technique, meaning, **representation**. Cover all four areas. Take notes in a grid while you watch.
+! Telling the plot of the extract.
+? A teacher is filmed from below, the pupil from above. What does it represent? | Power sits with the adult. The pupil looks small, so we may side with them.
+## Component 2, media contexts
+# Ownership and change
+- **Conglomerate**: owns many firms. **Vertical integration**: owns making, sharing and showing. Horizontal: owns rivals. Diversification. **Synergy**: products sell each other. **Convergence**: many media on one device.
+- Funding: adverts, subscription, licence fee, crowdfunding. Streaming has changed release, price and piracy. National and local audiences.
+# Audiences
+- Mass or niche. Groups by age, gender, class, lifestyle. Learn **one recent case study** well, big and small firm if you can: budget, makers, marketing, release, audience, results.
+! A case study from long ago. Most examples should be from the last five years or so.
+? How does vertical integration help a film studio? | It keeps the profit at each stage and can promise its own film good screens and streaming space.
+## Components 1 and 3, portfolios
+# Making
+- Research real products, test shots, drafts, feedback, changes. Blog all of it with pictures and reasons.
+- Film opening: genre, mood, titles, a question that makes us want more. Magazine: masthead, main image, cover lines, grid, house style.
+- Campaign of three parts: music video, trailers, documentary or short film as the large part. One **brand** runs through them: colours, type, star image.
+# Reflection
+- How does it use or challenge conventions? How does it represent people? Who is it for, and how would it reach them? How did your skills with technology grow? Prove it with stills and links.
+! Saying "we worked hard". Show a choice, a reason and an effect.
+? What ties a music video, a social media page and a digipak together? | A consistent star image: the same colours, type, mood and message.
+## Component 4, critical perspectives
+# The paper
+- Section A: two of three topics, 30 marks. Section B: **media ecology**, 30 marks, with examples from two or more media forms.
+# Media regulation
+- Age ratings, press codes, advertising rules, online law. Protect children and truth, or limit freedom? Self-regulation or law? Online content crosses borders, so control is hard.
+# Postmodern media
+- **Pastiche** (style copied), **parody** (mocks), **intertextuality**, self-reference, mixed genre, broken time, hyperreality. Is it new, or only play? Baudrillard, Lyotard.
+# Power and the media
+- Who gets a voice? Ideology, hegemony, agenda setting, campaigns, fake news, citizen journalism.
+# Media ecology
+- Media are an environment that changes how we think and live (McLuhan, Postman). Algorithms, data, net neutrality, public and private self, globalisation, hardware and software.
+! Writing on examples only. Argue a point and use the examples as proof.
+? "We shape our tools and then our tools shape us." Give an example. | We made the feed to share news. Now short, constant posts shape how long we look and what we think is worth sharing.

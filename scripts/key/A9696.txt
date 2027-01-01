@@ -1,0 +1,76 @@
+A9696 | 2027 to 2029
+## 1 Hydrology, rivers and floods
+# The papers
+- Papers 1 (physical) and 2 (human): 1 hour 30 minutes, 60 marks, three structured questions and one essay. Papers 3 and 4: two topics out of four in each, one structured question and one essay a topic.
+# 1.1 Drainage basin
+= P = Q + E ± ΔS | water balance: rain = run-off + evapotranspiration ± change in storage
+- Stores: interception, surface, soil, groundwater. Flows: infiltration, percolation, overland flow, throughflow, baseflow. **Lag time**: peak rain to peak flow. Flashy when steep, wet, hard, built up.
+# 1.2 River processes
+- **Hjulström**: sand is easiest to pick up, as clay sticks together and gravel is heavy. Flow: laminar, turbulent, helicoidal. Forms: waterfalls, gorges, riffles and pools, meanders, braids, floodplain, levées, bluffs, deltas.
+# 1.3 Floods
+= recurrence interval = (n + 1) ÷ rank | years
+- Hard: dams, levées, straightening. Soft: afforestation, zoning, wetland. Forecasts, insurance. **Case: one recent flood.**
+! Explaining a hydrograph by rain only. Add rock, slope, soil, land use.
+? The highest flow in 24 years of records has rank 1. Find its recurrence interval. | 25 years. It can still come two years running.
+## 2 Atmosphere and climate
+# 2.1 Energy
+- Day: sun in, less reflection (**albedo**), sensible and latent heat, longwave out. Night: no sun, longwave loss. The tropics gain, the poles lose, and winds and currents share heat: Hadley, Ferrel, Polar cells, ITCZ, jet streams.
+# 2.2 Weather
+- Air cools to dew point: rises, meets cold, radiation. Rain: convection, frontal, orographic. Fog: radiation, advection. Dew, frost, hail, snow.
+# 2.3 Global warming
+- Proof: ice cores, pollen, tree rings. Gases differ in warming power: methane per kg is far above CO₂. Natural: orbit, sun, volcanoes. Human: fuels, forest, farms, cement.
+? Why are clear winter nights the coldest? | No clouds to send longwave heat back, and a long night to lose it.
+## 3 Earth processes
+# 3.1 and 3.2 Plates
+- Evidence: fit of coasts, fossils, rock, **magnetic stripes**, age of the sea floor. Forces: convection, ridge push, **slab pull**. Divergent: ridges, rift valleys. Convergent: trench, island arc, fold mountains. Transform: earthquakes.
+# 3.3 Mass movement
+- Heave, flow, slide, fall. **Shear stress** up (weight, steep, water) or **shear strength** down. People: cuttings, clearing, water leaks. Help: pins, nets, drains, grading, trees, planning. **Case: one event.**
+! Saying that water "lubricates" and no more. It raises pore pressure and adds weight.
+? Name the process that forms an island arc. | Ocean plate sinks under ocean plate, it melts as fluids enter the mantle, and volcanoes rise through the sea.
+## 4 Population and migration
+# 4.1 and 4.2 Population
+- Distribution by climate, soil, water, jobs. TFR about 2.1 replaces a population. **DTM**: five stages, built on Europe, leaves out migration, so judge it with care.
+= dependency ratio = (0 to 14 + 65 and over) ÷ (15 to 64) × 100 | per 100 of working age
+- Ageing: pensions, care, tax, but experience and "silver" spending. **Case: policies in two countries.**
+# 4.3 Migration
+- Forced or voluntary, internal or international, permanent or temporary. **Lee**: push, pull, obstacles in between. Source: money home, less pressure, lost skills. Host: workers, culture, tension. **Case: one country.**
+? Why can a country's population grow while fertility is under 2.1? | Migration, or a youthful population with many people still of an age to have children.
+## 5 Water resources
+# 5.1 to 5.3 Use, security, strategies
+- **Stress**: under about 1700 m³ per person a year. **Scarcity**: under 1000. Physical: not enough. **Economic**: no money or pipes to get it. Virtual water: used to make goods.
+- Supply: dams, transfers, desalination, harvesting, groundwater. Demand: meters, price, drip irrigation, reuse, teaching. Shared rivers cause tension. **Case: one country.**
+? Why is demand management often cheaper than a dam? | Saving water needs small parts and price changes, with no flooding, moving of people or silt.
+## 6 Urban areas
+# 6.1 and 6.2 Growth and structure
+- Urbanisation, suburbanisation, **counter-urbanisation**, re-urbanisation. Primate city: far bigger than the rest. World cities: London, New York, Tokyo. Models: Burgess rings, Hoyt sectors, Harris and Ullman nuclei. CBD: high land price, tall, now changing with online shops.
+# 6.3 Sustainable cities
+- Waste, transport, housing, green space, air. BRT, cycle lanes, upgrading informal settlements. **Case: one city.**
+! Using a model as if every city fits it.
+? Why might a city centre gain residents again? | New flats on old industrial land, short trips to work, and city life attract young professionals.
+## Paper 3: tropical and coastal
+# 7 Tropical
+- Rainforest: 27 °C, over 2000 mm. Savanna: wet and dry season with the ITCZ. Deep **chemical weathering**, tors, bornhardts, tower karst. Oxisols: leached, iron rich. **Gersmehl**: biomass is the big store in rainforest, soil in savanna.
+# 8 Coasts
+- Refraction puts energy on headlands. Sediment cell: sources, moves, sinks. Spits, bars, tombolos, barrier islands, dunes (embryo to fixed), salt marsh. Coral: 23 to 29 °C, clear, salty. **Fringing, barrier, atoll** (Darwin: sinking volcano).
+- Hold the line, advance, retreat, do nothing. **Case: one coast.**
+? Why does rainforest soil lose fertility so fast after clearing? | Most nutrients sit in the biomass. When it goes, heavy rain leaches the little that is left.
+## Paper 3: hazardous and arid
+# 9 Hazards
+- Earthquake: P, S and surface waves, liquefaction, tsunami. Volcano: VEI, pyroclastic flow, lahar, ash, lava. Cyclone: 26 to 27 °C sea, 5° from the Equator, low shear, **Saffir–Simpson**. Wildfire: fuel, oxygen, heat, wind, slope. Risk = hazard × vulnerability ÷ capacity. **Case: a place with two or more hazards.**
+# 10 Arid
+- Causes: high pressure belt, rain shadow, far from sea, cold currents. Wind: yardangs, zeugen, barchans, seif dunes. Water, rare but strong: wadis, alluvial fans, bajadas, playas. Plants: deep roots, succulents, short lives. Salt soils. Desertification and salinisation. **Case: one area.**
+! Saying deserts are shaped by wind only. Floods, now and in the past, do a great deal.
+? Why do cold currents make coasts dry? | Cool sea air holds little water and does not rise, so fog forms but rain seldom does.
+## Paper 4: climate governance and environment
+# 11 Climate change
+- **Feedback**: less ice, less albedo, more warming (positive). Tipping points: ice sheets, permafrost, Amazon. IPCC reports, Paris 2015: well below 2 °C. Mitigate or adapt. Who pays? **Case: two countries.**
+# 12 Environment
+- Energy mix: cost, security, carbon. Renewables are not steady, so need storage and grids. Rural harm: mining, overgrazing, chemicals. Urban: air, waste, water. **Cases: two countries' electricity, one rural area, one urban.**
+? Give an example of negative feedback in climate. | More warmth, more evaporation, more low cloud, which reflects sunlight and cools.
+## Paper 4: trade, aid, tourism, disease
+# 13 Trade, aid and tourism
+- Terms of trade, comparative advantage, WTO, UNCTAD, TNCs, trading blocs, fair trade. Aid: bilateral, multilateral, NGO, tied, relief or development. Tourism: **multiplier**, leakage, carrying capacity, Butler. **Cases: trade in two countries, two tourist areas.**
+# 14 Disease
+- **Endemic**: always there. **Epidemic**: sudden rise. **Pandemic**: across the world. Prevalence: all cases, incidence: new ones. Influenza: droplets, mutates. Cholera: water. Malaria: mosquito, warm and wet. Diffusion. Vaccines, tests, WHO. **Cases: a country for each disease, a pandemic since 2000 in two countries, one eradication programme.**
+! A case study with no names, dates or figures.
+? Why was smallpox easier to wipe out than malaria? | It lived only in people and had a good vaccine. Malaria has a mosquito carrier and a parasite that becomes resistant.

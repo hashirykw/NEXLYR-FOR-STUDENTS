@@ -1,0 +1,76 @@
+A9084 | 2026 to 2028
+## Paper 1: where law comes from
+# The papers
+- Each paper is 1 hour 30 minutes. Paper 1 English Legal System, 75 marks. Paper 2 Criminal Law, 60. Paper 3 Contract, 75. Paper 4 Tort, 75.
+# Principles
+- Common law: judges' decisions. Civil law: a code. **Adversarial**: two sides, a neutral judge. Inquisitorial: the judge looks for facts. **Rule of law**: no one is above it.
+- Criminal: state against a person, beyond reasonable doubt. Civil: person against person, balance of probabilities.
+# Parliament and delegated legislation
+- Green paper, white paper, bill: first reading, second reading, committee, report, third reading, other House, **Royal Assent**. Parliament is supreme.
+- Delegated: Orders in Council, statutory instruments, bylaws. Quick and expert, but less democratic. Control: affirmative or negative resolution, committees, **judicial review** (ultra vires).
+# Statutory interpretation
+- **Literal**: plain words (Whiteley v Chappell). **Golden**: avoid absurdity (Re Sigsworth). **Mischief**: what gap was the Act to fill (Smith v Hughes, Heydon's Case). **Purposive**: aim of the Act.
+- Ejusdem generis: general words follow the kind in the list. Intrinsic aids: inside the Act. Extrinsic: outside, such as Hansard (Pepper v Hart).
+# Precedent
+- **Ratio decidendi** binds. **Obiter dicta** persuades. Supreme Court can depart from its own past decisions (Practice Statement 1966). Court of Appeal follows itself, apart from the exceptions in **Young v Bristol Aeroplane**. Overrule, reverse, distinguish.
+! Mixing overrule (later case, higher court) with reverse (same case, on appeal).
+? A bylaw bans "dogs, cats and other animals" in a shop. Does it cover a lion? | By ejusdem generis, probably only house pets. But the purposive approach would surely keep the lion out.
+## Paper 1: courts, police and people
+# Civil and criminal courts
+- County Court, High Court, Court of Appeal, Supreme Court. Tracks: small claims, fast, multi. **ADR**: negotiation, mediation, conciliation, arbitration (binding, Arbitration Act 1996).
+- Summary: Magistrates. Either way: one or the other. Indictable: Crown Court with a jury. Bail Act 1976: a right to bail unless there is good reason to refuse.
+# Police powers, PACE 1984
+- Stop and search: s1, reasonable suspicion, Code A. Arrest: **s24**, suspicion and necessity. Detention: 24 hours, 36 for an indictable offence, up to 96 with magistrates. Rights: tell someone (s56), a solicitor (s58). Evidence out: **s76** oppression, **s78** unfair.
+# People
+- Judges: chosen by the Judicial Appointments Commission, independent. Barristers: court. Solicitors: clients and papers, some in court. Legal executives. **Magistrates**: local, unpaid, trained. **Jury**: 12, aged 18 to 75, picked at random: public trust, but no reasons given.
+? Is a jury a good way to try long fraud cases? Give both sides. | For: ordinary people judge honesty. Against: months of hard figures, and no reasons given, so errors stay hidden.
+## Paper 2: elements of a crime
+# Actus reus
+- Conduct, result, state. **Omission**: liable only with a duty, such as by contract (Pittwood), by taking on care (Stone and Dobinson), or by making the danger (Miller). Causation: but for (White), operating and substantial (Smith), thin skull (Blaue).
+# Mens rea
+- **Direct intent**: aim. **Oblique**: virtually certain and the person knew it (Woollin). **Recklessness**: sees the risk and takes it (Cunningham, R v G).
+! Mixing motive and intention. A kind motive is no defence.
+? A man sets fire to a shop for insurance, knowing that the guard inside will almost surely die. Intent to kill? | Death was not his aim. But if it was virtually certain and he knew it, a jury may find intent under Woollin.
+## Paper 2: property crimes and sentencing
+# Theft and more
+- **Theft** s1: dishonestly appropriates property belonging to another with intent to deprive permanently. Appropriation: any right of the owner (Gomez). Dishonesty: what the person knew, then ordinary standards (Ivey, Barton and Booth).
+- **Robbery** s8: theft with force at the time and in order to steal. **Burglary** s9(1)(a): enters as a trespasser **with intent**. s9(1)(b): once inside, steals or harms. Aggravated s10: with a weapon. Blackmail s21: unjustified demand with menaces. Handling s22.
+- Making off without payment: Theft Act 1978 s3. Criminal damage: 1971 Act, lawful excuse s5. **Fraud Act 2006**: s2 false statement, s3 failing to tell, s4 abuse of position, s11 services.
+# Sentencing
+- Aims: punish, deter, reform, protect, repair. Prison, community order, fine, discharge. Worse: weapon, past crimes, weak victim. Better: early guilty plea, remorse. Young people: the aim is to stop more crime, and their welfare counts.
+! Leaving out an element of theft because it seems clear. Take all five in turn.
+? Sam goes into a shop's staff room to get warm, then takes a phone. Which offence? | Burglary under s9(1)(b): he was a trespasser in part of a building and then stole. Not (a), as he had no intent when he entered.
+## Paper 3: making a contract
+# Offer and acceptance
+- **Offer**: ready to be bound. Invitation to treat: shop display (Fisher v Bell, Boots), most adverts (Partridge v Crittenden). Unilateral: Carlill. Counter-offer ends the offer (Hyde v Wrench). Postal rule: binds on posting (Adams v Lindsell). Silence is not acceptance (Felthouse v Bindley).
+# Intention, consideration, capacity
+- Family: presumed no (Balfour), unless apart (Merritt). Business: presumed yes.
+- Consideration: must be sufficient, need not be adequate (Chappell v Nestlé). Past is no good (Re McArdle). Existing duty: no (Stilk v Myrick), unless a practical benefit (Williams v Roffey). Part payment does not clear a debt (Foakes v Beer). **Promissory estoppel**: High Trees, a shield, not a sword.
+- Minors: bound for necessaries (Nash v Inman) and good contracts of service.
+? Ali offers a bike for $100. Sara says "$80?" He says no. She says "then $100". Contract? | No. Her $80 was a counter-offer that ended his offer. Her last words are a new offer that he may accept or refuse.
+## Paper 3: terms, ending, remedies
+# Terms
+- **Condition**: breach lets you end the contract. **Warranty**: damages only. **Innominate**: depends on how serious (Hong Kong Fir). Consumer Rights Act 2015: s9 satisfactory quality, s10 fit for purpose, s11 as described, s49 care and skill.
+- Exemption clauses: signed (L'Estrange v Graucob), fair notice in time (Olley, Parker), contra proferentem, UCTA 1977 (between businesses), CRA 2015 (consumers). Nobody can exclude death or injury by negligence.
+# Discharge and remedies
+- Performance (Cutter v Powell, with exceptions), breach, actual or anticipatory. **Frustration**: Taylor v Caldwell, Krell v Henry. Not for mere extra cost (Davis v Fareham) or your own fault. 1943 Act shares losses.
+- Damages: put you where performance would have. Remoteness: **Hadley v Baxendale**. Mitigate. Equity: specific performance, injunction, rescission, only when fair.
+! Jumping to damages before showing that there is a contract and a breach.
+? A hired hall burns down by accident before a concert. Is the owner liable? | No. Taylor v Caldwell: the contract is frustrated. The 1943 Act then deals with money already paid.
+## Paper 4: negligence
+# Duty, breach, damage
+- **Donoghue v Stevenson**: neighbour. **Caparo**: foreseeable, proximate, fair, just and reasonable. Robinson (2018): use set cases first, Caparo for new ones.
+- Breach: the reasonable person (Blyth). Learners: same standard (Nettleship). Children: their age (Mullin v Richards). Doctors: **Bolam**, Bolitho. Risk, harm, cost, use.
+- But for: Barnett. Remoteness: **Wagon Mound**, the kind of harm must be foreseeable. New acts can break the chain.
+# Special duties
+- Pure economic loss: mostly no (Spartan Steel). Negligent statement: **Hedley Byrne**, special relationship. Nervous shock: primary and secondary victims, **Alcock**: close tie, near in time and place, own senses.
+? A learner driver hits a wall, trying their best. In breach? | Yes. Nettleship v Weston: the standard is that of a competent driver.
+## Paper 4: land, person, defences
+# Land
+- Occupiers 1957: lawful visitors, reasonable safety, more care for children. 1984: trespassers, if danger is known and protection is reasonable. **Nuisance**: unreasonable use: place, time, sensitivity, malice. Coming to the nuisance is no defence (Sturges v Bridgman). **Rylands v Fletcher**: brings a dangerous thing, non-natural use, it escapes, foreseeable harm (Cambridge Water). Trespass: direct entry, no harm needed.
+# Person
+- **Assault**: fear of immediate force. **Battery**: force without consent. **False imprisonment**: total restraint, even if unaware.
+# Defences and remedies
+- **Volenti**: agreed to the risk. **Contributory negligence**: 1945 Act, damages cut. Necessity, illegality, statutory authority. Damages: special (known loss), general. Injunction.
+! Taking volenti from knowledge only. The person must freely **accept** the risk.
+? Damages are $20 000 and the claimant is 25% to blame. What is paid? | $15 000.

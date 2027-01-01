@@ -1,0 +1,87 @@
+A9231 | 2026 to 2027
+## Further Pure 1
+# 1.1 Roots of polynomials
+- Papers 1 and 2: 2 hours, 75 marks each. Papers 3 and 4: 1 hour 30 minutes, 50 marks each. MF19 is given.
+= ax³ + bx² + cx + d: Σα = −b/a, Σαβ = c/a, αβγ = −d/a | quartic: signs go −, +, −, +
+= Σα² = (Σα)² − 2Σαβ | for higher powers put the root into the equation: aS₃ + bS₂ + cS₁ + 3d = 0
+- New roots: for y = 1/x or y = x + k, make x the subject and substitute.
+# 1.2 Rational functions
+- Vertical asymptote: denominator 0. **Oblique**: divide out when the top is one degree higher. Range: set y = f(x), make a quadratic in x, use b² − 4ac ≥ 0.
+- y² = f(x): only where f(x) ≥ 0, mirrored in the x-axis. y = 1/f(x): zeros become asymptotes. y = f(|x|): right side mirrored.
+# 1.3 Series
+= Σr = ½n(n+1), Σr² = ⅙n(n+1)(2n+1), Σr³ = ¼n²(n+1)² | from 1 to n
+- **Differences**: split with partial fractions, write first and last terms, cancel, let n → ∞.
+# 1.4 Matrices
+- (AB)⁻¹ = B⁻¹A⁻¹. Singular: det = 0. Area scale factor = |det|. AB means do B first. Invariant point: Mx = x. Invariant line: points stay on the line.
+# 1.5 Polar coordinates
+= x = r cos θ, y = r sin θ, r² = x² + y² | r ≥ 0
+= area = ½ ∫ r² dθ | find the limits from the sketch
+# 1.6 Vectors
+- Plane: r·n = d. Normal = cross product of two directions. Two planes: line direction = n₁ × n₂.
+= skew distance = |(a₂ − a₁)·(b₁ × b₂)| ÷ |b₁ × b₂| | lines r = a + tb
+= sin θ = |b·n| ÷ (|b||n|) | angle of a line with a plane
+# 1.7 Induction
+- Base case, assume for n = k, prove for k + 1, conclude in words: "true for n = 1, and true for k implies true for k + 1, so true for all positive integers n".
+! Using cos for the angle between a line and a plane. Use sin, or take the answer from 90°.
+? x³ − 2x² + 3x − 4 = 0. Find Σα². | 2² − 2(3) = −2. So two roots are not real.
+? Find Σ 1 ÷ (r(r+1)) from 1 to n. | 1 − 1/(n + 1). To infinity: 1.
+? Find the area inside r = 2 cos θ, −π/2 ≤ θ ≤ π/2. | ½∫4cos²θ dθ = π.
+## Further Pure 2
+# 2.1 Hyperbolic functions
+= cosh²x − sinh²x = 1 | sinh 2x = 2 sinh x cosh x, cosh 2x = 2cosh²x − 1
+= sinh⁻¹x = ln(x + √(x² + 1)) | cosh⁻¹x = ln(x + √(x² − 1)), tanh⁻¹x = ½ ln((1 + x) ÷ (1 − x))
+# 2.2 Matrices
+- det(A − λI) = 0 gives eigenvalues. **A = QDQ⁻¹**, Aⁿ = QDⁿQ⁻¹. Cayley–Hamilton: A satisfies its own characteristic equation, so find A⁻¹. Three planes: a point, a line (sheaf), or nothing in common (prism or parallel).
+# 2.3 and 2.4 Calculus
+= d/dx(sinh x) = cosh x, d/dx(cosh x) = sinh x | no minus sign
+= ∫ 1/√(a² − x²) = sin⁻¹(x/a), ∫ 1/(a² + x²) = (1/a) tan⁻¹(x/a) | and ∫ 1/√(x² + a²) = sinh⁻¹(x/a)
+= Maclaurin: f(0) + f′(0)x + f″(0)x²/2! + … | show each derivative
+= arc length = ∫ √(1 + (dy/dx)²) dx | polar: ∫ √(r² + (dr/dθ)²) dθ
+= surface area = 2π ∫ y ds | about the x-axis
+- Reduction formula: integrate by parts, or split a trig power. Rectangles give bounds on a sum: draw the curve and say if it rises or falls.
+# 2.5 Complex numbers
+= (cos θ + i sin θ)ⁿ = cos nθ + i sin nθ | z + 1/z = 2 cos θ, z − 1/z = 2i sin θ
+- nth roots of unity: e^{2πik/n}, equally spaced, sum 0. C + iS: make a geometric series.
+# 2.6 Differential equations
+= integrating factor = e^{∫P dx} | for dy/dx + Py = Q
+- Second order: auxiliary equation. Different real roots: Ae^{mx} + Be^{nx}. Same: (A + Bx)e^{mx}. Complex p ± qi: e^{px}(A cos qx + B sin qx). Then add the particular integral. If the trial is already in the complementary function, multiply it by x.
+! Putting in the initial conditions before adding the particular integral.
+? Solve y″ − 3y′ + 2y = 4. | y = Ae^{x} + Be^{2x} + 2.
+? Solve cosh x = 2. | x = ± ln(2 + √3).
+## Further Mechanics
+# 3.1 Projectiles
+= y = x tan θ − gx² ÷ (2u²cos²θ) | path
+= range = u² sin 2θ ÷ g | greatest height u² sin²θ ÷ (2g)
+# 3.2 Equilibrium
+- Centre of mass: triangle, ⅓ of a median from the side. Composite: Σmx ÷ Σm, and take away holes. Solid cone: ¼h from the base. Solid hemisphere: ⅜r from the flat face. On the point of toppling the reaction acts at the edge. Slides first if μ is less than the toppling ratio.
+# 3.3 Circular motion
+= a = v²/r = rω² | towards the centre
+- Vertical circle: energy + force along the radius. String: needs T ≥ 0 at the top, v² ≥ gr. Full circle from the bottom: u² ≥ 5gr. On a rod: only v ≥ 0 at the top, u² ≥ 4gr.
+# 3.4 Hooke's law
+= T = λx ÷ l | elastic energy λx² ÷ (2l)
+# 3.5 Variable force
+= F = mv dv/dx = m dv/dt | choose by what the question links
+# 3.6 Momentum
+= speed apart = e × speed together | along the line of centres
+- Oblique: the part along the line of centres changes, the part across it does not.
+! Using the total length in Hooke's law in place of the extension.
+? A ball hits a smooth floor at 10 m/s, 30° to the floor, e = 0.6. Find its upward speed after. | Downward part 5 m/s, so 3 m/s up. Along the floor stays 8.66 m/s.
+? An elastic string has λ = 20 N and l = 0.5 m. Find the tension and energy at 0.1 m extension. | T = 4 N. Energy = 20 × 0.01 ÷ 1 = 0.2 J.
+## Further Probability and Statistics
+# 4.1 Continuous variables
+= F(x) = ∫ f(t) dt, f(x) = F′(x) | median: F = 0.5
+- For Y = g(X): find P(Y ≤ y) first, put it in terms of X, then differentiate.
+# 4.2 t and normal tests
+= t = (x̄ − μ) ÷ (s ÷ √n) | n − 1 degrees of freedom, population must be normal
+= pooled s² = ((n₁ − 1)s₁² + (n₂ − 1)s₂²) ÷ (n₁ + n₂ − 2) | equal variances
+- Paired data: work with the **differences**. Large samples: use normal.
+# 4.3 Chi-squared
+- Expected in a table = row × column ÷ total. Join classes under 5. Degrees: classes − 1 − estimated values, or (r − 1)(c − 1).
+# 4.4 Non-parametric tests
+- No normal needed. **Sign test**: binomial, p = ½. **Wilcoxon signed-rank**: rank the sizes, T is the smaller total, needs symmetry. **Rank-sum**: two separate samples. Reject when T is small enough.
+# 4.5 Probability generating functions
+= G(t) = E(tˣ) | G(1) = 1, mean = G′(1), variance = G″(1) + G′(1) − G′(1)²
+- Independent sum: multiply. Binomial (q + pt)ⁿ, Poisson e^{λ(t − 1)}, geometric pt ÷ (1 − qt).
+! A conclusion that claims proof. Write "there is enough evidence at 5% that ..." in context.
+? f(x) = kx² for 0 ≤ x ≤ 3. Find k and the mean. | 9k = 1, so k = 1/9. E(X) = 81/36 = 2.25.
+? Use the PGF to find the variance of Poisson(λ). | G′(1) = λ, G″(1) = λ². λ² + λ − λ² = λ.

@@ -28,7 +28,7 @@ Newest first. Every change that goes live is added here. No passwords, keys, ban
 - The older short papers stay. Their print version no longer leaves out questions you have not scrolled to.
 **Key notes: the whole syllabus in short points**
 - New page for each subject, such as /notes/o-level-physics-5054/key-notes: every syllabus topic in order, key terms, formulas, where marks are lost, and quick questions with answers. Written in our own words after reading the official syllabus for the 2027 exam.
-- Live so far: O Level Physics, Chemistry, Biology, Mathematics D, Computer Science, Pakistan Studies, Business (7081, the code that replaces 7115), Accounting, Economics and Additional Mathematics. A Level Mathematics, Physics, Chemistry, Biology, Computer Science, Business, Accounting and Economics. O Level English Language, Urdu (3248), Islamiyat, Commerce, Sociology, History, Geography, Literature in English, Global Perspectives, Statistics, Environmental Management, Combined Science, Arabic and French: every O Level subject on the site. More A Level subjects follow.
+- Live for all 46 subjects on the site, O Level and A Level. Topics come from the official syllabus for each exam year. Arabic uses the 2026 syllabus and French the 2022 to 2024 one, as Cambridge's site showed no later one. Business Studies is shown under its new code 7081 and A Level Urdu under 9866. Set texts change by year, so Literature and Urdu teach the skills and tell students to check their own list.
 - On the Notes page they are the first line under the subject, and the site search finds them.
 
 **Light first, and the brand made clear to Google (01 Jan, 23:46)**
