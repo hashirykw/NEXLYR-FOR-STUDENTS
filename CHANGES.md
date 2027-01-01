@@ -32,6 +32,8 @@ Newest first. Every change that goes live is added here. No passwords, keys, ban
 - A Level Mathematics 9709 added: all six papers (Pure 1, 2 and 3, Mechanics, Statistics 1 and 2).
 - A Level Chemistry 9701: all five papers (40 multiple choice, AS structured, practical with results to use at home, A Level structured, planning).
 - A Level Biology 9700: all five papers.
+- A Level Computer Science 9618: all four papers. Every program in the answers (assembly, pseudocode, SQL, Python) was run.
+- A Level Economics 9708: all four papers, with the choice of essays as in the real exam.
 - Every question, number and drawing is our own, written for the current syllabus. Nothing is copied from Cambridge.
 - Each paper has a full mark scheme, a print version with answer lines, and a print version with the mark scheme. Paper 1 marks itself.
 - Estimated grade thresholds on every paper, marked "Our estimate, not official" and based on the June 2026 thresholds. Type a mark to see the estimated grade.
