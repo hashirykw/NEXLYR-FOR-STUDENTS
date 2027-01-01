@@ -6,6 +6,11 @@ Newest first. Every change that goes live is added here. No passwords, keys, ban
 
 ### Live
 
+**The card texture in many more places (18:20)**
+- The printed finish of the plan cards (soft light, engraved circle pattern, fine grain) is now on the page banners, subject cards, flashcards, notes list, question boxes, sign-in and sign-up, forms, table heads, the student and parent portals, and the bottom bar.
+- Home page: the four big cards, the planner and the plain backgrounds have the pattern too. Light and dark, phone and laptop.
+- The sheets you read (notes, practice papers, reports) stay plain, so the words are easy to read.
+
 **Admin panel cleaned up and in the website's theme (18:00)**
 - Gone from the admin panel: teachers, teacher billing, class codes, recorded lectures, the teacher plan and the contact form. They are gone from the website's own code and the sign-up too.
 - New in the admin panel: **Assignments** (set work for everyone, O Level, A Level or one student, then mark what they hand in). Students see it in their portal, parents on their page, and you get a bell notice when work comes in.
