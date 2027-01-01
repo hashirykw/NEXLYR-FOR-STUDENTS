@@ -6,6 +6,11 @@ Newest first. Every change that goes live is added here. No passwords, keys, ban
 
 ### Live
 
+**Home page sections blend (21:12)**
+- Where a dark section meets a light one, the colour now fades on both sides instead of stopping at a line. The engraved grid runs across the join and is printed on both colours. Same in light and dark mode, and into the footer.
+- The white line above "See it working." is gone.
+- Under the subject cards, the dark "Drag, or use the arrows" bar is replaced: the name of the subject in front, two clear arrows with a red slider line, and links to all 46 subjects and IGCSE papers.
+
 **Paid accounts open after approval (21:01)**
 - Choosing a paid plan: fill in the form, add the slip and a note, done. No password is asked. The page and an email say "Your payment is being confirmed" and promise 1 to 2 working hours.
 - Nobody can sign in with that registration until the slip is approved in the admin panel. Approve emails the login ID, a temporary password and a receipt.
