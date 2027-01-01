@@ -1,5 +1,5 @@
 // POST /api/t: one page view or step, passed on to track() with the visitor's country and city from Vercel. No IP address is stored.
-const DB = "https://pklonzjnwvtkddksfjza.supabase.co", KEY = "sb_publishable_BXjAaXWc9P4S9oGIjUpYDw_ZVhorrVz";
+const DB = "https://iwqponrkelgqhhtzykpy.supabase.co", KEY = "sb_publishable_gB8XEOUZqLUYo705AK0TxA_IOJSsl0D";
 export default async function handler(req, res) {
   res.setHeader("Cache-Control", "no-store"); res.statusCode = 204;
   try {
