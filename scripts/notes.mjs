@@ -11,7 +11,7 @@ const L = box.window.NX_DEMO.subjects.map((s) => {
   const dir = dirs.find((d) => d.startsWith(s.level === "A" ? "a-level" : "o-level") && d.endsWith("-" + s.code)); if (!dir) return null;
   const h = rd(`notes/${dir}/index.html`), ch = (h.match(/<!-- ch -->([\s\S]*?)<!-- \/ch -->/) || [])[1] || "";
   const T = [...ch.matchAll(/<a href="([^"]+)"><i>([^<]*)<\/i><span><b>([\s\S]*?)<\/b>([\s\S]*?)<\/span><\/a>/g)].map((m) => ({ u: m[1], n: m[2], t: m[3], d: m[4] })).sort((a, b) => parseFloat(a.n) - parseFloat(b.n));
-  count += T.length; return { ...s, dir, T, sheet: ((h.match(/<h1><span class="sup">[\s\S]*?<\/span>([\s\S]*?)<\/h1>/) || [])[1] || s.name).trim() };
+  count += T.length; return { ...s, dir, T, sheet: ((h.match(/<h1>(?:<span class="sup">[\s\S]*?<\/span>)?([\s\S]*?)<\/h1>/) || [])[1] || s.name).trim() };
 }).filter(Boolean).sort((a, b) => ORD.indexOf(a.level + a.code) - ORD.indexOf(b.level + b.code));
 const card = (s) => { const a = ART(s.level, s.code), id = "t-" + s.dir, n = s.T.length, k = `${s.level}-${s.code}`, N = s.level === "A" ? "A Level" : "O Level";
   return `<li class="nj"><button type="button" aria-expanded="false" aria-controls="${id}" data-s="${s.dir}"><i class="nj-p"><img src="${a.s}" alt="" width="560" height="560" loading="lazy" decoding="async"></i><span><b>${esc(s.name)}</b><small>${s.code}, ${n ? `${n + 1} notes` : "1 note"}</small></span>${DN}</button></li>

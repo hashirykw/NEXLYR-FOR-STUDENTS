@@ -5,6 +5,13 @@ Newest first. Every change that goes live is added here. No passwords, keys, ban
 ## 1 January 2027
 
 ### Live
+**Full Urdu notes (14:00)**
+- 6 new chapters for O Level Second Language Urdu 3248, written for the 2027 papers: reading and matching, notes and summary, emails and letters, grammar, extended writing, translation into Urdu.
+- 109 new flashcards and 19 exam questions. All texts and model answers are our own.
+- A proper Urdu (Nastaliq) font on notes, flashcards and the paper room.
+- The names of the two Urdu papers corrected across the site: "Reading and writing" and "Grammar, writing and translation".
+- The mock exam page is now in the sitemap for Google.
+
 **Full Islamiyat notes (13:50)**
 - 10 new chapters for O Level Islamiyat 2058, in the order of the 2027 papers: the set Quran passages, history of the Quran, the Prophet (pbuh) in Makka, in Madina, the first Islamic community, the set Hadiths, history of Hadith, the Rightly Guided Caliphs, Articles of Faith, Pillars and jihad.
 - 189 new flashcards and 30 exam questions with what earns the marks.

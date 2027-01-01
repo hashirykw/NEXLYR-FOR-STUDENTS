@@ -187,8 +187,8 @@ window.NX_DEMO = {
    "code": "3248",
    "name": "Second Language Urdu",
    "papers": [
-    "Paper 1 · Composition",
-    "Paper 2 · Comprehension"
+    "Paper 1 · Reading and writing",
+    "Paper 2 · Grammar, writing and translation"
    ],
    "sort": 17
   },

@@ -7,7 +7,7 @@ Since 1 January 2027 Hashir wants finished work live: push to `main` once the ch
 - Notes: `scripts/chapters/O5054.mjs` (Physics 5054, Motion). One file for each syllabus, one entry in `chapters` for each topic.
 - Cards: `assets/decks/O5054.json`. `{"topics":[["Title",[["front","back","where the mark goes"]]]]}`. The deck topic title must equal the chapter title.
 - Shapes and boxes come from `scripts/chap-kit.mjs`. Cards can sit beside the chapter as `cards: [...]`; the build writes the deck.
-- Build, in this order: `cd scripts && npm install && node papers.mjs && node services.mjs && node extra.mjs && node guides.mjs && node chapters.mjs && node own.mjs && node more.mjs && node build.mjs`, then delete `scripts/package-lock.json`. Commit the built files.
+- Build, in this order: `cd scripts && npm install && node papers.mjs && node services.mjs && node extra.mjs && node guides.mjs && node chapters.mjs && node own.mjs && node more.mjs && node notes.mjs && node build.mjs`, then delete `scripts/package-lock.json`. Commit the built files.
 - `chapters.mjs` makes the pages, the links on the subject page, the sitemap lines and the deck counts.
 - New look needed? Add to `assets/css/chapter.css`. Keep the page design as it is.
 
@@ -30,6 +30,7 @@ Finish a syllabus topic by topic in syllabus order. Do 2 chapters with their car
 - Open each new page at 1366 and 390 wide: no sideways scroll, no text over a line in the drawings, no script errors.
 
 ## Log (newest first)
+- 1 Jan 2027, 2 pm: O3248, all 6 chapters for the 2027 to 2029 papers (Reading and writing; Grammar, writing and translation). Format and marks checked against the syllabus file. Cambridge does not print a content and language split there, so none is given. Urdu goes in `u()` inside a line and `U()` for a block; the Nastaliq font is in `assets/fonts` and loads only when Urdu is on the page.
 - 1 Jan 2027, 2 pm: O2058, all 10 chapters for Papers 1 and 2. Passages and Hadiths checked against the 2026 to 2027 syllabus file and described, never quoted. Collection of the Quran checked on sunnah.com. No other Quran or Hadith references are given.
 - 1 Jan 2027, 9 am: O1123 composition, and both older chapters brought to the 2027 paper. O2210 7, 8, 9. O5090 9, 10, 11, 17. A9706 2.1, 2.2, 4.2. Checked against the syllabus files. Always look at each drawing: a first heart plan was wrong and was caught only by eye.
 - 1 Jan 2027, 8 am: A9709 1.5, 4.1, 4.4, 5.5. A9702 8, 9, 10. A9708 2.2 to 2.5. A9609 10.2, 10.3. Checked against the 2027 syllabus files.
