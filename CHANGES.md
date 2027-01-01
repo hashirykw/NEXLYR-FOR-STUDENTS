@@ -165,11 +165,19 @@ Newest first. Every change that goes live is added here. No passwords, keys, ban
 **Teacher side**
 - Every teacher page, tool and link is gone.
 
+**Admin panel and database**
+- The database was rebuilt as a new project, with sign-up, sign-in, papers, payments and parent updates.
+- Payments show the season pass and its last day. You can give a student a season pass by hand.
+- Papers list shows free checker papers from visitors, with a "Send marks" WhatsApp button.
+- New "Mock exam" page: dates, fee, open or closed, and every booking with Mark as paid, Cancel and WhatsApp.
+- Visitor and area reports.
+
 ### Next
+- Write the mock exam papers before April.
 - More chapters: A Level Further Maths, Psychology and Sociology, then the rest of each syllabus.
 
 ### Waiting for Hashir
-- **Restore the Supabase project.** Sign-up, sign-in and the paper checker need it.
-- Then: paper checker file, IGCSE in the checker, and the parent updates table.
+- Create the admin login in Supabase, then sign in at admin.yourexaminer.com.
+- Add the JazzCash and Easypaisa details in the admin panel, under Settings.
+- Add the marking key in Supabase, then run the "when marking goes live" file. Until then papers wait to be marked by hand.
 - Make the admin repository private.
-- Sir Mehboob Khan's okay, pictures of notes, bank details, and a time for Google Search Console with your Chrome open.

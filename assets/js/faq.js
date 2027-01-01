@@ -5,7 +5,7 @@ window.NX_FAQ = [
   ['s', 'Can I send handwriting?', "Yes, on every plan. Send photos or a PDF: up to 4 pages a paper on Free, about 6 on Student and Pro. Take a clear photo of each page. If a word can't be read, the report should say so instead of guessing."],
   ['s', 'Do I need an account to try it?', "No. Send your first 3 papers with your name, phone number and email. After that, pick a plan or open an account."],
   ['s', 'Which subjects can it mark?', 'O Level and AS & A Level syllabuses, from Mathematics and the sciences to Islamiyat, Pakistan Studies, Business and Law. Search by name or syllabus code when you start.'],
-  ['s', 'What is marking depth?', 'How closely your paper is read. Quick is the fastest and easier on borderline points. Balanced decides them the way an examiner would, and is the one we recommend. Deep is strict and gives the most detail.'],
+  ['s', 'What is the Accuracy bar?', 'How closely your paper is read. Quick is the fastest and easier on borderline points. Balanced decides them the way an examiner would, and is the one we recommend. Deep is strict and gives the most detail.'],
   ['s', 'What counts as one paper?', 'One upload of up to about 6 pages. A longer paper counts as two or more, and you see that before you send it.'],
   ['s', 'What if a paper fails?', "It doesn't count. If a paper can't be marked, it goes back to you and you can send it again."],
   ['s', 'Is the mark the same as my real grade?', "No. It's a careful estimate to practise with, not an official result. YourExaminer isn't affiliated with Cambridge."],
