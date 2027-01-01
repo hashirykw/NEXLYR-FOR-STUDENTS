@@ -6,6 +6,10 @@ Newest first. Every change that goes live is added here. No passwords, keys, ban
 
 ### Live
 
+**Share pictures: no photos of people (16:41)**
+- The photos of students and parents are gone from every share picture.
+- Home, student and parent pages now use the site's own 3D characters, like the home page. Subjects keep their object pictures.
+
 **Home first screen, one student and parent button, new share pictures (16:38)**
 - The "student or parent" question is gone. Everyone lands on the student home page.
 - One button in the menu switches to the parent side and back. It shows on phones too.

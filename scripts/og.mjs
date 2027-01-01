@@ -8,16 +8,16 @@ globalThis.window = {}; for (const f of ["demo-data", "subject-art"]) (0, eval)(
 const slugs = JSON.parse(fs.readFileSync(path.join(ROOT, "assets/js/home/slugs.js"), "utf8").match(/NX_SLUGS\s*=\s*(\{[\s\S]*?\});/)[1]), subs = window.NX_DEMO.subjects;
 
 // key, title, line under it, picture, hollow letters left and right
-const PAGES = `home|What toppers use.|And never tell.|home|A|*
+const PAGES = `home|What toppers use.|And never tell.|toon-home|A|*
 check|Paper checker|Every lost mark, explained|check|19|20
-for-students|Study less blindly.|Papers, notes and a paper checker|student|A|*
-for-parents|Know how it's going.|The parent portal is free|family|A|*
-parent|Parent portal|Marks, papers and deadlines|parent|A|*
+for-students|Study less blindly.|Papers, notes and a paper checker|toon-student|A|*
+for-parents|Know how it's going.|The parent portal is free|toon-family|A|*
+parent|Parent portal|Marks, papers and deadlines|toon-parent|A|*
 report|Your report|Every lost mark, explained|check|8|10
 example|See one marked.|Line by line, 16 out of 20|check|16|20
-join|Start free.|3 papers checked every month|student|A|*
-portal|Your portal|Papers, planner and progress|student|A|*
-demo|Try the demo.|As a student or as a parent|family|A|*
+join|Start free.|3 papers checked every month|toon-student|A|*
+portal|Your portal|Papers, planner and progress|toon-student|A|*
+demo|Try the demo.|As a student or as a parent|toon-family|A|*
 plans|Simple fees|Start free. Upgrade when you need to|coins|80|180
 mock-exam|Mock exam weekend|10 and 11 April 2027|clock|10|11
 past-papers|Past papers|74 subjects, with a timer|clock|74|A*
@@ -51,10 +51,10 @@ a-level-syllabus|A Level syllabus|Topics and papers for 2027|books|A|L
 o-level-subjects|O Level subjects|Every subject and its code|books|O|L
 a-level-subjects|A Level subjects|Every subject and its code|books|A|L
 cambridge-syllabus-changes|Syllabus changes|What is new for 2027 and 2028|books|27|28
-o-level-means-which-class|O Level: which class?|Classes 9 and 10, explained|student|O|L
-o-level-kya-hai|O Level kya hai?|Asaan Roman Urdu mein|student|O|L
-o-level-questions|O Level questions|Subjects, fees and results, answered|student|O|L
-a-level-questions|A Level questions|Subjects, AS and university, answered|student|A|L
+o-level-means-which-class|O Level: which class?|Classes 9 and 10, explained|toon-student|O|L
+o-level-kya-hai|O Level kya hai?|Asaan Roman Urdu mein|toon-student|O|L
+o-level-questions|O Level questions|Subjects, fees and results, answered|toon-student|O|L
+a-level-questions|A Level questions|Subjects, AS and university, answered|toon-student|A|L
 private-candidates|Private candidates|Register by 4 February 2027|briefcase|4|02
 a-level-equivalence-calculator|A Level to FSc marks|IBCC equivalence, out of 1,100|calculator|11|00
 ibcc-equivalence-calculator|IBCC calculator|O and A Level grades to local marks|calculator|11|00
@@ -77,19 +77,19 @@ const igDir = Object.fromEntries(fs.readdirSync(path.join(ROOT, "past-papers")).
 const cards = [...PAGES, ...subs.map((s) => [`pp-${slugs[s.level + s.code]}`, s.name, `${s.level === "A" ? "A" : "O"} Level ${s.code}`, pic(s.name), s.code.slice(0, 2), s.code.slice(2)]), ...Object.entries(IG).map(([c, x]) => [`pp-${igDir[c]}`, c === "0417" ? "ICT" : x[0], `IGCSE ${c}`, pic(x[0]), c.slice(0, 2), c.slice(2)])].filter((c) => !only.length || only.includes(c[0]));
 
 const logo = fs.readFileSync(path.join(ROOT, "scripts/partials/nav.html"), "utf8").match(/<a class="nb-b"[^>]*>([\s\S]*?)<\/a>/)[1], F = ["dela", "instrument-sans"].map((f) => b64(path.join(ROOT, `assets/fonts/${f}.woff2`)));
-// how each photo sits: the big ones fill the card, objects stand in the middle, portraits stand in a middle panel
-const WIDE = { home: ["#020104", "width:980px;left:116px;top:58px"], student: ["#E3080D", "width:930px;left:165px;top:84px"], check: ["#DE0106", "width:930px;left:160px;top:84px"] }, DARK = { clock: "left:-84px", notes: "left:-42px" }, PANEL = { family: "width:990px;left:-208px;top:66px", parent: "width:600px;left:-60px;top:62px" }, BG = { compass: "#E21815", flask: "#E21815", calculator: "#ED1D1B", coins: "#ED1D1B", keyboard: "#EF1213", briefcase: "#EF1213" };
+// how each photo sits: the checker fills the card, objects stand in the middle, the 3D characters stand on a white circle like the home page
+const WIDE = { check: ["#DE0106", "width:930px;left:160px;top:84px"] }, DARK = { clock: "left:-84px", notes: "left:-42px" }, TOON = { "toon-home": "width:570px;top:98px", "toon-student": "width:520px;top:98px", "toon-family": "width:540px;top:94px", "toon-parent": "width:440px;top:100px" }, BG = { compass: "#E21815", flask: "#E21815", calculator: "#ED1D1B", coins: "#ED1D1B", keyboard: "#EF1213", briefcase: "#EF1213" };
 const css = `@font-face{font-family:D;src:url(data:font/woff2;base64,${F[0]})}@font-face{font-family:B;font-weight:400 700;src:url(data:font/woff2;base64,${F[1]})}*{margin:0;box-sizing:border-box}body{width:1200px;height:630px;overflow:hidden;position:relative;background:var(--bg);color:#fff}
 .g{position:absolute;top:170px;height:190px;width:285px;display:grid;place-items:center;font:400 190px/1 D;letter-spacing:-.04em;color:transparent;-webkit-text-stroke:3px var(--st);white-space:nowrap}.g.l{left:0;text-align:center}.g.r{right:0;text-align:center}
-.p{position:absolute}.fade{position:absolute;inset:0;background:linear-gradient(transparent 46%,var(--sh) 82%)}.pan{position:absolute;left:330px;top:0;width:540px;height:630px;overflow:hidden;background:#E9E9E8}.pan img{-webkit-mask:linear-gradient(transparent,#000 9%)}
+.p{position:absolute}.fade{position:absolute;inset:0;background:linear-gradient(transparent 46%,var(--sh) 82%)}.sun{position:absolute;left:330px;top:92px;width:540px;height:540px;border-radius:50%;background:#F3F4F1}
 .b{position:absolute;left:0;right:0;top:30px;display:flex;justify-content:center;align-items:center;gap:12px;color:var(--lg,#fff)}.b .lg{width:58px;height:45px}.b .ys{fill:var(--ys,#F0382B)}.lw{display:flex;gap:2px}.lw svg{height:26px}
 main{position:absolute;left:300px;width:600px;bottom:34px;text-align:center}h1{font:400 var(--fs)/1.02 D;letter-spacing:-.015em;text-wrap:balance}main p{margin-top:12px;font:700 29px/1.15 B;color:var(--pc,#fff)}`;
 const page = ([, t, s, a, l, r]) => {
   const src = `data:image/webp;base64,${b64(path.join(ART, a + ".webp"))}`, words = Math.max(...t.split(" ").map((w) => w.length)), fs1 = Math.min(t.length <= 10 ? 80 : t.length <= 15 ? Math.floor(880 / t.length) : t.length <= 22 ? 58 : 50, Math.floor(590 / (words * .74)));
   let v = {}, art;
-  if (WIDE[a]) { const k = a === "home"; v = { bg: WIDE[a][0], st: k ? "rgba(240,56,43,.95)" : "rgba(255,255,255,.72)", sh: k ? "#020104" : "#07090D", ys: k ? "#F0382B" : "#07090D" }; art = `<img class="p" style="${WIDE[a][1]};-webkit-mask:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent),linear-gradient(transparent,#000 12%);-webkit-mask-composite:source-in" src="${src}"><div class="fade"></div>`; }
+  if (WIDE[a]) { v = { bg: WIDE[a][0], st: "rgba(255,255,255,.72)", sh: "#07090D", ys: "#07090D" }; art = `<img class="p" style="${WIDE[a][1]};-webkit-mask:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent),linear-gradient(transparent,#000 12%);-webkit-mask-composite:source-in" src="${src}"><div class="fade"></div>`; }
   else if (DARK[a]) { v = { bg: "#020104", st: "rgba(240,56,43,.95)", sh: "#020104" }; art = `<img class="p" style="height:520px;top:${a === "clock" ? 92 : 70}px;${DARK[a]};-webkit-mask:linear-gradient(90deg,#000 88%,transparent)" src="${src}"><div class="fade"></div>`; }
-  else if (PANEL[a]) { v = { bg: "#F0382B", st: "#07090D", sh: "#07090D", lg: "#07090D" }; art = `<div class="pan"><img class="p" style="${PANEL[a]}" src="${src}"></div><div class="fade"></div>`; }
+  else if (TOON[a]) { v = { bg: "#07090D", st: "rgba(240,56,43,.95)", sh: "#07090D" }; art = `<div class="sun"></div><img class="p" style="${TOON[a]};left:600px;transform:translateX(-50%)" src="${src}"><div class="fade" style="background:linear-gradient(transparent 62%,var(--sh) 84%)"></div>`; }
   else { v = { bg: BG[a] || "#E60A12", st: "rgba(255,255,255,.72)", sh: "#07090D", ys: "#07090D" }; art = `<img class="p" style="height:${a === "coins" ? 560 : 424}px;left:600px;top:${a === "coins" ? -4 : 76}px;transform:translateX(-50%);-webkit-mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent),linear-gradient(transparent,#000 9%);-webkit-mask-composite:source-in" src="${src}"><div class="fade"></div>`; }
   const hol = `<span class="g l">${esc(l)}</span><span class="g r">${esc(r)}</span>`;
   return `<style>${css}</style><body style="${Object.entries(v).map(([k, x]) => `--${k}:${x}`).join(";")};--fs:${fs1}px">${WIDE[a] || DARK[a] ? art.replace('<div class="fade">', hol + '<div class="fade">') : hol + art}<div class="b">${logo}</div><main><h1>${esc(t)}</h1><p>${esc(s)}</p></main>`;
@@ -101,7 +101,7 @@ for (const c of cards) {
     document.querySelectorAll(".g").forEach((e) => { const q = document.createRange(); q.selectNodeContents(e); const w = q.getBoundingClientRect().width; if (w > 236) e.style.fontSize = 190 * 236 / w + "px"; });
     if (!red) return; const i = document.querySelector("img.p"), k = document.createElement("canvas"); k.width = 40; k.height = 40; const x = k.getContext("2d"); x.drawImage(i, 0, 0, 40, 40); const d = x.getImageData(0, 0, 40, 18).data, m = [0, 0, 0]; let n = 0;
     for (let y = 2; y < 18; y++) for (const c of [0, 1, 38, 39]) { const j = (y * 40 + c) * 4; if (d[j] > 170 && d[j + 1] < 70) { n++; m.forEach((_, z) => { m[z] += d[j + z]; }); } } if (n) document.body.style.setProperty("--bg", `rgb(${m.map((v) => Math.round(v / n))})`);
-  }, !DARK[c[3]] && !PANEL[c[3]] && c[3] !== "home");
+  }, !DARK[c[3]] && !TOON[c[3]]);
   const o = await g.evaluate(() => { const h = document.querySelector("h1"), p = document.querySelector("main p"), r = document.createRange(); r.selectNodeContents(p); return [h.scrollWidth > 600, h.offsetHeight > 150, r.getBoundingClientRect().height > 40]; }); if (o.some(Boolean)) console.log("check", c[0], o.join());
   const f = path.join(OUT, c[0] + ".jpg"); await g.screenshot({ path: f, type: "jpeg", quality: 86 }); big = Math.max(big, fs.statSync(f).size);
 }
