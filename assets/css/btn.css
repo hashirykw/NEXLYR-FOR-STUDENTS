@@ -14,3 +14,15 @@ html a.btn-primary:not([data-state]):not(.btn-sm){justify-content:space-between;
 /* long button text wraps on narrow phones */
 @media(max-width:420px){html :is(.btn-lg,.cta .btn){white-space:normal;line-height:1.2;padding-block:10px;max-width:100%}}
 @media(max-width:400px){html .row:has(#pl){flex-wrap:wrap!important}html :is(#pl,#nx,#al).btn{flex:1 0 max-content;min-width:max-content}}
+
+/* people who set larger text: long words and long buttons stay inside their box */
+.ppg aside,.chg aside,.shp .sha{grid-template-columns:minmax(0,1fr)}
+:is(.ppg aside,.chg aside,.sha,.bank,.td-a,.crumb) .btn{white-space:normal;line-height:1.15;min-width:0;text-align:center}
+.crumb .btn{flex:none;max-width:46%}
+.chl a>span,.chx a>span{min-width:0}:is(.chl,.chx) a :is(b,span){overflow-wrap:anywhere}
+.pph h1,.pph h1 span{overflow-wrap:anywhere}
+#for-students .ttl .wd{max-width:100%;overflow-wrap:anywhere}
+.mvb::before{content:"";position:absolute;inset:-8px}
+.tl2{grid-template-columns:repeat(2,minmax(0,1fr))}.tl2 span{min-width:0;overflow-wrap:anywhere}@media(max-width:620px){.tl2{grid-template-columns:minmax(0,1fr)!important;gap:0!important}}
+@media(max-width:480px){#for-students h2.ttl{font-size:min(2.3rem,calc((100vw - 34px)/8.7))!important}}
+@media(max-width:380px){.ctl .row{grid-template-columns:1fr 1fr!important}.ctl .row>:first-child{grid-column:1/-1}}
