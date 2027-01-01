@@ -49,7 +49,7 @@
     if (!paid()) { ["months", "method", "reference", "note"].forEach((k) => fd.delete(k)); }
     let r; try { r = await api.register(fd); } catch (e) { r = { ok: false, reason: "network" }; }
     btn(b, null);
-    if (!r.ok) { $("#sErr").textContent = WHY[r.reason] || "Something went wrong. Try again, or message us on WhatsApp."; $("#sErr").hidden = false; btn(b, "error", 1600); return; }
+    if (!r.ok) { $("#sErr").textContent = (r.reason === "network" ? window.NX.away("What you typed is still here. ") : WHY[r.reason]) || "Something went wrong. Try again, or message us on WhatsApp."; $("#sErr").hidden = false; btn(b, "error", 1600); return; }
     sForm.hidden = true; const d = $("#done"); d.hidden = false;
     $("#doneH").textContent = "Your account is ready.";
     $("#doneBody").innerHTML = `<div class="idcard"><div><small class="muted">Your student ID</small><div class="mono">${esc(r.code || "")}</div></div></div>

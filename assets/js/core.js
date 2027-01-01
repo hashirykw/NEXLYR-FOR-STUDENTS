@@ -179,7 +179,7 @@
     let res, out = null;
     try { res = await fetch((await road()) + name, { method: "POST", headers, body: isForm ? body : JSON.stringify(body) }); } catch (e) { return { ok: false, reason: "network" }; }
     try { out = await res.json(); } catch (e) {}
-    return out || { ok: false, reason: "server" };
+    return out || { ok: false, reason: res.status >= 500 ? "network" : "server" };
   }
   const must = ({ data, error }) => { if (error) throw error; return data; };
   const cache = {};
@@ -212,8 +212,8 @@
     },
     async signIn(email, password) {
       if (!live) { await wait(400); const u = demoUser() || { code: "NX-10001", name: "Preview Student", email, phone: "+92 300 0000000", country: "Pakistan", level: "O", plan: "free", classes: [] }; u.email = email; sessionStorage.setItem(demoKey, JSON.stringify(u)); paintAuth(); return { ok: true }; }
-      const { error } = await (await DB()).auth.signInWithPassword({ email, password });
-      if (error) return { ok: false, reason: /confirm/i.test(error.message) ? "confirm" : "wrong" };
+      let error; try { ({ error } = await (await DB()).auth.signInWithPassword({ email, password })); } catch (e) { error = { status: 0, message: "" }; }
+      if (error) return { ok: false, reason: /confirm/i.test(error.message) ? "confirm" : !error.status || error.status >= 500 || /fetch|network/i.test(error.message) ? "network" : "wrong" };
       userCache = undefined; paintAuth(); return { ok: true };
     },
     async signOut() { if (!live) { sessionStorage.removeItem(demoKey); sessionStorage.removeItem("nx-demo-checks"); } else { await (await DB()).auth.signOut(); userCache = null; } paintAuth(); },
@@ -319,5 +319,7 @@
     return s ? `${s.level === "A" ? "A Level" : "O Level"} ${s.name} ${s.code}` : "";
   }
 
-  window.NX = { C, live, ready: DB, $, $$, esc, date, ago, rs, wait, qs, pct, btn, toast, openModal, closeModal, shrink, dropZone, user, api, subjectLabel, paintAuth };
+  // what to say when nothing answers: their internet, or us
+  const away = (kept) => (navigator.onLine === false ? `No connection. ${kept}Try again when you are back online.` : `Our server isn't answering right now. It is not you. ${kept}Try again in a few minutes, or message us on WhatsApp: +92 305 3687680.`);
+  window.NX = { away, C, live, ready: DB, $, $$, esc, date, ago, rs, wait, qs, pct, btn, toast, openModal, closeModal, shrink, dropZone, user, api, subjectLabel, paintAuth };
 })();

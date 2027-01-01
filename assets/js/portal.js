@@ -15,7 +15,7 @@
     if (!em.value.includes("@") || !pw.value) return;
     const b = inForm.querySelector("[type=submit]"); btn(b, "loading");
     const r = await api.signIn(em.value.trim(), pw.value); btn(b, null);
-    if (!r.ok) { $("#inErr").textContent = r.reason === "confirm" ? "Confirm your email first: check your inbox." : "That email and password don't match."; $("#inErr").hidden = false; return; }
+    if (!r.ok) { $("#inErr").textContent = r.reason === "confirm" ? "Confirm your email first: check your inbox." : r.reason === "network" ? window.NX.away("") : "That email and password don't match."; $("#inErr").hidden = false; return; }
     start();
   });
   $("#forgot").addEventListener("click", async () => {

@@ -132,7 +132,7 @@
     suspended: () => "Your account is paused. Message us on WhatsApp to sort it out.",
     slow_down: () => "That was quick. Wait a minute, then send the next one.",
     upload: () => "The pages didn't upload. Check your connection and try again.",
-    network: () => "No connection. Your answer is saved here. Try again when you're back online.",
+    network: () => window.NX.away("Your answer is saved here. "),
     question: () => "Add the question so Y-Star knows what you were answering.",
     answer: () => "Add your answer first."
   };
