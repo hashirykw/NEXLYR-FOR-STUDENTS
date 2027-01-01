@@ -5,6 +5,11 @@ Newest first. Every change that goes live is added here. No passwords, keys, ban
 ## 1 January 2027
 
 ### Live
+**Notes page and top bar (13:10)**
+- New Notes page: pick a subject and its topics drop down right under it. Tap a topic, such as Motion, and the note opens. Every subject also has its one-page sheet, flashcards and past papers in the same place.
+- A search box finds any topic across all 46 subjects.
+- "Paper checker" is in the top bar by itself, as well as in the Students menu.
+
 **Past paper page (13:05)**
 - Each session now has four tabs: Paper, Mark scheme, Examiner report, Grade thresholds. This works for every subject and session in the list.
 - Removed: "Choose the PDF from your device", "Change file" and the "Sit our own paper" card inside a session.
