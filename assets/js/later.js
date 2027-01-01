@@ -1,0 +1,36 @@
+/* After about 20 minutes on the site, one small box: who are you, and which area do you study in. Asked once, easy to close, never to someone with an account.
+   The place comes from the browser's own permission question. It is rounded to about a kilometre here, before it is sent, and no other service sees it. */
+(function () {
+  const L = localStorage, T = "nx-time", A = "nx-asked", KEEP = "nx-guest", NEED = 20 * 60, STEP = 10, C = window.NX_CONFIG || {};
+  let get, put; try { get = (k) => L.getItem(k); put = (k, v) => L.setItem(k, v); if (get(A) || (get("nx-students-auth") || "").length > 40) return; } catch (e) { return; }
+  if (/^\/(room|portal|join|privacy|terms|report|demo|parent)/.test(location.pathname) || !C.SUPABASE_URL) return;
+  let last = Date.now(), t = 0, box = null; ["pointerdown", "pointermove", "keydown", "scroll", "touchstart"].forEach((n) => addEventListener(n, () => { last = Date.now(); }, { passive: true }));
+  const rnd = (n) => Array.from(crypto.getRandomValues(new Uint8Array(n)), (b) => b.toString(16).padStart(2, "0")).join("");
+  const me = () => { let m = {}; try { m = JSON.parse(get(KEEP)) || {}; } catch (e) {} if (!m.t || m.t.length < 32) m.t = rnd(24); return m; };
+  const send = (o) => fetch(C.SUPABASE_URL + "/functions/v1/free", { method: "POST", headers: { "Content-Type": "application/json", apikey: C.SUPABASE_KEY }, body: JSON.stringify({ do: "details", token: me().t, device: get("nx-device"), page: location.pathname, ...o }) }).then((r) => r.json());
+  // only time that is really spent here counts: the tab is open and something moved in the last two minutes
+  const run = setInterval(() => { if (document.hidden || Date.now() - last > 120000) return; t = Math.max(t, +get(T) || 0) + STEP; put(T, String(t)); if (t >= NEED) ask(); }, STEP * 1000);
+
+  const KHI = [["DHA", 24.8, 67.06], ["Clifton", 24.82, 67.03], ["Saddar", 24.86, 67.02], ["PECHS", 24.87, 67.06], ["Gulshan-e-Iqbal", 24.92, 67.09], ["Gulistan-e-Johar", 24.91, 67.13], ["Nazimabad", 24.91, 67.03], ["North Nazimabad", 24.94, 67.04], ["Federal B Area", 24.93, 67.07], ["North Karachi", 24.99, 67.07], ["Scheme 33", 24.96, 67.14], ["Malir", 24.9, 67.2], ["Korangi", 24.83, 67.13], ["Landhi", 24.84, 67.19], ["Orangi", 24.95, 66.99], ["Bahria Town", 25.01, 67.31]];
+  const CITY = [["Lahore", 31.52, 74.35], ["Islamabad", 33.69, 73.05], ["Rawalpindi", 33.58, 73.05], ["Faisalabad", 31.42, 73.08], ["Multan", 30.2, 71.47], ["Peshawar", 34.01, 71.55], ["Quetta", 30.18, 67], ["Hyderabad", 25.39, 68.37], ["Sialkot", 32.49, 74.53], ["Gujranwala", 32.19, 74.19], ["Sukkur", 27.71, 68.85], ["Dubai", 25.2, 55.27], ["Sharjah", 25.35, 55.42], ["Abu Dhabi", 24.45, 54.38], ["Doha", 25.29, 51.53], ["Riyadh", 24.71, 46.68], ["Jeddah", 21.49, 39.19], ["Dammam", 26.42, 50.09], ["Kuwait City", 29.38, 47.99], ["Muscat", 23.59, 58.41], ["Manama", 26.23, 50.59], ["Dhaka", 23.81, 90.41]];
+  const near = (S, a, b, max) => { let best = "", d = max; S.forEach(([n, x, y]) => { const k = Math.hypot((x - a) * 111, (y - b) * 111 * Math.cos(a * Math.PI / 180)); if (k < d) { d = k; best = n; } }); return best; };
+  const place = (a, b) => { const k = near(KHI, a, b, 7); return k ? k + ", Karachi" : near([["Karachi", 24.9, 67.08]], a, b, 32) || near(CITY, a, b, 35); };
+
+  function ask() {
+    if (box || document.querySelector("dialog[open],.modal.open,.ckc")) return; const on = document.activeElement; if (on && /^(INPUT|TEXTAREA)$/.test(on.tagName)) return;   // never in the middle of writing
+    clearInterval(run); let m = me(); const first = (m.name || "").trim().split(/\s+/)[0], esc = (x) => x.replace(/[&<>"]/g, "");
+    box = document.createElement("section"); box.className = "ltr"; box.setAttribute("aria-label", "A quick hello");
+    box.innerHTML = `<button type="button" class="ltr-x" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button><div class="ltr-h"><img src="/assets/img/m3/s/people.webp" alt="" width="76" height="76"><div><h2></h2><p></p></div></div><form novalidate><div class="ltr-f"><label>Name<input name="name" autocomplete="name" maxlength="60"></label><label>Phone<input name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="24" placeholder="0300 1234567"></label><label>Email<input name="email" type="email" autocomplete="email" maxlength="120"></label></div><p class="ltr-e" role="alert" hidden></p><div class="ltr-b"><button type="submit">Save</button><button type="button" class="no">Not now</button></div></form>`;
+    const q = (s) => box.querySelector(s), f = q("form"), say = (h, p) => { q("h2").textContent = h; q("p").textContent = p; }, err = (x) => { q(".ltr-e").hidden = !x; q(".ltr-e").textContent = x || ""; }, close = () => { put(A, String(Date.now())); box.classList.remove("in"); setTimeout(() => box.remove(), 400); };
+    let step = m.name && m.phone && m.email ? 2 : 1;
+    const paint = () => { const g = q("[type=submit]"); q(".ltr-f").hidden = step !== 1; if (step === 1) { say("You've been at it a while. Nice.", "Tell us who you are, and we'll keep your marks and plan for you. Under 18? Ask a parent first."); g.textContent = "Save"; } else { const n = (me().name || "").trim().split(/\s+/)[0]; say(n ? `${esc(n)}, where do you study from?` : "Where do you study from?", "Share your area, so we know where our students are. We keep the area only, never your address."); g.textContent = "Share my location"; } };
+    f.onsubmit = async (e) => { e.preventDefault(); err(""); const g = q("[type=submit]");
+      if (step === 1) { const n = f.name.value.trim(), p = f.phone.value.trim(), x = f.email.value.trim(), k = p.replace(/\D/g, "").length; if (n.length < 2) return err("Add your name."), f.name.focus(); if (k < 10 || k > 15) return err("Add your phone number, with its code."), f.phone.focus(); if (!/^[^\s@]+@[^\s@]+\.[a-z]{2,24}$/i.test(x)) return err("Check your email address."), f.email.focus();
+        g.disabled = true; m = { ...me(), name: n, phone: p, email: x }; put(KEEP, JSON.stringify(m)); let r; try { r = await send({ name: n, phone: p, email: x }); } catch (z) {} g.disabled = false; if (!r || !r.ok) return err("That didn't save. Check your connection and try again."); put(A, String(Date.now())); if (!navigator.geolocation) return done(); step = 2; paint(); return; }
+      g.disabled = true; g.textContent = "Waiting for your answer"; put(KEEP, JSON.stringify(me()));
+      navigator.geolocation.getCurrentPosition(async (o) => { const a = Math.round(o.coords.latitude * 100) / 100, b = Math.round(o.coords.longitude * 100) / 100; try { await send({ lat: a, lng: b, area: place(a, b) }); } catch (z) {} done(); }, () => done(1), { maximumAge: 6e5, timeout: 20000 }); };
+    const done = (no) => { f.hidden = true; say(no ? "No problem." : "Thank you. That helps.", no ? "Everything here works the same without it." : "Back to it."); put(A, String(Date.now())); setTimeout(close, 2600); };
+    q(".ltr-x").onclick = q(".no").onclick = close; box.addEventListener("keydown", (e) => e.key === "Escape" && close()); paint(); document.body.append(box); requestAnimationFrame(() => requestAnimationFrame(() => box.classList.add("in")));
+  }
+  window.NX_LATER = ask;
+})();

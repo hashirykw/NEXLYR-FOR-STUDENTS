@@ -3,6 +3,7 @@ window.NX_FAQ = [
   ['s', 'Who marks my answer?', "Y-Star, our checking model. It is AI software, set up to mark point by point in an examiner's style and to follow the mark scheme when you give one."],
   ['s', 'Are you Be My Examiner?', "No. Be My Examiner is a different website. This is YourExaminer, a project of Nexlyr Solutions, at yourexaminer.com."],
   ['s', 'Can I send handwriting?', "Yes, on every plan. Send photos or a PDF: up to 4 pages a paper on Free, about 6 on Student and Pro. Take a clear photo of each page. If a word can't be read, the report should say so instead of guessing."],
+  ['s', 'Do I need an account to try it?', "No. Send your first 3 papers with your name, phone number and email. After that, pick a plan or open an account."],
   ['s', 'Which subjects can it mark?', 'O Level and AS & A Level syllabuses, from Mathematics and the sciences to Islamiyat, Pakistan Studies, Business and Law. Search by name or syllabus code when you start.'],
   ['s', 'What is marking depth?', 'How closely your paper is read. Quick is the fastest and easier on borderline points. Balanced decides them the way an examiner would, and is the one we recommend. Deep is strict and gives the most detail.'],
   ['s', 'What counts as one paper?', 'One upload of up to about 6 pages. A longer paper counts as two or more, and you see that before you send it.'],

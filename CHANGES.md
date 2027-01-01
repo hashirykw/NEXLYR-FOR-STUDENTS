@@ -5,6 +5,13 @@ Newest first. Every change that goes live is added here. No passwords, keys, ban
 ## 1 January 2027
 
 ### Live
+### 13:20
+- Free checker on the home page and on /check: 3 papers without an account. Name, phone and email are asked at upload. When the papers are used up it locks, with "Unlock now".
+- Signed-in students see their own plan's checker in the same place.
+- Visitors can open their marked paper from a private link.
+- After 20 minutes on the site, a small box asks for the student's area. The browser asks for permission. Only the rough area is kept.
+- Privacy page and help answers updated.
+
 **Notes page and top bar (13:10)**
 - New Notes page: pick a subject and its topics drop down right under it. Tap a topic, such as Motion, and the note opens. Every subject also has its one-page sheet, flashcards and past papers in the same place.
 - A search box finds any topic across all 46 subjects.
