@@ -4,7 +4,6 @@
   const form = $("#filters"), list = $("#list");
   let subjects = [], notes = [], seen = false;
   try { subjects = (await api.subjects()) || []; } catch (e) {}
-  const teachers = (await api.teachers().catch(() => [])) || [];
 
   const fillSubjects = () => {
     const lv = form.level.value, keep = form.subject.value;
@@ -12,13 +11,11 @@
       .map((s) => `<option value="${s.id}">${s.level === "A" ? "A" : "O"} · ${esc(s.name)} ${esc(s.code)}</option>`).join("");
     if ([...form.subject.options].some((o) => o.value === keep)) form.subject.value = keep;
   };
-  form.teacher.innerHTML += teachers.map((t) => `<option value="${esc(t.slug)}">${esc(t.name)}</option>`).join("");
-  if (qs("teacher")) form.teacher.value = qs("teacher");
   if (qs("q")) form.q.value = qs("q");
   fillSubjects();
 
   async function load() {
-    const f = { q: form.q.value.trim(), level: form.level.value, subject: form.subject.value, teacher: form.teacher.value };
+    const f = { q: form.q.value.trim(), level: form.level.value, subject: form.subject.value };
     // files added in the admin panel. Until there are some, and when they cannot be reached, this part of the page stays out of sight
     try { notes = (await api.notes(f)) || []; } catch (e) { if (!seen) return; list.innerHTML = `<li class="empty">Notes could not load. Refresh to try again.</li>`; return; }
     if (!seen) { if (!notes.length) return; seen = true; [form, list, $("#count"), $(".tnh")].forEach((x) => x && (x.hidden = false)); }

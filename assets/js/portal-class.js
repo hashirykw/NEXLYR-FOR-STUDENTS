@@ -1,4 +1,4 @@
-// Student portal: planner, assignments, live classes and the parent code. Real rows, guarded by the database.
+// Student portal: planner, assignments and the parent code. Real rows, guarded by the database.
 window.NX_MORE = function (ctx) {
   const { api, $, $$, esc, btn, toast } = window.NX, snd = (n) => window.NX_SOUND && window.NX_SOUND(n), DAY = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
   const iso = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`, add = (d, n) => { const x = new Date(d); x.setDate(x.getDate() + n); return x; }, ok = ({ data, error }) => { if (error) throw error; return data; };
@@ -27,16 +27,10 @@ window.NX_MORE = function (ctx) {
     el.oninput = () => { const x = $(".er2", el); if (x) x.textContent = ""; };
     el.onsubmit = async (e) => { e.preventDefault(); const f = e.target, id = +f.dataset.hand, files = [...$("#hp").files].slice(0, 6), v = $("#hw").value.trim(), er = $(".er2", f); if (!v && !files.length) { er.textContent = "Write something, or add a photo."; snd("no"); return; } const b = $("[type=submit]", f); b.disabled = true; b.textContent = "Sending"; try { await api.rpc("submit_work", { p_assignment: id, p_answer: v, p_paths: files.length ? await api.upload(files) : [] }); works = null; open = null; snd("done"); toast("Handed in."); work(); } catch (x) { b.disabled = false; b.textContent = "Hand it in"; er.textContent = "That didn't send. Your answer is still here; try again."; } };
   }
-  async function live() {
-    const el = $("#t-live"); let L, att; try { [L, att] = await Promise.all([api.rpc("my_live"), api.db.from("attendance").select("on_date, status").order("on_date", { ascending: false }).limit(60).then(ok)]); } catch (e) { return soon(el, "Your live classes"); }
-    const c = (s) => att.filter((a) => a.status === s).length;
-    el.innerHTML = `<h2>Live classes</h2><p>Join opens ten minutes before the start and signs the register for you.</p>${L.length ? L.map((l) => `<div class="ln"><span><b>${esc(l.title)}</b><small>${esc(l.teacher)}, ${when(l.starts_at)}, ${l.duration_min} min</small></span>${l.open ? `<button type="button" class="sb go" data-join="${l.id}">Join class</button>` : n(new Date(l.starts_at) > new Date() ? "Not open yet" : "Finished")}</div>`).join("") : empty("No classes on the timetable.")}${att.length ? `<h2>Your attendance</h2><div class="kp"><div><b>${c("present")}</b><span>present</span></div><div><b>${c("late")}</b><span>late</span></div><div><b>${c("absent")}</b><span>absent</span></div></div>` : ""}`;
-    el.onclick = async (e) => { const id = +e.target.dataset.join; if (!id) return; const tab = window.open("", "_blank"); try { const url = await api.rpc("join_live", { p_id: id }); if (!/^https:\/\//i.test(url)) throw 0; if (tab) { tab.opener = null; tab.location = url; } else location.href = url; snd("on"); } catch (x) { if (tab) tab.close(); toast("This class isn't open right now."); live(); } };
-  }
   async function parents(fresh) {
     const el = $("#parBox"); let r; try { r = await api.rpc("my_parent_code", { p_new: fresh === true }); } catch (e) { return; }
     el.innerHTML = `<h2>For your parent</h2><p>Give them this code. They open <a class="link" href="/parent">yourexaminer.com/parent</a> and see your marks, past papers, study plan and deadlines, never your written answers.</p><div class="ln pc"><span class="n" style="letter-spacing:.06em">${esc(r.code)}</span><span class="reg"><button type="button" class="sb" data-c="copy">Copy</button><button type="button" class="sb" data-c="new">New code</button></span></div>${r.parents.map((p) => `<div class="ln"><span><b>${esc(p.name)}</b><small>Can see your progress</small></span><button type="button" class="sb" data-rm="${esc(p.id)}">Remove</button></div>`).join("")}`;
     el.onclick = async (e) => { const d = e.target.dataset; if (d.c === "copy") { try { await navigator.clipboard.writeText(r.code); toast("Copied."); } catch (x) { toast("Select the code and copy it."); } } if (d.c === "new") { parents(true); toast("New code made. The old one no longer works."); } if (d.rm) { try { ok(await api.db.from("parent_links").delete().eq("parent_id", d.rm)); toast("Removed."); } catch (x) { toast("That didn't work."); } parents(); } };
   }
-  return { planner: () => { works = null; return planner(); }, work: () => { works = null; return work(); }, live, parents };
+  return { planner: () => { works = null; return planner(); }, work: () => { works = null; return work(); }, parents };
 };

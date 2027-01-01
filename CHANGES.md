@@ -6,6 +6,14 @@ Newest first. Every change that goes live is added here. No passwords, keys, ban
 
 ### Live
 
+**Admin panel cleaned up and in the website's theme (18:00)**
+- Gone from the admin panel: teachers, teacher billing, class codes, recorded lectures, the teacher plan and the contact form. They are gone from the website's own code and the sign-up too.
+- New in the admin panel: **Assignments** (set work for everyone, O Level, A Level or one student, then mark what they hand in). Students see it in their portal, parents on their page, and you get a bell notice when work comes in.
+- New in the admin panel: **Parents** (every parent, their children, WhatsApp, new password, suspend).
+- **Mock exam** in the admin panel now sets the date, the fee and if booking is open. The website follows it straight away.
+- Announcements can go to students, parents or everyone. Parents see them under Updates.
+- The whole panel now looks like the website: same colours, letters, buttons and dark menu, with the light/dark button and the sound button. Made for phones too.
+
 **Admin login with a code, registration email, 2 devices per student (17:27)**
 - The admin panel asks for a code from an authenticator app after the password. Only for admins, never for students.
 - New students and parents get an email: "We've received your registration. Our team will contact you within 1 to 2 working hours." Students see the same words on the page. You get a bell notice with their number. (Emails start when the sending address is added in Supabase.)

@@ -2,6 +2,7 @@
 (async function () {
   const { api, $, esc, rs, user } = window.NX, f = $("#mkf"), L = $("#mkl"), q = $("#mkq"), subs = await api.subjects().catch(() => []);
   let lv = "O", pick = [], at = -1;
+  window.NX.mockText($("#main")).then((m) => { if (!m || m.open) return; f.hidden = true; const D = $("#mkd"); D.hidden = false; D.innerHTML = '<h3>Booking is closed right now.</h3><p>Message us on WhatsApp and we will tell you when the next one opens.</p><a class="of-b" target="_blank" rel="noopener" href="https://wa.me/' + window.NX.C.WHATSAPP + '">Message us</a>'; });
   const E = (t, el) => { const e = $("#mke"); e.hidden = !t; e.textContent = t || ""; if (t && el) el.focus(); }, off = (x) => x.replace(/^(Second Language|First Language) /, "");
   try { const g = JSON.parse(localStorage.getItem("nx-guest")) || {}; ["name", "phone", "email"].forEach((k) => { if (g[k]) f[k].value = g[k]; }); } catch (e) {}
   (async () => { if (!(await user())) return; const a = await api.account().catch(() => null); if (!a) return; if (a.name) f.name.value = a.name; if (a.phone) f.phone.value = a.phone; if (a.email) f.email.value = a.email; if (["pro", "season"].includes(a.plan.id)) { $("#mkIn").hidden = false; $("#mkIn").textContent = `Included in your ${a.plan.name}${a.plan.whole_period ? "" : " plan"}. Nothing to pay.`; } })();

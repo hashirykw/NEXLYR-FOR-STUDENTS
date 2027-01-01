@@ -135,11 +135,10 @@
   function demoAccount() {
     const u = demoUser(); if (!u) return null;
     let plan = D.plans.find((p) => p.id === u.plan) || D.plans[0];
-    if (plan.id === "free" && u.classes && u.classes.length) plan = D.plans.find((p) => p.id === "academy");
     return { id: "demo", code: u.code, role: "student", name: u.name, email: u.email, phone: u.phone, country: u.country, level: u.level, school: u.school || "",
-      plan: { id: plan.id, name: plan.name, source: u.classes && u.classes.length ? "class" : plan.id === "free" ? "free" : "plan", ends_at: plan.id === "free" ? null : new Date(Date.now() + 26 * 864e5).toISOString(),
-        checks_limit: plan.checks_per_month, max_marks: plan.max_marks_per_check, lectures: plan.lectures, photo_answers: plan.photo_answers, whole_period: !!plan.whole_period },
-      checks_used: demoChecks().length, classes: u.classes || [], pending_payments: u.pending ? 1 : 0 };
+      plan: { id: plan.id, name: plan.name, source: plan.id === "free" ? "free" : "plan", ends_at: plan.id === "free" ? null : new Date(Date.now() + 26 * 864e5).toISOString(),
+        checks_limit: plan.checks_per_month, max_marks: plan.max_marks_per_check, photo_answers: plan.photo_answers, whole_period: !!plan.whole_period },
+      checks_used: demoChecks().length, pending_payments: u.pending ? 1 : 0 };
   }
   function demoReport(max, answer) {
     const words = (answer || "").trim().split(/\s+/).filter(Boolean);
@@ -189,15 +188,14 @@
   const api = {
     live,
     subjects: () => once("subjects", async () => live ? pub("subjects?select=id,level,code,name,papers,sort&active=eq.true&order=level.desc,sort", 0, D.subjects) : D.subjects),
-    plans: () => once("plans", async () => { if (!live) return D.plans; const L = await pub("plans?select=*&active=eq.true&order=sort", 0, D.plans); return (L[0] && "deep_per_month" in L[0] ? L : D.plans).filter((p) => p.audience !== "teacher").map((p) => ({ ...p, features: (p.features || []).filter((f) => !/lecture|class/i.test(f)) })); }),
+    plans: () => once("plans", async () => { if (!live) return D.plans; const L = await pub("plans?select=*&active=eq.true&order=sort", 0, D.plans); return (L[0] && "deep_per_month" in L[0] ? L : D.plans).filter((p) => p.audience === "student").map((p) => ({ ...p, features: (p.features || []).filter((f) => !/lecture|class/i.test(f)) })); }),
     settings: () => once("settings", async () => live ? pub("rpc/public_settings", {}) : D.settings),
-    teachers: () => once("teachers", async () => live ? pub("rpc/public_teachers", {}) : D.teachers),
     async notes(f = {}) {
       if (!live) { await wait(200); const subs = await api.subjects();
-        return D.notes.filter((n) => (!f.subject || n.subject_id === +f.subject) && (!f.teacher || n.teacher_slug === f.teacher)
+        return D.notes.filter((n) => (!f.subject || n.subject_id === +f.subject)
           && (!f.level || (subs.find((s) => s.id === n.subject_id) || {}).level === f.level) && (!f.q || (n.title + " " + n.topic).toLowerCase().includes(f.q.toLowerCase())))
           .map((n) => ({ ...n, locked: n.visibility === "members" && !(demoAccount() && demoAccount().plan.id !== "free") })); }
-      const a = { p_level: f.level || null, p_subject: f.subject ? +f.subject : null, p_teacher: f.teacher || null, p_q: f.q || null }; return known() ? must(await (await DB()).rpc("list_notes", a)) : pub("rpc/list_notes", a);
+      const a = { p_level: f.level || null, p_subject: f.subject ? +f.subject : null, p_teacher: null, p_q: f.q || null }; return known() ? must(await (await DB()).rpc("list_notes", a)) : pub("rpc/list_notes", a);
     },
     async noteUrl(n) {
       if (!live || !n.file_path) return null;
@@ -220,7 +218,7 @@
       return r;
     },
     async signIn(email, password) {
-      if (!live) { await wait(400); const u = demoUser() || { code: "NX-10001", name: "Preview Student", email, phone: "+92 300 0000000", country: "Pakistan", level: "O", plan: "free", classes: [] }; u.email = email; sessionStorage.setItem(demoKey, JSON.stringify(u)); paintAuth(); return { ok: true }; }
+      if (!live) { await wait(400); const u = demoUser() || { code: "NX-10001", name: "Preview Student", email, phone: "+92 300 0000000", country: "Pakistan", level: "O", plan: "free" }; u.email = email; sessionStorage.setItem(demoKey, JSON.stringify(u)); paintAuth(); return { ok: true }; }
       let error; try { ({ error } = await (await DB()).auth.signInWithPassword({ email, password })); } catch (e) { error = { status: 0, message: "" }; }
       if (error) return { ok: false, reason: /confirm/i.test(error.message) ? "confirm" : !error.status || error.status >= 500 || /fetch|network/i.test(error.message) ? "network" : "wrong" };
       userCache = undefined; const p = await api.place(); if (!p.ok) return { ok: false, reason: p.reason === "places" ? "places" : "network", said: p.said };
@@ -232,16 +230,15 @@
     async register(form) {
       if (!live) {
         await wait(900);
-        if (form.get("kind") === "teacher") return { ok: true, kind: "teacher" };
         const plan = form.get("plan") || "free";
-        const u = { code: "NX-" + (10001 + Math.floor(Math.random() * 900)), name: form.get("name"), email: form.get("email"), phone: form.get("phone"), country: form.get("country"), level: form.get("level"), school: form.get("school"), plan: "free", pending: plan !== "free", classes: form.get("class_code") ? [{ teacher: "Sample Physics Teacher", slug: "sample-physics" }] : [] };
+        const u = { code: "NX-" + (10001 + Math.floor(Math.random() * 900)), name: form.get("name"), email: form.get("email"), phone: form.get("phone"), country: form.get("country"), level: form.get("level"), school: form.get("school"), plan: "free", pending: plan !== "free" };
         sessionStorage.setItem(demoKey, JSON.stringify(u)); paintAuth();
-        return { ok: true, code: u.code, plan, pending: plan !== "free", teacher: u.classes.length ? u.classes[0].teacher : null };
+        return { ok: true, code: u.code, plan, pending: plan !== "free" };
       }
       const proof = form.get("proof"); if (proof && proof.size) form.set("proof", await shrink(proof));
       if (form.get("kind") === "student") form.set("device", api.device());
       const r = await fn("register", form, true);
-      if (r.ok && r.kind !== "teacher") await api.signIn(form.get("email"), form.get("password"));
+      if (r.ok) await api.signIn(form.get("email"), form.get("password"));
       return r;
     },
     // a random id this browser keeps, so one device gets one free account
@@ -269,8 +266,6 @@
       c.review = rv && rv[0]; return c;
     },
     async stats(days) { if (!live) return window.NX_SAMPLE ? window.NX_SAMPLE.student(days) : null; return must(await (await DB()).rpc("my_stats", { p_days: days })); },
-    async progress() { if (!live) return []; return must(await (await DB()).from("lecture_progress").select("lecture_id, position_s, watched_s, length_s, done_at, updated_at")); },
-    async saveWatch(id, position, length, add) { if (!live) return; try { await (await DB()).rpc("save_watch", { p_lecture: id, p_position: Math.round(position), p_length: Math.round(length), p_add: Math.round(add) }); } catch (e) {} },
     async rpc(name, args) { if (!live) throw new Error("preview"); return must(await (await DB()).rpc(name, args || {})); },
     db: null,   // the login client itself, set as soon as it is loaded (signed-in pages use it directly)
     async upload(list) { const u = await user(), out = []; for (const f of list) { const small = await shrink(f, 2000, 0.85), path = `${u.id}/${Date.now()}-${Math.random().toString(36).slice(2, 8)}.jpg`; const { error } = await (await DB()).storage.from("answers").upload(path, small, { contentType: "image/jpeg" }); if (error) throw new Error("upload"); out.push(path); } return out; },
@@ -305,19 +300,6 @@
     },
     async nudge(id) { if (live) try { await fn("ai-check", { id }); } catch (e) {} },     // moves a waiting paper forward; safe to call often
     async marking() { if (!live) return { on: true, deep_limit: 25, deep_used: 0, deep_open: true }; try { return (await user()) ? await api.rpc("my_marking") : await pub("rpc/my_marking", {}, { on: false }); } catch (e) { return { on: false }; } },
-    async lectures() { if (!live) { await wait(150); const a = demoAccount(); return D.lectures.map((l) => ({ ...l, can_play: !!a && (a.plan.lectures || (a.classes.length > 0 && l.teacher_slug === "sample-physics")) })); } return must(await (await DB()).rpc("list_lectures", { p_subject: null })); },
-    async lecture(id) {
-      if (!live) return { t: (D.lectures.find((l) => l.id === id) || {}).title, v: null };
-      const r = must(await (await DB()).rpc("get_lecture", { p_id: id })); if (!r) return null;
-      // the database sends the video ID reversed and rotated; the same rotation undoes it
-      const A = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_", B = "NOPQRSTUVWXYZABCDEFGHIJKLMnopqrstuvwxyzabcdefghijklm5678901234_-";
-      return { t: r.t, v: r.v.split("").map((c) => B[A.indexOf(c)] || c).reverse().join("") };
-    },
-    async joinClass(code) {
-      if (!live) { await wait(500); const u = demoUser(); if (!u) return { ok: false, reason: "signin" }; if (code.trim().length < 6) return { ok: false, reason: "code" }; u.classes = [{ teacher: "Sample Physics Teacher", slug: "sample-physics", joined: new Date().toISOString() }]; sessionStorage.setItem(demoKey, JSON.stringify(u)); return { ok: true, teacher: "Sample Physics Teacher" }; }
-      return must(await (await DB()).rpc("join_class", { p_code: code }));
-    },
-    async leaveClass(slug) { if (!live) { const u = demoUser(); u.classes = []; sessionStorage.setItem(demoKey, JSON.stringify(u)); return; } must(await (await DB()).rpc("leave_class", { p_slug: slug })); },
     async updateProfile(p) {
       if (!live) { const u = demoUser(); Object.assign(u, p); sessionStorage.setItem(demoKey, JSON.stringify(u)); return; }
       must(await (await DB()).rpc("update_my_profile", { p_name: p.name, p_phone: p.phone, p_country: p.country, p_level: p.level, p_school: p.school }));
@@ -343,5 +325,14 @@
 
   // what to say when nothing answers: their internet, or us
   const away = (kept) => (navigator.onLine === false ? `No connection. ${kept}Try again when you are back online.` : `Our server isn't answering right now. It is not you. ${kept}Try again in a few minutes, or message us on WhatsApp: +92 305 3687680.`);
-  window.NX = { away, C, live, ready: DB, $, $$, esc, date, ago, rs, wait, qs, pct, btn, toast, openModal, closeModal, shrink, dropZone, user, api, subjectLabel, paintAuth };
+  // the mock exam date and fee come from the admin panel. The pages are written with the first ones, so the words change only when the settings do
+  async function mockText(root) {
+    const s = await api.settings().catch(() => null); if (!s || !s.mock_date) return null;
+    const M = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"], at = (n) => { const d = new Date(s.mock_date + "T12:00:00"); d.setDate(d.getDate() + n); return d; }, a = at(0), b = at(1), z = at(-5), nm = (d) => M[d.getMonth()];
+    const days = a.getMonth() === b.getMonth() ? `${a.getDate()} and ${b.getDate()} ${nm(b)}` : `${a.getDate()} ${nm(a)} and ${b.getDate()} ${nm(b)}`, R = [["10 and 11 April 2027", `${days} ${b.getFullYear()}`], ["until 5 April", `until ${z.getDate()} ${nm(z)}`], ["Rs 750", +s.mock_price_pkr ? rs(s.mock_price_pkr) : "Free"]].filter(([x, y]) => x !== y);
+    if (R.length) { const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT); let n; while ((n = w.nextNode())) R.forEach(([x, y]) => { if (n.data.includes(x)) n.data = n.data.split(x).join(y); }); }
+    return { open: s.mock_open !== false };
+  }
+
+  window.NX = { mockText, away, C, live, ready: DB, $, $$, esc, date, ago, rs, wait, qs, pct, btn, toast, openModal, closeModal, shrink, dropZone, user, api, subjectLabel, paintAuth };
 })();

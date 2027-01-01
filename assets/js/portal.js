@@ -45,7 +45,7 @@
   function tab() {
     const [raw, sub] = location.hash.slice(1).split("/"), t = TABS.includes(raw) ? raw : "overview";
     TABS.forEach((k) => { $("#t-" + k).hidden = k !== t; }); rail.mark(t); if (t === "courses") loaded.courses = false; if (sub === undefined && loaded.was !== t) scrollTo({ top: 0 }); loaded.was = t;
-    // set work, classes and the plan change while the page is open: read them again on every visit, unless an answer is half written
+    // set work and the plan change while the page is open: read them again on every visit, unless an answer is half written
     const box = $("#t-" + t), draft = $("textarea", box);
     if (["planner", "work", "live"].includes(t) && !(draft && draft.value.trim())) loaded[t] = false;
     if (!loaded[t]) { loaded[t] = true; (LOAD[t] || (() => {}))(); }
@@ -108,7 +108,7 @@
     async notes() {
       const ns = (await api.notes({}).catch(() => [])).filter((n) => !n.locked && n.visibility === "members");
       $("#myNotes").innerHTML = ns.length ? ns.map((n) => K.noteRow(n, subjects.find((s) => s.id === n.subject_id))).join("")
-        : `<li class="empty">${acct.plan.id === "free" && !acct.classes.length ? "Members-only notes unlock on the Student and Pro plans. Free notes are always in the library." : "No members-only notes yet. Free notes are always in the library."}</li>`;
+        : `<li class="empty">${acct.plan.id === "free" ? "Members-only notes unlock on the Student and Pro plans. Free notes are always in the library." : "No members-only notes yet. Free notes are always in the library."}</li>`;
     },
     async billing() {
       const p = acct.plan;
@@ -139,31 +139,7 @@
         acct = await api.account(); refreshPays();
       });
     },
-    async class() {
-      const inC = acct.classes.length > 0; $("#joinForm").hidden = !inC; $("#classBox").hidden = !inC;
-      const paint = () => {
-        $("#classList").innerHTML = acct.classes.length ? acct.classes.map((c) => `<div class="class-card"><div><b>${esc(c.teacher)}</b><p class="hint">Joined ${esc(date(c.joined))}</p></div><div class="row"><button class="btn btn-ghost btn-sm" type="button" data-leave="${esc(c.slug)}">Leave</button></div></div>`).join("")
-          : `<div class="empty">You're not in a class. If your teacher is on YourExaminer, ask for their class code.</div>`;
-      };
-      paint();
-      $("#classList").addEventListener("click", async (e) => {
-        const b = e.target.closest("[data-leave]"); if (!b) return;
-        const slug = b.dataset.leave, keep = acct.classes;
-        acct.classes = acct.classes.filter((c) => c.slug !== slug); paint();
-        let undone = false;
-        toast("You left the class.", { label: "Undo", run: () => { undone = true; acct.classes = keep; paint(); } });
-        setTimeout(async () => { if (!undone) { await api.leaveClass(slug); acct = await api.account(); paintHead(); } }, 6000);
-      });
-      $("#joinForm").addEventListener("submit", async (e) => {
-        e.preventDefault(); const i = $("#jCode"), code = i.value.trim().toUpperCase();
-        if (!/^[A-Z0-9]{6,8}$/.test(code)) { i.closest(".field").classList.add("invalid"); return; }
-        i.closest(".field").classList.remove("invalid");
-        const b = e.target.querySelector("[type=submit]"); btn(b, "loading");
-        const r = await api.joinClass(code).catch(() => ({ ok: false })); btn(b, null);
-        if (!r.ok) { i.closest(".field").classList.add("invalid"); i.closest(".field").querySelector(".err").textContent = r.reason === "code" ? "No class has that code. Check it with your teacher." : "Couldn't join. Try again."; return; }
-        toast(`You joined ${r.teacher}'s class.`); i.value = ""; acct = await api.account(); paint(); paintHead();
-      });
-    },
+    async class() {},
     async profile() {
       const f = $("#profForm");
       f.name.value = acct.name || ""; f.phone.value = acct.phone || ""; f.country.value = acct.country || "Pakistan"; f.level.value = acct.level || "O"; f.school.value = acct.school || "";
