@@ -6,6 +6,10 @@ Newest first. Every change that goes live is added here. No passwords, keys, ban
 
 ### Live
 
+**Payment accounts are live (20:40)**
+- The fees page, sign-up and student billing show the two payment accounts, Easypaisa first, then JazzCash, each with a Copy button.
+- The admin home page now shows papers waiting to be marked by hand.
+
 **Admin: saving payment accounts is safer (20:36)**
 - Settings no longer clears a payment row when its number is missing. It says so and puts the cursor in the right box. The number box now comes first, right after the method.
 - The admin home page counts papers sent in, not papers marked, and "AI key" is ticked only when automatic marking is on. "Email sending" is ticked after a test email is sent.
