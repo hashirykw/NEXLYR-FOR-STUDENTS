@@ -7,7 +7,7 @@ Since 1 January 2027 Hashir wants finished work live: push to `main` once the ch
 - Notes: `scripts/chapters/O5054.mjs` (Physics 5054, Motion). One file for each syllabus, one entry in `chapters` for each topic.
 - Cards: `assets/decks/O5054.json`. `{"topics":[["Title",[["front","back","where the mark goes"]]]]}`. The deck topic title must equal the chapter title.
 - Shapes and boxes come from `scripts/chap-kit.mjs`. Cards can sit beside the chapter as `cards: [...]`; the build writes the deck.
-- Build, in this order: `cd scripts && npm install && node papers.mjs && node services.mjs && node extra.mjs && node guides.mjs && node chapters.mjs && node own.mjs && node more.mjs && node notes.mjs && node build.mjs`, then delete `scripts/package-lock.json`. Commit the built files.
+- Build, in this order: `cd scripts && npm install && node papers.mjs && node services.mjs && node extra.mjs && node guides.mjs && node chapters.mjs && node own.mjs && node full.mjs && node more.mjs && node notes.mjs && node build.mjs`, then delete `scripts/package-lock.json`. Commit the built files.
 - `chapters.mjs` makes the pages, the links on the subject page, the sitemap lines and the deck counts.
 - New look needed? Add to `assets/css/chapter.css`. Keep the page design as it is.
 
@@ -28,6 +28,13 @@ Finish a syllabus topic by topic in syllabus order. Do 2 chapters with their car
 ## Check before each commit
 - All arithmetic run in code. JSON parses. Build has no errors.
 - Open each new page at 1366 and 390 wide: no sideways scroll, no text over a line in the drawings, no script errors.
+
+## Full-length practice papers
+- One file for each syllabus: `scripts/full/<key>.mjs`. Copy `O5054.mjs`. Drawings come from `scripts/full/kit.mjs`. Same papers, marks and minutes as the real exam, all original, checked against the current syllabus file.
+- Every number is worked out again in `scripts/full/check.mjs` (or `check-more.mjs`). Run it first.
+- `node scripts/full.mjs` goes after `own.mjs` and before `build.mjs`. It stops if the marks do not add up.
+- Estimated thresholds come from Cambridge's latest threshold table, and always say that they are our estimate.
+- Keep the April mock exam papers out of here until the mock is over.
 
 ## Log (newest first)
 - 1 Jan 2027, 2 pm: O3248, all 6 chapters for the 2027 to 2029 papers (Reading and writing; Grammar, writing and translation). Format and marks checked against the syllabus file. Cambridge does not print a content and language split there, so none is given. Urdu goes in `u()` inside a line and `U()` for a block; the Nastaliq font is in `assets/fonts` and loads only when Urdu is on the page.

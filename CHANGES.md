@@ -6,6 +6,13 @@ Newest first. Every change that goes live is added here. No passwords, keys, ban
 
 ### Live
 
+**Full-length practice papers, Physics first (2 Jan)**
+- Practice papers now has full-length papers: the same number of papers, marks and minutes as the real exam. The first subject is O Level Physics 5054: Paper 1 (40 marks), Paper 2 (80) and Paper 4 (40).
+- Every question, number and drawing is our own, written for the 2026 to 2028 syllabus. Nothing is copied from Cambridge.
+- Each paper has a full mark scheme, a print version with answer lines, and a print version with the mark scheme. Paper 1 marks itself.
+- Estimated grade thresholds on every paper, marked "Our estimate, not official" and based on the June 2026 thresholds. Type a mark to see the estimated grade.
+- The older short papers stay. Their print version no longer leaves out questions you have not scrolled to.
+
 **Light first, and the brand made clear to Google (01 Jan, 23:46)**
 - Instagram in the footer and on the About page is now YourExaminer's own page, instagram.com/yourexaminer_, with the YouTube channel youtube.com/@YourExaminer beside it. Search engines are told both belong to the site.
 - A second Google proof tag on the home page, for Search Console. Keep both tags.

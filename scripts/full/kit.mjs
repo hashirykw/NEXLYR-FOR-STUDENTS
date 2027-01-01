@@ -1,0 +1,33 @@
+// Small pieces shared by the full-length papers: drawings, fractions, tables. Everything is drawn in code, so it prints sharp.
+export const fr = (a, b) => `<span class="fr"><i>${a}</i><i>${b}</i></span>`;
+export const nu = (a, z, x) => `<span class="nu"><span><sup>${a}</sup><sub>${z}</sub></span>${x}</span>`;
+export const fig = (svg, cap, vb = "0 0 420 260", w = 460) => `<figure class="fg" style="max-width:${w}px"><svg viewBox="${vb}" role="img" aria-label="${cap.replace(/<[^>]+>/g, "").replace(/"/g, "&quot;")}">${svg}</svg><figcaption>${cap}</figcaption></figure>`;
+export const tab = (H, R, c = "") => `<div class="tw"><table class="${c}"><thead><tr>${H.map((h) => `<th scope="col">${h}</th>`).join("")}</tr></thead><tbody>${R.map((r) => `<tr>${r.map((x) => `<td>${x}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+export const T = (x, y, t, o = "") => `<text x="${x}" y="${y}" ${o}>${t}</text>`;
+const M = 'text-anchor="middle"';
+// graph paper. x and y: [from, to, step, label, small squares in a step]. L: [[points], dashed?]. P: crosses. svg: extra, drawn with X() and Y()
+export const graph = ({ x, y, L = [], P = [], cap, w = 420, h = 290, more = () => "", max = 560, blank = false, dp = [] }) => {
+  const l = 54, r = w - 16, t = 14, b = h - 46, X = (v) => +(l + ((v - x[0]) / (x[1] - x[0])) * (r - l)).toFixed(2), Y = (v) => +(b - ((v - y[0]) / (y[1] - y[0])) * (b - t)).toFixed(2);
+  const ticks = (a) => Array.from({ length: Math.round((a[1] - a[0]) / a[2]) + 1 }, (_, i) => +(a[0] + i * a[2]).toFixed(6)), nx = x[4] || 5, ny = y[4] || 5, f = (v, i) => (dp[i] != null ? v.toFixed(dp[i]) : String(v)).replace("-", "−");
+  const gx = [], gy = []; for (let i = 0; i <= Math.round((x[1] - x[0]) / x[2]) * nx; i++) gx.push([X(x[0] + (i * x[2]) / nx), i % nx === 0]); for (let i = 0; i <= Math.round((y[1] - y[0]) / y[2]) * ny; i++) gy.push([Y(y[0] + (i * y[2]) / ny), i % ny === 0]);
+  return fig(`<g class="gr">${gx.map(([v, m]) => `<path d="M${v} ${t}V${b}"${m ? ' class="m"' : ""}/>`).join("")}${gy.map(([v, m]) => `<path d="M${l} ${v}H${r}"${m ? ' class="m"' : ""}/>`).join("")}</g><path class="ax" d="M${l} ${t}V${b}M${l} ${Y(Math.max(y[0], Math.min(0, y[1])))}H${r}"/>${blank ? "" : ticks(x).map((v) => T(X(v), b + 17, f(v, 0), M)).join("") + ticks(y).map((v) => T(l - 7, Y(v) + 4, f(v, 1), 'text-anchor="end"')).join("") + T((l + r) / 2, h - 8, x[3], M) + T(13, (t + b) / 2, y[3], `${M} transform="rotate(-90 13 ${(t + b) / 2})"`)}${L.map(([p, d]) => `<path class="ln2${d ? " d" : ""}" d="M${p.map(([a, c]) => X(a) + " " + Y(c)).join("L")}"/>`).join("")}${P.map(([a, c]) => `<path class="ln2" d="M${X(a) - 4} ${Y(c) - 4}l8 8m0-8l-8 8"/>`).join("")}${more(X, Y)}`, cap, `0 0 ${w} ${h}`, max);
+};
+// circuit pieces, all centred on (x, y) on a horizontal wire; v() turns one upright
+const gap = (x, y, s) => `<rect x="${x - s}" y="${y - 3}" width="${s * 2}" height="6" class="wh"/>`;
+export const C = {
+  wire: (d) => `<path class="wr" d="${d}"/>`,
+  res: (x, y, t = "", dy = -14) => `<rect x="${x - 24}" y="${y - 8}" width="48" height="16" class="bx"/>${T(x, y + dy, t, M)}`,
+  vres: (x, y, t = "") => C.res(x, y, t, 32) + `<path class="wr" d="M${x - 20} ${y + 17}L${x + 20} ${y - 17}"/><path class="hd" d="M${x + 24} ${y - 21}l-10 3 6 6z"/>`,
+  lamp: (x, y, t = "") => `<circle cx="${x}" cy="${y}" r="13" class="bx"/><path class="wr" d="M${x - 9} ${y - 9}l18 18m0-18l-18 18"/>${T(x, y - 20, t, M)}`,
+  meter: (x, y, k) => `<circle cx="${x}" cy="${y}" r="14" class="bx"/>${T(x, y + 5, k, `${M} class="b"`)}`,
+  cell: (x, y, t = "") => `${gap(x, y, 4)}<path class="wr" d="M${x - 4} ${y - 13}V${y + 13}"/><path class="wr k" d="M${x + 4} ${y - 7}V${y + 7}"/>${T(x, y - 20, t, M)}`,
+  batt: (x, y, t = "") => `${gap(x, y, 20)}<path class="wr" d="M${x - 20} ${y - 13}V${y + 13}M${x + 12} ${y - 13}V${y + 13}"/><path class="wr k" d="M${x - 12} ${y - 7}V${y + 7}M${x + 20} ${y - 7}V${y + 7}"/><path class="wr d" d="M${x - 10} ${y}H${x + 10}"/>${T(x, y - 20, t, M)}`,
+  sw: (x, y, t = "") => `${gap(x, y, 14)}<circle cx="${x - 14}" cy="${y}" r="2.6" class="dt"/><circle cx="${x + 14}" cy="${y}" r="2.6" class="dt"/><path class="wr" d="M${x - 14} ${y}L${x + 11} ${y - 12}"/>${T(x, y - 20, t, M)}`,
+  swc: (x, y, t = "") => `<circle cx="${x - 14}" cy="${y}" r="2.6" class="dt"/><circle cx="${x + 14}" cy="${y}" r="2.6" class="dt"/>${T(x, y - 12, t, M)}`,
+  dot: (x, y) => `<circle cx="${x}" cy="${y}" r="3.4" class="dt"/>`,
+  ldr: (x, y, t = "") => C.res(x, y, t, 27) + `<path class="wr" d="M${x - 20} ${y - 32}l12 15M${x - 6} ${y - 32}l12 15"/><path class="hd" d="M${x - 6} ${y - 14}l-2-8-5 4zM${x + 8} ${y - 14}l-2-8-5 4z"/>`,
+};
+export const v = (s, x, y) => `<g transform="rotate(90 ${x} ${y})">${s}</g>`;
+export const arrow = (x1, y1, x2, y2, c = "wr") => { const a = Math.atan2(y2 - y1, x2 - x1), p = (d, r) => `${(x2 - r * Math.cos(a + d)).toFixed(1)} ${(y2 - r * Math.sin(a + d)).toFixed(1)}`; return `<path class="${c}" d="M${x1} ${y1}L${p(0, 7)}"/><path class="hd" d="M${x2} ${y2}L${p(.4, 11)}L${p(-.4, 11)}z"/>`; };
+// a dial meter: from 0 to max, n big steps, k small squares in a step, needle at val
+export const dial = (cx, cy, max, n, k, val, unit, dp = 0) => { const R = 78, an = (q) => Math.PI * (1.17 - 0.0 - (q / max) * 1.34) , pt = (q, r) => [(cx + r * Math.cos(an(q))).toFixed(1), (cy - r * Math.sin(an(q))).toFixed(1)]; let s = `<path class="wr" fill="none" d="M${pt(0, R)}A${R} ${R} 0 1 1 ${pt(max, R)}"/>`; for (let i = 0; i <= n * k; i++) { const q = (max * i) / (n * k), b = i % k === 0, m = k % 2 === 0 && i % (k / 2) === 0; s += `<path class="wr${b ? "" : " t"}" d="M${pt(q, R)}L${pt(q, b ? R - 13 : m ? R - 10 : R - 7)}"/>`; if (b) { const [a, c] = pt(q, R + 14); s += T(a, +c + 4, q.toFixed(dp), M); } } const [a, c] = pt(val, R - 3); return `<g>${s}<path class="nd" d="M${cx} ${cy}L${a} ${c}"/><circle cx="${cx}" cy="${cy}" r="5" class="dt"/>${T(cx, cy + 30, unit, `${M} class="b"`)}</g>`; };
