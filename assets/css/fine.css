@@ -166,31 +166,34 @@ html body :is(.page-head:is(.ph-check,.ph-parent,.ph-plan),.pph:is(.ink,.pa),#co
 /* big panels carry a big rosette behind the words, small tiles a small one in the corner */
 html body :is(.page-head,.pph,#cards>.card){--tx-s:900px;--tx-p:calc(0% - 330px) 50%}html body :is(.qa details,.ttd,.nj>button,.fc-l button,.era>summary,.fc-dm,.pv-go){--tx-s:300px;--tx-p:calc(100% + 120px) 0}html body :is(.own a,.sg2 a,.gfs a,.gcu a,.pn,.pv-w>div,#rl>button,.as3>a:first-child,.back .bk2,.pv-f>.on){--tx-s:340px;--tx-p:calc(100% + 150px) calc(100% + 150px)}html body .nf{--tx-s:820px;--tx-p:50% calc(0% - 420px)}
 /* The home page reads as one sheet. Each seam between two sections has one engraved rosette centred on it: the section above
-   prints the top half, the section below the other half. Where the colour changes, both sides fade to the same middle grey.
+   prints the top half, the section below the other half. Where the colour changes, both sides fade to the same middle grey in a
+   thin band, and the rosette is red (--rr) on both sides: one colour that shows on light, grey and dark, so it reads as one piece.
+   --rk is the same for joins that only change colour in light mode.
    It is all section background, so nothing lies over the content. */
-html{--sr:min(1100px,150vw);--sf:clamp(80px,10.5vw,150px);--sR:calc(100% + min(460px,62vw));--sL:calc(0% - min(460px,62vw));--sF:calc(0% - min(740px,100vw));
+html{--sr:min(1100px,150vw);--sf:clamp(20px,2.4vw,36px);--sR:calc(100% + min(460px,62vw));--sL:calc(0% - min(460px,62vw));--sF:calc(0% - min(740px,100vw));
 --ra:url(/assets/img/tx/rose-ink.svg);--rb:url(/assets/img/tx/rose-paper.svg);--z:linear-gradient(transparent,transparent);
 --f:rgb(125 127 127) 0,rgb(125 127 127) 2px,rgb(125 127 127/0.84) calc(var(--sf)*0.12),rgb(125 127 127/0.63) calc(var(--sf)*0.25),rgb(125 127 127/0.45) calc(var(--sf)*0.38),rgb(125 127 127/0.31) calc(var(--sf)*0.5),rgb(125 127 127/0.18) calc(var(--sf)*0.63),rgb(125 127 127/0.086) calc(var(--sf)*0.75),rgb(125 127 127/0.02) calc(var(--sf)*0.88),rgb(125 127 127/0) calc(var(--sf)*1);
---ft:linear-gradient(to bottom,var(--f));--fb:linear-gradient(to top,var(--f));--rs-a:var(--ra);--rs-b:var(--rb);--dk:var(--ft);--db:var(--fb);--pg:#F3F4F1;--pg0:rgba(243,244,241,0)}
-html[data-mode=dark]{--rs-a:var(--rb);--rs-b:var(--ra);--dk:var(--z);--db:var(--z);--pg:#07090D;--pg0:rgba(7,9,13,0)}
+--ft:linear-gradient(to bottom,var(--f));--fb:linear-gradient(to top,var(--f));--rr:url(/assets/img/tx/rose-red.svg);--rk:var(--rr);--rs-a:var(--ra);--rs-b:var(--rb);--dk:var(--ft);--db:var(--fb);--pg:#F3F4F1;--pg0:rgba(243,244,241,0)}
+html[data-mode=dark]{--rk:var(--rb);--rs-a:var(--rb);--rs-b:var(--ra);--dk:var(--z);--db:var(--z);--pg:#07090D;--pg0:rgba(7,9,13,0)}
 html body :is(#checker.fs1,#marking.mark,#subjects.gal,section.stk,#for-students.two,#planner.plan,#notes.nts2,#gallery.gl,#fees.fee,#questions.faq,#ask.enq){--r:var(--rs-a);--rt:var(--r);--rl:var(--r);--tx:var(--sL);--bx:var(--sR);--t:var(--z);--b:var(--z);
 background-image:var(--rt),var(--rl),var(--t),var(--b);background-size:var(--sr) var(--sr),var(--sr) var(--sr),100% calc(100% + 4px),100% calc(100% + 4px);background-position:var(--tx) calc(var(--sr)/-2),var(--bx) calc(100% + var(--sr)/2),0 -2px,0 -2px;background-repeat:no-repeat}
 html body :is(#marking.mark,#subjects.gal,#fees.fee){--r:var(--rs-b)}
-html body #checker.fs1{--rt:var(--z);--bx:var(--sL);--b:var(--fb);padding-bottom:calc(var(--sf) + 20px)}
-html body #marking.mark{--t:var(--ft)}
-html body #subjects.gal{--tx:var(--sR);--b:var(--fb);padding-bottom:calc(var(--sf) + 34px)}
-html body section.stk:not(#_){--rl:var(--z);--tx:var(--sR);--t:var(--ft);padding-top:calc(var(--sf) + 40px)}
-html body #for-students.two{--tx:var(--sR);--t:var(--dk);padding-top:calc(var(--sf) + 10px)}
+/* the card keeps its shadow close, so the join below it has one shade, not two */
+.fsec .fc:not(dialog){box-shadow:inset 0 1px 0 rgba(255,255,255,.2),inset 0 0 0 1px rgba(243,244,241,.16),0 16px 24px -20px rgba(7,9,13,.7)}
+html body #checker.fs1{--rt:var(--z);--rl:var(--rr);--bx:var(--sL);--b:var(--fb);padding-bottom:calc(var(--sf) + clamp(44px,5vw,72px))}
+html body #marking.mark{--rt:var(--rr);--t:var(--ft)}
+html body #subjects.gal{--rl:var(--rr);--tx:var(--sR);--b:var(--fb);padding-bottom:calc(var(--sf) + clamp(52px,5vw,76px))}
+html body section.stk:not(#_){--rt:var(--rr);--rl:var(--z);--tx:var(--sR);--t:var(--ft);padding-top:calc(var(--sf) + clamp(52px,6vw,90px))}
+html body #for-students.two{--rt:var(--rk);--tx:var(--sR);--t:var(--dk);padding-top:calc(var(--sf) + clamp(44px,5vw,72px))}
 html body #planner.plan{--tx:var(--sR);--bx:var(--sL)}
-html body #gallery.gl{--tx:var(--sR);--b:var(--fb)}
-html body #fees.fee{--tx:var(--sR);--bx:var(--sL);--t:var(--ft);--b:var(--fb);padding-block:calc(var(--sf) + 10px)}
-html body #questions.faq{--tx:var(--sL);--bx:var(--sR);--t:var(--ft);--b:var(--db);padding-top:calc(var(--sf) + 10px)}
-html body #ask.enq{--r:var(--rb);--tx:var(--sR);--bx:var(--sF);--t:var(--dk);--b:var(--db)}
+html body #gallery.gl{--rl:var(--rr);--tx:var(--sR);--b:var(--fb)}
+html body #fees.fee{--r:var(--rr);--tx:var(--sR);--bx:var(--sL);--t:var(--ft);--b:var(--fb);padding-block:calc(var(--sf) + clamp(44px,5vw,72px))}
+html body #questions.faq{--rt:var(--rr);--rl:var(--rk);--tx:var(--sL);--bx:var(--sR);--t:var(--ft);--b:var(--db);padding-top:calc(var(--sf) + clamp(44px,5vw,72px))}
+html body #ask.enq{--r:var(--rk);--tx:var(--sR);--bx:var(--sF);--t:var(--dk);--b:var(--db)}
 html{--glow:radial-gradient(46% 62% at 69% 52%,rgba(240,56,43,.6),rgba(240,56,43,.24) 46%,rgba(240,56,43,0) 100%)}@media(max-width:900px){html{--glow:radial-gradient(90% 42% at 50% 62%,rgba(240,56,43,.55),rgba(240,56,43,.2) 50%,rgba(240,56,43,0) 100%)}}
-html body section.try#try{background:var(--rb) var(--sR) calc(100% + var(--sr)/2)/var(--sr) var(--sr) no-repeat,var(--db) 0 -2px/100% calc(100% + 4px) no-repeat,linear-gradient(to top,#07090D 40%,rgba(7,9,13,0)) 0 100%/100% 240px no-repeat,radial-gradient(circle,rgba(255,144,133,.3) 1.1px,transparent 1.4px) 0 0/11px 11px,var(--glow),#07090D;background-blend-mode:normal,normal,normal,soft-light,normal,normal;padding-bottom:calc(var(--sf) + 24px)}
-/* the first screen and the footer have no cut edge either */
-.hero::after{content:"";position:absolute;inset:auto 0 0;height:110px;background:linear-gradient(to top,var(--pg),var(--pg0));pointer-events:none}
-html body:has(#ask) .nf:not(#_):not(#_){padding-top:calc(var(--sf) + 6px);margin-top:0;border-top:0;background:var(--rs-a) var(--sF) calc(var(--sr)/-2)/var(--sr) var(--sr) no-repeat,var(--dk) 0 -2px/100% calc(100% + 4px) no-repeat,var(--pg)!important;background-blend-mode:normal!important}
+html body section.try#try{background:var(--rk) var(--sR) calc(100% + var(--sr)/2)/var(--sr) var(--sr) no-repeat,var(--db) 0 -2px/100% calc(100% + 4px) no-repeat,linear-gradient(to top,#07090D 40%,rgba(7,9,13,0)) 0 100%/100% 240px no-repeat,radial-gradient(circle,rgba(255,144,133,.3) 1.1px,transparent 1.4px) 0 0/11px 11px,var(--glow),#07090D;background-blend-mode:normal,normal,normal,soft-light,normal,normal;padding-bottom:calc(var(--sf) + clamp(48px,5vw,72px))}
+/* the footer has no cut edge either. On the first screen the lower shape ends in its own curve (index.html, #s2) */
+html body:has(#ask) .nf:not(#_):not(#_){padding-top:calc(var(--sf) + 30px);margin-top:0;border-top:0;background:var(--rk) var(--sF) calc(var(--sr)/-2)/var(--sr) var(--sr) no-repeat,var(--dk) 0 -2px/100% calc(100% + 4px) no-repeat,var(--pg)!important;background-blend-mode:normal!important}
 /* under the subject cards: the name of the card in front, the arrows with a slider line, and where to see the rest */
 .gct{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:16px 36px;margin-top:26px;color:inherit}.gct p{margin:0}
 .gct-n{display:grid;gap:3px}.gct-n b{font:400 1.3rem/1.1 "Dela Gothic One",sans-serif}.gct-n span{font-size:.95rem;opacity:.75;font-variant-numeric:tabular-nums}

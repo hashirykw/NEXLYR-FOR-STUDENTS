@@ -6,6 +6,7 @@ Newest first. Every change that goes live is added here. No passwords, keys, ban
 
 ### Live
 
+- 1 Jan 2027, 23:10: Home page. The lower shape on the first screen now closes in its own curve and is never cut while it floats. Where a light and a dark section meet, the colour fade is very short and the round engraving is one red piece across both sides. The scroll bar follows the theme on every page and in the admin panel: page colour behind, red handle.
 **Free accounts and offers (22:25)**
 - The free account stays. The checker and sign-up now say "Already have a free account? Sign in". The same email and password works on another device, 2 at a time, and the free papers left are the same there. Signing in from the checker goes back to the checker.
 - One account per email and per phone number, however the number is written. Names can repeat.
