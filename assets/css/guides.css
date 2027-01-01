@@ -73,4 +73,5 @@
 .twd .n b{font-size:.78rem;overflow-wrap:anywhere;hyphens:auto}.twd .n{padding:8px 6px}.twd .n span{display:none}@media(max-width:1000px){.twd .n b{font-size:1rem}.twd .n span{display:block}}
 
 /* on a phone the dates are a long way below the subject list, so the way to them stays in reach */
-.ttgo{display:none}#ttR{scroll-margin-top:96px}@media(max-width:1000px){.ttgo:not([hidden]){display:inline-flex;position:sticky;bottom:88px;z-index:20;margin:18px 0 0;box-shadow:0 18px 40px -14px rgb(0 0 0/.7)}.ttc{grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr))!important}.ttc button{min-width:0;text-align:left}.ttc button,.gd .seg button{overflow-wrap:anywhere}}
+.ttgo{display:none}#ttR{scroll-margin-top:96px}@media(max-width:1000px){.ttgo:not([hidden]){display:inline-flex;position:sticky;bottom:88px;z-index:20;margin:18px 0 0;box-shadow:0 18px 40px -14px rgb(0 0 0/.7)}.ttc{grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr))!important}.ttc button{min-width:0;text-align:left;flex-direction:column;align-items:flex-start;justify-content:center;gap:2px;overflow-wrap:break-word;hyphens:auto}.ttc small{white-space:nowrap}}
+#ttR footer .btn{white-space:normal;line-height:1.15;padding-inline:14px}

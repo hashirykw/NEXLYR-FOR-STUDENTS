@@ -66,4 +66,5 @@
   $("#reader").addEventListener("closed", () => { job++; window.NX_GUARD && NX_GUARD($("#rdBody").parentElement, false); history.replaceState(null, "", location.pathname); });
   if (qs("open")) open(qs("open"));
 })();
-document.querySelectorAll(".shs button").forEach((b) => (b.onclick = () => { document.querySelectorAll(".shs button").forEach((x) => x.setAttribute("aria-pressed", x === b)); document.querySelectorAll(".shx [data-lv]").forEach((u) => (u.hidden = u.dataset.lv !== b.dataset.l)); }));
+// O Level or A Level: the page opens on the one you used last, also after going back
+{ const K = "nx-level", B = document.querySelectorAll(".shs button"), set = (l) => { B.forEach((x) => x.setAttribute("aria-pressed", x.dataset.l === l)); document.querySelectorAll(".shx [data-lv]").forEach((u) => (u.hidden = u.dataset.lv !== l)); }; B.forEach((b) => (b.onclick = () => { set(b.dataset.l); try { localStorage.setItem(K, b.dataset.l); } catch (e) {} })); try { if (localStorage.getItem(K) === "A") set("A"); } catch (e) {} }
