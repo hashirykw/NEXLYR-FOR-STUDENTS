@@ -7,6 +7,7 @@ Newest first. Every change that goes live is added here. No passwords, keys, ban
 ### Live
 
 **Light first, and the brand made clear to Google (01 Jan, 23:46)**
+- A second Google proof tag on the home page, for Search Console. Keep both tags.
 - New visitors see the light theme, whatever their phone or laptop is set to. Anyone who picked dark keeps dark. Same in the admin panel. The phone browser's top bar follows the theme.
 - The home page title and description now start with the name YourExaminer. Before, the title did not have the name at all.
 - New page /about: what YourExaminer is, who makes it, and that it is not a testing agency, Be My Examiner, The Examiner or Cambridge. Linked from the home page, the footer and the site search.
