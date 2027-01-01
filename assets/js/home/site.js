@@ -14,7 +14,7 @@ new MutationObserver(() => { if (!picked && root.dataset.theme) setMode(root.dat
 
 // ── stars inside the ink shapes
 const star = (n, x, y, w, h, s) => Array.from({ length: n }, (_, i) => { const r = k => { const v = Math.sin((i + 1) * k + s) * 43758.5; return v - Math.floor(v); }; return `<circle cx="${(x + r(12.9) * w).toFixed(0)}" cy="${(y + r(78.2) * h).toFixed(0)}" r="${(0.8 + r(37.7) * 2).toFixed(1)}"/>`; }).join('');
-$('#s1').innerHTML = star(46, 1030, 20, 380, 320, 1); $('#s2').innerHTML = star(40, 0, 520, 380, 260, 5);
+$('#s1').innerHTML = star(46, 1030, 20, 380, 320, 1);
 
 // ── stacking cards
 const row = (a, b) => `<div><span>${a}</span><b>${b}</b></div>`, bar = (a, w) => `<div><span>${a}</span><span class="bar" style="--w:${w}%"></span></div>`;

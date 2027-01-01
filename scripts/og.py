@@ -1,3 +1,4 @@
+# Old cards, kept for reference. The cards now come from og.mjs
 # Share images: 1200x630, everything that matters inside the middle 600px so a square crop still reads
 import json,subprocess,base64,re,os,html
 from playwright.sync_api import sync_playwright

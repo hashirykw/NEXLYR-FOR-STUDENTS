@@ -6,6 +6,13 @@ Newest first. Every change that goes live is added here. No passwords, keys, ban
 
 ### Live
 
+**Home first screen, one student and parent button, new share pictures (16:38)**
+- The "student or parent" question is gone. Everyone lands on the student home page.
+- One button in the menu switches to the parent side and back. It shows on phones too.
+- Home first screen: "What toppers use. And never tell." is easier to read, with more space. The 3D characters stay, moved clear of the words.
+- New share pictures (the card people see when a link is sent) for 138 pages, with new studio photos. Everything that must be read sits in the middle, so it still shows when a phone cuts the card to a square.
+- Notes and practice paper pages now show their own subject's card.
+
 **Parent side, finished properly (15:49)**
 - "How it works" is now three designed cards with pictures. The exam words are cards too.
 - Parents now really see past papers practised, with the last 10 days, and the child's study plan for the week.

@@ -61,8 +61,8 @@ for (const p of pages) {
     name in blocks ? `<!-- nx:${name} -->\n${blocks[name]}\n<!-- /nx:${name} -->` : m);
   // more answers for the searches students really make
   after = seo("/" + p.replace(/\\/g, "/").replace(/\/?index\.html$/, ""), after);
-  // the card people see when a page is shared: one picture per page, drawn by scripts/og.py
-  const url = "/" + p.replace(/\\/g, "/").replace(/\/?index\.html$/, "").replace(/\.html$/, ""), key = url === "/" ? "home" : url.startsWith("/past-papers/") ? "pp-" + url.split("/")[2] : url.split("/")[1], pic = `assets/img/og/${key}.jpg`;
+  // the card people see when a page is shared: one picture per page, drawn by scripts/og.mjs
+  const url = "/" + p.replace(/\\/g, "/").replace(/\/?index\.html$/, "").replace(/\.html$/, ""), key = url === "/" ? "home" : /^\/(past-papers|notes|practice-papers)\/./.test(url) && fs.existsSync(path.join(root, `assets/img/og/pp-${url.split("/")[2]}.jpg`)) ? "pp-" + url.split("/")[2] : url.split("/")[1], pic = `assets/img/og/${key}.jpg`;
   if (after.includes("</head>") && fs.existsSync(path.join(root, pic))) {
     const title = (after.match(/<title>([\s\S]*?)<\/title>/) || [])[1] || "YourExaminer", desc = (after.match(/<meta name="description" content="([^"]*)"/) || [])[1] || "", q = (s) => s.replace(/"/g, "&quot;"), v = crypto.createHash("sha1").update(fs.readFileSync(path.join(root, pic))).digest("hex").slice(0, 8), img = `https://yourexaminer.com/${pic}?v=${v}`, alt = q(title.split("|")[0].split("·")[0].trim()) + ", YourExaminer";
     after = after.replace(/<!-- og -->[\s\S]*?<!-- \/og -->\n?/, "").replace(/[ \t]*<meta (?:property="og:[^"]*"|name="twitter:[^"]*") content="[^"]*"\s*\/?>\n?/g, "");
