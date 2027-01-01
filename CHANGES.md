@@ -27,6 +27,7 @@ Newest first. Every change that goes live is added here. No passwords, keys, ban
 - O Level Accounting 7707 added in the 2027 format: Paper 1 (40 multiple choice questions) and Paper 2 (100 marks, with every account and statement worked out).
 - O Level Islamiyat 2058 added: Papers 1 and 2 (50 marks each). No verse or Hadith text is printed, only the references and topics.
 - O Level English Language 1123 added: Paper 1 Reading and Paper 2 Writing (50 marks each), with our own story, articles and model answers. Key notes corrected: the summary is 20 marks, not 10.
+- O Level Second Language Urdu 3248 added: Papers 1 and 2 (50 marks each), with our own Urdu texts, model answers and translation.
 - Every question, number and drawing is our own, written for the current syllabus. Nothing is copied from Cambridge.
 - Each paper has a full mark scheme, a print version with answer lines, and a print version with the mark scheme. Paper 1 marks itself.
 - Estimated grade thresholds on every paper, marked "Our estimate, not official" and based on the June 2026 thresholds. Type a mark to see the estimated grade.
