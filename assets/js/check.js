@@ -190,7 +190,7 @@
   $("#signinForm").addEventListener("submit", async (e) => {
     e.preventDefault(); const b = e.submitter || e.target.querySelector("button[type=submit]"); btn(b, "loading");
     const r = await api.signIn($("#siEmail").value.trim(), $("#siPass").value); btn(b, null);
-    if (!r.ok) { $("#siErr").hidden = false; return; }
+    if (!r.ok) { if (r.said) $("#siErr").textContent = r.said; $("#siErr").hidden = false; return; }
     closeModal(); await paintQuota(); await limits(); submit();
   });
 })();

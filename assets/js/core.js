@@ -208,17 +208,27 @@
     async account() {
       if (!live) { await wait(150); return demoAccount(); }
       if (!(await user())) return null;
+      let t = 0; try { t = +sessionStorage.getItem("nx-place") || 0; } catch (e) {} if (Date.now() - t > 18e5 && !(await api.place()).ok) return null;
       return must(await (await DB()).rpc("my_account"));
+    },
+    // 2 devices at a time for one student. The database keeps the count; on a third device this signs out again and says why.
+    async place() {
+      const u = navigator.userAgent, on = /iPhone/.test(u) ? "iPhone" : /iPad/.test(u) ? "iPad" : /Android/.test(u) ? "Android" : /Windows/.test(u) ? "Windows" : /Mac/.test(u) ? "Mac" : /CrOS/.test(u) ? "Chromebook" : "Linux", br = /Edg/.test(u) ? "Edge" : /SamsungBrowser/.test(u) ? "Samsung Internet" : /OPR/.test(u) ? "Opera" : /Firefox|FxiOS/.test(u) ? "Firefox" : /Chrome|CriOS/.test(u) ? "Chrome" : /Safari/.test(u) ? "Safari" : "Browser";
+      let r; try { r = must(await (await DB()).rpc("claim_place", { p_device: api.device(), p_label: br + " on " + on })); } catch (e) { return { ok: true }; }   // no answer is not a no
+      try { sessionStorage.setItem("nx-place", r.ok ? Date.now() : 0); sessionStorage.removeItem("nx-places"); } catch (e) {}
+      if (!r.ok) { await (await DB()).auth.signOut({ scope: "local" }); userCache = null; paintAuth(); if (r.reason === "places") { r.said = `You're already signed in on 2 devices: ${(r.places || []).join(" and ")}. Sign out on one of them, then sign in here.`; try { sessionStorage.setItem("nx-places", r.said); } catch (e) {} } }
+      return r;
     },
     async signIn(email, password) {
       if (!live) { await wait(400); const u = demoUser() || { code: "NX-10001", name: "Preview Student", email, phone: "+92 300 0000000", country: "Pakistan", level: "O", plan: "free", classes: [] }; u.email = email; sessionStorage.setItem(demoKey, JSON.stringify(u)); paintAuth(); return { ok: true }; }
       let error; try { ({ error } = await (await DB()).auth.signInWithPassword({ email, password })); } catch (e) { error = { status: 0, message: "" }; }
       if (error) return { ok: false, reason: /confirm/i.test(error.message) ? "confirm" : !error.status || error.status >= 500 || /fetch|network/i.test(error.message) ? "network" : "wrong" };
-      userCache = undefined; paintAuth(); return { ok: true };
+      userCache = undefined; const p = await api.place(); if (!p.ok) return { ok: false, reason: p.reason === "places" ? "places" : "network", said: p.said };
+      paintAuth(); return { ok: true };
     },
-    async signOut() { if (!live) { sessionStorage.removeItem(demoKey); sessionStorage.removeItem("nx-demo-checks"); } else { await (await DB()).auth.signOut(); userCache = null; } paintAuth(); },
+    async signOut() { if (!live) { sessionStorage.removeItem(demoKey); sessionStorage.removeItem("nx-demo-checks"); } else { await (await DB()).auth.signOut({ scope: "local" }); userCache = null; try { sessionStorage.removeItem("nx-place"); } catch (e) {} } paintAuth(); },
     async resetPassword(email) { if (!live) return { ok: true }; const { error } = await (await DB()).auth.resetPasswordForEmail(email, { redirectTo: C.SITE_URL + "/portal#reset" }); return { ok: !error }; },
-    async setPassword(pw) { if (!live) return { ok: true }; const { error } = await (await DB()).auth.updateUser({ password: pw }); return { ok: !error }; },
+    async setPassword(pw) { if (!live) return { ok: true }; const { error } = await (await DB()).auth.updateUser({ password: pw }); if (!error) await (await DB()).auth.signOut({ scope: "others" }).catch(() => {}); return { ok: !error }; },   // a new password signs every other device out
     async register(form) {
       if (!live) {
         await wait(900);

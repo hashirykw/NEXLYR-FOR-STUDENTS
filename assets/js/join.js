@@ -55,7 +55,7 @@
     if (!r.ok) { $("#sErr").textContent = (r.reason === "network" ? window.NX.away("What you typed is still here. ") : WHY[r.reason]) || "Something went wrong. Try again, or message us on WhatsApp."; $("#sErr").hidden = false; btn(b, "error", 1600); return; }
     sForm.hidden = true; const d = $("#done"); d.hidden = false;
     $("#doneH").textContent = "Your account is ready.";
-    $("#doneBody").innerHTML = `<div class="idcard"><div><small class="muted">Your student ID</small><div class="mono">${esc(r.code || "")}</div></div></div>
+    $("#doneBody").innerHTML = `<p><b>We've received your registration.</b> Our team will contact you within 1 to 2 working hours. You can start now.</p><div class="idcard"><div><small class="muted">Your student ID</small><div class="mono">${esc(r.code || "")}</div></div></div>
       ${r.pending ? `<p>Your payment slip is with YourExaminer. Your <b>${esc(plan().name)}</b> starts as soon as it's confirmed; you'll get a notification. Meanwhile you're on the Free plan.</p>` : `<p>You have <b>3 free checks</b> each month.</p>`}
       ${r.slip === "bad" ? `<p class="note note-warn">The slip file couldn't be read. Upload it again from your portal under Plan &amp; billing.</p>` : ""}`;
     $("#doneBody").insertAdjacentHTML("beforeend", '<div id="cfmBox"></div>'); if (api.live) window.NX_CONFIRM($("#cfmBox"), { email: fd.get("email"), sent: r.mailed });

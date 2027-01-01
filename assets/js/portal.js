@@ -15,7 +15,7 @@
     if (!em.value.includes("@") || !pw.value) return;
     const b = inForm.querySelector("[type=submit]"); btn(b, "loading");
     const r = await api.signIn(em.value.trim(), pw.value); btn(b, null);
-    if (!r.ok) { $("#inErr").textContent = r.reason === "confirm" ? "Confirm your email first: check your inbox." : r.reason === "network" ? window.NX.away("") : "That email and password don't match."; $("#inErr").hidden = false; return; }
+    if (!r.ok) { $("#inErr").textContent = r.said || (r.reason === "confirm" ? "Confirm your email first: check your inbox." : r.reason === "network" ? window.NX.away("") : "That email and password don't match."); $("#inErr").hidden = false; return; }
     start();
   });
   $("#forgot").addEventListener("click", async () => {
@@ -193,7 +193,7 @@
 
   async function start() {
     acct = await api.account().catch(() => null);
-    if (!acct) { show("signin"); inForm.hidden = location.hash === "#reset" && api.live; return; }
+    if (!acct) { let m = ""; try { m = sessionStorage.getItem("nx-places") || ""; sessionStorage.removeItem("nx-places"); } catch (e) {} if (m) { $("#inErr").textContent = m; $("#inErr").hidden = false; } show("signin"); inForm.hidden = location.hash === "#reset" && api.live; return; }
     if (acct.role === "parent") { location.replace("/parent"); return; }
     if (acct.role !== "student") { show("staff"); $("#staffLink").href = C.ADMIN_URL; return; }
     subjects = await api.subjects().catch(() => []);

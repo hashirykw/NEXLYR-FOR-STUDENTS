@@ -10,6 +10,7 @@ window.NX_FAQ = [
   ['s', 'What if a paper fails?', "It doesn't count. If a paper can't be marked, it goes back to you and you can send it again."],
   ['s', 'Is the mark the same as my real grade?', "No. It's a careful estimate to practise with, not an official result. YourExaminer isn't affiliated with Cambridge."],
   ['s', 'Do unused papers carry over?', "No. On Student and Pro your papers start again every 30 days, counted from the day your plan starts. The exam season pass is different: its 500 papers stay yours until your last exam."],
+  ['s', 'How many devices can I use?', 'Two at a time, like your phone and your laptop. To use another one, sign out on one of them first. Lost a phone? Reset your password and every other device is signed out.'],
   ['s', 'Can I open more than one free account?', 'No. One email, one phone number and one device get one free account, and you confirm your email before your first paper. A brother or sister on the same phone can message us.'],
   ['s', 'How are English and Islamiyat marked?', 'By question type. English compositions, directed writing and summaries are marked by level for content and for language, with every basic error listed. Islamiyat is marked in part (a) and part (b), with wrong names, dates and events pointed out.'],
   ['p', 'How do I pay?', 'By bank transfer, JazzCash or Easypaisa. Send the amount to the account shown on the fees page, upload the slip or type the transaction ID, and your plan starts once we confirm it.'],

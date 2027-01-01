@@ -6,6 +6,12 @@ Newest first. Every change that goes live is added here. No passwords, keys, ban
 
 ### Live
 
+**Admin login with a code, registration email, 2 devices per student (17:27)**
+- The admin panel asks for a code from an authenticator app after the password. Only for admins, never for students.
+- New students and parents get an email: "We've received your registration. Our team will contact you within 1 to 2 working hours." Students see the same words on the page. You get a bell notice with their number. (Emails start when the sending address is added in Supabase.)
+- A student can be signed in on 2 devices at a time. A third one is told which two are open. Signing out on one frees it at once. A lost phone frees itself after a week, or when the password is reset.
+- In the admin panel, Students, Manage shows each student's devices and IP addresses, with a Sign out button.
+
 **Share pictures: no photos of people (16:41)**
 - The photos of students and parents are gone from every share picture.
 - Home, student and parent pages now use the site's own 3D characters, like the home page. Subjects keep their object pictures.
