@@ -5,6 +5,15 @@ Newest first. Every change that goes live is added here. No passwords, keys, ban
 ## 1 January 2027
 
 ### Live
+**Simple paper checker (13:45)**
+- The checker now has three steps: pick the level and subject, choose the files, fill one small pop-up.
+- The pop-up asks for "Marked out of" first. Visitors add name, email and phone, with a country code. Students see one Accuracy bar and an optional mark scheme.
+- A sending animation, then "Sent. It's with us."
+- "Your papers" sits beside the upload. Press a marked paper to open it in a pop-up: the mark, every mistake as a numbered point, what was missing, what to do next time and a full-mark answer.
+- The long form is gone. Visitors see the full checker locked, with "Unlock it" and "See it working".
+- Demo of the full checker as a student: /check?demo=student. Nothing is sent.
+- The top of the paper checker page is shorter, so the checker comes first.
+
 **Season pass, mock weekend, friends (13:30)**
 - Exam season pass: Rs 9,900 once. The student types the date of the last exam and gets 500 papers until then, 160 of them at Balanced or Deep. It is on the home page, the fees page, sign-up and in the portal.
 - Renew early: the next month starts when the current one ends. The portal reminds students in the last 7 days.

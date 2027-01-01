@@ -24,7 +24,7 @@
     $("#own").onclick = () => { const m = $("#sm"), o = m.hidden; m.hidden = !o; $("#own").textContent = o ? "Hide the mark scheme" : "Mark it myself"; $("#own").setAttribute("aria-expanded", o); if (o) { stop(); clock(); total(); } };
     $("#sm").onchange = () => { s.ticks = total(); s.score = s.ticks.reduce((a, i) => a + x.pts[i][0], 0); keep(); rows(); };
     $("#send").onclick = async () => { let id = ""; try { const f = (await api.subjects()).find((u) => u.level === x.level && u.code === x.code); id = f ? String(f.id) : ""; } catch (e) {}
-      try { sessionStorage.setItem("nx-check-draft", JSON.stringify({ level: x.level, subject: id, paper: "Other / not sure", question_label: "", max_marks: x.max, question: x.q, mark_scheme: x.pts.map(([m, t]) => `${t} [${m}]`).join("\n"), answer: ta.value })); } catch (e) {} location.href = "/check"; };
+      try { sessionStorage.setItem("nx-check-draft", JSON.stringify({ level: x.level, code: x.code, subject: id, paper: "Other / not sure", question_label: "", max_marks: x.max, question: x.q, mark_scheme: x.pts.map(([m, t]) => `${t} [${m}]`).join("\n"), answer: ta.value })); } catch (e) {} location.href = "/check"; };
     clock(); rows(); if (focus) { if (innerWidth <= 900) desk.scrollIntoView({ behavior: "smooth", block: "start" }); else ta.focus({ preventScroll: true }); }
   }
   list.onclick = (e) => { const b = e.target.closest("[data-q]"); if (b) open(Q.find((x) => x.id === b.dataset.q), true); };

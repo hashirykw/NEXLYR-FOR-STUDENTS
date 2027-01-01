@@ -28,11 +28,11 @@
 <title>Paper Checker for O Level, A Level &amp; IGCSE by Y-Star | YourExaminer</title>
 <meta name="description" content="Get an O Level or A Level answer marked like an examiner would. Type it, photograph it or send a PDF: the mark, the reason for every point and a model answer.">
 <link rel="canonical" href="https://yourexaminer.com/check">
-<link rel="stylesheet" href="/assets/dist/free-223fd0a5.css?v=9c81a837" data-src="report.css,dash.css,services.css,check.css,free.css">
+<link rel="stylesheet" href="/assets/dist/free-e894a80d.css?v=59804972" data-src="services.css,check.css,free.css">
 <style>.fq2{margin:clamp(48px,6vw,84px) 0}.fq2 details{border-bottom:2px solid var(--color-ink)}.fq2 h2{margin-bottom:18px}.fq2 summary{cursor:pointer;min-height:60px;display:flex;align-items:center;font-weight:700;font-size:1.08rem}.fq2 details p{padding-bottom:20px;max-width:68ch}</style>
 <!-- og --><meta property="og:type" content="website"><meta property="og:site_name" content="YourExaminer"><meta property="og:title" content="Paper Checker for O Level, A Level &amp; IGCSE by Y-Star | YourExaminer"><meta property="og:description" content="Get an O Level or A Level answer marked like an examiner would. Type it, photograph it or send a PDF: the mark, the reason for every point and a model answer."><meta property="og:url" content="https://yourexaminer.com/check"><meta property="og:image" content="https://yourexaminer.com/assets/img/og/check.jpg?v=229f8e52"><meta property="og:image:secure_url" content="https://yourexaminer.com/assets/img/og/check.jpg?v=229f8e52"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Paper Checker for O Level, A Level &amp; IGCSE by Y-Star, YourExaminer"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Paper Checker for O Level, A Level &amp; IGCSE by Y-Star | YourExaminer"><meta name="twitter:description" content="Get an O Level or A Level answer marked like an examiner would. Type it, photograph it or send a PDF: the mark, the reason for every point and a model answer."><meta name="twitter:image" content="https://yourexaminer.com/assets/img/og/check.jpg?v=229f8e52"><!-- /og -->
 <link rel="preload" as="script" href="/assets/dist/find-f65aff80.js?v=32684250">
-<link rel="preload" as="script" href="/assets/dist/check-97084a1f.js?v=2d007d4d">
+<link rel="preload" as="script" href="/assets/dist/free-5c4c7869.js?v=fc212a3e">
 <!-- art --><link rel="preload" as="image" href="/assets/img/m3/marking-800.webp" media="(max-width:760px)" fetchpriority="high"><link rel="preload" as="image" href="/assets/img/m3/marking-1100.webp" media="(min-width:760.1px)" fetchpriority="high"><!-- /art -->
 </head>
 <body data-page="check">
@@ -56,98 +56,12 @@
 <!-- /nx:nav -->
 
 <main id="main" class="wrap check">
-  <header class="page-head ph-check"><h1>Paper checker.</h1><p>For O Level, A Level and IGCSE. Send a question or a whole paper to <svg class="yst" viewBox="-69.7 -78 197.6 152" role="img" aria-label="Y-Star"><path fill="currentColor" d="M66.98 -74 25.02 -74 -3.02 -21.58 -22.39 -46 -69.61 -46 -18.50 18.45 -18.50 74 18.50 74 18.50 16.64Z"/><path fill="#F0382B" d="M91.98 -59.63 74.51 -65.31 70.19 -52 87.65 -46.32 76.86 -31.46 88.19 -23.23 98.98 -38.09 109.78 -23.23 121.10 -31.46 110.31 -46.32 127.77 -52 123.45 -65.31 105.98 -59.63 105.98 -78 91.98 -78Z"/></svg>, our checking model. You get the mark, the reason for every point, and a model answer.</p><div class="row"><a class="btn btn-line" href="/practice">Give me a practice paper</a><a class="btn btn-ghost" href="/example">See a paper checked</a></div></header>
+  <header class="page-head ph-check ph-mini"><h1>Paper checker.</h1><p>For O Level, A Level and IGCSE. Every lost mark, explained.</p></header>
   <section class="fsec" id="checker" aria-label="Check a paper"><div data-free></div></section>
-  <header class="full-h" id="fullH"><h2>The full checker.</h2><p class="muted">For students with an account. Add the mark scheme, choose the exact paper, send longer papers and use Deep. <a class="link" href="/plans">See the plans</a></p></header>
-  <div class="desk">
-    <form class="check-form" id="checkForm" novalidate>
-      <fieldset class="st"><legend><b>1</b>The subject</legend>
-      <div class="field">
-        <span class="label" id="lvlLabel">Level</span>
-        <div class="seg" role="group" aria-labelledby="lvlLabel">
-          <label><input type="radio" name="level" value="O" checked><span>O Level</span></label>
-          <label><input type="radio" name="level" value="A"><span>AS &amp; A Level</span></label>
-        </div>
-      </div>
-      <div class="grid-2">
-        <div class="field"><label for="subject">Subject</label>
-          <select class="select" id="subject" name="subject" required><option value="">Loading subjects…</option></select>
-          <span class="err">Choose the subject.</span></div>
-        <div class="field"><label for="paper">Paper</label>
-          <select class="select" id="paper" name="paper"><option value="">Choose a subject first</option></select></div>
-      </div>
-      <div class="field" id="taskBox" hidden><span class="label" id="taskL">What kind of question is it?</span><div class="tsk" id="tasks" role="group" aria-labelledby="taskL"></div></div>
-      <div class="grid-2">
-        <div class="field"><label for="qlabel">Question number <small>(optional)</small></label>
-          <input class="input" id="qlabel" name="question_label" placeholder="3(b)" maxlength="20" autocomplete="off"></div>
-        <div class="field"><label for="marks">Total marks</label>
-          <input class="input num" id="marks" name="max_marks" type="number" inputmode="numeric" min="1" max="300" placeholder="5" required>
-          <span class="err">Enter the marks shown on the paper, from 1 to 300.</span></div>
-      </div>
-      <div class="mk" role="group" aria-label="Quick marks"><button type="button" data-mk="2">2</button><button type="button" data-mk="4">4</button><button type="button" data-mk="5">5</button><button type="button" data-mk="8">8</button><button type="button" data-mk="10">10</button><button type="button" data-mk="15">15</button><button type="button" data-mk="20">20</button><button type="button" data-mk="25">25</button><button type="button" data-mk="40">40</button><button type="button" data-mk="60">60</button><button type="button" data-mk="80">80</button></div>
-      </fieldset>
-      <fieldset class="st"><legend><b>2</b>The question</legend>
-      <div class="field"><label for="question">Question</label>
-        <textarea class="textarea" id="question" name="question" rows="4" placeholder="Paste or type the question exactly as it is on the paper, with its data or extracts. It can be as long as you need."></textarea>
-        <span class="err">Add the question, or a photo of it.</span>
-        <details class="mini-drop" id="qPhotoBox"><summary>Add photos or a PDF of the question</summary>
-          <label class="drop" data-multi="20"><input type="file" accept="image/*,application/pdf" multiple><span class="drop-ico">↑</span><span class="drop-text"><b>Every page of the question</b><span>A PDF, or up to 20 photos in order</span></span></label>
-          <div class="thumbs" id="qThumbs"></div>
-        </details>
-      </div>
-      <details class="scheme">
-        <summary><span>Add the mark scheme</span><small>Marks land closest to the real thing with it</small></summary>
-        <div class="field"><label for="scheme" class="sr">Mark scheme</label>
-          <textarea class="textarea" id="scheme" name="mark_scheme" rows="5" placeholder="Paste the mark scheme for this question. With it, the examiner marks point by point the way the scheme does."></textarea></div>
-      </details>
-      </fieldset>
-      <fieldset class="st"><legend><b>3</b>Your answer</legend>
-      <div class="field">
-        <span class="label" id="ansLabel">Your answer</span>
-        <div class="seg ans-tabs" role="group" aria-labelledby="ansLabel">
-          <label><input type="radio" name="ansMode" value="type" checked><span>Type it</span></label>
-          <label><input type="radio" name="ansMode" value="photo"><span>Photos of my pages</span></label>
-        </div>
-        <div id="ansType"><textarea class="textarea answer" id="answer" name="answer" rows="10" placeholder="Write your answer as you would in the exam."></textarea>
-          <p class="hint"><span id="wc" class="num">0</span> words · saved on this device while you write</p></div>
-        <div id="ansPhoto" hidden>
-          <label class="drop" data-multi="20"><input type="file" accept="image/*,application/pdf" multiple><span class="drop-ico">↑</span><span class="drop-text"><b>Photograph each page, in order</b><span>Photos or a PDF. Up to 4 pages on Free</span></span></label>
-          <div class="thumbs" id="aThumbs"></div>
-        </div>
-        <span class="err" id="ansErr">Write your answer, or add photos of it.</span>
-      </div>
-      </fieldset>
-      <fieldset class="st dp-st"><legend><b>4</b>Marking depth</legend>
-      <div class="dpt" id="dpt" data-z="q">
-        <div class="dpt-h"><output id="dpN" for="depth">40%</output><span><b id="dpT">Quick</b><small id="dpD">Fastest. Easier on borderline points.</small></span></div>
-        <div class="dpt-r"><i class="z" aria-hidden="true"></i><i class="z" aria-hidden="true"></i><i class="z" aria-hidden="true"></i><input type="range" id="depth" name="depth" min="1" max="100" value="40" aria-label="Marking depth" aria-describedby="dpD"></div>
-        <div class="dpt-b" role="group" aria-label="Choose a depth"><button type="button" data-d="40" aria-pressed="true"><b>Quick</b><small>Up to 40%</small></button><button type="button" data-d="60" aria-pressed="false"><b>Balanced</b><small>Recommended</small></button><button type="button" data-d="90" aria-pressed="false"><b>Deep</b><small>Strictest</small></button></div>
-        <p class="hint" id="dpH" hidden></p>
-      </div>
-      <button class="btn btn-primary btn-lg" type="submit" id="go">Send my paper</button>
-      <p class="hint center" id="goH">You can send the next one straight away.</p>
-      </fieldset>
-    </form>
+  <section class="fc fx" id="fullSec" aria-labelledby="fxT"><div class="fx-l"><h2 id="fxT">The full checker.</h2><ul><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 12.5 5.5 5.5L20 6.5"/></svg>Whole papers, up to 20 pages</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 12.5 5.5 5.5L20 6.5"/></svg>Your own mark scheme</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 12.5 5.5 5.5L20 6.5"/></svg>Accuracy you set, up to Deep</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 12.5 5.5 5.5L20 6.5"/></svg>Many more papers</li></ul><div><a class="fc-go" href="/plans"><span>Unlock it</span><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a><a class="fc-k" href="/check?demo=student">See it working</a></div><a class="fc-in" href="/portal">I have an account</a></div>
+    <div class="fx-r" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><div><div class="fc-top"><div class="fc-lv"><button type="button" tabindex="-1" aria-checked="true">O Level</button><button type="button" tabindex="-1">A Level</button></div><div class="fc-sel on"><span>Physics <small>5054</small></span></div></div><div class="fc-drop"><div class="fc-e"><b>Add your paper</b><small>Photos or a PDF, up to 20 pages</small></div></div><div class="fc-z"><span></span><button type="button" tabindex="-1"><i></i><b>Quick</b></button><button type="button" tabindex="-1"><i></i><b>Balanced</b></button><button type="button" tabindex="-1"><i></i><b>Deep</b></button></div></div></div></section>
 
-    <section class="result" id="result" aria-label="Result">
-      <div class="quota" id="quota" aria-live="polite">
-        <div class="quota-row"><span id="quotaText">Checking your plan…</span><a class="link" href="/plans" id="quotaUp" hidden>Get more</a></div>
-        <div class="meter"><i id="quotaBar"></i></div>
-      </div>
-      <div class="script" id="resEmpty">
-        <header><span><b id="sSub">Your subject</b><small id="sPap">Paper and question</small></span><strong><span aria-hidden="true">?</span><i id="sMax">/ 5</i></strong></header>
-        <p class="sq" id="sQ">The question you type appears here, the way it will reach the examiner.</p>
-        <div class="sa" id="sA">And your answer goes here, line by line.</div>
-        <ul class="rdy" aria-label="Before you send it"><li data-r="s">Subject</li><li data-r="m">Marks</li><li data-r="q">Question</li><li data-r="a">Answer</li></ul>
-        <p class="sr" role="status" id="sSay"></p>
-        <a class="link" href="/report?id=sample">What a finished report looks like</a>
-      </div>
-      <div class="note note-bad result-err" id="resErr" hidden></div>
-      <section class="qu" id="qu" hidden aria-labelledby="quT"><header><h2 id="quT">Your papers</h2><a class="link" href="/portal#checks">All reports</a></header><ol id="quL"></ol><p class="sr" role="status" id="quS"></p></section>
-    </section>
-  </div>
-
-  <section class="back" aria-labelledby="bkT"><h2 id="bkT">What comes back</h2><div>
+  <section class="back" aria-labelledby="bkT"><header><h2 id="bkT">What comes back</h2><div class="row no-print"><a class="btn btn-line" href="/practice">Give me a practice paper</a><a class="btn btn-ghost" href="/example">See a paper checked</a></div></header><div>
     <article><b class="bk1" aria-hidden="true"><i>7</i>/10</b><h3>The mark, part by part</h3><p>Split the way the paper splits it, so you can see where the marks went.</p></article>
     <article><b class="bk2" aria-hidden="true"><s>current gets used up</s></b><h3>Notes on your own words</h3><p>The exact phrase that lost the mark is underlined, with the reason beside it.</p></article>
     <article><b class="bk3" aria-hidden="true">R = V / I</b><h3>What you missed</h3><p>Each point the mark scheme wanted that your answer didn't give.</p></article>
@@ -156,18 +70,7 @@
 <section class="fq2" id="faq"><h2>About the paper checker</h2><div class="qa"><div><details><summary>Can I use it as an essay checker?<i aria-hidden="true"></i></summary><p>Yes. For O Level and A Level English it marks content and language apart, lists each basic error with its correction, and rewrites your weakest paragraph.</p></details><details><summary>Can it check a whole paper?<i aria-hidden="true"></i></summary><p>Yes. Send the question paper and your answers as PDFs or photos, with the total marks up to 300. Add the mark scheme if you have it, so the marks land closer to the real thing.</p></details><details><summary>Is the paper checker free?<i aria-hidden="true"></i></summary><p>Yes, to start. You can send 3 papers without an account, typed or as photos and PDFs, up to 4 pages each. The Free plan then checks 3 papers a month. Student and Pro check more, and add Deep marking.</p></details></div><div><details><summary>How close is the mark to a real examiner?<i aria-hidden="true"></i></summary><p>Treat it as strong practice feedback, not an official grade. It shows the reason for every point, so you can check it against the mark scheme.</p></details><details><summary>Who does the marking?<i aria-hidden="true"></i></summary><p><svg class="yst" viewBox="-69.7 -78 197.6 152" role="img" aria-label="Y-Star"><path fill="currentColor" d="M66.98 -74 25.02 -74 -3.02 -21.58 -22.39 -46 -69.61 -46 -18.50 18.45 -18.50 74 18.50 74 18.50 16.64Z"/><path fill="#F0382B" d="M91.98 -59.63 74.51 -65.31 70.19 -52 87.65 -46.32 76.86 -31.46 88.19 -23.23 98.98 -38.09 109.78 -23.23 121.10 -31.46 110.31 -46.32 127.77 -52 123.45 -65.31 105.98 -59.63 105.98 -78 91.98 -78Z"/></svg> is AI software. It follows the mark scheme you give it, and it can be wrong, so use the mark as practice feedback. <a class="link" href="/privacy">What happens to my paper</a></p></details><details><summary>What does marking depth change?<i aria-hidden="true"></i></summary><p>How closely the paper is read, and how borderline points are decided. Quick is easier on them, Balanced decides them the way an examiner would, and Deep is strict.</p></details></div></div></section>
 </main>
 
-<div class="modal" id="signinModal" aria-hidden="true" role="dialog" aria-labelledby="siH">
-  <div class="modal-card">
-    <div class="modal-head"><div><h2 id="siH" class="modal-title">Sign in to mark it</h2><p class="muted">Your answer stays on this page while you sign in.</p></div><button class="btn btn-ghost btn-icon modal-x" data-close aria-label="Close">✕</button></div>
-    <form class="form" id="signinForm">
-      <div class="field"><label for="siEmail">Email</label><input class="input" id="siEmail" type="email" autocomplete="email" required></div>
-      <div class="field"><label for="siPass">Password</label><input class="input" id="siPass" type="password" autocomplete="current-password" required></div>
-      <p class="note note-bad" id="siErr" hidden>That email and password don't match. Try again or reset your password in the portal.</p>
-      <button class="btn btn-primary" type="submit">Sign in and mark</button>
-      <p class="hint center">New here? <a class="link" href="/join">Create a free account</a> · 3 free checks a month.</p>
-    </form>
-  </div>
-</div>
+
 
 <!-- nx:foot -->
 <footer class="nf" id="foot">
@@ -179,7 +82,7 @@
 <!-- nx:scripts -->
 <script type="text/nx" src="/assets/dist/find-f65aff80.js?v=32684250" data-src="config.js,demo-data.js,cards.js,core.js,confirm.js,visit.js,share.js,later.js,ink.js,dock.js,nav.js,faq.js,help.js,motion.js,live3d.js,find.js"></script>
 <!-- /nx:scripts -->
-<script type="text/nx" src="/assets/dist/check-97084a1f.js?v=2d007d4d" data-src="report.js,dash.js,free.js,check.js"></script>
+<script type="text/nx" src="/assets/dist/free-5c4c7869.js?v=fc212a3e" data-src="free.js"></script>
 <!-- boot --><script>(function(){var on=0,go=function(){if(on++)return;var L=document.querySelectorAll('script[type="text/nx"]'),n=L.length;[].forEach.call(L,function(o,i){var s=document.createElement("script");if(i==n-1)s.onload=function(){dispatchEvent(new Event("nx-ready"))};s.src=o.getAttribute("src");s.async=false;document.body.appendChild(s)})};requestAnimationFrame(function(){setTimeout(go,0)});setTimeout(go,350)})()</script><!-- /boot -->
 </body>
 </html>
