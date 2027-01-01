@@ -1,0 +1,80 @@
+A9626 | 2025 to 2027
+## 1 and 2 Data, hardware and software
+# The papers
+- Paper 1 theory: 1 hour 45 minutes, 70 marks. Paper 2 practical: 2 hours 30 minutes, 90 marks. Papers 3 and 4 are the same at A Level.
+# 1 Data processing and information
+- **Data**: raw. **Information**: data with context and meaning. **Direct** data: you collect it for your purpose. **Indirect**: made for another. Quality: accurate, relevant, up to date, right detail, complete.
+- Symmetric encryption: one key, fast. Asymmetric: public and private. TLS: handshake, then session key. IPsec protects at network level.
+- Validation: range, type, length, format, presence, check digit, lookup, consistency, limit. Verification: visual, double entry, parity, checksum, **hash total** (adds non-number fields), **control total** (adds numbers that mean something).
+- **Batch**: collected and run together (payroll). **Online**: interactive (shopping). **Real-time**: acts at once (guidance).
+# 2 Hardware and software
+- **Mainframe**: many jobs, huge input and output, measured in MIPS. **Supercomputer**: one huge calculation, FLOPS. RAS: reliable, available, serviceable.
+- Compiler, interpreter, linker (joins modules), device driver. Custom-written: exact fit, costly. Off-the-shelf: cheap, tested. Interfaces: command line, GUI, dialogue, gesture.
+! Saying that validation makes data correct. It makes data **reasonable**.
+? A hash total adds up student numbers. What use is the sum? | None as information. But if it differs after entry, a number was typed wrongly or missed.
+## 3 to 7 Control, security and society
+# 3 Monitoring and control
+- **Calibration**: one-point (offset), two-point (offset and slope), multipoint (curved). Control: sensor, ADC, compare with preset, signal to an **actuator**, loop.
+# 4 Algorithms
+- Count loops with FOR, condition before with WHILE, after with REPEAT. CASE for many choices. Flowchart: diamond decides, parallelogram input and output.
+# 5 eSecurity
+- **Phishing** email, **smishing** SMS, **vishing** voice, **pharming** a false site. Trojan, worm (spreads alone), spyware, adware, rootkit, bot, **ransomware**. Anonymise: take away identity. Aggregate: join into groups.
+# 6 Digital divide
+- Gap between those with and without good access: age, place, income, schooling, disability. Close it by cheap devices, networks, teaching.
+# 7 Expert systems
+- User interface, **inference engine**, knowledge base (facts and rules), explanation system, editor. **Forward chaining**: from data to result. **Backward**: from goal to proof.
+? A doctor thinks of one disease and asks the system to check it. Which chaining? | Backward: it starts with a goal and looks for facts to support it.
+## 8 and 9 Spreadsheets and modelling
+# 8 Spreadsheets
+- $A$1 absolute, $A1 or A$1 mixed. Named ranges make formulas clear.
+= =XLOOKUP(value, lookup range, return range) | VLOOKUP needs the key on the left
+= =INDEX(range, MATCH(value, keys, 0)) | looks in any direction
+= =SUMIFS(sum range, range1, test1, …) | COUNTIFS and AVERAGEIFS work alike
+= =IFERROR(formula, "Check") | catches errors
+- Text: LEFT, RIGHT, MID, FIND. Test data: normal, extreme, abnormal. Pivot tables, secondary axis when scales differ.
+# 9 Modelling
+- **What-if** and **goal seek**. Simulations: pilot training, disasters, safe and repeatable, but only as good as the rules inside.
+! Typing a number into a formula when it should be in its own cell.
+? Cell A2 holds "PK-4471". Get 4471 as a number. | =VALUE(RIGHT(A2,4))
+## 10 and 11 Databases, video and audio
+# 10 Databases
+- Keys: primary, foreign, **compound** (two or more fields that are foreign keys). Referential integrity. One-to-many is most used, and many-to-many needs a link table.
+- **1NF**: single values, no repeats. **2NF**: no part-key dependency. **3NF**: no non-key dependency. Good: less repeated data. Bad: more tables, slower queries.
+- Parameter query: asks each time. Crosstab: sums by row and column. Access: indexed sequential, direct. Databases: hierarchical, network, relational, object-oriented. MIS: reports for managers.
+# 11 Video and audio
+- Trim, splice, fade, titles, captions, pan and zoom, aspect ratio, colour correction. Audio: normalise, equalise, reverb, overdub, high pass (cuts low sounds), noise reduction. MP4, MOV, AVI. MP3 lossy, WAV uncompressed. A **container** holds video, sound and captions.
+? Order(OrderID, CustomerID, CustomerName). Why is it not in 3NF? | CustomerName depends on CustomerID, which is not the key. Move both to a Customer table.
+## 12 and 13 IT in society and new technology
+# 12 IT in society
+- Digital currency: central bank, virtual, crypto, recorded on **blockchain**. Data mining: finds patterns to predict, but privacy. Social networks. Learning online: MOOC, video lessons, self-paced: any time, but needs will and a connection.
+# 13 New technology
+- Artificial intelligence, AR (adds to the real), VR (replaces it), robotics, 3D printing, IoT, wearable computing, holographic storage, autonomous transport. Medicine: prosthetics, tissue, monitoring. Environment: e-waste, power use.
+? Give one gain and one loss from wearables in health. | Doctors see heart data early. But private data may leak or be sold.
+## 14 Communications technology
+# Networks
+- LAN, WAN, VPN (secure tunnel). Client-server or peer-to-peer. NIC, hub, **switch** (MAC), **router** (IP), bridge, gateway (joins different protocols), repeater. Servers: web, mail, file, proxy, print, virtual.
+- Cloud: pay for use, grow fast, but depends on the internet and the provider.
+# Protocols and sending
+- TCP checks and resends. UDP is fast with no check. IP addresses. DHCP gives out addresses. ARP: IP to MAC. HTTPS, FTP, SMTP, POP3, IMAP, SSH. Packet, circuit and message switching. **OSI**: physical, data link, network, transport, session, presentation, application.
+# Wireless, security, recovery
+- Wi-Fi, Bluetooth, NFC, infrared, microwave, satellite, 4G, 5G. WPA beats WEP. Threats: brute force, **DoS**, botnet, **SQL injection**. Defence: firewall, biometrics, rights, locks. Disaster plan: risk analysis, back-ups off site, test the plan.
+! Calling a switch a router. A switch works inside a LAN, a router joins networks.
+? Which protocol suits a live video call, and why? | UDP. A lost packet does not matter much, but waiting to send it again would freeze the call.
+## 15 and 16 Projects and system life cycle
+# 15 Project management
+- Initiation, planning, execution and monitoring, close. WBS, Gantt (bars over time), **PERT/CPM** (links). Critical path: longest, no float. Milestone: a key point with no length.
+# 16 Life cycle
+- Analysis: interview, questionnaire, observe, documents. Design: **DFD** (external entity, process, data store, flow), system flowchart, screens. Test: alpha, beta, white box, black box.
+- Implement: **parallel** (safe, double cost), **direct** (quick, risky), **phased** (part by part), **pilot** (one place first). Documents: technical, user. Waterfall, agile, iterative, incremental, RAD. Prototypes: throwaway, evolutionary. Maintenance: perfective, adaptive, preventive, corrective.
+? A hospital changes its patient records system. Which method, and why? | Parallel running. If the new one fails, the old still holds the records, as lives depend on it.
+## 17 to 21 Practical skills, A Level
+# 17 and 18 Data and mail merge
+- Clean first: remove duplicates, split and join fields, one format for dates. Mail merge: If Then Else, Skip Record If, Fill-in, filter, sort.
+# 19 Graphics
+- Vector: nodes, Bézier handles, scales with no loss (SVG). Bitmap: pixels (JPG lossy, PNG lossless with transparency). RGB for screens, CMYK for print. Layers, masks, clone, grouping, text on a path.
+# 20 Animation
+- Key frames and **tweening**, morphing, frame rate, loop, easing, path, mask. Cel, stop motion, CGI.
+# 21 JavaScript
+- document.getElementById("x").innerHTML = "Hi". Events: onclick, onchange, onmouseover, onload. setTimeout once, setInterval again and again. for, while, do…while, switch. == compares value, === value **and** type.
+! Using = to compare. It sets a value.
+? What does 5 === "5" give? | false: one is a number, the other a string.

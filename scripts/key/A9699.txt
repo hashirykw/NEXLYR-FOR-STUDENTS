@@ -1,0 +1,75 @@
+A9699 | 2027 to 2028
+## Paper 1: socialisation and identity
+# The papers
+- Paper 1 and Paper 2: 1 hour 30 minutes, 60 marks each. Paper 3: 1 hour 15 minutes, 50 marks. Paper 4: 1 hour 45 minutes, 70 marks, two essays from different sections.
+# 1.1 Learning
+- Culture, norms, values, roles, ideology, power, status. **Social construction**: what seems natural is made by people. Agencies: family, education, peers, media, religion.
+# 1.2 Control and resistance
+- **Structure**: society shapes us (Durkheim, Marx). **Agency**: we make choices (Mead, Goffman). People conform because of sanctions, pressure, self-interest, exchange.
+- Order through consensus (functionalists), ideology and force (Marxists). Deviance: subculture, poor socialisation, marginalisation, resistance.
+# 1.3 Identity
+- Class, gender, ethnicity, age. Oakley: gender is learned. Globalisation: more choice, **hybrid** identity.
+! A point with no sociologist, study or example.
+? How does Althusser explain order? | By the ideological state apparatus, such as school and media, that wins consent, and the repressive one, such as police, that uses force.
+## Paper 1: research methods
+# 2.1 Data and design
+- Quantitative: questionnaires, structured interviews, experiments, content analysis. Qualitative: observation, unstructured interviews, documents.
+- Steps: question, hypothesis, operationalise, sampling frame, sample, pilot, collect, interpret.
+# 2.2 Approaches
+- **Positivism**: objectivity, reliability, patterns. **Interpretivism**: verstehen, validity. Case study, survey, ethnography, longitudinal. **Triangulation** checks one method with another.
+- Is sociology a science? Popper: must be possible to prove false. Kuhn: a science shares one paradigm, sociology has many. Weber: values choose the topic but must not change the results.
+# 2.3 Issues
+- Theoretical, practical, ethical. Funding can shape what is asked.
+? Why would a positivist avoid unstructured interviews? | They cannot be repeated in the same way, so the results are not reliable or easy to compare.
+## Paper 2: the family
+# 3.1 Role of the family
+- **Murdock**: sexual, reproductive, economic, educational. **Parsons**: two functions left, socialisation and stable adult personality. Fletcher: functions have grown, not been lost.
+- **Marxists**: Engels, property. Zaretsky, comfort that keeps workers going. Unit of consumption. **Feminists**: unpaid work and patriarchy.
+# 3.2 Diversity
+- Marriage later, more cohabitation and divorce. **Rapoports**: organisational, cultural, class, life-stage, cohort diversity. New Right: one best type. **Postmodernists**: choice, Stacey, Beck's risk society. Chester: most people still live in a nuclear family at some time.
+# 4.1 Equality
+- Young and Willmott: **symmetrical family**. Oakley: still unequal. Hochschild: second shift. Duncombe and Marsden: triple shift, emotion work. Liberal feminists: slow progress. Radical: patriarchy. Marxist: capitalism gains.
+# 4.2 Age
+- **Ariès**: childhood is a modern idea. Postman: it is disappearing. Childhood differs by class, gender, culture. Grandparents: care, or need care. New fathers, working mothers.
+! Saying that the nuclear family has died out.
+? Give one argument against the symmetrical family. | Surveys still find women doing more housework and planning, so "helping" is not equal sharing.
+## Paper 3: education and society
+# 5.1 Role of education
+- **Durkheim**: solidarity and skills. **Parsons**: bridge from family to society. **Davis and Moore**: role allocation. **Bowles and Gintis**: school mirrors work, the **correspondence principle**. **Willis**: working-class lads resisted and so ended in working-class jobs. New Right: choice and competition. Social democrats: equal chances help the economy.
+# 5.2 Mobility
+- Meritocracy: results follow ability and effort. Critics: private schools, money and networks decide much.
+# 5.3 Curriculum
+- Knowledge is chosen by those with power. Ethnocentric, gendered, hidden. **Bourdieu**: cultural capital and cultural reproduction.
+? State the correspondence principle in one sentence. | The rules, rewards and ranks of school match those of work, so pupils learn to accept them.
+## Paper 3: education and inequality
+# 6.1 and 6.2 Intelligence and class
+- IQ tests may measure culture and practice. Class: income, housing, **Bernstein's** restricted and elaborated codes, parents' attitudes, **labelling** (Becker), self-fulfilling prophecy (Rosenthal and Jacobson), streaming, anti-school subcultures. Compensatory education helps early.
+# 6.3 Ethnicity
+- Racism in school, language, culture at home, peers. Class and gender cross with it.
+# 6.4 Gender
+- Girls: wider ambitions (**Sharpe**), role models, jobs for women, coursework. Boys: **crisis of masculinity** (Mac an Ghaill), peer image against reading, more exclusion.
+! Blaming one factor only. Show how factors inside and outside school join.
+? Why is the self-fulfilling prophecy not certain? | Pupils can reject a label and work to prove it wrong.
+## Paper 4: globalisation
+# 7 Debates
+- **Globalists**: one connected world. **Sceptics**: not new, and nations still lead. **Transformationalists**: change goes both ways. **Glocalisation** (Robertson): global goods get a local form.
+- Homogenisation (Ritzer's McDonaldisation) or hybrid cultures. Cultural defence. Nation states weaker against climate, tax and crime.
+# 8 Issues
+- Development: modernisation (Rostow) against **dependency** (Frank), world-system (Wallerstein): core, semi-periphery, periphery. Aid, IMF, World Bank, NGOs.
+- Migration: push and pull, money sent home, brain drain. Crime: trafficking, corporate, green, hard to police across borders.
+? What does dependency theory say keeps poor countries poor? | Rich countries: through colonial history, unfair trade, debt and firms that take profit away.
+## Paper 4: media
+# 9 Ownership
+- **Pluralists**: audiences decide. **Marxists**: owners decide. **Neo-Marxists**: hegemony, editors share the ideas of the powerful without orders. Agenda setting, gatekeepers, news values (Galtung and Ruge). Postmodernists: hyperreality (Baudrillard).
+- New media: optimists see voice and choice, pessimists see big firms, watching and false news.
+# 10 Representation and effects
+- Stereotypes of class, gender, ethnicity, age. **Hypodermic**: direct effect. **Two-step flow**: opinion leaders. **Uses and gratifications**: people use media. Cultural effects: slow drip. Moral panic (Cohen), deviancy amplification.
+! Treating the Bandura study as proof that films cause crime.
+? Which model sees the audience as most passive? | The hypodermic syringe model.
+## Paper 4: religion
+# 11 Order and change
+- **Durkheim**: sacred and profane, worship of society. Malinowski: helps with stress. **Marx**: opium of the people. **Weber**: Calvinist ideas helped capitalism. Liberation theology, Iran in 1979, US evangelicals: religion can bring change.
+# 12 Influence
+- **Secularisation** (Wilson, Weber's rationalisation): fewer attend, less power. Against: Davie, believing without belonging. Stark and Bainbridge: always a need. Resacralisation, New Age, NRMs, spiritual shopping.
+- Feminists: male leaders and rules, but El Saadawi blames patriarchy more than religion itself. Fundamentalism: cultural defence, cultural transition (Bruce).
+? Why may falling attendance not prove secularisation? | People can believe in private, and figures are counted in different ways by different groups.

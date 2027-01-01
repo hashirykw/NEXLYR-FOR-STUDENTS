@@ -1,0 +1,82 @@
+A9990 | 2027
+## Biological approach
+# The papers
+- Four papers, each 1 hour 30 minutes and 60 marks. Papers 1 and 2 are AS: core studies and research methods. Papers 3 and 4: **two** options from clinical, consumer, organisational, health.
+- For each core study learn: aim, method, sample, procedure, results, conclusion, strengths, weaknesses, ethics, use in real life.
+# Dement and Kleitman, sleep and dreams
+- People woken in **REM** sleep recalled dreams far more often than in non-REM. Guesses of 5 or 15 minutes were mostly right. Direction of eye movement seemed to match the dream. Small sample, sleep lab.
+# Hassett and others, monkey toys
+- Rhesus monkeys: males preferred wheeled toys, females showed no strong preference. This points to biology, as monkeys are not taught gender roles.
+# Hölzel and others, mindfulness
+- After an eight-week course, MRI showed more grey matter in areas such as the hippocampus, linked to learning, memory and emotion. There was a control group.
+! Saying females in Hassett "preferred dolls". The difference for them was not significant.
+? Why does the Hassett study matter in the nature or nurture debate? | Monkeys do not learn human gender roles, so a sex difference suggests a part for hormones.
+## Cognitive approach
+# Andrade, doodling
+- People listened to a dull phone message. Those who shaded shapes recalled 29% more than those who only listened. Doodling may stop daydreaming.
+# Baron-Cohen and others, Eyes Test
+- Adults had to choose the word for a feeling from a photo of eyes. The group with autism or Asperger syndrome scored lower than the others. The test measures **theory of mind**. Scores fell as autism traits (AQ) rose.
+# Pozzulo and others, line-ups
+- Children and adults picked faces, human and cartoon. Children were good at cartoon faces and when the target was there, but chose someone wrongly more often when the target was **not** there. Social pressure, not only memory.
+? What practical advice follows from Pozzulo? | Tell child witnesses clearly that the person may not be there and that "I don't know" is a fine answer.
+## Learning approach
+# Bandura and others, aggression
+- 72 children saw an aggressive model, a calm one or none. Those who saw aggression copied it. Boys more physical, and more so with a male model. **Social learning**: attention, retention, reproduction, motivation.
+# Fagen and others, elephants
+- Trainers used food and a whistle (**secondary positive reinforcement**) and **shaping** to teach a trunk wash for TB testing. Four of the five elephants learned it. Kinder than force.
+# Saavedra and Silverman, button phobia
+- A boy of nine. Rewards for touching buttons did not lower his distress. Imagery work on **disgust** did, and he stayed well later. One case, so hard to generalise.
+! Saying that classical conditioning needs a reward. That is operant.
+? Name two behaviours that fit positive reinforcement in Fagen. | Getting food, and hearing the whistle that means food is coming, after the right trunk action.
+## Social approach
+# Milgram, obedience
+- 40 men. All went to 300 volts and 65% to the full 450. Ordinary people obey an authority. Ethics: deceit, stress, hard to leave.
+# Perry and others, personal space
+- Oxytocin made people with **high** empathy choose a closer distance, and people with low empathy a greater one. Double blind, placebo.
+# Piliavin and others, subway help
+- A man fell in a train, drunk or with a cane. The cane was helped almost always, the drunk less often. No **diffusion of responsibility** was seen. Arousal: cost–reward model. Field study, so natural, but no consent.
+? Why was there little diffusion of responsibility on the train? | People could see the man clearly, could not leave easily, and could see that nobody else was helping.
+## Research methods
+# Designs and hypotheses
+- Independent measures, repeated measures (order effects, so counterbalance), matched pairs. **IV**: changed. **DV**: measured. One-tailed: says the direction. Two-tailed: a difference only. Null: no effect.
+# Methods
+- Lab: control. Field: real. Self-report: depth, but lies. Case study, observation (overt, covert, structured), correlation: no cause. Longitudinal.
+# Quality
+- **Validity**: measures what it claims. **Reliability**: same again. Inter-rater, test–retest. Ecological validity. Sampling: opportunity, random, volunteer.
+- Ethics, people: consent, right to withdraw, no harm, privacy, debrief. Animals: number, pain, housing, reward.
+# Debates
+- Nature or nurture, individual or situation, use of children, use of animals. At A Level also: reductionism, determinism, idiographic or nomothetic, culture.
+! A hypothesis without a measured variable. "Sleep affects memory" must become "the number of words recalled".
+? Write a one-tailed hypothesis on coffee and reaction. | People who drink a cup of coffee will have a shorter reaction time in ms than people who drink decaf.
+## Clinical option
+# Disorders
+- **Schizophrenia**: delusions, hallucinations, flat mood. Dopamine, genes, faulty thinking. Drugs, ECT, CBT (Sensky). Freeman: virtual reality can show paranoid thoughts safely.
+- **Mood**: unipolar, bipolar. BDI. Oruč: serotonin genes. Beck's negative triad, **learned helplessness** (Seligman). SSRIs, tricyclics, MAOIs, cognitive restructuring, REBT.
+- **Impulse control**: kleptomania, pyromania, gambling. K-SAS. Grant: opiate blockers can help gamblers. Covert sensitisation, imaginal desensitisation.
+- **Anxiety**: GAD-7, phobias. Watson and Rayner: fear learned. Freud: Little Hans. Systematic desensitisation, **applied tension** for blood phobia (Chapman and DeLapp).
+- **OCD**: obsessions and compulsions. Y-BOCS, MOCI. Low serotonin. Exposure and response prevention (Lehmkuhl).
+? Why is tension, not relaxing, taught for blood phobia? | Blood pressure drops and people faint. Tensing muscles raises it.
+## Consumer option
+# Places and choices
+- North: classical music, more spending in a restaurant. Woods: loud noise dulls salt and sweet. Crowding, odour, the PAD model (pleasure, arousal, dominance). Robson: table spacing. Milgram: queue jumpers, people defend their place.
+- Utility theory, satisficing, **prospect theory** (losses weigh more). Heuristics: anchoring, availability. System 1 fast, System 2 slow. Hall: **choice blindness**, many do not notice a swapped jam.
+# Products and adverts
+- Becker: pack shape changes taste. Atalay: the middle of a shelf draws the eye. Kardes: disrupt-then-reframe. Cialdini. Cognitive dissonance after buying. Yale model: source, message, audience. Lauterborn's 4 Cs. Auty and Lewis: product placement affects children. Fischer: young children know logos.
+? Name the heuristic: a $90 shirt looks cheap next to one at $300. | Anchoring.
+## Organisational option
+# Motivation and leaders
+- Maslow, McClelland, **Latham and Locke** (clear, hard goals), Vroom's VIE, self-determination. Leaders: great person, charismatic, transformational, Ohio and Michigan, Heifetz, Scouller, Kelley's followers.
+# Groups, conditions, satisfaction
+- **Tuckman**: forming, storming, norming, performing, adjourning. Belbin. Groupthink. Social facilitation and loafing. Thomas–Kilmann: compete, collaborate, compromise, avoid, accommodate. Bullying.
+- Hawthorne effect. Open-plan offices can lower satisfaction (Oldham and Brass). Shift work harms sleep (Gold). Token economy cuts accidents (Fox). Swat: tracking accidents.
+- **Herzberg**: hygiene and motivators. **Hackman and Oldham**: skill variety, task identity, significance, autonomy, feedback. JDI, Walton's QWL. Sabotage (Giacalone and Rosenfeld), absence (Blau and Boal).
+? A worker follows one car from start to finish. Which job characteristic grows? | Task identity.
+## Health option
+# Patients
+- Doctor's clothes, jargon, doctor-centred or patient-centred style (Savage and Armstrong). Delay (Safer): appraisal, illness, utilisation. Munchausen: to be a patient. Malingering: for gain.
+- **Non-adherence**: can be a rational choice. Measure by interview, pill count, blood. Improve: reminders, contracts, fun inhalers (Chaney), community prompts (Yokley and Glenwick).
+# Pain, stress, health promotion
+- **Gate control**: the spinal cord can let in or block pain. McGill, visual scale. Drugs, distraction, acupuncture, TENS. Brudvik: children, parents and doctors rate pain differently.
+- **GAS**: alarm, resistance, exhaustion. Life events, work, Type A. Cortisol, heart rate. Biofeedback, imagery (Bridge), stress inoculation. Fear messages: mild may work better (Janis and Feshbach). Unrealistic optimism (Weinstein). Food Dudes (Tapper). Positive psychology (Seligman).
+! Evaluating with "small sample" only. Say how it limits the finding.
+? Use gate control to explain why rubbing a knock helps. | Touch signals travel in large fibres and close the gate to the small pain fibres.

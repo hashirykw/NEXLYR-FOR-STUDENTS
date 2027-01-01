@@ -1,0 +1,67 @@
+A9093 | 2027 to 2028
+## Paper 1, reading
+# The paper
+- 2 hours 15 minutes, 50 marks. Question 1(a): a directed response of 150 to 200 words (10). Question 1(b): compare your piece with the text (15). Question 2: analyse a text (25).
+# Language to look for
+- **Word classes**: concrete and abstract nouns, dynamic and stative verbs, modal verbs, adjectives, pronouns that include ("we") or shut out ("they").
+- **Meaning**: semantic field, connotation, metaphor, simile, personification, hyperbole. **Sound**: alliteration, rhythm, onomatopoeia.
+- **Grammar**: tense, aspect, active and passive **voice**, modality, simple, compound and complex sentences, fronting, parallelism, listing.
+- **Structure and form**: layout, headline, opening, shift, ending, cohesion, discourse markers. **Pragmatics**: what is meant beyond the words. **Register**: formal to casual.
+# How to analyse
+- Feature, short quotation, effect on **this audience**, link to purpose and genre. Group by idea, not line by line.
+- In 1(b) put both texts in every paragraph: form, structure, language.
+! Feature spotting: a list of terms with no meaning.
+? "Mistakes were made." What does the passive do? | It hides who made them, so the writer seems to admit a fault and yet avoids blame.
+## Paper 2, writing
+# The paper
+- 2 hours, 50 marks. Question 1(a): up to 400 words for a set form and audience (15). 1(b): a **reflective commentary** on your own choices (10). Question 2: one long piece of 600 to 900 words (25).
+# Kinds of writing
+- **Imaginative or descriptive**: voice, setting, one change. Freytag: exposition, rising action, climax, falling action, ending. **Discursive or argumentative**: claim, evidence, other side, reply. **Review or critical**: judge, with exact reasons.
+- Forms: blog, article, editorial, review, diary, travel writing, speech, podcast, letter, leaflet, biography.
+# The commentary
+- "I used ... because this reader ..." Three or four choices: structure, sentence, word, tone. Quote your own text.
+! Writing in the commentary what the piece is about in place of how it works.
+? Improve: "I used short sentences to create tension." | My three-word sentence "Nobody came back" stops the paragraph, so the reader meets the loss as suddenly as the speaker does.
+## Paper 3, language change
+# The paper
+- 2 hours 15 minutes, 50 marks. Section A: a prose text from about 1500 on, with an n-gram graph and a word table. Section B: a child's talk. 25 marks each.
+# How English changes
+- **Words**: borrowing, compounding, blending (brunch), derivation, inflection, conversion (to text), back-formation (edit from editor), acronym, telescoping, coalescence.
+- **Meaning**: broadening, narrowing, **amelioration** (better), **pejoration** (worse).
+- Old spelling: final e, u for v, long s, no fixed rules until print, dictionaries and schools spread a standard. Old grammar: thou, -eth, do less common.
+# Theories
+- Random fluctuation: chance. Cultural transmission: passed on by each generation. Lexical gaps: a new word for a new need. Substratum: contact with other languages. Functional: language changes to meet users' needs. **Tree** model: branches from a parent. **Wave** model: spreads from a centre.
+# Data
+- N-gram: rise, fall, crossing points, dates. Collocates: which words keep company, and what this tells us about meaning.
+! Calling old English usage "wrong". It was normal for its time.
+? "Nice" once meant foolish. Name the change. | Amelioration.
+? A graph shows "wireless" high in the 1930s, low by 1980, high after 2000. Explain. | First it meant a radio, then "radio" took over, then it came back with a new meaning for networks.
+## Paper 3, child language
+# Stages
+- **Babbling**: repeated sounds. **Holophrastic**: one word for a whole idea. **Telegraphic**: key words only ("Daddy go work"). **Post-telegraphic**: small grammar words appear.
+# Functions (Halliday)
+- Instrumental (want), regulatory (control), interactional (relate), personal (feel), representational (tell facts), heuristic (find out), imaginative (play).
+# Theories
+- **Skinner**: imitation and reinforcement. **Chomsky**: an inborn language acquisition device. **Bruner**: support from adults (LASS). **Piaget**: thinking comes before language. Child-directed speech: slow, high, simple, repeated.
+- Evidence against only copying: "I **goed**" and "mouses". The child has worked out a rule and uses it too widely (overgeneralisation).
+# Transcripts
+- (.) is a very short pause, (2) is two seconds, arrows show pitch, underlining shows stress. Speech has no "mistakes" like missing full stops.
+! Guessing a stage by age only. Use the words in the transcript.
+? "Me want juice!" Name the stage and the function. | Telegraphic, instrumental.
+## Paper 4, English in the world
+# The paper
+- 2 hours 15 minutes, two essays of 25, each on a text of 400 to 500 words.
+# A global language
+- Spread by empire and trade, then by American power, films, science, the internet. **Kachru's circles**: inner (first language), outer (second language with an official role), expanding (foreign language).
+- **Crystal**: studies English as a global language. **Phillipson**: linguistic imperialism, English gives power to some. Englishes: Indian, Singapore, Nigerian and more. Pidgin: simple contact language. **Creole**: a pidgin that became a mother tongue.
+- Language **shift** and **death**: children stop learning it, and knowledge is lost with it. Policies can protect it.
+? Give two sides on English as the only school language. | It opens jobs and study abroad. But pupils learn less well in a language they do not speak at home, and local languages lose status.
+## Paper 4, language and the self
+# Learning
+- **Behaviourism**: from habit and reward. **Innatism, nativism**: born with it. **Empiricism**: from experience.
+# Language and thought
+- **Sapir–Whorf**. Determinism: language decides thought (strong). **Relativity**: language shapes thought (weak). Universalism: thought is the same for all. Language of thought (Fodor): we think in "mentalese".
+# Identity
+- **Idiolect** (one person), **dialect** (place), **sociolect** (group), genderlect. Overt prestige: the standard. Covert prestige: local speech that shows you belong. Labov: speech varies with class and care. Accommodation (Giles): we move our speech towards or away from others.
+! Writing everything you know on a theory. Start from the **text**, then bring in theory to support or question it.
+? Why might a speaker keep a strong local accent at work? | It shows loyalty and identity, which is covert prestige, even if a standard accent would seem more formal.
