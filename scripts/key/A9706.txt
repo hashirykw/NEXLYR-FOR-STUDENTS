@@ -1,0 +1,90 @@
+A9706 | 2026 to 2028
+## 1 Financial accounting, AS
+# 1.1 Types of business entity
+- Sole trader: full control, unlimited liability. Partnership: shared skills and risk. Company: separate legal person, limited liability, more rules.
+# 1.2 The accounting system
+- Concepts: business entity, historic cost, money measurement, going concern, consistency, prudence, realisation, duality, materiality, objectivity, matching, **substance over form** (record what it really is, not only its legal form).
+# 1.3 Non-current assets
+= straight line = (cost − residual value) ÷ life | same charge
+= reducing balance = net book value × rate | falling charge
+- Revaluation up: debit the asset and its depreciation, credit revaluation reserve. Disposal with part exchange: the allowance is part of the proceeds.
+# 1.4 Reconciliation and verification
+- Not shown by the trial balance: omission, commission, principle, original entry, reversal, compensating. Suspense account for the rest.
+- Bank: update the cash book first, then reconcile. Control accounts: correct the control for totals errors, the list for single account errors.
+# 1.5 Financial statements
+- Accrued expense: liability. Prepaid: asset. Allowance: only the change goes to profit or loss. Inventory: lower of cost and net realisable value.
+- Partnership Act 1890, with no agreement: share profit equally, no salaries, no interest on capital or drawings, 5% interest on loans.
+- **Rights issue**: shares offered to existing holders below market price, brings cash. **Bonus issue**: free shares from reserves, no cash. Capital reserves (share premium, revaluation) cannot pay cash dividends. Revenue reserves can.
+- Debentures: fixed interest, no votes, must be repaid. Shares: no fixed cost, but ownership is diluted.
+# 1.6 Analysis
+= ROCE = profit from operations ÷ capital employed × 100 | shares + reserves + non-current liabilities
+= expenses to revenue = expenses ÷ revenue × 100 | %
+= non-current asset turnover = revenue ÷ net book value | times
+= inventory days = average inventory ÷ cost of sales × 365 | days
+- Also margins, mark-up, current ratio, acid test, receivables and payables days.
+! Using the syllabus formula but leaving out the unit (%, days, times, : 1).
+? A company with 400 000 $1 shares makes a 1 for 4 rights issue at $1.50. How much cash, and how much share premium? | 100 000 shares. Cash $150 000. Premium $50 000.
+? Partners have no agreement. A lent $20 000, and profit before interest is $61 000. What does each of two partners get as a share? | Interest $1000. 60 000 ÷ 2 = $30 000.
+## 2 Cost and management accounting, AS
+# 2.1 Costs and cost behaviour
+- Fixed, variable, semi-variable, **stepped** (fixed, then jumps). Direct: traced to a unit. Indirect: overhead.
+- FIFO: oldest cost out first. AVCO: new average after each receipt (perpetual). With rising prices FIFO gives higher closing inventory and profit.
+# 2.2 Absorption costing
+= OAR = budgeted overhead ÷ budgeted activity | by labour or machine hours
+= absorbed = OAR × actual activity | compare with the actual overhead
+- Absorbed more than actual: over-absorbed, add to profit. Share service department costs to production departments.
+# 2.2 Marginal costing and CVP
+= contribution = selling price − variable cost | pays fixed costs, then profit
+= break-even = fixed costs ÷ contribution per unit | in $, ÷ C/S ratio
+= target units = (fixed costs + target profit) ÷ contribution per unit | for a profit goal
+= absorption profit − marginal profit = change in inventory units × fixed OAR | inventory up: absorption is higher
+- Limiting factor: rank by contribution per unit of the **scarce resource**. Make or buy: compare the variable cost with the price. Closure: does it give a positive contribution?
+! Ranking by contribution per unit when hours are limited.
+? OAR is $8 an hour, 5200 hours worked, actual overhead $43 000. Find the under or over absorption. | Absorbed $41 600. Under by $1400.
+? Product A gives $12 and uses 3 hours. B gives $10 and uses 2 hours. Hours are limited. Which first? | A $4 an hour, B $5 an hour. B first.
+## 3 Financial accounting, A Level
+# 3.1 Partnerships, clubs, manufacturers, companies
+- Change in partnership: credit goodwill in the old ratio, debit it in the new. Revalue assets, share the gain in the old ratio. Dissolution: realisation account, share profit or loss, pay creditors, then loans, then capital.
+- Clubs: accumulated fund, subscriptions account, life membership spread over years.
+- Manufacturing: prime cost, overheads, work in progress, factory profit. Remove unrealised profit from closing inventory.
+- Company: statement of profit or loss, changes in equity, financial position, cash flows, schedule of non-current assets.
+- **Cash flow**: start with profit from operations, add depreciation, take away profit on disposal, then changes in inventory, receivables and payables. Then investing, then financing.
+# 3.2 Regulation and ethics
+- IAS 1 presentation, 2 inventories, 7 cash flows, 8 policies and errors, 10 events after the date, 16 property, plant and equipment, 36 impairment, 37 provisions, 38 intangibles.
+- Adjusting event: shows conditions at the year end. Non-adjusting: arose after. Provision: probable and can be estimated. Contingent liability: only possible, so disclose.
+- Auditor: gives an opinion on a **true and fair view**. Unqualified means no problem. Directors are stewards for shareholders.
+# 3.3 Business acquisition and merger
+= goodwill = purchase price − fair value of net assets | positive
+- The price can be paid in cash, shares and debentures. Shares are valued at their issue price.
+# 3.4 Computerised systems
+- Moving over: check opening balances, run both systems side by side, back up, train staff, control access.
+# 3.5 Analysis
+= gearing = non-current liabilities ÷ (shares + reserves + non-current liabilities) × 100 | %
+= interest cover = profit from operations ÷ interest | times
+= earnings per share = profit for the year ÷ number of shares | cents or $
+= P/E = market price ÷ earnings per share | times
+= dividend cover = profit ÷ ordinary dividend | times
+= working capital cycle = receivables days + inventory days − payables days | days
+! Adding profit on disposal in a cash flow statement. Take it away.
+? Price paid is $240 000 and net assets have a fair value of $205 000. Find the goodwill. | $35 000.
+? Inventory rose by $6000 and payables rose by $4000. What is the effect on cash? | −6000 + 4000 = −$2000.
+## 4 Cost and management accounting, A Level
+# 4.1 Activity-based costing
+- Put overhead into cost pools, find the **cost driver** of each (set-ups, orders), work out a rate, charge by use. Fairer for many different products, but costly and slow.
+# 4.2 Standard costing
+= material price = (SP − AP) × AQ | usage = (SQ − AQ) × SP
+= labour rate = (SR − AR) × AH | efficiency = (SH − AH) × SR
+= fixed overhead expenditure = budgeted − actual | volume = (actual − budgeted output) × standard rate per unit
+= capacity = (AH − budgeted hours) × FOAR | efficiency = (SH − AH) × FOAR
+= sales price = (AP − SP) × AQ | sales volume = (AQ − BQ) × standard profit
+- SQ and SH are for **actual** output. Link causes: cheaper material can be wasted more.
+# 4.3 Budgets
+- Production = sales + closing inventory − opening inventory. Purchases = use + closing − opening. Flex the budget to actual output before you compare.
+- Targets that are too hard lower morale. People may hide slack.
+# 4.4 Investment appraisal
+= ARR = average profit ÷ average investment × 100 | %
+= NPV = Σ(net cash flow × discount factor) − cost | accept if positive
+= IRR = low rate + NPV low ÷ (NPV low − NPV high) × (difference in rates) | the rate where NPV is zero
+! Using budgeted output for standard quantity.
+? Standard 2 kg at $5 a unit. 1000 units used 2100 kg costing $9870. Find both material variances. | Price: 2100 × (5.00 − 4.70) = $630 favourable. Usage: (2000 − 2100) × 5 = $500 adverse.
+? NPV is $8000 at 10% and −$2000 at 15%. Find IRR. | 10 + 8000 ÷ 10 000 × 5 = 14%.

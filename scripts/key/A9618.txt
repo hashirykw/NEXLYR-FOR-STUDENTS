@@ -1,0 +1,131 @@
+A9618 | 2027 to 2029
+## 1 Information representation
+# 1.1 Data representation
+- kibi is 1024, kilo is 1000. One's complement: flip the bits. Two's complement: flip and add 1. Overflow in signed addition: two positives give a negative, or the other way.
+- BCD: each denary digit in 4 bits, used in clocks and calculators. Unicode holds more characters than ASCII and uses more bits.
+# 1.2 Multimedia
+= bitmap size = width × height × colour depth | bits
+= sound size = sampling rate × resolution × seconds | bits, × 2 for stereo
+- Bitmap: pixels and a header, for photos, blurs when enlarged. Vector: drawing objects with properties in a drawing list, scales well, for logos.
+# 1.3 Compression
+- Lossless: RLE, the original comes back. Lossy: less data for ever. Text and programs must be lossless.
+! Forgetting the file header when asked why the real file is larger.
+? Add 01100100 and 00110010 in 8-bit two's complement. What happens? | 10010110, which reads as −106. 100 + 50 is over 127, so overflow.
+## 2 Communication
+# 2.1 Networks and the internet
+- Client-server: central control, backup, security. Peer-to-peer: cheap, each computer shares. Thin client: server does the work. Thick: does its own.
+- Star: one cable fails, others work. Bus: one cable, collisions. Mesh: many paths. **CSMA/CD**: listen, send if free, on a collision stop and wait a random time.
+- Copper is cheap, fibre is fast and far, satellite covers wide areas with delay.
+- Switch sends to one device. Router joins networks. WAP gives wireless. Bridge joins two parts of a LAN. Repeater boosts a signal.
+- Real-time streaming: live, cannot rewind past. On-demand: stored, can pause. The buffer hides changes in speed.
+- IPv4: 32 bits. IPv6: 128 bits in hex. Private addresses are not seen on the internet. Static stays, dynamic changes. Subnetting splits a network to cut traffic and improve security.
+- DNS: turns a domain name into an IP address.
+? Why is a subnet useful? | Traffic stays in its own part, so less congestion, and a fault or attack is easier to contain.
+## 3 Hardware
+# 3.1 Computers and components
+- SRAM: flip-flops, fast, cache. DRAM: capacitors, needs refreshing, cheap, main memory. PROM writes once, EPROM clears with UV, EEPROM with electricity.
+- Monitoring only records. **Control** uses feedback to change the process.
+- Laser printer: charged drum, toner, heat. Speaker: changing current moves a coil in a field and a cone. Hard disk: magnetised spots, moving head. Flash: NAND or NOR gates with control and floating gates.
+# 3.2 Logic gates
+- NAND, NOR, XOR as at O Level. Read an expression from the output backwards.
+? Why is a buffer needed for a printer? | The printer is slower than the processor. Data waits in the buffer while the processor does other work.
+## 4 Processor fundamentals
+# 4.1 CPU architecture
+- Stored program: instructions and data in the same memory. MAR ← [PC], PC ← [PC] + 1, MDR ← [[MAR]], CIR ← [MDR].
+- Wider data bus: more bits at once. Wider address bus: more memory. Interrupts are checked at the end of each cycle: save registers, run the ISR, restore.
+# 4.2 Assembly language
+- Two passes: the first builds the symbol table, the second makes the code.
+- **Immediate** #n: the value itself. **Direct**: at that address. **Indirect**: the address holds the address. **Indexed**: address + IX. **Relative**: from the current position.
+# 4.3 Bit manipulation
+- Logical shift: zeros in. Arithmetic: keeps the sign. Cyclic: bits go round. Masks: AND to test or clear, OR to set, XOR to flip.
+? Which mask and operation test bit 3 (bit 0 on the right)? | AND with 00001000. Not zero means it is set.
+## 5 System software
+# 5.1 and 5.2 Operating systems and translators
+- Manages memory, files, security, hardware, processes. Utilities: formatter, virus checker, defragmenter, repair, compression, backup.
+- DLL: loaded only when needed, shared by programs, smaller files. But a changed or missing DLL breaks programs.
+- Interpreter: easier debugging. Compiler: faster run, hidden source. Java: compiled to bytecode, then interpreted, so runs on any machine.
+? Why does defragmentation not help an SSD? | It has no moving head, so scattered blocks are read just as fast.
+## 6 Security, privacy and data integrity
+# 6.1 and 6.2 Security and integrity
+- **Security**: keep data safe from loss and access. **Privacy**: keep personal data from people not allowed. **Integrity**: data is correct and up to date.
+- Validation: range, format, length, presence, existence, limit, check digit. Verification: visual, double entry, parity, checksum. Neither proves that the data is **true**.
+? Give a wrong value that passes a range check. | Age typed as 34 when it is 43, in a range of 0 to 120.
+## 7 Ethics and ownership
+# 7.1 Ethics and ownership
+- Professional bodies such as BCS and IEEE set codes of conduct. Copyright protects the work, a licence says how it may be used.
+- Free software: freedom to run, study, change, share. Open source: code is open. Shareware: trial first. Commercial: paid, closed.
+- Artificial intelligence: weigh jobs, cost, energy use, and who is responsible for errors.
+## 8 Databases
+# 8.1 to 8.3 Concepts, DBMS, SQL
+- File-based: repeated data, inconsistent, programs depend on the structure.
+- Primary key: unique. Candidate: could be primary. Foreign: primary key of another table. Referential integrity: no foreign key without its match.
+- **1NF**: no repeating groups. **2NF**: also no part-key dependency. **3NF**: also no non-key dependency. All fields depend on the key, the whole key, and nothing but the key.
+- Many-to-many needs a link table. DDL: CREATE, ALTER. DML: SELECT, INSERT INTO, UPDATE, DELETE FROM, with GROUP BY, INNER JOIN, SUM, COUNT, AVG.
+! Forgetting the join condition between two tables.
+? Show the number of students in each class from Student. | SELECT ClassID, COUNT(StudentID) FROM Student GROUP BY ClassID;
+## 9 Algorithm design
+# 9.1 and 9.2 Thinking and algorithms
+- **Abstraction**: keep only what matters. **Decomposition**: break into smaller parts. Stepwise refinement: add detail until it can be coded. Record names in an identifier table.
+## 10 Data types and structures
+# 10.1 to 10.4 Records, arrays, files, abstract types
+- Record: different types under one name. Array: same type, with index bounds. Files keep data after the program ends.
+- **Stack**: last in first out, one pointer. **Queue**: first in first out, two pointers, often circular. **Linked list**: nodes with pointers, easy to insert and delete.
+? Items A, B, C are pushed, one is popped, D is pushed. What is on top, and what is under it? | D, with B under it.
+## 11 and 12 Programming and development
+# 11.1 to 11.3 Programming
+- BYREF passes the address, so changes stay. BYVAL passes a copy. A function returns one value and is used in an expression.
+- FOR when the count is known. WHILE may run zero times. REPEAT at least once.
+# 12.1 to 12.3 Software development
+- Waterfall: fixed stages, clear needs, hard to go back. Iterative: repeat and improve. RAD: prototypes, fast, needs users.
+- Errors: **syntax** breaks the rules, **logic** gives wrong results, **run-time** stops the program.
+- White-box: tests paths inside. Black-box: inputs and outputs. Stub: a stand-in module. Alpha: in-house. Beta: chosen users. Acceptance: the client.
+- Maintenance: corrective fixes, adaptive fits new needs, perfective improves.
+? When does WHILE suit better than REPEAT? | When the body may not need to run at all, such as reading a file that may be empty.
+## 13 Data representation, A Level
+# 13.1 to 13.3 Types, files, floating point
+- Enumerated: list of values. Pointer: holds an address. Set, record, class: composite.
+- Serial: in order of arrival. Sequential: in key order. Random: hash of the key gives the address. Collision: look in the next free place or an overflow area.
+- Floating point: mantissa × 2^exponent. **More mantissa bits**: accuracy. **More exponent bits**: range. Normalised: starts 01 or 10, gives best accuracy and one form.
+- Overflow: too large to store. Underflow: too close to zero.
+? Mantissa 0.1010000, exponent 0011. Find the value. | 0.625 × 2³ = 5.
+## 14 and 15 Internet, hardware and logic
+# 14.1 and 14.2 Protocols and switching
+- Application, Transport, Internet, Link. Each layer uses the one below. HTTP web, FTP files, SMTP sends mail, POP3 downloads it, IMAP keeps it on the server, BitTorrent shares pieces between peers.
+- Circuit switching: one path for the whole call, no delay, wasted when silent. Packet switching: shares lines, survives faults, packets may arrive late or out of order.
+# 15.1 Processors and virtual machines
+- **RISC**: few simple fixed-length instructions, one cycle, many registers, pipelining. **CISC**: many, varied, more cycles.
+- SISD, SIMD (same instruction on many data), MISD, MIMD. Virtual machine: software copy of a computer, good for testing, but slower.
+# 15.2 Boolean algebra
+= NOT(A AND B) = NOT A OR NOT B | De Morgan
+= NOT(A OR B) = NOT A AND NOT B | De Morgan
+- Half adder: S = A XOR B, C = A AND B. SR flip-flop stores one bit, with one invalid input. JK fixes that with a clock. Karnaugh map: group 1s in 1, 2, 4 or 8, as large as you can, wrapping round edges.
+? Simplify A.B + A.NOT B. | A.(B + NOT B) = A.
+## 16 and 17 System software and security
+# 16.1 Operating system purposes
+- States: running, ready, blocked. Round robin: equal time slices. Shortest job first, first come first served, shortest remaining time.
+- Paging: fixed size. Segmentation: sizes that fit the program. Page replacement: first in first out, or least recently used. **Thrashing**: too much swapping, little work.
+# 16.2 Translation software
+- Lexical analysis: tokens and symbol table. Syntax: checks the grammar. Code generation. Optimisation: faster or smaller. Grammar in BNF or syntax diagrams. RPN needs no brackets and uses a stack.
+# 17.1 Encryption and certificates
+- Secret message: encrypt with the **receiver's public** key. Proof of sender: encrypt the digest with the **sender's private** key: a digital signature.
+- A certificate authority gives a certificate that ties a public key to its owner. TLS: handshake, certificate, then a shared session key. Quantum cryptography shows if someone listens, but is costly and short range.
+? Evaluate the RPN 5 3 + 2 *. | 16.
+## 18 Artificial intelligence
+# 18.1 Graphs and learning
+- Dijkstra: shortest path from one node. A*: adds a heuristic guess to the goal, so it checks fewer nodes: f = g + h.
+- Supervised: labelled data. Unsupervised: finds patterns itself. Reinforcement: rewards. Deep learning: many hidden layers. Back propagation: send the error back and change the weights. Regression: fits a line to predict values.
+## 19 Algorithms and recursion
+# 19.1 Algorithms
+- Binary search needs sorted data: O(log n). Linear: O(n). Bubble and insertion sort: O(n²), insertion is quick if nearly sorted. Stack push: O(1).
+- Binary tree: smaller left, larger right. In-order gives sorted data. A dictionary holds key and value pairs.
+# 19.2 Recursion
+- Calls itself, has a **base case**, and moves towards it. Each call goes on a stack with its return address and local variables, then unwinds. Too many calls: stack overflow.
+? What is the most comparisons for binary search in 1000 items? | 10, because 2¹⁰ = 1024.
+## 20 Further programming
+# 20.1 Paradigms
+- Low-level, imperative, object-oriented, declarative. Class: a plan. Object: an instance. **Encapsulation**: data and methods together, attributes private. **Inheritance**: child gets the parent's. **Polymorphism**: same method name, different action. Containment: an object has others inside.
+- Declarative: facts and rules, then goals.
+# 20.2 Files and exceptions
+- Open for read, write or append. An **exception** is an unexpected event, such as a missing file or dividing by zero. Handling it stops a crash and gives the user a message.
+! Giving attributes as public. Make them private with get and set methods.
+? Why use a getter? | It gives controlled access to a private attribute, so other code cannot change it by mistake.
