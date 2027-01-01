@@ -1,0 +1,127 @@
+O7115 | 2027 to 2029 (the new code, Business 7081) | 7081
+## 1 Understanding business activity
+# 1.1 Business activity
+- **Needs** are for living, **wants** are not. Resources are limited, so we choose. **Opportunity cost**: the next best choice given up.
+- Factors of production: land, labour, capital, enterprise.
+- **Added value** = selling price − cost of bought-in materials. Raise it with a brand, better service, more features or cheaper materials.
+# 1.2 Economic sectors
+- Primary takes from nature, secondary makes, tertiary serves. **Private sector**: owned by people. **Public sector**: owned by the government.
+# 1.3 Enterprise, growth and size
+- Good entrepreneurs: take risks, work hard, have ideas, are confident and organised.
+- A **business plan** sets out aims, market, money and people. It helps to get a loan and lowers risk. Governments support start-ups with grants, advice, cheap loans and training, for jobs and growth.
+- Size: number of employees, output, sales, capital employed. Not profit: a small business can make a large profit.
+- **Internal growth**: open more shops, new products. **External**: merger or takeover. Horizontal: same stage, same industry. Vertical backward: a supplier. Vertical forward: a customer.
+- Some stay small: small market, little capital, owner wants control.
+- Failure: poor management, lack of cash, wrong product, new rivals, a weak economy.
+# 1.4 Types of business organisation
+- **Sole trader**: easy to start, keeps all profit, unlimited liability. **Partnership**: shared ideas and capital, shared profit, possible arguments.
+- **Private limited company**: limited liability, shares to friends and family. **Public limited company**: shares to the public, lots of capital, but costly, and can be taken over.
+- **Limited liability**: owners can only lose what they invested.
+- **Franchise**: buy the right to use a brand. Known name and support, but fees and rules. **Joint venture**: two businesses share a project, risk and profit. **Social enterprise**: has social or environmental aims as well as profit.
+# 1.5 Objectives and stakeholders
+- Objectives: survival, profit, growth, market share. They change over time.
+- Internal stakeholders: owners, managers, employees. External: customers, suppliers, banks, government, community. Their aims conflict: higher wages against higher profit.
+! Writing a general advantage. Link it to the business in the case.
+? Why might a new café choose survival as its objective? | It has few loyal customers and high start-up costs, so it must first bring in enough cash to pay its bills.
+? A baker uses Rs 120 of materials for a cake sold at Rs 300. Find the added value. | Rs 180.
+## 2 People in business
+# 2.1 Human resource management
+- **Job description**: the tasks. **Person specification**: the skills and qualities. Then advertise, shortlist, interview, select.
+- **Internal recruitment**: quick, cheap, motivating, but no new ideas. **External**: wider choice, slower and costs more.
+- Contract: duties, pay, hours, holidays. Laws: unfair dismissal, discrimination, safety, minimum wage.
+- **Induction**: for new staff. **On-the-job**: cheap, learns bad habits. **Off-the-job**: new skills, costs more, no output meanwhile.
+# 2.2 Organisation and management
+- **Span of control**: number of people directly under a manager. **Chain of command**: the path orders take. Tall: many levels, slow messages. Flat: few levels, wide span, quicker.
+- Managers plan, organise, coordinate, command and control. **Delegation** gives tasks to others. It saves time and trains staff, but work may be poor.
+- **Autocratic**: leader decides, quick. **Democratic**: staff join in, slower. **Laissez-faire**: staff decide, good for experts.
+- **Downsizing**: fewer workers, because of machines, lower demand or cost cutting. **Redundancy**: the job no longer exists.
+- **Trade union**: workers join together for better pay, conditions and support.
+# 2.3 Communication
+- Meetings give feedback. Email gives a record. Posters reach many but get no reply.
+- Barriers: jargon, wrong method, noise, language, long chains. Cut them with simple words, feedback and a shorter chain.
+# 2.4 Motivation
+- Motivated staff work harder, stay longer and take fewer days off.
+- **Maslow**: physical, safety, social, esteem, self-actualisation. **Taylor**: money. **Herzberg**: pay and conditions stop unhappiness. Achievement and responsibility motivate.
+- Financial: time rate, piece rate, salary, bonus, commission, profit sharing, fringe benefits. Non-financial: job rotation, job enrichment, training, praise, promotion.
+! Mixing up job rotation (different tasks) and job enrichment (harder, more responsible tasks).
+? A factory pays by piece rate. Give one problem. | Workers may rush to make more, so quality falls and more goods are returned.
+## 3 Marketing
+# 3.1 Marketing and the market
+= market share = business sales ÷ total market sales × 100 | %
+- Marketing finds and meets customer needs, builds loyalty and watches for change.
+- **Mass market**: large sales, strong competition. **Niche market**: small, special, higher price, riskier.
+- **Segmentation**: by age, income, place, gender, lifestyle. It helps to aim the right product at the right people.
+# 3.2 Market research
+- **Primary**: new and made for your need, but slow and costly: surveys, interviews, focus groups, observation. **Secondary**: already exists, quick and cheap, but may be old.
+- Accuracy depends on the size of the sample, who is in it, and the questions.
+# 3.3 Marketing mix
+- Product life cycle: introduction, growth, maturity, decline. **Extension strategies**: new market, new use, new packaging, more promotion.
+- Price: cost-plus (covers cost), competitive, **penetration** (start low), **skimming** (start high), dynamic (changes with demand).
+- Place: direct, through retailers, through wholesalers, or with an agent. More steps mean less profit on each item.
+- Promotion: advertising (social media, leaflets, billboards) and sales promotion (vouchers, offers, reward cards).
+- Ecommerce: open all hours and worldwide, but delivery costs, more rivals and online fraud.
+- New countries: more sales and spread risk, but different culture, laws and language. A joint venture helps.
+# 3.4 Legal controls
+- Laws stop misleading adverts and faulty or unsafe goods. They add cost but build trust.
+! Saying "advertise more" with no method, cost or reason.
+? A phone maker launches a new model at a high price. Name the method and one reason. | Skimming. Early buyers will pay more, which helps to win back research costs.
+? A firm sells $3m in a $24m market. Find its market share. | 3 ÷ 24 × 100 = 12.5%.
+## 4 Operations management
+# 4.1 Production
+= labour productivity = output ÷ number of employees | units per worker
+- **Lean production** cuts waste. **Just-in-time**: materials arrive when needed, no storage cost, but a late delivery stops work. **Kaizen**: small steady improvements from workers.
+- **Job**: one at a time, special, costly. **Batch**: groups, some variety, time lost changing over. **Flow**: non-stop, low unit cost, costly machines, boring work.
+# 4.2 Technology
+- Computers and robots give speed, accuracy and lower unit cost, but cost a lot and need training. Some jobs go.
+# 4.3 Sustainable production
+- Renewable energy, less waste, reuse, recycling, greener packaging. Better image and long-term saving, but higher cost at first.
+# 4.4 Costs, scale and break-even
+= total cost = fixed cost + variable cost | average cost = total cost ÷ output
+= contribution per unit = price − variable cost per unit | goes to pay fixed costs
+= break-even output = fixed costs ÷ contribution per unit | no profit, no loss
+= margin of safety = actual output − break-even output | how far sales can fall
+- **Economies of scale** lower average cost: purchasing, marketing, financial, managerial, technical. **Diseconomies** raise it: poor communication, low morale, weak control.
+- Break-even charts assume all output is sold and that costs and price stay the same.
+# 4.5 Quality
+- **Quality control**: check at the end, simple, but faults are found late. **Quality assurance**: everyone checks at each stage, fewer faults, needs training.
+# 4.6 Location
+- Factory: materials, labour, power, transport, rent, rules. Shop: customers, rivals, parking, rent. Country: wages, tariffs, language, stability.
+! Giving break-even in money when the question asks for units.
+? Fixed costs are $12 000, price $10, variable cost $6. Find the break-even output, and the margin of safety at 4000 units. | 12 000 ÷ 4 = 3000 units. 4000 − 3000 = 1000 units.
+## 5 Financial information and decisions
+# 5.1 Finance
+- Needed to start, grow, replace assets and pay daily costs. **Working capital** = current assets − current liabilities.
+- Internal: retained profit, selling assets, owner's savings. External: loan, overdraft, shares, leasing, hire purchase, trade credit, grants, crowdfunding, venture capital.
+- Match the time: overdraft for weeks, loan for years. Think about cost, amount, control and risk.
+# 5.2 Cash flow forecasts
+= closing balance = opening balance + net cash flow | net = inflow − outflow
+- Short of cash: overdraft, pay suppliers later, get customers to pay sooner, delay buying assets.
+# 5.3 Profit and loss
+= gross profit = revenue − cost of sales | then profit = gross profit − expenses
+- Profit rewards risk, pays for growth and attracts investors. **Profit is not cash**: credit sales count before the money arrives.
+# 5.4 Statement of financial position
+- Non-current assets, current assets, current liabilities, non-current liabilities. Capital employed is the long-term money in the business.
+# 5.5 Analysis of accounts
+= gross profit margin = gross profit ÷ revenue × 100 | %
+= profit margin = profit ÷ revenue × 100 | %
+= ROCE = profit ÷ capital employed × 100 | %
+= current ratio = current assets : current liabilities | about 1.5 to 2 is often safe
+= acid test = (current assets − inventory) : current liabilities | about 1 is often safe
+- Compare with past years and rivals. Limits: old data, different methods, and no mention of staff or the future.
+! Giving a ratio without saying what it means for the business.
+? Revenue $200 000, cost of sales $120 000, expenses $50 000. Find both margins. | Gross profit $80 000, 40%. Profit $30 000, 15%.
+## 6 External influences
+# 6.1 Economic issues
+- Business cycle: growth, boom, recession, slump. In a recession incomes and sales fall, but some low-price firms gain.
+- Higher income tax: people spend less. Higher interest rates: loans cost more and customers borrow less. Higher profit tax: less left to invest.
+# 6.2 The international economy
+- **Globalisation**: more trade and movement between countries. New markets and cheaper supplies, but more rivals.
+- **Tariff**: a tax on imports. **Quota**: a limit on the amount.
+- **Multinational**: produces in more than one country. Host gains jobs, tax and skills. But profits leave, local firms may close, resources get used up.
+- Currency **appreciates**: exports dearer, imports cheaper. **Depreciates**: exports cheaper, imports dearer.
+# 6.3 to 6.5 Environment, ethics and pressure groups
+- **External cost**: paid by others, such as pollution. **External benefit**: gained by others, such as a new road.
+- Ethical choices: no child labour, fair wages, fair prices to suppliers. They cost more but win customers and staff.
+- Pressure groups use boycotts, media and protests to change what a business does.
+! Mixing up appreciation and depreciation for importers and exporters.
+? The rupee depreciates. How does this affect a Pakistani firm that imports cotton machines? | It needs more rupees to pay the same foreign price, so its costs rise.

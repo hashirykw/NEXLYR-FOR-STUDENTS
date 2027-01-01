@@ -1,0 +1,127 @@
+O2281 | 2027 to 2029
+## 1 The basic economic problem
+# 1.1 The nature of the problem
+- Resources are limited (**scarcity**), wants have no limit, so we must choose: **what** to produce, **how** and **for whom**.
+- **Economic good**: uses scarce resources, has an opportunity cost. **Free good**: does not, such as sunlight.
+# 1.2 Factors of production
+- Land earns rent, labour earns wages, capital earns interest, enterprise earns profit.
+- Quantity and quality change with migration, education, investment, new technology and lower taxes on firms.
+# 1.3 Opportunity cost
+- **Opportunity cost**: the next best alternative given up when a choice is made.
+# 1.4 Production possibility curve
+- **PPC**: the most of two goods an economy can make with all its resources and technology.
+- On the curve: all resources used. Inside: some unused. Outside: not possible yet.
+- Move along it: more of one good costs some of the other. Shift out: more or better resources, which is economic growth.
+! Giving all the alternatives as the opportunity cost. It is only the next best one.
+? A country moves from inside its PPC to a point on it. What does this show? | Unused resources, such as unemployed workers, are now being used. The curve has not shifted.
+## 2 The allocation of resources
+# 2.1 to 2.3 Markets, demand and supply
+- **Demand**: willingness and ability to buy at each price. **Supply**: willingness and ability to sell.
+- A price change moves **along** the curve: extension or contraction. Anything else **shifts** the curve.
+- Demand shifts: income, price of substitutes and complements, taste, advertising, population.
+- Supply shifts: cost of production, technology, taxes, subsidies, weather.
+# 2.4 and 2.5 Price determination and changes
+- **Equilibrium**: demand equals supply. Above it is a surplus and price falls. Below it is a shortage and price rises.
+- Demand up: price and quantity both up. Supply up: price down, quantity up.
+# 2.6 Price elasticity of demand
+= PED = % change in quantity demanded ÷ % change in price | usually negative
+- Over 1 elastic, under 1 inelastic, exactly 1 unitary, 0 perfectly inelastic, infinite perfectly elastic.
+- Inelastic when there are few substitutes, it is needed, it takes a small part of income, it is addictive, or time is short.
+- Inelastic: raise price, revenue rises. Elastic: raise price, revenue falls.
+# 2.7 Price elasticity of supply
+= PES = % change in quantity supplied ÷ % change in price | positive
+- Elastic when there are stocks, spare capacity, short production time and easy-to-get resources.
+# 2.8 Market economic system
+- Prices decide, with little government. For: choice, efficiency, incentives. Against: inequality, no public goods, harmful goods.
+# 2.9 Market failure
+- **Market failure**: the free market does not use resources efficiently.
+- **Public good**: cannot stop others using it, and one person's use leaves no less for others, such as street lights. **Merit good**: better for people than they think, under-consumed. **Demerit good**: worse than they think, over-consumed.
+= social cost = private cost + external cost | social benefit works the same way
+- Monopolies can limit supply and raise price.
+# 2.10 Mixed economic system
+- Maximum price **below** equilibrium: shortage. Minimum price **above** it: surplus.
+- Indirect tax: supply shifts left, price up. Subsidy: supply shifts right, price down.
+- Other tools: regulation, privatisation, nationalisation, direct provision, quotas.
+! Saying "demand increases" when only the price fell. Say "quantity demanded increases".
+? Price rises from $10 to $12 and quantity falls from 500 to 450. Find PED. | −10% ÷ 20% = −0.5, inelastic. Revenue rises from $5000 to $5400.
+? Why is the market unable to provide street lighting? | People can use it without paying, so firms cannot make a profit from it.
+## 3 Microeconomic decision-makers
+# 3.1 Money and banking
+- Functions: medium of exchange, store of value, measure of value, standard for deferred payments. Good money is durable, portable, divisible, scarce, accepted.
+- Central bank: issues notes, sets interest rates, banker to government and banks. Commercial bank: deposits, loans, payments.
+# 3.2 Households
+- Higher income: more spending and saving, but a smaller **share** is spent. Higher interest: more saving, less borrowing. Confidence, age and culture matter too.
+# 3.3 Workers
+- Job choice: wages and bonuses, but also hours, holidays, safety, career.
+- High wages: high demand and low supply, rare skills, strong unions. A minimum wage above equilibrium raises pay but can cut jobs.
+- **Occupational mobility**: changing jobs. **Geographical mobility**: changing place.
+- **Division of labour**: each worker does one task. Faster and more skilled, but boring, and one absence stops the line.
+# 3.4 Firms
+- Mergers: horizontal (same stage), vertical (different stage), conglomerate (different industries).
+- **Economies of scale** lower average cost: buying, technical, financial, managerial. **Diseconomies** raise it: poor communication and control. External ones come from growth of the whole industry.
+# 3.5 Firms and production
+- Labour-intensive suits low wages and special items. Capital-intensive suits large output.
+- **Production**: total output. **Productivity**: output per worker or per hour.
+# 3.6 Costs, revenue and objectives
+= TC = FC + VC | ATC = TC ÷ output, AFC = FC ÷ output, AVC = VC ÷ output
+= TR = price × quantity | AR = TR ÷ quantity = price
+- Objectives: survival, growth, profit maximisation, social welfare.
+# 3.7 Types of market
+- Competitive: many firms, lower price, more choice, less profit. Monopoly: one firm, high barriers, higher price, but may have scale and money for research.
+! Mixing up production and productivity.
+? Fixed cost $200, variable cost $6 a unit, output 50. Find ATC. | TC = 200 + 300 = 500. ATC = $10.
+? 20 workers make 400 chairs, then 25 make 450. What happened? | Production rose. Productivity fell from 20 to 18 chairs per worker.
+## 4 Government and the macroeconomy
+# 4.1 Aims
+- Growth, low unemployment, stable prices, balance of payments stability, fairer incomes, care for the environment.
+- Conflicts: low unemployment can raise inflation. Growth can harm the environment. More jobs mean more imports.
+# 4.2 Fiscal policy
+= budget balance = tax revenue − government spending | negative is a deficit
+- **Direct tax**: on income or profit. **Indirect**: on spending. **Progressive** takes a larger share from the rich, **regressive** from the poor, **proportional** the same share.
+- **Fiscal policy**: changes in tax and government spending. To raise demand, cut taxes or spend more.
+# 4.3 Monetary policy
+- Changes in interest rates, money supply and the exchange rate. Higher rates: less borrowing, more saving, less demand, lower inflation.
+# 4.4 Supply-side policy
+- Raises the amount the economy can produce: education, training, infrastructure, lower direct taxes, deregulation, privatisation. It works but takes time.
+# 4.5 Economic growth
+- **Economic growth**: a rise in **real GDP**, output after removing inflation. More goods, jobs and tax, but pollution and resources used up.
+- **Recession**: real GDP falls for two quarters in a row or more.
+# 4.6 Employment and unemployment
+= unemployment rate = unemployed ÷ labour force × 100 | labour force = employed + unemployed
+- Frictional: between jobs. Structural: industry declines or skills do not fit. Cyclical: lack of total demand. Seasonal: time of year.
+# 4.7 Inflation
+= inflation = change in CPI ÷ old CPI × 100 | %
+- **Inflation**: a sustained rise in the general price level. Demand-pull: too much total demand. Cost-push: higher costs.
+- Savers and people on fixed incomes lose if interest is lower than inflation. Borrowers gain. Exports become dearer.
+- **Deflation**: a fall in the general price level.
+! Saying prices fall when inflation falls. They still rise, only more slowly.
+? CPI goes from 125 to 130. Find the inflation rate. | 5 ÷ 125 × 100 = 4%.
+? 3 million are unemployed and 57 million employed. Find the rate. | 3 ÷ 60 × 100 = 5%.
+## 5 Economic development
+# 5.1 Living standards
+- Real GDP per head: easy to compare, but hides inequality, unpaid work and quality of life. **HDI**: income, education and life expectancy. It is wider, but leaves out freedom and the environment.
+# 5.2 Poverty
+- **Absolute**: cannot afford basic needs. **Relative**: poor compared with others in the country.
+- Causes: no job, low pay, illness, age. Policies: growth, schools, health care, benefits, progressive tax, minimum wage.
+# 5.3 Population
+- Changes through birth rate, death rate and net migration. An ageing population costs more in pensions and health care and has fewer workers.
+- **Optimum population**: the size that gives the highest output per head.
+# 5.4 Differences between countries
+- Income, productivity, saving, investment, education, health, and the size of farming, industry and services.
+? Why might GDP per head rise while many people stay poor? | The extra income may go mostly to the rich. An average hides how it is shared.
+## 6 International trade and globalisation
+# 6.1 Specialisation and free trade
+- Countries make what they are best at, then trade. More output, lower prices, more choice, but risk if demand falls or supply stops.
+# 6.2 Globalisation and restrictions
+- **Multinational**: produces in more than one country. Host gets jobs, tax and skills, but profits leave.
+- Tariff: tax on imports. Quota: a limit. Subsidy: help to home firms. Embargo: a ban.
+- Why protect: infant industries, strategic ones, stop **dumping**, save jobs, raise tax. Against: higher prices, less choice, other countries do the same.
+# 6.3 Foreign exchange rates
+- **Exchange rate**: the price of one currency in terms of another. Floating: set by demand and supply.
+- Exports, tourists, investment and higher interest rates raise demand for the currency.
+- **Depreciation**: exports cheaper, imports dearer. **Appreciation**: the opposite.
+# 6.4 Current account
+- Trade in goods + trade in services + primary income (profit, interest, wages) + secondary income (gifts, aid, remittances).
+- Deficit: more money leaves than comes in. It can lower GDP, jobs and the currency. Policies: cut demand, devalue, protect, and supply-side policies.
+! Calling any deficit a "budget deficit". The budget is government money, the current account is trade and income.
+? Goods −$12bn, services +$5bn, primary income −$2bn, secondary income +$6bn. Find the balance. | −$3bn, a deficit.

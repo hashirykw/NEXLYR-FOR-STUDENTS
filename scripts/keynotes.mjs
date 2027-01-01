@@ -6,7 +6,7 @@ vm.createContext(box); for (const f of ["home/subjects", "home/slugs", "subject-
 const W = box.window, NAME = Object.fromEntries(W.NX_SUBJECTS.map(([l, c, n]) => [l + c, n])), dir = path.join(root, "scripts/key"), SITE = "https://yourexaminer.com";
 const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"), at = (s) => esc(s).replace(/"/g, "&quot;");
 const t = (s) => esc(s.trim()).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/\^\{([^}]*)\}/g, "<sup>$1</sup>").replace(/_\{([^}]*)\}/g, "<sub>$1</sub>");
-const id = (h) => "u-" + h.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""), num = (h) => (/^([A-Z]?\d[\d.]*)\s+(.*)$/.exec(h) || [0, "", h]).slice(1);
+const id = (h) => "u-" + h.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""), num = (h) => (/^(\d[\d.]*(?: (?:to|and) \d[\d.]*)?)\s+(.*)$/.exec(h) || [0, "", h]).slice(1);
 const DONE = [];
 for (const f of fs.readdirSync(dir).filter((x) => x.endsWith(".txt")).sort()) {
   const L = fs.readFileSync(path.join(dir, f), "utf8").split("\n").map((x) => x.trim()).filter(Boolean), [key, years, code2] = L.shift().split("|").map((x) => x.trim()), U = [];

@@ -1,0 +1,114 @@
+O4037 | 2025 to 2027
+## 1 Functions
+# 1 Functions
+- A function gives exactly **one** output for each input. **Domain**: inputs. **Range**: outputs.
+- An inverse exists only if f is **one-one**. Cut the domain at a turning point to make it so.
+- fg(x): do g first. The range of g must fit in the domain of f. f²(x) means f(f(x)).
+- The domain of f⁻¹ is the range of f. Their graphs are reflections in y = x.
+- y = |f(x)|: reflect the part below the x-axis upwards.
+! Writing the range with x. Use f(x) or y.
+? f(x) = (x − 3)² + 1 for x ≥ 3. Find f⁻¹(x) and its domain. | f⁻¹(x) = 3 + √(x − 1), for x ≥ 1.
+## 2 Quadratic functions
+# 2 Quadratic functions
+= ax² + bx + c = a(x − h)² + k | turning point (h, k)
+- Discriminant b² − 4ac: positive, two real roots. Zero, equal roots. Negative, no real roots.
+- Line and curve: put them equal, then use the discriminant. Zero means a tangent.
+- Inequality: find the roots, sketch, read off. Less than zero with a > 0 is between the roots.
+! Writing x < −2 and x > 5 as one inequality. They are two regions.
+? For which k does x² + kx + 9 = 0 have equal roots? | k² − 36 = 0, so k = ±6.
+## 3 Factors of polynomials
+# 3 Remainder and factor theorems
+- Divide f(x) by (x − a): the remainder is f(a). By (ax − b): f(b/a). If f(a) = 0 then (x − a) is a factor.
+- Cubic: find one root by trying small numbers, divide, then factorise the quadratic.
+? Find the remainder when 2x³ − x + 5 is divided by x + 2. | 2(−8) + 2 + 5 = −9.
+## 4 Equations, inequalities and graphs
+# 4 Modulus and cubics
+- |ax + b| = c: solve ax + b = c and ax + b = −c. For |ax + b| = cx + d, check each answer in the original.
+- |f| = |g|: square both sides, or use f = ±g.
+- Hidden quadratics: let u = x², eˣ, lg x or √x, solve, then go back to x.
+- Cubic in three factors: mark the roots, start from the bottom left if the x³ term is positive.
+! Keeping false roots from a modulus equation.
+? Solve |2x − 1| = x + 4. | 2x − 1 = x + 4 gives 5. 2x − 1 = −x − 4 gives −1. Both work.
+## 5 Simultaneous equations
+# 5 Simultaneous equations
+- Make one letter the subject of the linear equation, put it in the other, solve, then find the second letter for **each** answer.
+? Solve y = x + 1 and x² + y² = 25. | 2x² + 2x − 24 = 0, so x = 3, y = 4 or x = −4, y = −3.
+## 6 Logarithms and exponentials
+# 6 Logarithmic and exponential functions
+= logₐ x + logₐ y = logₐ xy | adding
+= logₐ x − logₐ y = logₐ (x/y) | subtracting
+= logₐ xⁿ = n logₐ x | power
+= logₐ b = log꜀ b ÷ log꜀ a | change of base
+- aˣ = b: take logs, x = lg b ÷ lg a. ln and eˣ undo each other.
+- y = eˣ has asymptote y = 0. y = ln x has asymptote x = 0. y = keⁿˣ + a has asymptote y = a.
+! Splitting log(x + y). There is no such rule.
+? Solve 3ˣ = 20. | lg 20 ÷ lg 3 = 2.73.
+## 7 Straight-line graphs
+# 7 Straight-line graphs
+- y = Axⁿ: lg y = n lg x + lg A. Gradient n. y = Abˣ: lg y = x lg b + lg A. Gradient lg b.
+- Perpendicular gradients multiply to −1. Perpendicular bisector: use the midpoint.
+! Giving lg A as the answer for A.
+? A graph of lg y against lg x has gradient 2 and intercept 0.6. Find y in terms of x. | A = 10^{0.6} = 3.98, so y = 3.98x².
+## 8 Coordinate geometry of the circle
+# 8 The circle
+= (x − a)² + (y − b)² = r² | centre (a, b), radius r
+= x² + y² + 2gx + 2fy + c = 0 | centre (−g, −f), r = √(g² + f² − c)
+- A tangent is perpendicular to the radius. Two circles: compare the distance between centres with r₁ + r₂ and r₁ − r₂. Subtract their equations to find the common chord.
+? Find the centre and radius of x² + y² − 6x + 4y − 12 = 0. | (3, −2), r = √(9 + 4 + 12) = 5.
+## 9 Circular measure
+# 9 Circular measure
+= s = rθ | arc length, θ in radians
+= A = ½r²θ | sector area
+= segment = ½r²(θ − sin θ) | sector take away triangle
+- π radians = 180°. These are not given in the exam.
+! Using degrees in these formulas.
+? r = 8 cm and θ = 1.5 rad. Find the arc and the area. | 12 cm and 48 cm².
+## 10 Trigonometry
+# 10 Trigonometry
+- sec = 1/cos, cosec = 1/sin, cot = 1/tan.
+= sin²A + cos²A = 1 | also sec²A = 1 + tan²A and cosec²A = 1 + cot²A
+- y = a sin bx + c: amplitude a, period 360° ÷ b, centre line y = c. tan bx has period 180° ÷ b.
+- Equations: get one function, find the basic angle, use the quadrants, give **every** answer in the range. For 2x, double the range first.
+- Proofs: start from one side only, turn into sin and cos.
+! Dividing by sin x or cos x. You lose answers. Factorise.
+? Solve 2sin²x + cos x = 1 for 0° ≤ x ≤ 360°. | 2cos²x − cos x − 1 = 0. cos x = 1 or −½. x = 0°, 120°, 240°, 360°.
+## 11 Permutations and combinations
+# 11 Permutations and combinations
+= ⁿPᵣ = n! ÷ (n − r)! | order matters
+= ⁿCᵣ = n! ÷ (r!(n − r)!) | order does not matter
+- Together: treat them as one block, then arrange inside it. Not together: total − together.
+- "At least": add the cases, or take the unwanted from the total.
+? 5 are chosen from 6 boys and 4 girls with exactly 2 girls. How many ways? | ⁴C₂ × ⁶C₃ = 6 × 20 = 120.
+## 12 Series
+# 12 Series
+= general term = ⁿCᵣ aⁿ⁻ʳ bʳ | of (a + b)ⁿ
+= AP: uₙ = a + (n − 1)d, Sₙ = n/2 (2a + (n − 1)d) | add d each time
+= GP: uₙ = arⁿ⁻¹, Sₙ = a(1 − rⁿ) ÷ (1 − r) | multiply by r each time
+= S∞ = a ÷ (1 − r) | only if −1 < r < 1
+! Forgetting to raise the number in front of x to the power.
+? Find the term without x in (x + 2/x)⁶. | ⁶C₃ × 2³ = 160.
+## 13 Vectors in two dimensions
+# 13 Vectors
+- Unit vector = vector ÷ its length. AB = b − a. Three points are on a line if AB is a multiple of AC.
+= r = a + tv | position after time t
+- Velocity = speed × unit vector. Two objects meet if both are at the same place at the **same** t.
+? Find the velocity of a boat going at 26 km/h in the direction 5i + 12j. | 26 × (5i + 12j) ÷ 13 = 10i + 24j.
+## 14 Calculus
+# 14 Differentiation
+= xⁿ → nxⁿ⁻¹, eˣ → eˣ, ln x → 1/x | multiply by the derivative of the inside
+= sin x → cos x, cos x → −sin x, tan x → sec²x | radians only
+= (uv)′ = u′v + uv′ | product rule
+= (u/v)′ = (u′v − uv′) ÷ v² | quotient rule
+- Normal gradient = −1 ÷ tangent gradient. Stationary point: dy/dx = 0. d²y/dx² positive is a minimum, negative a maximum.
+- Small change: δy ≈ (dy/dx) × δx. Connected rates: dy/dt = dy/dx × dx/dt.
+# 14 Integration
+= ∫(ax + b)ⁿ dx = (ax + b)ⁿ⁺¹ ÷ (a(n + 1)) + c | n is not −1
+= ∫1/(ax + b) dx = (1/a) ln|ax + b| + c | the n = −1 case
+= ∫sin(ax + b) dx = −(1/a) cos(ax + b) + c | and cos gives (1/a) sin
+- Area under the x-axis comes out negative. Work it out apart. Between curves: top − bottom.
+# 14 Kinematics
+- Differentiate: s, v, a. Integrate to go back, and find c from the starting values. At rest: v = 0.
+- Distance is not displacement if it turns round: split at v = 0.
+! Leaving out + c.
+? Find the tangent to y = x³ − 2x at x = 2. | y = 4, gradient 12 − 2 = 10. y = 10x − 16.
+? v = 6t − 3t². How far does it go before it stops? | Stops at t = 2. s = 3t² − t³ = 12 − 8 = 4 m.
