@@ -71,10 +71,11 @@ Newest first. Every change that goes live is added here. No passwords, keys, ban
 
 ## 1 January 2027, overnight
 
-**Notes: 62 full chapters, each with its own flashcards**
-- O Level: Physics 9, Chemistry 6, Maths 5, Biology 3, Computer Science 2, Pakistan Studies 2, English 2, Economics 3, Accounting 3, Additional Maths 3, Business 3.
-- A Level: Maths 6, Physics 5, Chemistry 2, Biology 2, Computer Science 2, Economics 2, Business 2.
-- Every sum was worked out by program. Topics were checked against Cambridge's 2027 syllabuses, except English 1123 and Pakistan Studies 2059.
+**Notes: 71 full chapters, each with its own flashcards**
+- O Level: Physics 9, Chemistry 6, Maths 5, Biology 6, Computer Science 5, Pakistan Studies 2, English 3, Economics 3, Accounting 3, Additional Maths 3, Business 3.
+- A Level: Maths 6, Physics 5, Chemistry 2, Biology 2, Computer Science 2, Economics 2, Business 2, Accounting 2.
+- Every sum was worked out by program. Topics were checked against Cambridge's 2027 syllabuses, except Pakistan Studies 2059.
+- English now follows the 2027 paper: email as a format, and the marks for each question.
 - The Notes page lists every chapter. Your O Level or A Level choice is remembered.
 
 **Practice papers**
@@ -110,7 +111,7 @@ Newest first. Every change that goes live is added here. No passwords, keys, ban
 - Every teacher page, tool and link is gone.
 
 ### Next
-- More chapters: A Level Accounting and Further Maths, then the rest of each syllabus.
+- More chapters: A Level Further Maths, Psychology and Sociology, then the rest of each syllabus.
 
 ### Waiting for Hashir
 - **Restore the Supabase project.** Sign-up, sign-in and the paper checker need it.

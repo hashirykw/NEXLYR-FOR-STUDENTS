@@ -28,10 +28,10 @@
 <title>Algorithms and recursion: A Level Computer Science 9618 Notes | YourExaminer</title>
 <meta name="description" content="Algorithms and recursion notes for A Level Computer Science 9618: definitions, graphs, worked examples, common mistakes and exam questions with answers.">
 <link rel="canonical" href="https://yourexaminer.com/notes/a-level-computer-science-9618/algorithms-and-recursion">
-<link rel="stylesheet" href="/assets/dist/labs-fb27e066.css?v=7309dcc6" data-src="papers.css,chapter.css,labs.css">
+<link rel="stylesheet" href="/assets/dist/labs-fb27e066.css?v=c5bea9b4" data-src="papers.css,chapter.css,labs.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://yourexaminer.com/"},{"@type":"ListItem","position":2,"name":"Notes","item":"https://yourexaminer.com/notes"},{"@type":"ListItem","position":3,"name":"Computer Science 9618","item":"https://yourexaminer.com/notes/a-level-computer-science-9618"},{"@type":"ListItem","position":4,"name":"Algorithms and recursion","item":"https://yourexaminer.com/notes/a-level-computer-science-9618/algorithms-and-recursion"}]}</script>
 <!-- og --><meta property="og:type" content="website"><meta property="og:site_name" content="YourExaminer"><meta property="og:title" content="Algorithms and recursion: A Level Computer Science 9618 Notes | YourExaminer"><meta property="og:description" content="Algorithms and recursion notes for A Level Computer Science 9618: definitions, graphs, worked examples, common mistakes and exam questions with answers."><meta property="og:url" content="https://yourexaminer.com/notes/a-level-computer-science-9618/algorithms-and-recursion"><meta property="og:image" content="https://yourexaminer.com/assets/img/og/notes.jpg?v=34686d1b"><meta property="og:image:secure_url" content="https://yourexaminer.com/assets/img/og/notes.jpg?v=34686d1b"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Algorithms and recursion: A Level Computer Science 9618 Notes, YourExaminer"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Algorithms and recursion: A Level Computer Science 9618 Notes | YourExaminer"><meta name="twitter:description" content="Algorithms and recursion notes for A Level Computer Science 9618: definitions, graphs, worked examples, common mistakes and exam questions with answers."><meta name="twitter:image" content="https://yourexaminer.com/assets/img/og/notes.jpg?v=34686d1b"><!-- /og -->
-<link rel="preload" as="script" href="/assets/dist/find-a0cbbdd5.js?v=26602e76">
+<link rel="preload" as="script" href="/assets/dist/find-a0cbbdd5.js?v=4a90ed28">
 <link rel="preload" as="script" href="/assets/dist/labs-e5660498.js?v=bb2825ed">
 </head>
 <body data-page="notes">
@@ -55,28 +55,28 @@
 <main id="main" class="wrap cht"><nav class="crumb" aria-label="Breadcrumb"><a href="/notes">Notes</a><span aria-hidden="true">/</span><a href="/notes/a-level-computer-science-9618">Computer Science 9618</a><span aria-hidden="true">/</span><span>Algorithms and recursion</span><button class="btn btn-line btn-sm" type="button" onclick="print()">Print or save as PDF</button></nav>
 <header class="chh" style="--n:10"><div><p>A Level Computer Science 9618, topic 19.1 and 19.2</p><h1>Algorithms and recursion</h1><p>Search, sort, move pointers, and let a routine call itself without getting lost.</p></div><img src="/assets/img/m3/chip.webp" alt="" width="560" height="560"></header>
 <div class="chg"><aside><nav aria-label="In this chapter"><b>60 min</b><ol><li><a href="#searching">Searching</a></li><li><a href="#sorting">Sorting</a></li><li><a href="#structures-with-pointers">Structures with pointers</a></li><li><a href="#recursion">Recursion</a></li><li><a href="#big-o">Big O</a></li><li><a href="#exam-questions">Exam questions</a></li></ol></nav><a class="btn btn-primary" href="/cards?s=A-9618">Learn it as 15 cards</a><a class="btn btn-line" href="/check?subject=A-9618">Check an answer</a></aside>
-<article class="chp"><section class="need"><h2>By the end you can</h2><ul><li>Write linear and binary searches, and say when binary works.</li><li>Write a bubble sort and an insertion sort.</li><li>Use stacks, queues, linked lists and binary trees.</li><li>Trace recursion and compare algorithms with Big O.</li></ul></section><section id="searching"><h2><i>1</i>Searching</h2><pre class="cdx"><code>Low &lt;- 1
-High &lt;- 7
-Found &lt;- FALSE
+<article class="chp"><section class="need"><h2>By the end you can</h2><ul><li>Write linear and binary searches, and say when binary works.</li><li>Write a bubble sort and an insertion sort.</li><li>Use stacks, queues, linked lists and binary trees.</li><li>Trace recursion and compare algorithms with Big O.</li></ul></section><section id="searching"><h2><i>1</i>Searching</h2><pre class="cdx"><code>Low ← 1
+High ← 7
+Found ← FALSE
 WHILE NOT Found AND Low &lt;= High
-   Mid &lt;- (Low + High) DIV 2
+   Mid ← (Low + High) DIV 2
    IF List[Mid] = Target THEN
-      Found &lt;- TRUE
+      Found ← TRUE
    ELSE
       IF List[Mid] &lt; Target THEN
-         Low &lt;- Mid + 1
+         Low ← Mid + 1
       ELSE
-         High &lt;- Mid - 1
+         High ← Mid - 1
       ENDIF
    ENDIF
-ENDWHILE</code></pre><p>Look for 31 in 4, 9, 15, 22, 31, 40, 58.</p><div class="cmp2"><table style="--c:5"><thead><tr><th>Low</th><th>High</th><th>Mid</th><th>List[Mid]</th><th>Next</th></tr></thead><tbody><tr><th>1</th><td>7</td><td>4</td><td>22</td><td>Too small, go right</td></tr><tr><th>5</th><td>7</td><td>6</td><td>40</td><td>Too big, go left</td></tr><tr><th>5</th><td>5</td><td>5</td><td>31</td><td>Found</td></tr></tbody></table></div><div class="tr"><h4>Where the mark goes</h4><p>A binary search needs the list to be <b>in order</b>. That condition is a mark nearly every time.</p></div></section><section id="sorting"><h2><i>2</i>Sorting</h2><div class="cmp2"><table style="--c:3"><thead><tr><th></th><th>Bubble sort</th><th>Insertion sort</th></tr></thead><tbody><tr><th>Idea</th><td>Swap neighbours that are in the wrong order, and repeat</td><td>Take the next item and slide it into place among the sorted ones</td></tr><tr><th>Nearly sorted list</th><td>Quick, if you stop after a pass with no swaps</td><td>Very quick</td></tr><tr><th>Random list</th><td>Slow</td><td>Slow, but usually faster than bubble</td></tr></tbody></table></div><pre class="cdx"><code>FOR i &lt;- 2 TO n
-   Item &lt;- List[i]
-   j &lt;- i - 1
+ENDWHILE</code></pre><p>Look for 31 in 4, 9, 15, 22, 31, 40, 58.</p><div class="cmp2"><table style="--c:5"><thead><tr><th>Low</th><th>High</th><th>Mid</th><th>List[Mid]</th><th>Next</th></tr></thead><tbody><tr><th>1</th><td>7</td><td>4</td><td>22</td><td>Too small, go right</td></tr><tr><th>5</th><td>7</td><td>6</td><td>40</td><td>Too big, go left</td></tr><tr><th>5</th><td>5</td><td>5</td><td>31</td><td>Found</td></tr></tbody></table></div><div class="tr"><h4>Where the mark goes</h4><p>A binary search needs the list to be <b>in order</b>. That condition is a mark nearly every time.</p></div></section><section id="sorting"><h2><i>2</i>Sorting</h2><div class="cmp2"><table style="--c:3"><thead><tr><th></th><th>Bubble sort</th><th>Insertion sort</th></tr></thead><tbody><tr><th>Idea</th><td>Swap neighbours that are in the wrong order, and repeat</td><td>Take the next item and slide it into place among the sorted ones</td></tr><tr><th>Nearly sorted list</th><td>Quick, if you stop after a pass with no swaps</td><td>Very quick</td></tr><tr><th>Random list</th><td>Slow</td><td>Slow, but usually faster than bubble</td></tr></tbody></table></div><pre class="cdx"><code>FOR i ← 2 TO n
+   Item ← List[i]
+   j ← i - 1
    WHILE j &gt; 0 AND List[j] &gt; Item
-      List[j + 1] &lt;- List[j]
-      j &lt;- j - 1
+      List[j + 1] ← List[j]
+      j ← j - 1
    ENDWHILE
-   List[j + 1] &lt;- Item
+   List[j + 1] ← Item
 NEXT i</code></pre><div class="tr"><h4>Where the mark goes</h4><p>In many languages the test <b>j > 0</b> must come first. If List[0] is read before it, the program crashes.</p></div></section><section id="structures-with-pointers"><h2><i>3</i>Structures with pointers</h2><div class="cmp2"><table style="--c:4"><thead><tr><th>ADT</th><th>Add</th><th>Remove</th><th>Watch for</th></tr></thead><tbody><tr><th>Stack (last in, first out)</th><td>TopPointer + 1, then store</td><td>Read, then TopPointer − 1</td><td>Full before push, empty before pop</td></tr><tr><th>Queue (first in, first out)</th><td>At the rear</td><td>At the front</td><td>Wrap round to the start in a circular queue</td></tr><tr><th>Linked list</th><td>Take a free node, set its pointer, then change the one before</td><td>Point past the node, then give it back to the free list</td><td>First node, and a null pointer at the end</td></tr><tr><th>Binary tree</th><td>Smaller goes left, larger goes right, until a null pointer</td><td>Not needed in this syllabus</td><td>Finding uses the same path</td></tr></tbody></table></div><p>A <b>graph</b> has nodes joined by edges, which may have weights or a direction. Use it for maps, friends on a network, or links between pages.</p><div class="tr"><h4>Where the mark goes</h4><p>Inserting in a linked list: set the <b>new</b> node's pointer first. Change the old one first and you lose the rest of the list.</p></div></section><section id="recursion"><h2><i>4</i>Recursion</h2><p>A recursive routine calls itself. It needs three things: a <b>base case</b> that stops it, a <b>general case</b> that calls itself, and a change each time that moves <b>towards</b> the base case.</p><pre class="cdx"><code>FUNCTION Fact(n : INTEGER) RETURNS INTEGER
    IF n = 0 THEN
       RETURN 1
@@ -93,7 +93,7 @@ ENDFUNCTION</code></pre><div class="cmp2"><table style="--c:3"><thead><tr><th>Ca
 </footer>
 <!-- /nx:foot -->
 <!-- nx:scripts -->
-<script type="text/nx" src="/assets/dist/find-a0cbbdd5.js?v=26602e76" data-src="config.js,demo-data.js,cards.js,core.js,confirm.js,visit.js,share.js,ink.js,dock.js,nav.js,faq.js,help.js,motion.js,live3d.js,find.js"></script>
+<script type="text/nx" src="/assets/dist/find-a0cbbdd5.js?v=4a90ed28" data-src="config.js,demo-data.js,cards.js,core.js,confirm.js,visit.js,share.js,ink.js,dock.js,nav.js,faq.js,help.js,motion.js,live3d.js,find.js"></script>
 <!-- /nx:scripts -->
 <script type="text/nx" src="/assets/dist/labs-e5660498.js?v=bb2825ed" data-src="labs-data.js,labs.js"></script>
 <!-- boot --><script>(function(){var on=0,go=function(){if(on++)return;var L=document.querySelectorAll('script[type="text/nx"]'),n=L.length;[].forEach.call(L,function(o,i){var s=document.createElement("script");if(i==n-1)s.onload=function(){dispatchEvent(new Event("nx-ready"))};s.src=o.getAttribute("src");s.async=false;document.body.appendChild(s)})};requestAnimationFrame(function(){setTimeout(go,0)});setTimeout(go,350)})()</script><!-- /boot -->

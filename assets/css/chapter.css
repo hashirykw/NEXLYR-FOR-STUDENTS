@@ -26,3 +26,4 @@
 @media(max-width:620px){html .cmp2 table,html .cmp2 table:has(th:nth-child(4)){min-width:calc(var(--c,5)*52px)!important}html .cmp2 :is(th,td){hyphens:auto;-webkit-hyphens:auto}html .cmp2:has(th:nth-child(4)) :is(th,td){font-size:.88rem;padding-inline:5px}.cmp2 :is(th,td){padding:10px 7px;font-size:.96rem;line-height:1.35;vertical-align:top}.cmp2 :is(th,td):first-child{padding-left:0}}
 @media(min-width:521px) and (max-width:1100px){.chh h1{font-size:min(3.6rem,calc((100vw - 210px)/(var(--n,14)*.78)))!important}}
 @media(min-width:1101px) and (max-width:1300px){.chh h1{font-size:min(5rem,calc((100vw - 400px)/(var(--n,14)*.72)))!important}}
+@media(max-width:620px){.cdx{padding:16px 14px;font-size:.84rem}}

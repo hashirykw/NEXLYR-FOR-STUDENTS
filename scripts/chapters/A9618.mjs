@@ -27,29 +27,29 @@ LOOP:   LDD TOTAL
 const algo = { slug: "algorithms-and-recursion", n: "19.1 and 19.2", title: "Algorithms and recursion", time: "60 min", line: "Search, sort, move pointers, and let a routine call itself without getting lost.",
   need: ["Write linear and binary searches, and say when binary works.", "Write a bubble sort and an insertion sort.", "Use stacks, queues, linked lists and binary trees.", "Trace recursion and compare algorithms with Big O."],
   parts: [
-    { h: "Searching", b: code(`Low &lt;- 1
-High &lt;- 7
-Found &lt;- FALSE
+    { h: "Searching", b: code(`Low ← 1
+High ← 7
+Found ← FALSE
 WHILE NOT Found AND Low &lt;= High
-   Mid &lt;- (Low + High) DIV 2
+   Mid ← (Low + High) DIV 2
    IF List[Mid] = Target THEN
-      Found &lt;- TRUE
+      Found ← TRUE
    ELSE
       IF List[Mid] &lt; Target THEN
-         Low &lt;- Mid + 1
+         Low ← Mid + 1
       ELSE
-         High &lt;- Mid - 1
+         High ← Mid - 1
       ENDIF
    ENDIF
 ENDWHILE`) + p("Look for 31 in 4, 9, 15, 22, 31, 40, 58.") + tab(["Low", "High", "Mid", "List[Mid]", "Next"], [["1", "7", "4", "22", "Too small, go right"], ["5", "7", "6", "40", "Too big, go left"], ["5", "5", "5", "31", "Found"]]) + tr("A binary search needs the list to be <b>in order</b>. That condition is a mark nearly every time.") },
-    { h: "Sorting", b: tab(["", "Bubble sort", "Insertion sort"], [["Idea", "Swap neighbours that are in the wrong order, and repeat", "Take the next item and slide it into place among the sorted ones"], ["Nearly sorted list", "Quick, if you stop after a pass with no swaps", "Very quick"], ["Random list", "Slow", "Slow, but usually faster than bubble"]]) + code(`FOR i &lt;- 2 TO n
-   Item &lt;- List[i]
-   j &lt;- i - 1
+    { h: "Sorting", b: tab(["", "Bubble sort", "Insertion sort"], [["Idea", "Swap neighbours that are in the wrong order, and repeat", "Take the next item and slide it into place among the sorted ones"], ["Nearly sorted list", "Quick, if you stop after a pass with no swaps", "Very quick"], ["Random list", "Slow", "Slow, but usually faster than bubble"]]) + code(`FOR i ← 2 TO n
+   Item ← List[i]
+   j ← i - 1
    WHILE j &gt; 0 AND List[j] &gt; Item
-      List[j + 1] &lt;- List[j]
-      j &lt;- j - 1
+      List[j + 1] ← List[j]
+      j ← j - 1
    ENDWHILE
-   List[j + 1] &lt;- Item
+   List[j + 1] ← Item
 NEXT i`) + tr("In many languages the test <b>j > 0</b> must come first. If List[0] is read before it, the program crashes.") },
     { h: "Structures with pointers", b: tab(["ADT", "Add", "Remove", "Watch for"], [["Stack (last in, first out)", "TopPointer + 1, then store", "Read, then TopPointer − 1", "Full before push, empty before pop"], ["Queue (first in, first out)", "At the rear", "At the front", "Wrap round to the start in a circular queue"], ["Linked list", "Take a free node, set its pointer, then change the one before", "Point past the node, then give it back to the free list", "First node, and a null pointer at the end"], ["Binary tree", "Smaller goes left, larger goes right, until a null pointer", "Not needed in this syllabus", "Finding uses the same path"]]) + p("A <b>graph</b> has nodes joined by edges, which may have weights or a direction. Use it for maps, friends on a network, or links between pages.") + tr("Inserting in a linked list: set the <b>new</b> node's pointer first. Change the old one first and you lose the rest of the list.") },
     { h: "Recursion", b: p("A recursive routine calls itself. It needs three things: a <b>base case</b> that stops it, a <b>general case</b> that calls itself, and a change each time that moves <b>towards</b> the base case.") + code(`FUNCTION Fact(n : INTEGER) RETURNS INTEGER
