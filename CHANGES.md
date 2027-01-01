@@ -6,6 +6,9 @@ Newest first. Every change that goes live is added here. No passwords, keys, ban
 
 ### Live
 
+**Admin: send yourself a test email (20:20)**
+- Settings has a "Send a test email" button. It sends you the email new students get when they register, and says what to fix if it can't be sent.
+
 **The big headline is back on the home page (19:05)**
 - "WHAT TOPPERS USE. AND NEVER TELL." is large and across the whole screen again, as it was before, with the second line in red.
 - The first screen now has only the headline, the 3D models and two buttons. The message box and the small text are gone.
