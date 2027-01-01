@@ -16,3 +16,6 @@
 @media(max-width:640px){.cht .crumb{flex-wrap:wrap;row-gap:6px}.cht .crumb .btn{flex:none}.cmp2 :is(th,td){padding:10px 9px;font-size:.95rem}}
 @media(max-width:640px){.cmp2 table{min-width:0}.cmp2:has(td:nth-child(4)) table{min-width:440px}.cmp2 td,.cmp2 th{overflow-wrap:break-word}}
 .chh h1{font-size:min(clamp(2.2rem,7vw,5.4rem),calc((100vw - 90px)/(var(--n,8)*.62)));overflow-wrap:normal}
+/* every full chapter, on the Notes page */
+.chx{margin:30px 0 46px}.chx>p{margin:8px 0 20px;max-width:64ch}.chx>div{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:14px}.chx article{padding:20px 20px 12px;border-radius:18px;background:var(--color-paper-2);box-shadow:inset 0 0 0 1.5px var(--color-line-soft)}.chx h3{margin:0 0 10px;font-size:1.16rem;line-height:1.2}.chx h3 a{color:inherit;text-decoration:none}.chx h3 small{display:block;margin-top:5px;font:600 .94rem/1.2 var(--font-body);color:var(--color-ink-3)}.chx ul{list-style:none;margin:0;padding:0}.chx li a{display:flex;align-items:center;min-height:44px;padding:6px 0;border-top:1px solid var(--color-line-soft);font-weight:600;line-height:1.25;text-decoration:none;color:inherit;transition:color .2s,padding .25s}.chx li a:hover{color:#F0382B;padding-left:8px}
+.chx>h2{font-size:clamp(1.6rem,3vw,2.3rem)}

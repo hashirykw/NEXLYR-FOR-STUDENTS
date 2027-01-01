@@ -2,7 +2,7 @@
 (async function () {
   const { api, $, $$, esc, qs, openModal, toast, date } = window.NX, K = window.NX_CARDS;
   const form = $("#filters"), list = $("#list");
-  let subjects = [], notes = [];
+  let subjects = [], notes = [], seen = false;
   try { subjects = (await api.subjects()) || []; } catch (e) {}
   const teachers = (await api.teachers().catch(() => [])) || [];
 
@@ -19,7 +19,9 @@
 
   async function load() {
     const f = { q: form.q.value.trim(), level: form.level.value, subject: form.subject.value, teacher: form.teacher.value };
-    try { notes = await api.notes(f); } catch (e) { list.innerHTML = `<li class="empty">Notes could not load. Refresh to try again.</li>`; return; }
+    // files added in the admin panel. Until there are some, and when they cannot be reached, this part of the page stays out of sight
+    try { notes = (await api.notes(f)) || []; } catch (e) { if (!seen) return; list.innerHTML = `<li class="empty">Notes could not load. Refresh to try again.</li>`; return; }
+    if (!seen) { if (!notes.length) return; seen = true; [form, list, $("#count"), $(".tnh")].forEach((x) => x && (x.hidden = false)); }
     $("#count").textContent = notes.length ? `${notes.length} note${notes.length === 1 ? "" : "s"}` : "";
     list.innerHTML = notes.length ? notes.map((n) => K.noteRow(n, subjects.find((s) => s.id === n.subject_id))).join("")
       : `<li class="empty">No notes match yet. Try another subject, or clear the search.</li>`;
