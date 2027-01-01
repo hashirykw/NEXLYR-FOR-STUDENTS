@@ -17,6 +17,7 @@ Newest first. Every change that goes live is added here. No passwords, keys, ban
 **Full-length practice papers, Physics first (2 Jan)**
 - Practice papers now has full-length papers: the same number of papers, marks and minutes as the real exam. The first subject is O Level Physics 5054: Paper 1 (40 marks), Paper 2 (80) and Paper 4 (40).
 - O Level Mathematics 4024 added the same night: Paper 1 (non-calculator, 100 marks) and Paper 2 (calculator, 100 marks).
+- O Level Chemistry 5070 added: Paper 1 (40 marks), Paper 2 (80) and Paper 4 (40).
 - Every question, number and drawing is our own, written for the current syllabus. Nothing is copied from Cambridge.
 - Each paper has a full mark scheme, a print version with answer lines, and a print version with the mark scheme. Paper 1 marks itself.
 - Estimated grade thresholds on every paper, marked "Our estimate, not official" and based on the June 2026 thresholds. Type a mark to see the estimated grade.
