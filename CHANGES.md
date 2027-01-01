@@ -6,6 +6,11 @@ Newest first. Every change that goes live is added here. No passwords, keys, ban
 
 ### Live
 
+**The big headline is back on the home page (19:05)**
+- "WHAT TOPPERS USE. AND NEVER TELL." is large and across the whole screen again, as it was before, with the second line in red.
+- The first screen now has only the headline, the 3D models and two buttons. The message box and the small text are gone.
+- On a small laptop the round light/dark button no longer covers "Try the checker".
+
 **Less to set up by hand, and the admin panel has the card texture too (18:35)**
 - The boxes in the admin panel have the same printed finish as the plan cards. The "On the site now" number is easy to read in dark mode.
 - Automatic marking is ready in the database. It starts when the marking key is saved and the switch in Marking settings is on.

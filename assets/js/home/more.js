@@ -33,10 +33,6 @@ $('#tf').onsubmit = async e => { e.preventDefault(); if (ta.value.trim().length 
 
 // details form: saved to the admin panel, then the demo opens
 window.NX_LEAD($('#ef'));
-
-// the hero knows a returning student: papers finished and practice marks live on this device
-try { const pp = JSON.parse(localStorage.getItem('nx-papers')) || {}, done = Object.values(pp).reduce((a, x) => a + Object.keys(x).filter(k => k[0] !== 't').length, 0), pr = Object.values(JSON.parse(localStorage.getItem('nx-practice')) || {}).filter(x => x.score != null).length, h = new Date().getHours(), hi = h < 5 ? 'Still up?' : h < 12 ? 'Good morning.' : h < 17 ? 'Good afternoon.' : 'Good evening.', p = $('.hro p');
-  if (p && (done || pr)) p.textContent = `${hi} You've finished ${[done && `${done} past paper${done > 1 ? 's' : ''}`, pr && `${pr} practice question${pr > 1 ? 's' : ''}`].filter(Boolean).join(' and ')}. Pick up where you stopped.`; } catch (e) {}
 }
 
 // the moving hero comes after the page is ready. Until then its still picture is already in place, so nothing is missing while it loads.
