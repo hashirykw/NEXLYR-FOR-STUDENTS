@@ -6,6 +6,11 @@ Newest first. Every change that goes live is added here. No passwords, keys, ban
 
 ### Live
 
+**Less to set up by hand, and the admin panel has the card texture too (18:35)**
+- The boxes in the admin panel have the same printed finish as the plan cards. The "On the site now" number is easy to read in dark mode.
+- Automatic marking is ready in the database. It starts when the marking key is saved and the switch in Marking settings is on.
+- The old teacher tables (empty) are ready to be removed. Their full structure is saved in the admin code, for when teachers come back.
+
 **The card texture in many more places (18:20)**
 - The printed finish of the plan cards (soft light, engraved circle pattern, fine grain) is now on the page banners, subject cards, flashcards, notes list, question boxes, sign-in and sign-up, forms, table heads, the student and parent portals, and the bottom bar.
 - Home page: the four big cards, the planner and the plain backgrounds have the pattern too. Light and dark, phone and laptop.
