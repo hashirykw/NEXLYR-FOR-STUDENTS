@@ -321,6 +321,16 @@
     return s ? `${s.level === "A" ? "A Level" : "O Level"} ${s.name} ${s.code}` : "";
   }
 
+  // Finished past papers are kept in the browser. For a signed-in student a copy goes to their account, because a parent's page reads it from there.
+  const practised = () => { const get = (k) => { try { return JSON.parse(localStorage.getItem(k)) || {}; } catch (e) { return {}; } }, out = {}, T = get("nx-papers"), R = get("nx-room");
+    for (const s in T) for (const k in T[s] || {}) if (T[s][k]) out[s + "|" + k] = null;
+    for (const id in R) { const m = id.match(/^([A-Z]{1,3}-[0-9A-Z]{3,6})-(.+)$/), x = R[id]; if (!m || !x || !x.done) continue; const [g, t] = (x.r || []).reduce((a, r) => [a[0] + Math.min(+r.g || 0, +r.m || 0), a[1] + (+r.m || 0)], [0, 0]); out[m[1] + "|" + m[2]] = t && g ? Math.round((g / t) * 100) : null; } return out; };
+  async function syncPractised() { const KEY = "nx-practised", now = practised(); let was = {}; try { was = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) {} if (!live || !known()) return; if (!Object.keys(now).length && !was.l) return;
+    if (was.l && JSON.stringify(was.l) === JSON.stringify(now) && sessionStorage.getItem(KEY)) return; const u = await user(); if (!u) return; const old = was.u === u.id ? was.l : {}; try { sessionStorage.setItem(KEY, "1"); } catch (e) {} if (was.u === u.id && JSON.stringify(old) === JSON.stringify(now)) return;
+    const row = (id, x) => { const [s, k] = id.split("|"); return { s, k, ...x }; }, L = Object.keys(now).filter((id) => !(id in old) || old[id] !== now[id]).map((id) => row(id, { p: now[id] })).concat(Object.keys(old).filter((id) => !(id in now)).map((id) => row(id, { off: true }))).slice(0, 800);
+    try { if (await api.rpc("save_practised", { p: L })) localStorage.setItem(KEY, JSON.stringify({ u: u.id, l: now })); } catch (e) {} }
+  setTimeout(syncPractised, 2500); document.addEventListener("visibilitychange", () => { if (document.hidden) syncPractised(); });
+
   // what to say when nothing answers: their internet, or us
   const away = (kept) => (navigator.onLine === false ? `No connection. ${kept}Try again when you are back online.` : `Our server isn't answering right now. It is not you. ${kept}Try again in a few minutes, or message us on WhatsApp: +92 305 3687680.`);
   window.NX = { away, C, live, ready: DB, $, $$, esc, date, ago, rs, wait, qs, pct, btn, toast, openModal, closeModal, shrink, dropZone, user, api, subjectLabel, paintAuth };

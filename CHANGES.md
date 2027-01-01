@@ -6,6 +6,14 @@ Newest first. Every change that goes live is added here. No passwords, keys, ban
 
 ### Live
 
+**Parent side, finished properly (15:49)**
+- "How it works" is now three designed cards with pictures. The exam words are cards too.
+- Parents now really see past papers practised, with the last 10 days, and the child's study plan for the week.
+- The parent Updates page works: choose how often, see what you'll get, and read earlier updates. They are saved on that page.
+- "See the parent portal" and "See the student portal" open the demo at once, with no form first.
+- Parent sign in opens on the sign-in side, has "Forgot password?", and a button to ask the child for the code on WhatsApp.
+- New pictures of both portals.
+
 **Student side and parent side (15:33)**
 - The site now opens with two big buttons: "I'm a student" and "I'm a parent". The choice is remembered on that device.
 - Student: the same home page as before.
