@@ -112,3 +112,10 @@ html.nb-lock :is(.dock,.hp){display:none!important}}
 @media(min-width:1081px) and (max-width:1180px){.nb-a [data-auth-out].nb-d,.nb .nb-b .lw{letter-spacing:0}.nb :is(.nb-t,.nb-l){padding:0 7px!important}}
 /* eight tiles in the Students menu: two rows of four */
 @media(min-width:1081px){.nb #nb-stu .nb-g{grid-template-columns:repeat(4,minmax(0,1fr))}.nb #nb-stu .nb-g>.nb-r i{min-height:104px}.nb #nb-stu .nb-g>.nb-r span{min-height:0}}
+
+/* student side and parent side: one menu, two sets of links */
+html[data-role=parent] .rs,html:not([data-role=parent]) .rp{display:none!important}
+.nb-sw{display:flex;gap:3px;padding:3px;border-radius:12px;background:color-mix(in srgb,var(--nk) 9%,transparent)}.nb-sw a{flex:1;display:grid;place-items:center;height:34px;padding:0 10px;border-radius:9px;font-size:.9rem;font-weight:700;transition:background .25s,color .25s}.nb .nb-sw [aria-current]{background:var(--cy);color:#07090D}@media(hover:hover){.nb-sw a:not([aria-current]):hover{background:color-mix(in srgb,var(--nk) 11%,transparent)}}
+@media(min-width:1081px){.nb-sw{margin:0 6px 0 14px}.nb :is(.nb-t,.nb-l){padding-inline:10px}.nb :is(.nb-t,.nb-l)::after{left:10px;right:10px}}
+@media(min-width:1081px) and (max-width:1279px){.nb :is(.nb-d,.nb-pd){display:none}}
+@media(max-width:1080px){.nb-sw{margin-bottom:6px}.nb-sw a{height:42px;font-size:1rem}}

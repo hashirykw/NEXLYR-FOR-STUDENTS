@@ -5,6 +5,13 @@ Newest first. Every change that goes live is added here. No passwords, keys, ban
 ## 1 January 2027
 
 ### Live
+
+**Student side and parent side (15:33)**
+- The site now opens with two big buttons: "I'm a student" and "I'm a parent". The choice is remembered on that device.
+- Student: the same home page as before.
+- Parent: a short page in plain words. How it works in 3 steps, what the child gets and what the parent gets, simple fees, exam words explained, and questions. New search title and description.
+- Parents get their own menu on every page. A Student / Parent switch in the menu changes sides at any time, and the browser's Back button opens the two buttons again.
+
 **Full Urdu notes (14:00)**
 - 6 new chapters for O Level Second Language Urdu 3248, written for the 2027 papers: reading and matching, notes and summary, emails and letters, grammar, extended writing, translation into Urdu.
 - 109 new flashcards and 19 exam questions. All texts and model answers are our own.
