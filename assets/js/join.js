@@ -26,8 +26,8 @@
   if (qs("months") && [...sForm.months.options].some((o) => o.value === qs("months"))) sForm.months.value = qs("months");
   const slip = dropZone($("#slipField .drop"));
   const steps = window.NX_STEPS(sForm, {
-    skip: (s) => s.hasAttribute("data-paid") && !paid(),
-    finalLabel: () => (paid() ? "Create account and send slip" : "Create my free account"),
+    skip: (s) => (s.hasAttribute("data-paid") && !paid()) || (s.hasAttribute("data-free") && paid()),   // paid: we email the password after the slip is confirmed
+    finalLabel: () => (paid() ? "Send my slip" : "Create my free account"),
     validate: (s) => {
       if (s.hasAttribute("data-paid") && !slip.files().length && !sForm.reference.value.trim()) { $("#slipField").classList.add("invalid"); return $("#slipField input"); }
       return null;
@@ -43,24 +43,31 @@
     email_taken: "That email already has an account. Sign in instead, or reset the password from the sign-in page.", phone_taken: "That phone number already has an account. Sign in to it, or message us if the number is shared.", device_taken: "This device already has a free account. Sign in to it. If a brother or sister uses the same device, message us and we'll open a second one.",
     too_many: "Too many tries from this connection. Wait an hour, or message us on WhatsApp.",
     email: "Check the email address.", phone: "Check the WhatsApp number.", name: "Check your name.", password: "Use a password of 8 to 72 characters.",
+    waiting: "This email already has a payment being confirmed. We'll email your login as soon as it's done. Need help? Message us on WhatsApp.", waiting_phone: "This email is registered with a different number. Use the same number as before, or message us on WhatsApp.", file_type: "That file couldn't be read. Use a photo or PDF up to 8 MB.",
     exam_date: "Choose the date of your last exam, in the next eight months.", proof: "Add the payment slip, or type the transaction ID.", plan: "That plan isn't available. Pick another.", network: "No connection. Check your internet and try again."
   };
   async function sendStudent(b) {
     btn(b, "loading"); $("#sErr").hidden = true;
     const fd = new FormData(sForm); if (from) fd.set("from", from); if (!plan().whole_period) fd.delete("exam_date");
     fd.delete("proof"); const f = slip.files()[0]; if (f && paid()) fd.set("proof", f);
-    if (!paid()) { ["months", "method", "reference", "note"].forEach((k) => fd.delete(k)); }
+    if (!paid()) { ["months", "method", "reference", "note"].forEach((k) => fd.delete(k)); } else fd.delete("password");
     let r; try { r = await api.register(fd); } catch (e) { r = { ok: false, reason: "network" }; }
     btn(b, null);
     if (!r.ok) { $("#sErr").textContent = (r.reason === "network" ? window.NX.away("What you typed is still here. ") : WHY[r.reason]) || "Something went wrong. Try again, or message us on WhatsApp."; $("#sErr").hidden = false; btn(b, "error", 1600); return; }
-    sForm.hidden = true; const d = $("#done"); d.hidden = false;
+    sForm.hidden = true; const d = $("#done"); d.hidden = false; try { localStorage.removeItem("nx-from"); } catch (e) {}
+    window.NX_VISIT && NX_VISIT("signup");
+    if (r.waiting) {
+      $("#doneH").textContent = "Your payment is being confirmed.";
+      $("#doneBody").innerHTML = `<p>We've received your slip for <b>${esc(plan().name)}</b>. Our team will contact you within 1 to 2 working hours with your <b>login ID and password</b>.</p><div class="idcard"><div><small class="muted">Your student ID</small><div class="mono">${esc(r.code || "")}</div></div></div>
+        <p>${r.mailed === false ? `We couldn't email <b>${esc(fd.get("email"))}</b> just now, but your slip is saved.` : `We've emailed <b>${esc(fd.get("email"))}</b> to say so. Look in spam too.`}</p>${r.friend ? "<p>You joined from a friend's link, so you both get 5% more papers once your account opens.</p>" : ""}`;
+      $("#doneCta").innerHTML = `<a class="btn btn-primary btn-lg" href="/past-papers">Open past papers</a><a class="btn btn-line btn-lg" target="_blank" rel="noopener" href="https://wa.me/${window.NX.C.WHATSAPP}?text=${encodeURIComponent(`Hi YourExaminer, I sent my payment slip. My student ID is ${r.code || ""}.`)}">Message us</a>`;
+      d.scrollIntoView({ behavior: "smooth", block: "start" }); return;
+    }
     $("#doneH").textContent = "Your account is ready.";
     $("#doneBody").innerHTML = `<p><b>We've received your registration.</b> Our team will contact you within 1 to 2 working hours. You can start now.</p><div class="idcard"><div><small class="muted">Your student ID</small><div class="mono">${esc(r.code || "")}</div></div></div>
-      ${r.pending ? `<p>Your payment slip is with YourExaminer. Your <b>${esc(plan().name)}</b> starts as soon as it's confirmed; you'll get a notification. Meanwhile you're on the Free plan.</p>` : `<p>You have <b>3 free checks</b> each month.</p>`}
-      ${r.slip === "bad" ? `<p class="note note-warn">The slip file couldn't be read. Upload it again from your portal under Plan &amp; billing.</p>` : ""}`;
+      <p>You have <b>3 free checks</b> each month.</p>`;
     $("#doneBody").insertAdjacentHTML("beforeend", '<div id="cfmBox"></div>'); if (api.live) window.NX_CONFIRM($("#cfmBox"), { email: fd.get("email"), sent: r.mailed });
-    if (r.friend) $("#doneBody").insertAdjacentHTML("beforeend", "<p>You joined from a friend's link. Confirm your email and you both get 5% more papers.</p>"); try { localStorage.removeItem("nx-from"); } catch (e) {}
-    window.NX_VISIT && NX_VISIT("signup");
+    if (r.friend) $("#doneBody").insertAdjacentHTML("beforeend", "<p>You joined from a friend's link. Confirm your email and you both get 5% more papers.</p>");
     $("#doneCta").innerHTML = `<a class="btn btn-primary btn-lg" href="/check">Mark an answer</a><a class="btn btn-line btn-lg" href="/portal">Go to my portal</a>`;
     d.scrollIntoView({ behavior: "smooth", block: "start" });
   }

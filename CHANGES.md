@@ -6,6 +6,14 @@ Newest first. Every change that goes live is added here. No passwords, keys, ban
 
 ### Live
 
+**Paid accounts open after approval (21:01)**
+- Choosing a paid plan: fill in the form, add the slip and a note, done. No password is asked. The page and an email say "Your payment is being confirmed" and promise 1 to 2 working hours.
+- Nobody can sign in with that registration until the slip is approved in the admin panel. Approve emails the login ID, a temporary password and a receipt.
+- At the first sign-in the student chooses their own password, then the portal and the checker open for their plan.
+- Reject emails the reason and a link to send the slip again, with the same email and number.
+- Admin: Payment slips shows "New, no login yet" and the student's note. Students, Manage can email a new login.
+- The Free plan and accounts that already existed work as before.
+
 **Sign-up is faster (20:43)**
 - The site no longer waits for the welcome email to finish sending, which took about 7 seconds. The email still goes out right away.
 

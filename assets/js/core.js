@@ -176,7 +176,7 @@
     if (t) headers.Authorization = "Bearer " + t;
     if (!isForm) headers["Content-Type"] = "application/json";
     let res, out = null;
-    try { res = await fetch((await road()).replace(...(/^(register|payment)$/.test(name) ? [/\/(api|fn)\/$/, (m, a) => (a === "api" ? "/account/" : "/fn-account/")] : ["", ""])) + name, { method: "POST", headers, body: isForm ? body : JSON.stringify(body) }); } catch (e) { return { ok: false, reason: "network" }; }
+    try { res = await fetch((await road()).replace(...(/^(register|payment|password)$/.test(name) ? [/\/(api|fn)\/$/, (m, a) => (a === "api" ? "/account/" : "/fn-account/")] : ["", ""])) + name, { method: "POST", headers, body: isForm ? body : JSON.stringify(body) }); } catch (e) { return { ok: false, reason: "network" }; }
     try { out = await res.json(); } catch (e) {}
     return out || { ok: false, reason: res.status >= 500 ? "network" : "server" };
   }
@@ -207,7 +207,10 @@
       if (!live) { await wait(150); return demoAccount(); }
       if (!(await user())) return null;
       let t = 0; try { t = +sessionStorage.getItem("nx-place") || 0; } catch (e) {} if (Date.now() - t > 18e5 && !(await api.place()).ok) return null;
-      return must(await (await DB()).rpc("my_account"));
+      const a = must(await (await DB()).rpc("my_account")), u = await user();
+      // signed in with the temporary password from our email: the portal asks for their own before anything else opens
+      if (a && u && u.app_metadata && u.app_metadata.login === "temp") { a.login = "temp"; if (!/^\/portal\/?$/.test(location.pathname)) location.assign("/portal"); }
+      return a;
     },
     // 2 devices at a time for one student. The database keeps the count; on a third device this signs out again and says why.
     async place() {
@@ -220,25 +223,28 @@
     async signIn(email, password) {
       if (!live) { await wait(400); const u = demoUser() || { code: "NX-10001", name: "Preview Student", email, phone: "+92 300 0000000", country: "Pakistan", level: "O", plan: "free" }; u.email = email; sessionStorage.setItem(demoKey, JSON.stringify(u)); paintAuth(); return { ok: true }; }
       let error; try { ({ error } = await (await DB()).auth.signInWithPassword({ email, password })); } catch (e) { error = { status: 0, message: "" }; }
-      if (error) return { ok: false, reason: /confirm/i.test(error.message) ? "confirm" : !error.status || error.status >= 500 || /fetch|network/i.test(error.message) ? "network" : "wrong" };
+      if (error) return { ok: false, reason: /banned/i.test((error.code || "") + error.message) ? "shut" : /confirm/i.test(error.message) ? "confirm" : !error.status || error.status >= 500 || /fetch|network/i.test(error.message) ? "network" : "wrong" };
       userCache = undefined; const p = await api.place(); if (!p.ok) return { ok: false, reason: p.reason === "places" ? "places" : "network", said: p.said };
       paintAuth(); return { ok: true };
     },
     async signOut() { if (!live) { sessionStorage.removeItem(demoKey); sessionStorage.removeItem("nx-demo-checks"); } else { await (await DB()).auth.signOut({ scope: "local" }); userCache = null; try { sessionStorage.removeItem("nx-place"); } catch (e) {} } paintAuth(); },
     async resetPassword(email) { if (!live) return { ok: true }; const { error } = await (await DB()).auth.resetPasswordForEmail(email, { redirectTo: C.SITE_URL + "/portal#reset" }); return { ok: !error }; },
-    async setPassword(pw) { if (!live) return { ok: true }; const { error } = await (await DB()).auth.updateUser({ password: pw }); if (!error) await (await DB()).auth.signOut({ scope: "others" }).catch(() => {}); return { ok: !error }; },   // a new password signs every other device out
+    async setPassword(pw) { if (!live) return { ok: true }; const { error } = await (await DB()).auth.updateUser({ password: pw }); if (!error) await (await DB()).auth.signOut({ scope: "others" }).catch(() => {}); return { ok: !error, reason: error ? error.code || "server" : "" }; },   // a new password signs every other device out
+    // the first own password, after the temporary one. The server ends the old session, so sign in again with the new password.
+    async firstPassword(email, pw) { const r = await fn("password", { password: pw }); if (!r.ok) return r; await (await DB()).auth.signOut({ scope: "local" }).catch(() => {}); userCache = undefined; return api.signIn(email, pw); },
     async register(form) {
       if (!live) {
         await wait(900);
         const plan = form.get("plan") || "free";
-        const u = { code: "NX-" + (10001 + Math.floor(Math.random() * 900)), name: form.get("name"), email: form.get("email"), phone: form.get("phone"), country: form.get("country"), level: form.get("level"), school: form.get("school"), plan: "free", pending: plan !== "free" };
+        const u = { code: "NX-" + (10001 + Math.floor(Math.random() * 900)), name: form.get("name"), email: form.get("email"), phone: form.get("phone"), country: form.get("country"), level: form.get("level"), school: form.get("school"), plan: "free", pending: false };
+        if (plan !== "free") return { ok: true, code: u.code, plan, pending: true, waiting: true, mailed: true };
         sessionStorage.setItem(demoKey, JSON.stringify(u)); paintAuth();
-        return { ok: true, code: u.code, plan, pending: plan !== "free" };
+        return { ok: true, code: u.code, plan, pending: false };
       }
       const proof = form.get("proof"); if (proof && proof.size) form.set("proof", await shrink(proof));
       if (form.get("kind") === "student") form.set("device", api.device());
       const r = await fn("register", form, true);
-      if (r.ok) await api.signIn(form.get("email"), form.get("password"));
+      if (r.ok && !r.waiting) await api.signIn(form.get("email"), form.get("password"));
       return r;
     },
     // a random id this browser keeps, so one device gets one free account

@@ -2,7 +2,7 @@
 (async function () {
   const { api, $, $$, esc, date, ago, rs, btn, toast, user, dropZone, subjectLabel, C } = window.NX, K = window.NX_CARDS, D = window.NX_DASH;
   const show = (id) => ["signin", "staff", "app"].forEach((k) => ($("#" + k).hidden = k !== id));
-  let acct = null, subjects = [];
+  let acct = null, subjects = [], tempPw = "";
 
   document.addEventListener("click", async (e) => { if (e.target.closest("[data-signout]")) { await api.signOut(); location.href = "/portal"; } });
 
@@ -15,8 +15,8 @@
     if (!em.value.includes("@") || !pw.value) return;
     const b = inForm.querySelector("[type=submit]"); btn(b, "loading");
     const r = await api.signIn(em.value.trim(), pw.value); btn(b, null);
-    if (!r.ok) { $("#inErr").textContent = r.said || (r.reason === "confirm" ? "Confirm your email first: check your inbox." : r.reason === "network" ? window.NX.away("") : "That email and password don't match."); $("#inErr").hidden = false; return; }
-    start();
+    if (!r.ok) { $("#inErr").textContent = r.said || (r.reason === "shut" ? "This account isn't open. If you've just sent a payment slip, we'll email your login once it's confirmed. If not, message us on WhatsApp." : r.reason === "confirm" ? "Confirm your email first: check your inbox." : r.reason === "network" ? window.NX.away("") : "That email and password don't match."); $("#inErr").hidden = false; return; }
+    tempPw = pw.value; start();
   });
   $("#forgot").addEventListener("click", async () => {
     const em = $("#inEmail").value.trim();
@@ -26,7 +26,7 @@
   if (location.hash === "#reset" && api.live) { show("signin"); inForm.hidden = true; $("#resetForm").hidden = false; }
   $("#resetForm").addEventListener("submit", async (e) => {
     e.preventDefault(); const pw = $("#newPass"); if (pw.value.length < 8) { pw.closest(".field").classList.add("invalid"); return; }
-    const r = await api.setPassword(pw.value); if (!r.ok) { toast("The reset link has expired. Ask for a new one."); return; }
+    const first = acct && acct.login === "temp", b = e.target.querySelector("[type=submit]"); if (first && pw.value === tempPw) { toast("Choose a password that's different from the temporary one."); return; } btn(b, "loading"); const r = first ? await api.firstPassword(acct.email, pw.value) : await api.setPassword(pw.value); btn(b, null); if (!r.ok) { toast(r.reason === "weak_password" ? "That password is too easy to guess. Try a longer one." : acct ? "That didn't save. Try again." : "The reset link has expired. Ask for a new one."); return; }
     toast("Password saved."); location.hash = "overview"; start();
   });
 
@@ -172,6 +172,7 @@
     if (!acct) { let m = ""; try { m = sessionStorage.getItem("nx-places") || ""; sessionStorage.removeItem("nx-places"); } catch (e) {} if (m) { $("#inErr").textContent = m; $("#inErr").hidden = false; } show("signin"); inForm.hidden = location.hash === "#reset" && api.live; return; }
     if (acct.role === "parent") { location.replace("/parent"); return; }
     if (acct.role !== "student") { show("staff"); $("#staffLink").href = C.ADMIN_URL; return; }
+    if (acct.login === "temp") { show("signin"); inForm.hidden = true; const f = $("#resetForm"); f.hidden = false; $("h1", f).textContent = "Choose your password."; $("#firstP").hidden = false; $("#newPass").focus(); return; }
     subjects = await api.subjects().catch(() => []);
     show("app"); paintHead(); tab();
   }

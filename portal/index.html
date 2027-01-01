@@ -31,8 +31,8 @@
 <meta name="robots" content="noindex">
 <link rel="stylesheet" href="/assets/dist/demo-d6d9bebe.css?v=c4480a59" data-src="plans.css,join.css,portal.css,dash.css,demo.css">
 <!-- og --><meta property="og:type" content="website"><meta property="og:site_name" content="YourExaminer"><meta property="og:title" content="My portal · YourExaminer"><meta property="og:description" content="Your subjects, planner, assignments, reports and plan."><meta property="og:url" content="https://yourexaminer.com/portal"><meta property="og:image" content="https://yourexaminer.com/assets/img/og/portal.jpg?v=8712891f"><meta property="og:image:secure_url" content="https://yourexaminer.com/assets/img/og/portal.jpg?v=8712891f"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="My portal, YourExaminer"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="My portal · YourExaminer"><meta name="twitter:description" content="Your subjects, planner, assignments, reports and plan."><meta name="twitter:image" content="https://yourexaminer.com/assets/img/og/portal.jpg?v=8712891f"><!-- /og -->
-<link rel="preload" as="script" href="/assets/dist/find-f65aff80.js?v=df2fa75c">
-<link rel="preload" as="script" href="/assets/dist/portal-22b071ef.js?v=84870ce9">
+<link rel="preload" as="script" href="/assets/dist/find-f65aff80.js?v=5e7e93b3">
+<link rel="preload" as="script" href="/assets/dist/portal-22b071ef.js?v=2b05f33d">
 </head>
 <body data-page="portal">
 <!-- nx:nav -->
@@ -64,7 +64,7 @@
   <section class="signin" id="signin" hidden>
     <form class="panel form" id="signinForm" novalidate>
       <h1 class="steps-title">Sign in.</h1>
-      <div class="field"><label for="inEmail">Email</label><input class="input" id="inEmail" type="email" autocomplete="email" required><span class="err">Enter your email.</span></div>
+      <div class="field"><label for="inEmail">Email <small>(your login ID)</small></label><input class="input" id="inEmail" type="email" autocomplete="email" required><span class="err">Enter your email.</span></div>
       <div class="field"><label for="inPass">Password</label><div class="pw"><input class="input" id="inPass" type="password" autocomplete="current-password" required><button class="link pw-show" type="button" aria-controls="inPass">Show</button></div><span class="err">Enter your password.</span></div>
       <p class="note note-bad" id="inErr" hidden>That email and password don't match.</p>
       <button class="btn btn-primary btn-lg" type="submit">Sign in</button>
@@ -72,6 +72,7 @@
     </form>
     <form class="panel form" id="resetForm" hidden novalidate>
       <h1 class="steps-title">Set a new password.</h1>
+      <p class="muted" id="firstP" hidden>You're in with the temporary password from our email. Choose one only you know, and your portal opens.</p>
       <div class="field"><label for="newPass">New password <small>(8+ characters)</small></label><input class="input" id="newPass" type="password" autocomplete="new-password" minlength="8" required><span class="err">Use at least 8 characters.</span></div>
       <button class="btn btn-primary btn-lg" type="submit">Save password</button>
     </form>
@@ -178,9 +179,9 @@
 </footer>
 <!-- /nx:foot -->
 <!-- nx:scripts -->
-<script type="text/nx" src="/assets/dist/find-f65aff80.js?v=df2fa75c" data-src="config.js,demo-data.js,cards.js,core.js,confirm.js,visit.js,share.js,later.js,ink.js,dock.js,nav.js,faq.js,help.js,motion.js,live3d.js,find.js"></script>
+<script type="text/nx" src="/assets/dist/find-f65aff80.js?v=5e7e93b3" data-src="config.js,demo-data.js,cards.js,core.js,confirm.js,visit.js,share.js,later.js,ink.js,dock.js,nav.js,faq.js,help.js,motion.js,live3d.js,find.js"></script>
 <!-- /nx:scripts -->
-<script type="text/nx" src="/assets/dist/portal-22b071ef.js?v=84870ce9" data-src="accounts.js,steps.js,subject-art.js,pick.js,dash.js,practised.js,sample.js,portal-class.js,portal.js"></script>
+<script type="text/nx" src="/assets/dist/portal-22b071ef.js?v=2b05f33d" data-src="accounts.js,steps.js,subject-art.js,pick.js,dash.js,practised.js,sample.js,portal-class.js,portal.js"></script>
 <!-- boot --><script>(function(){var on=0,go=function(){if(on++)return;var L=document.querySelectorAll('script[type="text/nx"]'),n=L.length;[].forEach.call(L,function(o,i){var s=document.createElement("script");if(i==n-1)s.onload=function(){dispatchEvent(new Event("nx-ready"))};s.src=o.getAttribute("src");s.async=false;document.body.appendChild(s)})};requestAnimationFrame(function(){setTimeout(go,0)});setTimeout(go,350)})()</script><!-- /boot -->
 </body>
 </html>
