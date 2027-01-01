@@ -5,6 +5,11 @@ Newest first. Every change that goes live is added here. No passwords, keys, ban
 ## 1 January 2027
 
 ### Live
+**Full Islamiyat notes (13:50)**
+- 10 new chapters for O Level Islamiyat 2058, in the order of the 2027 papers: the set Quran passages, history of the Quran, the Prophet (pbuh) in Makka, in Madina, the first Islamic community, the set Hadiths, history of Hadith, the Rightly Guided Caliphs, Articles of Faith, Pillars and jihad.
+- 189 new flashcards and 30 exam questions with what earns the marks.
+- Quran passages and Hadiths are explained in our own words, not quoted.
+
 **Simple paper checker (13:45)**
 - The checker now has three steps: pick the level and subject, choose the files, fill one small pop-up.
 - The pop-up asks for "Marked out of" first. Visitors add name, email and phone, with a country code. Students see one Accuracy bar and an optional mark scheme.

@@ -30,6 +30,7 @@ Finish a syllabus topic by topic in syllabus order. Do 2 chapters with their car
 - Open each new page at 1366 and 390 wide: no sideways scroll, no text over a line in the drawings, no script errors.
 
 ## Log (newest first)
+- 1 Jan 2027, 2 pm: O2058, all 10 chapters for Papers 1 and 2. Passages and Hadiths checked against the 2026 to 2027 syllabus file and described, never quoted. Collection of the Quran checked on sunnah.com. No other Quran or Hadith references are given.
 - 1 Jan 2027, 9 am: O1123 composition, and both older chapters brought to the 2027 paper. O2210 7, 8, 9. O5090 9, 10, 11, 17. A9706 2.1, 2.2, 4.2. Checked against the syllabus files. Always look at each drawing: a first heart plan was wrong and was caught only by eye.
 - 1 Jan 2027, 8 am: A9709 1.5, 4.1, 4.4, 5.5. A9702 8, 9, 10. A9708 2.2 to 2.5. A9609 10.2, 10.3. Checked against the 2027 syllabus files.
 - 1 Jan 2027, morning: O5054 1.4, 1.7, 1.8, 2, 4.5. O5070 4, 7, 9. O4024 4.6 to 4.8, 5, 8. A9618 4.2, 4.3, 19. All checked against the 2027 syllabus files. Extra chapters for a subject can live in `scripts/chapters/more/` and be imported. Programs go in `<pre class="cdx">`.
