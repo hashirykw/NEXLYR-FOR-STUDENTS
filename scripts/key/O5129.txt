@@ -1,0 +1,87 @@
+O5129 | 2026 to 2028
+## Biology: cells to respiration
+# The papers
+- Paper 1: 40 multiple choice, 1 hour, 30%. Paper 2: theory, 1 hour 45 minutes, 50%. Paper 3: practical skills on paper, 1 hour, 20%.
+# 1 Cells
+- Both: membrane, cytoplasm, nucleus, mitochondria, ribosomes. Plants also: cell wall, chloroplasts, large vacuole. Red blood cell: no nucleus, more room for haemoglobin. Root hair: large surface.
+# 2 Enzymes
+- Proteins that speed up reactions. Substrate fits the **active site**. Too hot or wrong pH: **denatured**, the shape changes.
+# 3 Plants
+= carbon dioxide + water → glucose + oxygen | 6CO₂ + 6H₂O → C₆H₁₂O₆ + 6O₂, light and chlorophyll
+- Nitrate: proteins. Magnesium: chlorophyll. Xylem: water and minerals up. Phloem: sugar and amino acids. Transpiration: water vapour lost through stomata.
+# 4 Human nutrition
+- Starch: iodine, blue-black. Sugar: Benedict's, heat, brick red. Protein: biuret, purple. Fat: ethanol, white. Amylase: starch to maltose. Maltase: maltose to glucose. Protease: protein to amino acids. Lipase: fat to fatty acids and glycerol.
+- **Villi**: many, thin, good blood supply. Hepatic portal vein goes to the liver.
+# 5 and 6 Gas exchange and respiration
+- Alveoli: large surface, thin, moist, many capillaries. Breathed out air has more CO₂ and water vapour, less O₂.
+= glucose + oxygen → carbon dioxide + water | C₆H₁₂O₆ + 6O₂ → 6CO₂ + 6H₂O, in mitochondria
+- Without oxygen: glucose → lactic acid in muscle. Deep breathing after exercise pays the **oxygen debt**.
+! Writing that enzymes are "killed". They are not alive. They are denatured.
+? Why is boiled amylase unable to digest starch? | Its active site has changed shape, so starch no longer fits.
+## Biology: blood to ecosystems
+# 7 Transport in humans
+- Right side to lungs, left side to body, with a thicker wall. Arteries: thick, high pressure. Veins: valves. Capillaries: one cell thick. Coronary disease: fat, smoking, stress, little exercise.
+# 8 and 9 Drugs and control
+- Antibiotics kill bacteria, not viruses. Alcohol slows reactions. Tobacco: tar causes cancer, nicotine is addictive, carbon monoxide takes the place of oxygen.
+- Reflex: receptor, sensory, relay, motor neurone, effector. Hormones: carried in blood.
+# 10 and 11 Life and genes
+- Mitosis: 2 same cells, growth. Meiosis: 4 different cells, half the chromosomes, gametes. Menstrual cycle about 28 days, egg released about day 14. HIV spreads by body fluids.
+- **Genetic modification**: human insulin gene put in bacteria. Crops that resist insects.
+# 12 Environment
+- Energy is lost at each step. CO₂: taken by photosynthesis, given by respiration, burning, decay. Clearing forest: erosion, floods, lost species.
+? Why are human bodies able to take insulin made by bacteria? | The gene is the human one, so the protein is the same as human insulin.
+## Chemistry: particles to energy
+# 13 and 14 Matter and atoms
+- Solid: fixed, vibrate. Liquid: touch, slide. Gas: far apart. Protons and neutrons in the nucleus, electrons in shells 2,8,8.
+- **Ionic**: metal gives electrons to a non-metal, high melting point, conducts when molten or dissolved. **Covalent**: shared pairs, small molecules have low melting points.
+= Rf = distance of substance ÷ distance of solvent | chromatography
+# 15 and 16 Amounts and energy
+= concentration = mass ÷ volume | g/dm³, 1 dm³ = 1000 cm³
+- Masses react in the ratio of the equation. Exothermic: gets hotter. Endothermic: gets colder.
+! Saying ionic solids conduct. They must be molten or dissolved.
+? 5 g of salt is dissolved to make 250 cm³. Find the concentration. | 5 ÷ 0.25 = 20 g/dm³.
+? CaCO₃ → CaO + CO₂. What mass of CaO comes from 25 g of CaCO₃? | 100 g gives 56 g, so 25 g gives 14 g.
+## Chemistry: reactions to organic
+# 17 and 18 Reactions, acids, salts
+- Faster: hotter, more concentrated, smaller pieces, catalyst. Oxidation: gains oxygen. Oxygen relights a glowing splint. CO₂ turns limewater milky. Hydrogen pops. Ammonia turns damp red litmus blue.
+- Acid + metal: salt + hydrogen. Acid + base: salt + water. Acid + carbonate: salt + water + CO₂. Soluble salt: excess solid, filter, crystallise. Insoluble: mix two solutions, filter, wash, dry.
+# 19 and 20 Periodic table and metals
+- Group I: more reactive down. Group VII: less reactive down, chlorine green, bromine red-brown, iodine grey-black. A more reactive halogen pushes out a less reactive one.
+- Reactivity: K, Na, Ca, Mg, Al, C, Zn, Fe, H, Cu, Ag, Au. Aluminium is protected by its oxide.
+# 21 and 22 Environment and organic
+- Water: filter, chlorine. Air: 78% N₂, 21% O₂. CO is poisonous, SO₂ gives acid rain. Hydrogen fuel cells make only water.
+- Alkanes: single bonds, such as CH₄. Alkenes: C=C, turn bromine water colourless. Cracking gives smaller alkanes and alkenes. Ethene → poly(ethene).
+? Chlorine is bubbled into potassium bromide. What is seen? | It turns orange-brown, as bromine is pushed out.
+## Physics: motion and heat
+# 23 Motion, forces, energy
+= speed = distance ÷ time | area under a speed–time graph is distance
+= acceleration = change in speed ÷ time | m/s², the gradient
+= force = mass × acceleration | N
+= weight = mass × gravitational field strength | g is about 9.8 N/kg
+= density = mass ÷ volume | g/cm³
+= spring constant = force ÷ extension | N/cm or N/m
+= moment = force × perpendicular distance | Nm, balanced when clockwise = anticlockwise
+= work = force × distance | J
+# 24 Thermal physics
+- Conduction: metals, by electrons. Convection: warm fluid is less dense and rises. Radiation: infrared, no matter needed. Dull black is best at giving and taking, shiny white the worst.
+! Using total length of the spring in place of the extension.
+? A car goes from 5 to 20 m/s in 6 s. Mass 800 kg. Find the force. | a = 2.5 m/s². F = 2000 N.
+## Physics: waves, electricity, atoms
+# 25 Waves
+= wave speed = frequency × wavelength | m/s
+- Transverse: light, water. Longitudinal: sound. Spectrum: radio, micro, infrared, visible, UV, X-ray, gamma. All at 3.0 × 10⁸ m/s in a vacuum. Into glass light bends towards the normal.
+# 26 Electricity
+= resistance = voltage ÷ current | Ω
+= charge = current × time | C
+= power = current × voltage | W
+= energy = current × voltage × time | J
+- Series: same current, voltage shared. Parallel: same voltage, currents add. Fuse: melts if current is too big, in the live wire. Earth wire: takes current away from a metal case.
+# 27 Nuclear
+- Alpha: 2 protons and 2 neutrons, stopped by paper. Beta: electron, stopped by a few mm of aluminium. Gamma: wave, cut by thick lead. Half-life: time for half the nuclei to decay.
+? A kettle takes 9 A at 230 V. Find the power and pick a fuse: 3 A, 5 A, 13 A. | 2070 W. 13 A.
+? A count rate falls from 640 to 80 in 24 hours. Find the half-life. | Three halvings, so 8 hours.
+## Practical skills, Paper 3
+# Plan, measure, conclude
+- Say what you change, measure and keep the same. Repeat and average. Read scales at eye level. Columns have heading and unit.
+- Graph: more than half the grid, sharp crosses, best line. A source of error must be **real**: heat loss, reaction time, judging a colour.
+? Why do we repeat a reading? | To spot odd results and make the average more reliable.

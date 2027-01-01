@@ -14,6 +14,7 @@ Newest first. Every change that goes live is added here. No passwords, keys, ban
 - One switch turns the in-page view off: PAPERS_INSIDE in assets/js/config.js.
 - O Level Pakistan Studies 2059 added: Paper 1 history (75 marks) and Paper 2 environment (75). Students choose questions as in the real exam.
 - The list of files is in assets/papers. Nothing is copied to or passed through our site.
+- The list of files is in assets/papers: 20,515 question papers and their mark schemes and reports. All 50,020 files on PapaCambridge were opened, and the 45 broken ones were left out. Nothing is copied to or passed through our site.
 
 **Full-length practice papers, Physics first (2 Jan)**
 - Practice papers now has full-length papers: the same number of papers, marks and minutes as the real exam. The first subject is O Level Physics 5054: Paper 1 (40 marks), Paper 2 (80) and Paper 4 (40).
@@ -27,7 +28,7 @@ Newest first. Every change that goes live is added here. No passwords, keys, ban
 - The older short papers stay. Their print version no longer leaves out questions you have not scrolled to.
 **Key notes: the whole syllabus in short points**
 - New page for each subject, such as /notes/o-level-physics-5054/key-notes: every syllabus topic in order, key terms, formulas, where marks are lost, and quick questions with answers. Written in our own words after reading the official syllabus for the 2027 exam.
-- Live so far: O Level Physics, Chemistry, Biology, Mathematics D, Computer Science, Pakistan Studies, Business (7081, the code that replaces 7115), Accounting, Economics and Additional Mathematics. A Level Mathematics, Physics, Chemistry, Biology, Computer Science, Business, Accounting and Economics. More subjects follow.
+- Live so far: O Level Physics, Chemistry, Biology, Mathematics D, Computer Science, Pakistan Studies, Business (7081, the code that replaces 7115), Accounting, Economics and Additional Mathematics. A Level Mathematics, Physics, Chemistry, Biology, Computer Science, Business, Accounting and Economics. O Level English Language, Urdu (3248), Islamiyat, Commerce, Sociology, History, Geography, Literature in English, Global Perspectives, Statistics, Environmental Management, Combined Science, Arabic and French: every O Level subject on the site. More A Level subjects follow.
 - On the Notes page they are the first line under the subject, and the site search finds them.
 
 **Light first, and the brand made clear to Google (01 Jan, 23:46)**
