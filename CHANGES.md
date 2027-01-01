@@ -5,6 +5,11 @@ Newest first. Every change that goes live is added here. No passwords, keys, ban
 ## 1 January 2027
 
 ### Live
+**Past paper page (13:05)**
+- Each session now has four tabs: Paper, Mark scheme, Examiner report, Grade thresholds. This works for every subject and session in the list.
+- Removed: "Choose the PDF from your device", "Change file" and the "Sit our own paper" card inside a session.
+- New cover design for the button that opens each document. Opening the paper starts the clock.
+
 **Plans and fees (12:55)**
 - The Free plan now takes handwriting, photos and PDFs, up to 4 pages a paper. It still has 3 papers a month, the examiner-style report and one-page notes.
 - The cost of each paper is no longer shown anywhere: not in the plans table, not beside the slider.
