@@ -1,0 +1,173 @@
+A9702 | 2025 to 2027
+## 1 Physical quantities and units
+# 1.1 to 1.4 Quantities, units, errors, vectors
+- Base units: kg, m, s, A, K. N = kg m s⁻². J = kg m² s⁻². Both sides of an equation must have the same base units.
+- p 10⁻¹², n 10⁻⁹, μ 10⁻⁶, m 10⁻³, k 10³, M 10⁶, G 10⁹, T 10¹².
+- **Systematic error**: same shift each time, such as a zero error. Repeating does not help. **Random error**: scatter. Averaging reduces it. **Precise**: small spread. **Accurate**: near the true value.
+- Add or subtract: add absolute uncertainties. Multiply or divide: add percentage ones. A power multiplies the percentage.
+! Saying repeats remove a systematic error.
+? d = 2.00 ± 0.02 mm. Find the percentage uncertainty in the area πd²/4. | 1% × 2 = 2%.
+## 2 Kinematics
+# 2.1 Equations of motion
+= v = u + at, s = ½(u + v)t, s = ut + ½at², v² = u² + 2as | constant acceleration in a straight line
+- Gradient of s–t is velocity. Gradient of v–t is acceleration. Area under v–t is displacement.
+- Projectile: constant horizontal velocity and free fall vertically. They share only the time.
+? A ball leaves a 20 m cliff horizontally at 15 m s⁻¹. How far from the base does it land? | t = √(2 × 20 ÷ 9.81) = 2.02 s. 15 × 2.02 = 30 m.
+## 3 Dynamics
+# 3.1 Momentum and Newton's laws
+= p = mv, F = Δp ÷ Δt, F = ma | F = ma when mass is constant
+- **Mass** resists change in motion. Third-law pairs: same size, opposite direction, same type, **different bodies**.
+# 3.2 Non-uniform motion
+- Drag grows with speed, so the resultant force and acceleration fall until drag = weight (less upthrust). That is terminal velocity.
+# 3.3 Conservation of momentum
+- Total momentum of a system is constant if no resultant external force acts. In 2D, treat each direction alone.
+- **Elastic**: kinetic energy conserved too, and speed of approach = speed of separation.
+! Leaving out "no external force".
+? A 2.0 kg trolley at 3.0 m s⁻¹ sticks to a 1.0 kg trolley at rest. Find the speed and the kinetic energy lost. | 2.0 m s⁻¹. 9.0 − 6.0 = 3.0 J.
+## 4 Forces, density and pressure
+# 4.1 to 4.3 Turning effects, equilibrium, fluids
+- **Moment** = force × perpendicular distance to the pivot. **Torque of a couple** = one force × perpendicular distance between them. A couple turns but does not move the body along.
+- Equilibrium: no resultant force **and** no resultant torque. Three forces make a closed triangle.
+= Δp = ρgΔh | from weight of a column ÷ area
+= upthrust F = ρgV | V is the volume of fluid displaced
+? Why is there an upthrust? | Pressure increases with depth, so the force up on the bottom is greater than the force down on the top.
+## 5 Work, energy and power
+# 5.1 and 5.2 Energy
+= W = Fs, P = W ÷ t = Fv | s in the direction of the force
+= ΔEₚ = mgΔh, Eₖ = ½mv² | know how to derive both
+- **Work done**: force × displacement in the direction of the force. Efficiency = useful output ÷ total input.
+## 6 Deformation of solids
+# 6.1 and 6.2 Stress, strain and energy
+= F = kx | Hooke's law, up to the limit of proportionality
+= stress = F ÷ A, strain = x ÷ L, E = stress ÷ strain | Young modulus in Pa
+= Eₚ = ½Fx = ½kx² | area under the force–extension graph
+- **Elastic**: goes back to its first length when the load is removed. **Plastic**: does not.
+- Young modulus of a wire: measure length, diameter with a micrometer in several places, load and extension. E = gradient × L ÷ A.
+? A wire 2.0 m long, area 1.0 × 10⁻⁶ m², stretches 1.0 mm under 100 N. Find E. | (1.0 × 10⁸) ÷ (5.0 × 10⁻⁴) = 2.0 × 10¹¹ Pa.
+## 7 Waves
+# 7.1 to 7.5 Progressive waves
+= v = fλ, intensity = P ÷ A, I ∝ amplitude² | waves
+= f₀ = fₛ v ÷ (v ± vₛ) | Doppler: minus when the source comes closer
+= I = I₀ cos²θ | Malus, for light already plane polarised
+- Progressive waves carry energy. Transverse: vibration at right angles to energy flow. Longitudinal: along it. Only transverse waves can be **polarised**.
+- All electromagnetic waves travel at c in a vacuum. Visible: 400 to 700 nm.
+? A wave's amplitude doubles. What happens to the intensity? | It becomes four times as large.
+## 8 Superposition
+# 8.1 to 8.4 Stationary waves, diffraction, interference
+- **Superposition**: when waves meet, the displacement is the sum of their displacements.
+- Stationary wave: two waves of the same type and frequency in opposite directions. **Node**: zero amplitude. Node to node = λ/2. No energy is carried along.
+- **Coherent**: constant phase difference. Path difference nλ is bright, (n + ½)λ is dark.
+= λ = ax ÷ D | double slit: a slit separation, x fringe spacing
+= d sin θ = nλ | grating: d = 1 ÷ lines per metre
+! Confusing a in ax/D with the slit width.
+? A grating has 500 lines per mm. λ = 600 nm. How many orders are there? | d = 2.0 × 10⁻⁶ m. d ÷ λ = 3.3, so 3 on each side.
+## 9 Electricity
+# 9.1 to 9.3 Current, p.d. and resistance
+= Q = It, I = Anvq | n is charge carriers per unit volume
+= V = W ÷ Q, P = VI = I²R = V² ÷ R, R = V ÷ I | R = ρL ÷ A
+- Lamp: gets hotter, ions vibrate more, resistance rises. LDR: more light, less resistance. Thermistor: hotter, less resistance.
+## 10 D.C. circuits
+# 10.1 to 10.3 E.m.f., Kirchhoff and potential dividers
+- **E.m.f.**: energy changed from other forms to electrical per unit charge. **P.d.**: from electrical to other forms.
+= V = E − Ir | terminal p.d. with internal resistance r
+- First law: currents into a junction = currents out (charge). Second law: sum of e.m.f.s = sum of p.d.s round a loop (energy).
+- Potentiometer: when the galvanometer reads zero, no current flows from the cell, so its e.m.f. is balanced. E₁/E₂ = l₁/l₂.
+? A 12 V cell, r = 0.50 Ω, drives a 5.5 Ω lamp. Find the terminal p.d. | I = 2.0 A. 12 − 1.0 = 11 V.
+## 11 Particle physics
+# 11.1 and 11.2 Nuclei and quarks
+- Alpha: ⁴₂He. Beta minus: electron with an **antineutrino**. Beta plus: positron with a **neutrino**. Alpha energies are fixed, beta energies are a range, because energy is shared with the neutrino.
+- Up, charm, top: +⅔e. Down, strange, bottom: −⅓e. Proton uud, neutron udd.
+- **Hadrons** feel the strong force: baryons (3 quarks), mesons (quark and antiquark). **Leptons** are fundamental: electron, neutrino.
+- Beta minus: d → u. Beta plus: u → d.
+? What does a down quark become in beta minus decay, and what else is made? | An up quark, an electron and an electron antineutrino.
+## 12 Motion in a circle
+# 12 Circular motion
+= ω = 2π ÷ T, v = rω, a = rω² = v² ÷ r, F = mrω² = mv² ÷ r | angles in radians
+- The speed is constant but the direction changes, so there is acceleration towards the centre. The force does no work.
+! Drawing "centripetal force" as an extra force. It is the resultant.
+## 13 Gravitational fields
+# 13.1 to 13.4 Field, force, potential
+= F = Gm₁m₂ ÷ r², g = GM ÷ r² | r from the centre
+= φ = −GM ÷ r, Eₚ = −GMm ÷ r | negative: zero at infinity and gravity attracts
+- **Potential**: work done per unit mass bringing a small test mass from infinity to the point.
+= T² = 4π²r³ ÷ GM | from gravity = centripetal force
+- Geostationary: 24 hours, west to east, above the equator.
+? A satellite moves to double the orbital radius. What happens to its period? | T² ∝ r³, so T becomes √8 = 2.8 times longer.
+## 14 Temperature
+# 14.1 to 14.3 Scales and heat
+- Same temperature: no net transfer of thermal energy. T/K = θ/°C + 273.15. The thermodynamic scale does not depend on any substance.
+= E = mcΔθ, E = mL | L: energy per unit mass to change state at constant temperature
+- Vaporisation needs more than fusion: particles are separated fully and work is done against the atmosphere.
+## 15 Ideal gases
+# 15.1 to 15.3 Equation of state and kinetic theory
+= pV = nRT = NkT | T in kelvin, k = R ÷ Nₐ
+= pV = ⅓Nm⟨c²⟩, mean Eₖ = (3/2)kT | r.m.s. speed = √⟨c²⟩
+- Assumptions: many particles in random motion, negligible volume, no forces except in collisions, elastic collisions, short collision time.
+? By what factor does r.m.s. speed change if T goes from 300 K to 600 K? | √2 = 1.41.
+## 16 Thermodynamics
+# 16.1 and 16.2 Internal energy and the first law
+- **Internal energy**: sum of the random kinetic and potential energies of the molecules. Ideal gas: kinetic only.
+= ΔU = q + W | W is work done **on** the gas. At constant pressure W = pΔV in size
+? A gas takes in 500 J and does 200 J of work. Find ΔU. | 500 − 200 = +300 J.
+## 17 Oscillations
+# 17.1 to 17.3 Simple harmonic motion, damping, resonance
+- **S.h.m.**: acceleration is proportional to displacement from a fixed point and in the opposite direction.
+= a = −ω²x, x = x₀ sin ωt, v = ±ω√(x₀² − x²) | maximum speed ωx₀
+= E = ½mω²x₀² | total energy
+- Light damping: amplitude falls slowly. Critical: back to rest in the shortest time with no oscillation. Heavy: slow return.
+- **Resonance**: driving frequency = natural frequency, amplitude is greatest. Damping lowers and broadens the peak.
+## 18 Electric fields
+# 18.1 to 18.5 Field, force, potential
+= E = F ÷ Q, E = ΔV ÷ Δd | uniform field between plates
+= F = Q₁Q₂ ÷ 4πε₀r², E = Q ÷ 4πε₀r², V = Q ÷ 4πε₀r | point charges
+- Field = −(potential gradient). Potential is a scalar: add with signs. Field is a vector.
+! Squaring r in the potential formula.
+## 19 Capacitance
+# 19.1 to 19.3 Capacitors
+= C = Q ÷ V, W = ½QV = ½CV² | farads, joules
+- Parallel: C₁ + C₂. Series: 1/C = 1/C₁ + 1/C₂. (The other way from resistors.)
+= x = x₀ e^{−t/RC}, τ = RC | for charge, current or p.d. After τ, 37% is left
+? 100 μF discharges through 47 kΩ. Find τ, and the p.d. after 4.7 s from 12 V. | τ = 4.7 s. 12 × 0.37 = 4.4 V.
+## 20 Magnetic fields
+# 20.1 to 20.5 Force, Hall effect, induction
+= F = BIL sin θ, F = BQv sin θ | left-hand rule
+= r = mv ÷ BQ | circle in a uniform field
+= V_{H} = BI ÷ ntq | Hall voltage, t is the thickness
+= v = E ÷ B | velocity selector: electric and magnetic forces balance
+= Φ = BA, e.m.f. = −N ΔΦ ÷ Δt | flux, and Faraday with Lenz
+- **Faraday**: e.m.f. is proportional to the rate of change of flux linkage. **Lenz**: it acts to oppose the change that made it.
+- Parallel wires: currents the same way attract.
+! Saying "flux is cut" without "rate".
+## 21 Alternating currents
+# 21.1 and 21.2 A.c. and rectification
+= I_{rms} = I₀ ÷ √2, V_{rms} = V₀ ÷ √2 | sinusoidal. Mean power = ½ × peak power
+- **R.m.s.**: the steady direct current that gives the same heating in a resistor. Bridge: four diodes, two conduct at a time. Smoothing: a larger C or R gives less ripple.
+## 22 Quantum physics
+# 22.1 to 22.4 Photons and waves
+= E = hf = hc ÷ λ, p = E ÷ c | 1 eV = 1.60 × 10⁻¹⁹ J
+= hf = Φ + ½mv²max | Φ is the work function
+- Photoelectric evidence for particles: a threshold frequency, no delay, maximum energy does not depend on intensity. More intensity gives more electrons each second.
+= λ = h ÷ p | de Broglie. Electron diffraction shows waves
+- Line spectra show fixed energy levels: hf = E₁ − E₂.
+? Φ = 2.0 eV, photon energy 3.5 eV. Find the maximum kinetic energy. | 1.5 eV = 2.4 × 10⁻¹⁹ J.
+## 23 Nuclear physics
+# 23.1 and 23.2 Binding energy and decay
+= E = mc² | **Binding energy**: energy to separate a nucleus completely into its nucleons
+- Binding energy per nucleon peaks near iron-56. Fusion of light and fission of heavy nuclei both move up the curve and release energy.
+= A = λN, x = x₀ e^{−λt}, λ = 0.693 ÷ t½ | decay
+- **Random**: cannot say which or when. **Spontaneous**: not changed by outside conditions.
+? Half-life 8.0 days. What fraction is left after 20 days? | 0.5^{2.5} = 0.18.
+## 24 Medical physics
+# 24.1 to 24.3 Ultrasound, X-rays, PET
+- A piezoelectric crystal changes shape with a p.d. and makes a p.d. when squeezed. Echo time gives depth.
+= Z = ρc, I_{R} ÷ I₀ = (Z₁ − Z₂)² ÷ (Z₁ + Z₂)² | gel matches the impedance
+= I = I₀ e^{−μx} | for ultrasound and X-rays
+- X-rays: fast electrons stop in a metal target. Shortest λ = hc ÷ eV. CT: many images from different angles make a 3D picture.
+- PET: tracer gives a positron, it meets an electron, two gamma photons of 0.51 MeV leave in opposite directions. Arrival times give the place.
+## 25 Astronomy and cosmology
+# 25.1 to 25.3 Stars and the Universe
+= F = L ÷ 4πd² | **standard candle**: known luminosity, so d can be found
+= λmax ∝ 1 ÷ T, L = 4πσr²T⁴ | Wien and Stefan–Boltzmann: together give a star's radius
+= Δλ ÷ λ ≈ v ÷ c, v ≈ H₀d | redshift and Hubble
+- All distant galaxies show redshift, and further ones move away faster, so the Universe was once small and dense: the Big Bang.
+? A 656 nm line is seen at 669 nm. Find the galaxy's speed. | 13 ÷ 656 × 3.0 × 10⁸ = 5.9 × 10⁶ m s⁻¹.

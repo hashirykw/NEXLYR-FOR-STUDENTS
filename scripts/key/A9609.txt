@@ -1,0 +1,119 @@
+A9609 | 2026 to 2028
+## 1 Business and its environment
+# 1.1 Enterprise
+- **Added value**: price less bought-in materials. **Opportunity cost**: next best option given up. An **intrapreneur** has new ideas inside an existing business.
+- Firms fail for lack of cash, poor records, weak skills, change outside. A business plan helps to get finance and to think ahead, but it is only a forecast.
+# 1.2 Business structure
+- Primary, secondary, tertiary, quaternary (knowledge). Developing countries move from primary to the others.
+- Sole trader, partnership: usually unlimited liability. Private and public limited companies: limited liability, separate legal person. Co-operative, franchise, joint venture, social enterprise.
+# 1.3 Size of business
+- Measures: employees, revenue, capital employed, market capitalisation, market share. Use more than one.
+- Organic growth: slow, less risk. External: **merger** (agreed) or **takeover** (bought control). Horizontal, vertical forward or backward, conglomerate. Many fail because cultures clash and savings do not come.
+# 1.4 and 1.5 Objectives and stakeholders
+- Mission, aims, objectives, strategy, tactics. **SMART**: specific, measurable, achievable, realistic, time-limited. Triple bottom line: profit, people, planet.
+- Stakeholders want different things. A decision that pleases shareholders can hurt workers or the community.
+! Not using the business in the case. Application is marked in almost every question.
+? Give one risk for a family firm that becomes a public limited company. | The family may lose control, as anyone can buy shares and a takeover becomes possible.
+## 2 Human resource management
+# 2.1 HRM
+= labour turnover = leavers ÷ average number employed × 100 | % a year
+- Workforce plan: how many, which skills, when. **Redundancy**: the job goes. **Dismissal**: the worker's conduct or ability.
+- Internal recruitment is quick and motivating. External brings ideas. Good relations with unions: **collective bargaining** gives one agreement for all.
+# 2.2 Motivation
+- Taylor: pay by output. Mayo: groups and attention. Maslow: five levels. Herzberg: hygiene factors and motivators. McClelland: achievement, power, affiliation. Vroom: effort depends on expectancy, instrumentality, valence.
+- Link the method to the worker: piece rate for simple output, empowerment for skilled staff.
+# 2.3 Management
+- Fayol: plan, organise, command, coordinate, control. Mintzberg: interpersonal, informational, decisional roles. McGregor: Theory X thinks workers are lazy, Theory Y thinks they want to do well.
+? 24 of an average 160 workers left. Find labour turnover. | 15%.
+## 3 Marketing
+# 3.1 The nature of marketing
+= market share = firm's sales ÷ market sales × 100 | %
+= market growth = change in market size ÷ old size × 100 | %
+- Market orientation starts with the customer, product orientation with the product. Mass: scale. Niche: high price, small. Segments: geographic, demographic, psychographic. CRM keeps customers, which is cheaper than finding new ones.
+# 3.2 Market research
+- Primary: fits your need, costly. Secondary: quick, maybe old. A sample may not represent the market.
+# 3.3 The marketing mix
+- Product life cycle: development, introduction, growth, maturity, decline. **Boston Matrix**: star, cash cow, problem child, dog. Use cash cows to pay for problem children.
+- Prices: competitive, penetration, skimming, discrimination, dynamic, cost-based, psychological. **USP**: what makes it different.
+- Channels: direct or through others. Digital cuts cost but needs trust and delivery.
+! Saying "cut the price" without thinking of brand image or elasticity.
+? A firm's sales rose 4% in a market that grew 10%. What happened to its market share? | It fell, because the market grew faster than the firm.
+## 4 Operations management
+# 4.1 The nature of operations
+= labour productivity = output ÷ workers | per time period
+- **Efficiency**: most output from inputs. **Effectiveness**: meeting the aim. Job, batch, flow, mass customisation. Capital-intensive: low unit cost, high fixed cost.
+# 4.2 Inventory
+- Re-order level = lead time use + buffer. JIT saves storage but needs reliable suppliers. JIC is safe but ties up cash.
+# 4.3 Capacity and outsourcing
+= capacity utilisation = actual output ÷ maximum output × 100 | %
+- Too low: high unit fixed cost. Near 100%: no time for repairs, stress. **Outsourcing**: pay another firm to do a task: saves cost, less control.
+? A plant can make 5000 units and makes 4200. Find capacity utilisation. | 84%.
+## 5 Finance and accounting
+# 5.1 and 5.2 Finance and its sources
+= working capital = current assets − current liabilities | for day-to-day costs
+- Profit is not cash. Short term: overdraft, trade credit, debt factoring. Long term: shares, debentures, loans, retained earnings, sale and leaseback, venture capital. Choose by purpose, cost, control, gearing.
+# 5.3 Cash flow forecasting
+- Improve it: collect sooner, pay later, lease, cut costs, sell assets. Each has a cost.
+# 5.4 Costs
+= contribution = price − variable cost | per unit
+= break-even = fixed costs ÷ contribution per unit | units
+= margin of safety = output − break-even output | units
+- Full costing shares out all costs. Contribution costing looks only at costs that change. Accept a special order below full cost if it gives a contribution, there is spare capacity and it will not upset other customers.
+# 5.5 Budgets
+- Incremental: last year plus. Zero-based: justify everything. Flexible: changes with output. **Favourable** variance raises profit, **adverse** lowers it.
+! Calling every cost below budget "good". Ask why.
+? Fixed cost $90 000, price $25, variable cost $10. Find break-even, and profit at 8000 units. | 6000 units. 2000 × 15 = $30 000.
+## 6 External influences and strategy
+# 6.1 External influences
+- Political and legal, economic, social, technological, competitors, international, environmental.
+- Higher interest rates: dearer loans, less spending, stronger currency. Depreciation: exports cheaper, imports dearer. Elastic products suffer most in a recession.
+- Privatisation: more efficiency, less public control. Multinationals bring jobs and skills, but take profit home.
+# 6.2 Business strategy
+- Analyse, choose, carry out. SWOT: inside and outside. PEST. **Porter's five forces**: rivals, new entrants, substitutes, buyers, suppliers. **Ansoff**: market penetration, market development, product development, diversification (most risky). Core competences, blue ocean, scenarios, force field analysis.
+= expected value = Σ(probability × outcome) − cost | decision tree
+- Culture shapes change. Contingency planning prepares for a crisis, crisis management deals with it.
+? A $2m launch has a 0.6 chance of $5m and a 0.4 chance of $1m. Find the net expected value. | 3.0 + 0.4 − 2 = $1.4m.
+## 7 Human resource management, A Level
+# 7.1 and 7.2 Structure and communication
+- Functional, product, geographical, **matrix** (teams across departments, two bosses). Delayering: fewer levels, wider span, quicker. Centralised: same decisions, control. Decentralised: local, motivating.
+- Authority can be delegated. Final responsibility stays with the manager.
+# 7.3 and 7.4 Leadership and HRM strategy
+- Trait, behavioural, contingency, power and influence, transformational. Goleman: self-awareness, social awareness, self-management, social skills.
+- **Hard HRM**: staff as a cost. **Soft**: staff as an asset. Flexible contracts cut cost but may lower loyalty. MBO: agree targets with each person.
+? Why might delayering fail? | Managers with a wide span are overloaded and staff lose promotion chances, so morale and control fall.
+## 8 Marketing, A Level
+# 8.1 Marketing analysis
+= PED = % change in quantity ÷ % change in price | over 1: a price cut raises revenue
+= YED = % change in quantity ÷ % change in income | negative: inferior good
+= promotional elasticity = % change in quantity ÷ % change in promotional spending | over 1: responsive
+- Sales forecast: four-period **centred** moving average gives the trend. Seasonal variation = actual − trend.
+# 8.2 Marketing strategy
+- A plan: objectives, budget, research, mix. Abroad: one global mix saves cost, local adapting fits taste. Enter by export, franchise, joint venture, licence or direct investment.
+? Income rises 5% and sales rise 12%. Find YED. | 2.4, a luxury type of good.
+## 9 Operations management, A Level
+# 9.1 Location and scale
+- Quantitative and qualitative factors. **Offshoring**: move abroad. **Reshoring**: bring back. Economies: purchasing, technical, financial, marketing, managerial. Diseconomies: communication, coordination, motivation.
+# 9.2 Quality
+- Quality is what satisfies the customer. Control inspects, assurance prevents, **TQM** involves everyone, benchmarking compares with the best.
+# 9.3 Operations strategy
+- ERP: one system for all departments. Lean: Kaizen, quality circles, simultaneous engineering, cell production, JIT.
+- **Critical path analysis**: EST forward (take the highest), LFT back (take the lowest). Critical: no float.
+= total float = LFT − duration − EST | free float = next EST − duration − EST
+? EST 4, duration 5, LFT 12. Find the total float. | 12 − 5 − 4 = 3.
+## 10 Finance and accounting, A Level
+# 10.1 Financial statements
+- Revenue − cost of sales = gross profit. − expenses = operating profit. Then interest, tax, dividends, retained earnings.
+= depreciation = (cost − residual value) ÷ years | straight line, a non-cash expense
+# 10.2 Ratios
+= ROCE = operating profit ÷ capital employed × 100 | %
+= gearing = non-current liabilities ÷ capital employed × 100 | over 50% is high
+= receivables days = receivables ÷ credit sales × 365 | payables the same way with credit purchases
+= dividend yield = dividend per share ÷ share price × 100 | %
+= P/E = share price ÷ earnings per share | confidence of investors
+# 10.3 Investment appraisal
+= ARR = average profit ÷ average investment × 100 | %
+- Payback: time to get the money back, simple, ignores what comes after. NPV: discounted inflows − cost, accept if positive. Also think of staff, image, risk.
+# 10.4 Strategy
+- Compare over time and with rivals. Accounts are old, may be window dressed, and leave out people.
+! Stopping after the calculation. Say what it means and what you would do.
+? Cost $40 000. Inflows $15 000, $20 000, $20 000. Find the payback. | After 2 years $35 000. 5000 ÷ 20 000 × 12 = 3 months. 2 years 3 months.

@@ -1,0 +1,174 @@
+A9700 | 2025 to 2027
+## 1 Cell structure
+# 1.1 The microscope
+= magnification = image size ÷ actual size | 1 mm = 1000 µm, 1 µm = 1000 nm
+- **Resolution**: the smallest distance at which two points are seen as separate. Light about 200 nm, electron about 0.5 nm, because electrons have a shorter wavelength.
+- Calibrate an eyepiece graticule with a stage micrometer, again for each objective lens. Draw with clear single lines and no shading.
+# 1.2 Cells
+- Rough ER: proteins. Smooth ER: lipids. Golgi: changes and packs proteins, makes lysosomes. Nucleolus: makes ribosomes. Centrioles: spindle. Mitochondria and chloroplasts: own circular DNA and 70S ribosomes.
+- Path of a secreted protein: ribosome, rough ER, vesicle, Golgi, vesicle, exocytosis.
+- Prokaryote: 1 to 5 µm, circular DNA, 70S ribosomes, peptidoglycan wall, no membrane-bound organelles. Eukaryote cytoplasm has 80S.
+- Virus: DNA or RNA, protein capsid, some have a phospholipid envelope. Not a cell.
+! Measuring in cm. Use mm, then × 1000 to get µm.
+? A mitochondrion is 45 mm long in a picture at ×30 000. Find its real length. | 45 000 ÷ 30 000 = 1.5 µm.
+## 2 Biological molecules
+# 2.1 Testing
+- Benedict's, heat: blue to brick red for reducing sugars. Non-reducing: negative first, boil with acid, neutralise, test again. Iodine: blue-black. Biuret: purple. Emulsion: cloudy white.
+# 2.2 Carbohydrates and lipids
+- α-glucose: OH on carbon 1 is below. β-glucose: above. Condensation makes glycosidic bonds, hydrolysis breaks them.
+- Amylose: α 1,4, coiled. Amylopectin and glycogen: also α 1,6 branches, compact, insoluble, many ends. Cellulose: β 1,4, straight chains, every other glucose turned over, hydrogen bonds make microfibrils.
+- Triglyceride: glycerol + 3 fatty acids by ester bonds. Non-polar, a rich energy store. Phospholipid: phosphate head attracts water, two tails repel it.
+# 2.3 Proteins
+- Primary: order of amino acids. Secondary: α-helix and β-pleated sheet by hydrogen bonds. Tertiary: folding by hydrogen, ionic, disulfide bonds and hydrophobic interactions. Quaternary: more than one chain.
+- Haemoglobin: 2 α and 2 β chains, 4 haem groups with Fe²⁺, 4 O₂. Collagen: three helices wound together, every third amino acid is glycine, cross-links, great strength.
+# 2.4 Water
+- Hydrogen bonds give high specific heat capacity (steady temperature), high latent heat of vaporisation (cooling) and it dissolves ions and polar molecules.
+! Saying hydrogen bonds hold the primary structure. Peptide bonds do.
+? Why is glycogen a good store? | Insoluble so no effect on water potential, compact, and its many branches let enzymes release glucose quickly.
+## 3 Enzymes
+# 3.1 and 3.2 Action and factors
+- Globular proteins that lower activation energy. Lock and key: exact fit. Induced fit: the active site changes shape slightly.
+- High temperature breaks hydrogen and ionic bonds. pH changes the charges on R groups.
+- **Vmax**: rate when all active sites are full. **Km**: substrate concentration at ½Vmax. Low Km means high affinity.
+- Competitive inhibitor: fits the active site, more substrate beats it, Vmax same, Km up. Non-competitive: binds elsewhere, Vmax down, Km same.
+- Immobilised in alginate: reuse, pure product, more stable.
+? A rate is measured at the start of the reaction. Why? | Substrate is not yet limiting, so it is a fair comparison.
+## 4 Cell membranes and transport
+# 4.1 Fluid mosaic membranes
+- Bilayer with proteins that move. Cholesterol controls fluidity. Glycoproteins and glycolipids: recognition and receptors. Channel and carrier proteins: transport.
+- Signalling: a ligand is released, travels, binds a complementary receptor, and the cell responds.
+# 4.2 Movement
+- Simple diffusion: small non-polar. Facilitated: channels or carriers, no ATP. Active transport: carriers and ATP, against the gradient. Osmosis: water, from higher to lower water potential. Endocytosis and exocytosis: vesicles, need ATP.
+- Pure water has water potential 0. Solutes make it negative. Bigger objects have a smaller surface area to volume ratio.
+! Saying facilitated diffusion uses ATP.
+? Find the surface area to volume ratio of a 2 cm cube. | 24 ÷ 8 = 3 : 1.
+## 5 The mitotic cell cycle
+# 5.1 and 5.2 Chromosomes and mitosis
+- Chromosome: DNA round histones, two sister chromatids, a centromere, telomeres that stop genes being lost.
+- Cycle: G₁, S (DNA copies), G₂, mitosis, cytokinesis.
+- Prophase: chromosomes condense, envelope breaks up. Metaphase: line up at the equator. Anaphase: chromatids pulled apart. Telophase: new envelopes.
+- Uncontrolled division makes a tumour. Stem cells divide and can specialise.
+? A cell has 8 chromosomes. How many are in each daughter cell after mitosis? | 8.
+## 6 Nucleic acids and protein synthesis
+# 6.1 DNA
+- Nucleotide: pentose, phosphate, base. Purines A and G have two rings. Pyrimidines C, T, U one. A=T two hydrogen bonds, C≡G three. Strands are antiparallel.
+- Semi-conservative: strands separate, DNA polymerase adds 5′ to 3′, leading strand in one go, lagging in fragments joined by ligase.
+# 6.2 Protein synthesis
+- Code: triplets, universal, with start and stop codons. Transcription: RNA polymerase copies the template strand. Introns are cut out and exons joined. Translation: ribosome reads codons, tRNA anticodons bring amino acids, peptide bonds form.
+- Substitution may change one amino acid. Insertion or deletion shifts the frame and changes all after it.
+! Writing T in RNA. It has U.
+? Template strand is TAC GGT. Write the mRNA. | AUG CCA.
+## 7 Transport in plants
+# 7.1 Structure
+- Xylem vessel elements: dead, lignin, no end walls, pits. Sieve tube elements: living, sieve plates, little cytoplasm. Companion cells: many mitochondria, joined by plasmodesmata.
+# 7.2 Transport
+- Apoplast: through cell walls. Symplast: through cytoplasm. The **Casparian strip** of suberin in the endodermis forces water into the symplast.
+- Cohesion-tension: evaporation pulls a column of water held by hydrogen bonds, and adhesion to cellulose helps.
+- Xerophytes: thick cuticle, sunken stomata, rolled leaves, hairs: they trap moist air.
+- Loading: companion cells pump H⁺ out, H⁺ comes back with sucrose through a cotransporter. Water enters by osmosis, pressure rises, and **mass flow** goes from source to sink.
+? Why does a respiratory poison stop translocation? | No ATP for the proton pumps, so sucrose is not loaded.
+## 8 Transport in mammals
+# 8.1 Circulation
+- Elastic arteries stretch and recoil. Muscular arteries control flow. Tissue fluid: at the arteriole end blood pressure pushes fluid out, proteins stay, and water returns by osmosis at the venule end.
+# 8.2 Oxygen and carbon dioxide
+- S-shaped curve: the first O₂ makes the next ones bind more easily. **Bohr shift**: more CO₂ moves the curve right, so more O₂ is given up.
+- CO₂ + H₂O → H₂CO₃ by carbonic anhydrase → H⁺ + HCO₃⁻. Haemoglobin takes H⁺. HCO₃⁻ leaves and Cl⁻ enters: the **chloride shift**. Some CO₂ makes carbaminohaemoglobin.
+# 8.3 The heart
+- SAN starts the wave, atria contract, AVN delays it, Purkyne tissue takes it to the base, ventricles contract upwards.
+- A valve opens or closes because of a pressure difference on its two sides.
+! Saying the heart needs a nerve to start each beat. It is myogenic.
+? Why is the delay at the AVN useful? | Atria finish emptying before the ventricles contract.
+## 9 Gas exchange
+# 9.1 The gas exchange system
+- Cartilage keeps airways open: C-shaped rings in the trachea, plates in bronchi, none in bronchioles. Goblet cells and glands make mucus, cilia move it. Elastic fibres recoil. Alveoli: squamous epithelium, one cell thick.
+? Why is there a steep gradient of oxygen at the alveoli? | Blood keeps flowing away with oxygen and breathing keeps bringing in fresh air.
+## 10 Infectious diseases
+# 10.1 and 10.2 Diseases and antibiotics
+- Cholera: Vibrio cholerae, dirty water. Malaria: Plasmodium species, female Anopheles mosquito. TB: Mycobacterium tuberculosis or M. bovis, droplets. AIDS: HIV, body fluids.
+- **Penicillin** stops cross-links in peptidoglycan, so growing bacteria burst. Viruses have no cell wall.
+- Cut resistance: finish the course, do not use for viral disease, use the narrowest drug, rotate drugs.
+! Names of diseases in place of pathogens.
+? Why does TB treatment take months with several drugs? | The bacteria grow slowly inside cells, and using several drugs lowers the chance that resistant ones survive.
+## 11 Immunity
+# 11.1 and 11.2 Immune response and antibodies
+- Macrophage shows the antigen. T-helper cells release cytokines. B-cells divide into **plasma cells** (antibodies) and **memory cells**. T-killer cells destroy infected cells.
+- Secondary response is faster and larger because of memory cells.
+- Antibody: 4 chains, 2 variable regions that fit the antigen, hinge, constant region.
+- Monoclonal: inject antigen, take B-cells from the spleen, fuse with cancer cells to make hybridomas, pick and grow. Used in tests and treatment.
+- Natural active: infection. Artificial active: vaccine. Natural passive: milk, placenta. Artificial passive: antibody injection.
+? What is herd immunity? | So many are vaccinated that the pathogen cannot spread easily, which protects those who are not.
+## 12 Energy and respiration
+# 12.1 Energy
+- ATP: small, soluble, one-step hydrolysis, releases useful amounts.
+= RQ = CO₂ given out ÷ O₂ taken in | carbohydrate 1.0, lipid 0.7, protein 0.9
+- Lipid gives most energy per gram: more hydrogen to reduce NAD.
+# 12.2 Respiration
+- Glycolysis (cytoplasm): glucose to 2 pyruvate, net 2 ATP, 2 reduced NAD. Link (matrix): acetyl CoA, CO₂, reduced NAD. Krebs (matrix), per turn: 2 CO₂, 3 reduced NAD, 1 reduced FAD, 1 ATP.
+- Oxidative phosphorylation (inner membrane): electrons pass along carriers, energy pumps H⁺ out, H⁺ returns through ATP synthase, oxygen takes electrons and H⁺ to make water.
+- No oxygen: NAD is remade by making lactate (mammals) or ethanol (yeast), so glycolysis can go on.
+- Rice: aerenchyma, fast stem growth, tolerates ethanol.
+! Saying oxygen is used in the Krebs cycle.
+? C₁₈H₃₆O₂ + 26O₂ → 18CO₂ + 18H₂O. Find RQ. | 18 ÷ 26 = 0.69.
+## 13 Photosynthesis
+# 13.1 Energy transfer
+- Thylakoids: light-dependent. Stroma: Calvin cycle.
+- Non-cyclic: PSII and PSI, photolysis of water gives O₂, H⁺ and electrons, makes ATP and reduced NADP. Cyclic: PSI only, ATP only.
+- Calvin: RuBP (5C) + CO₂ by **rubisco** gives 2 GP (3C). ATP and reduced NADP turn GP to TP. Most TP remakes RuBP.
+- Absorption spectrum: light taken in. Action spectrum: rate at each wavelength.
+# 13.2 Limiting factors
+- Light, CO₂, temperature. DCPIP goes blue to colourless when it takes the electrons in place of NADP.
+? Light is switched off. What happens to GP and RuBP? | GP rises, as there is no ATP or reduced NADP to change it. RuBP falls, as it is still used but not remade.
+## 14 Homeostasis
+# 14.1 Mammals
+- Receptor, coordinator, effector, negative feedback.
+- Kidney: high pressure in the glomerulus filters through the basement membrane. The proximal tubule takes back all the glucose, with microvilli, many mitochondria and cotransport with Na⁺.
+- Low water potential in blood: hypothalamus senses it, posterior pituitary releases **ADH**, aquaporins go into collecting duct membranes, more water goes back.
+- Glucagon: receptor, G-protein, adenylyl cyclase, cAMP, protein kinase A, enzyme cascade, glycogen broken down. Insulin: more GLUT4 in muscle membranes, more glycogen made.
+- Test strips: glucose oxidase makes H₂O₂, peroxidase makes a colour.
+# 14.2 Plants
+- Open: H⁺ pumped out, K⁺ enters, water potential falls, water enters, guard cells curve. Water stress: **abscisic acid** binds, Ca²⁺ acts as second messenger, K⁺ leaves, stomata close.
+! Saying ADH makes the kidney "hold" water with no mention of aquaporins.
+? Why are there proteins in blood but not in filtrate? | They are too large to pass the basement membrane.
+## 15 Control and coordination
+# 15.1 Mammals
+- Resting potential about −70 mV: 3 Na⁺ out, 2 K⁺ in, membrane leaks K⁺. Action potential: Na⁺ channels open, to about +30 mV, then K⁺ channels open. The refractory period keeps impulses separate and one way.
+- Myelin: impulse jumps between nodes of Ranvier, **saltatory conduction**. Size is always the same, a strong stimulus gives a higher frequency.
+- Synapse: Ca²⁺ enters, vesicles release acetylcholine, it binds, Na⁺ enters, acetylcholinesterase breaks it down.
+- Muscle: Ca²⁺ from sarcoplasmic reticulum binds troponin, tropomyosin moves, myosin heads bind actin and pull, ATP lets them go. Sarcomere and I band shorten, A band stays.
+# 15.2 Plants
+- Venus fly trap: two touches of hairs in a short time give an action potential and it shuts. Auxin: H⁺ pumped into walls, expansins loosen them, cells elongate. Gibberellin: turns on amylase in barley seeds.
+? Why must ATP be present for a muscle to relax? | It binds to myosin so the head lets go of actin, and it is used to pump Ca²⁺ back.
+## 16 Inheritance
+# 16.1 Meiosis
+- Meiosis I separates homologous pairs, II separates chromatids. Variation: crossing over in prophase I, independent assortment in metaphase I, random fertilisation.
+# 16.2 Genes and phenotype
+- Dihybrid AaBb × AaBb: 9 : 3 : 3 : 1. Linked genes give fewer new types. Epistasis: one gene affects another, such as 9 : 3 : 4. Test cross: with a homozygous recessive.
+= χ² = Σ(O − E)² ÷ E | degrees of freedom = classes − 1. Over the critical value at 0.05: significant
+- TYR: albinism. HBB: sickle cell. F8: haemophilia. HTT: Huntington's. Le: gibberellin and tall stems.
+# 16.3 Gene control
+- lac operon: no lactose, the repressor sits on the operator. Lactose binds the repressor, it leaves, and the genes are transcribed. Gibberellin breaks down DELLA proteins, so genes switch on.
+! Crossing over between sister chromatids. It is between **non-sister** chromatids.
+? A 9 : 3 : 3 : 1 cross gives 160 offspring. How many are expected in each class? | 90, 30, 30, 10.
+## 17 Selection and evolution
+# 17.1 to 17.3 Variation, selection, species
+- Continuous: many genes and environment. Discontinuous: few genes. The t-test compares two means.
+- Stabilising: the middle wins. Directional: one end. Disruptive: both ends. Genetic drift: chance, strong in small groups. Founder effect, bottleneck.
+= p + q = 1, p² + 2pq + q² = 1 | Hardy–Weinberg: large population, random mating, no mutation, migration or selection
+- Allopatric: separated by place. Sympatric: same place, by behaviour or polyploidy.
+? 1 in 400 people has a recessive condition. Find the frequency of carriers. | q = 0.05, p = 0.95. 2pq = 0.095.
+## 18 Classification, biodiversity and conservation
+# 18.1 to 18.3 Life, its variety and how to keep it
+- Domains: Archaea, Bacteria, Eukarya. They differ in membrane lipids, rRNA and cell walls. Ranks: kingdom, phylum, class, order, family, genus, species.
+= D = 1 − Σ(n ÷ N)² | Simpson's index, near 1 means diverse
+= N = n₁ × n₂ ÷ m₂ | mark–release–recapture
+- Random: quadrats by random coordinates. Change along a slope: transect. Spearman or Pearson tests a correlation.
+- Conservation: zoos, botanic gardens, parks, seed banks, frozen zoos, IVF and surrogacy. IUCN lists threat levels. CITES controls trade.
+? 60 caught and marked, 50 caught later, 12 of them marked. Estimate the population. | 60 × 50 ÷ 12 = 250.
+## 19 Genetic technology
+# 19.1 to 19.3 Tools, medicine, food
+- Get a gene: cut DNA, make cDNA from mRNA with reverse transcriptase, or build it. Restriction enzymes cut, ligase joins, plasmids carry. Transfer a promoter too. Fluorescent markers show success.
+- PCR: 95 °C separate, about 55 °C primers join, 72 °C Taq polymerase copies. n cycles give 2ⁿ copies.
+- Electrophoresis: DNA is negative and goes to the anode, short pieces go further. Microarray: shows which genes are active.
+- Medicine: insulin, factor VIII, adenosine deaminase. Screening: BRCA1, BRCA2. Gene therapy: SCID.
+- GM salmon, herbicide-resistant soybean, insect-resistant cotton. Weigh food supply against cost, wild relatives and choice.
+? How many copies come from one DNA molecule after 10 cycles of PCR? | 2¹⁰ = 1024.

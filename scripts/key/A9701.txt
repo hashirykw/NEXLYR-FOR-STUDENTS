@@ -1,0 +1,144 @@
+A9701 | 2025 to 2027
+## 1 Physical chemistry, AS
+# 1 Atomic structure
+- In a field, protons go to the negative plate, electrons to the positive, neutrons straight on.
+- Radius: smaller across a period (more protons, same shielding), larger down a group.
+- Fill 4s before 3d, and **lose 4s first**. Cr is [Ar]3d⁵4s¹, Cu is [Ar]3d¹⁰4s¹.
+- **First ionisation energy**: energy to remove one electron from each atom in one mole of gaseous atoms to make one mole of gaseous 1+ ions. Depends on nuclear charge, distance, shielding and spin-pair repulsion. Dips: Mg to Al (3p is higher), P to S (paired electrons repel).
+- A large jump in successive values shows the group.
+# 2 Atoms, molecules and stoichiometry
+= n = m ÷ M, n = cV, n = V ÷ 24.0 | V in dm³ at r.t.p.
+- Empirical formula: % ÷ Aᵣ, then ÷ the smallest. Combustion: CₓHᵧ + (x + y/4)O₂ → xCO₂ + (y/2)H₂O.
+# 3 Chemical bonding
+- **Electronegativity**: power of an atom to attract electrons to itself in a bond. Rises across, falls down.
+- σ bond: head-on overlap. π bond: sideways overlap of p orbitals. Double = σ + π. Coordinate bond: one atom gives both electrons.
+- Shapes: BF₃ 120° planar, CO₂ 180° linear, CH₄ 109.5°, NH₃ 107° pyramidal, H₂O 104.5° bent, PF₅ 120° and 90°, SF₆ 90°. Lone pairs repel more.
+- Hydrogen bonds need H on N, O or F, and a lone pair. They explain water's high boiling point and light ice.
+# 4 States of matter
+= pV = nRT | Pa, m³, mol, K
+- Ideal: no volume, no forces, elastic collisions. Real gases differ most at high pressure and low temperature.
+# 5 Chemical energetics
+= q = mcΔT, ΔH = −q ÷ n | 4.18 J g⁻¹ K⁻¹ for water
+- **Formation**: one mole of compound from its elements in standard states. **Combustion**: one mole burnt completely in oxygen. **Neutralisation**: one mole of water formed.
+= ΔH = Σ ΔHf(products) − Σ ΔHf(reactants) | Hess. From combustion: reactants − products
+# 6 Electrochemistry
+- Oxidation number up is oxidation. **Disproportionation**: the same element is oxidised and reduced. Balance by making the changes equal.
+# 7 Equilibria
+- Kc uses concentrations, Kp uses partial pressures (mole fraction × total). Solids are left out. **Only temperature changes K.**
+- Brønsted–Lowry acid gives H⁺, base takes it. Choose an indicator that changes in the steep part of the titration curve. No indicator suits weak acid with weak base.
+# 8 Reaction kinetics
+- Boltzmann curve: higher T gives a lower peak moved right, and many more molecules past Eₐ. A catalyst lowers Eₐ, and the curve stays.
+! Definitions without "gaseous", "one mole" or "standard conditions".
+? 50.0 cm³ of 1.00 mol dm⁻³ HCl and the same of NaOH warm by 6.8 K. Find ΔH of neutralisation. | q = 100 × 4.18 × 6.8 = 2842 J. ÷ 0.0500 = −56.8 kJ mol⁻¹.
+? Why does sulfur have a lower first ionisation energy than phosphorus? | Sulfur has a pair of electrons in one 3p orbital. They repel, so one is easier to remove.
+## 2 Inorganic chemistry, AS
+# 9 Periodicity of Period 3
+- Oxides: Na₂O and MgO basic, Al₂O₃ amphoteric, SiO₂ acidic but does not dissolve, P₄O₁₀, SO₂, SO₃ acidic. pH with water from about 13 (Na₂O) to 1 (SO₃).
+- Chlorides: NaCl about 7, MgCl₂ about 6.5, AlCl₃, SiCl₄ and PCl₅ react with water and give acidic HCl.
+- Melting point: rises Na to Al (metallic), peaks at Si (giant covalent), then low molecules, S₈ highest of them.
+# 10 Group 2
+- More reactive down the group. Hydroxides **more** soluble down. Sulfates **less** soluble down. Nitrates and carbonates need more heat to decompose down.
+= 2Mg(NO₃)₂ → 2MgO + 4NO₂ + O₂ | brown gas
+# 11 Group 17
+- Down: darker, less volatile (stronger dispersion forces), weaker oxidising power. HX less stable, as the bond is weaker.
+- AgNO₃: Cl⁻ white, dissolves in dilute NH₃. Br⁻ cream, only in concentrated. I⁻ yellow, in neither.
+- Concentrated H₂SO₄: Cl⁻ gives HCl. Br⁻ gives Br₂ and SO₂ too. I⁻ gives I₂, SO₂, S and H₂S.
+- Cold NaOH: Cl₂ + 2NaOH → NaCl + NaClO + H₂O. Hot: NaClO₃ forms. In water: HClO kills bacteria.
+# 12 Nitrogen and sulfur
+- N₂ is unreactive: strong triple bond, no polarity. NH₃ + H⁺ → NH₄⁺. Warm an ammonium salt with alkali to get ammonia.
+- NO and NO₂ come from engines. They help make photochemical smog and act as a catalyst for SO₂ → SO₃, so acid rain.
+! Saying barium sulfate is soluble. It is the least soluble.
+? Explain why BaCO₃ needs more heat than MgCO₃. | Ba²⁺ is larger with the same charge, so it polarises the carbonate ion less and weakens its C–O bonds less.
+## 3 Organic chemistry, AS
+# 13 Introduction
+- Nucleophile: gives a lone pair. Electrophile: takes one. Radical: one unpaired electron. Curly arrows start from a bond or lone pair.
+- Isomers: chain, position, functional group. Cis/trans needs C=C and two different groups on each carbon. Optical needs a **chiral** carbon with four different groups.
+# 14 Hydrocarbons
+- Alkane + Cl₂ in UV: **free-radical substitution**. Initiation, propagation, termination.
+- Alkene: **electrophilic addition**. H₂/Ni. HX. Steam with H₃PO₄. Br₂. Cold dilute acidified KMnO₄ gives a diol. Hot concentrated breaks the C=C.
+- Markovnikov: H joins the carbon with more H, because the more substituted carbocation is more stable (alkyl groups push electrons).
+# 15 Halogen compounds
+- With NaOH(aq), heat: alcohol. KCN in ethanol: nitrile, one carbon longer. NH₃ in ethanol, pressure: amine. NaOH in **ethanol**, heat: elimination to an alkene.
+- Primary: SN2, one step. Tertiary: SN1, by a carbocation. Rate: C–I fastest, as it is the weakest bond.
+# 16 Hydroxy compounds
+- Acidified K₂Cr₂O₇, orange to green. Primary: aldehyde (distil), then acid (reflux). Secondary: ketone. Tertiary: no change.
+- To halogenoalkane: HX, PCl₅, PCl₃ or SOCl₂. To alkene: Al₂O₃ hot or concentrated acid. With Na: hydrogen.
+- **Iodoform**: alkaline I₂ gives a yellow precipitate with CH₃CH(OH)– or CH₃CO–.
+# 17 Carbonyl compounds
+- 2,4-DNPH: orange precipitate with any aldehyde or ketone. Tollens': silver mirror, aldehyde only. Fehling's: red precipitate, aldehyde only.
+- NaBH₄ or LiAlH₄ reduces them. HCN with KCN: **nucleophilic addition** gives a hydroxynitrile.
+# 18 Carboxylic acids and esters
+- Make acids from primary alcohols, aldehydes or nitriles. LiAlH₄ reduces them to alcohols. Acid + alcohol with concentrated H₂SO₄ gives an ester. Hydrolysis: acid (reversible) or alkali (goes fully, gives the salt).
+# 19 Nitrogen compounds
+- Nitrile + dilute acid, reflux: carboxylic acid.
+# 20 to 22 Polymers, synthesis and analysis
+- Addition polymer: open the C=C, draw the repeat unit with bonds going out. Hard to recycle, harmful if burnt.
+- IR: C=O near 1700 cm⁻¹. O–H broad at 3200 to 3600 in alcohols, and 2500 to 3000 in acids.
+- Mass spectrum: M⁺ gives Mᵣ. M+1 gives number of carbons: n = 100 × (M+1) ÷ (1.1 × M). M+2 is 3 : 1 for one Cl, 1 : 1 for one Br.
+! Writing NaOH without saying aqueous or in ethanol.
+? Name the product of 2-bromopropane with KCN in ethanol, then with hot dilute acid. | 2-methylpropanenitrile, then 2-methylpropanoic acid.
+? How do you tell propanal from propanone? | Warm with Tollens' reagent. Propanal gives a silver mirror, propanone does not.
+## 4 Physical chemistry, A Level
+# 23 Energetics
+- **Lattice energy**: gaseous ions to one mole of solid, always negative. More negative with smaller ions and higher charge.
+= ΔHsol = ΔHhyd − ΔHlatt | cycle for dissolving
+- Born–Haber: formation = atomisations + ionisations + electron affinities + lattice energy.
+= ΔG = ΔH − TΔS | feasible if ΔG ≤ 0. ΔS in kJ when ΔH is in kJ
+# 24 Electrochemistry
+= Q = It, F = 96 500 C mol⁻¹ | moles of electrons = Q ÷ F
+= E°cell = E°(right) − E°(left) | positive means feasible
+= E = E° + (0.059 ÷ z) lg([oxidised] ÷ [reduced]) | Nernst
+= ΔG° = −nE°F | J mol⁻¹
+- **Standard electrode potential**: against a hydrogen electrode, 298 K, 1 mol dm⁻³, 101 kPa. Feasible may still be slow.
+# 25 Equilibria
+= pH = −lg[H⁺], Kw = 1.00 × 10⁻¹⁴, pKa = −lg Ka | at 298 K
+= weak acid: [H⁺] = √(Ka × c) | buffer: pH = pKa + lg([salt] ÷ [acid])
+- **Buffer**: resists change of pH when small amounts of acid or alkali are added. Blood uses HCO₃⁻ and CO₂.
+- Ksp: product of ion concentrations, each to its power. A **common ion** lowers solubility. Kpc = ratio of concentrations in two solvents.
+# 26 Kinetics
+= rate = k[A]ᵐ[B]ⁿ | orders come only from experiment
+- Zero: straight line of concentration with time. First: constant half-life, k = 0.693 ÷ t½. The slowest step decides the rate equation.
+- Heterogeneous: adsorb, react, desorb (Fe in Haber, Pt in converters). Homogeneous: Fe²⁺ with S₂O₈²⁻ and I⁻.
+! Forgetting ÷ 1000 on ΔS.
+? Find the pH of 0.100 mol dm⁻³ acid, Ka = 1.8 × 10⁻⁵. | [H⁺] = 1.34 × 10⁻³, pH 2.87.
+? ΔH = +178 kJ, ΔS = +161 J K⁻¹. Above what temperature is it feasible? | 178 000 ÷ 161 = 1110 K.
+## 5 Inorganic chemistry, A Level
+# 27 Group 2
+- Thermal stability rises down: larger ion, less polarising. Hydroxides more soluble: lattice energy falls faster than hydration. Sulfates less soluble: hydration falls faster than lattice energy.
+# 28 Transition elements
+- **Transition element**: forms at least one stable ion with an incomplete d subshell. Variable oxidation states because 3d and 4s are close in energy.
+- **Ligand**: has a lone pair and forms a coordinate bond to the metal. Shapes: octahedral (6), tetrahedral (4, such as CuCl₄²⁻), square planar, linear.
+- Colour: ligands split the d orbitals, an electron takes in light to jump, and the other colours are seen. ΔE = hf.
+- Cu²⁺(aq) blue. With NH₃: pale blue precipitate, then deep blue [Cu(NH₃)₄(H₂O)₂]²⁺. With concentrated HCl: yellow CuCl₄²⁻. Co²⁺ pink, CoCl₄²⁻ blue.
+- Kstab is large when the complex is stable. Ligand exchange goes to the larger Kstab.
+- MnO₄⁻ + 8H⁺ + 5Fe²⁺ → Mn²⁺ + 5Fe³⁺ + 4H₂O. Purple to colourless. Cr₂O₇²⁻ takes 6 Fe²⁺.
+- Cis-platin is square planar and stops DNA copying. The trans isomer does not work.
+! Saying colour is light given out. It is light not absorbed.
+? Why is Zn not a transition element? | Its only ion, Zn²⁺, has a full 3d¹⁰ subshell.
+## 6 Organic chemistry, A Level
+# 29 and 30 Arenes
+- Benzene is planar with delocalised π electrons. It keeps this stability by **electrophilic substitution**, not addition.
+- Nitration: concentrated HNO₃ and H₂SO₄, 25 to 60 °C, electrophile NO₂⁺. Halogen with AlCl₃ or AlBr₃. Friedel–Crafts: RCl or RCOCl with AlCl₃, heat. H₂/Ni heat gives cyclohexane.
+- Methylbenzene: hot alkaline KMnO₄ then acid gives benzoic acid. UV and Cl₂ attack the side chain.
+- –OH, –NH₂, –R direct to 2, 4, 6. –NO₂, –COOH, –COR direct to 3, 5.
+# 31 Halogenoarenes
+- Chlorobenzene is unreactive to nucleophiles: a lone pair on Cl joins the ring, so C–Cl is stronger.
+# 32 Phenol
+- Acidity: ethanol < water < phenol. The phenoxide charge spreads into the ring.
+- Br₂(aq): white 2,4,6-tribromophenol with no catalyst. Dilute HNO₃ gives 2- and 4-nitrophenol. The ring is more active because oxygen's lone pair joins it.
+# 33 Carboxylic acids and acyl chlorides
+- Acids: PCl₅, PCl₃ or SOCl₂ give RCOCl. Cl near COOH makes the acid stronger by pulling electrons. Methanoic and ethanedioic acids can be oxidised to CO₂.
+- RCOCl with water, alcohol, phenol, NH₃ or amine: **addition–elimination**, HCl given off. Ease of hydrolysis: acyl > alkyl > aryl chloride.
+# 34 Nitrogen compounds
+- Basicity: ethylamine > ammonia > phenylamine. Alkyl pushes electrons to N, the ring pulls the lone pair in. Amides are hardly basic: C=O draws the lone pair.
+- Phenylamine: nitrobenzene with hot Sn and concentrated HCl, then NaOH. HNO₂ below 10 °C gives a diazonium salt. It couples with phenol in alkali to make an orange **azo dye**.
+- Amino acids: **zwitterion** at the isoelectric point. Low pH positive, high pH negative, so electrophoresis separates them.
+# 35 Polymerisation
+- Condensation: polyesters (diol with diacid) and polyamides (diamine with diacid). They can be hydrolysed, so they can biodegrade. Poly(alkenes) cannot.
+# 36 and 37 Synthesis and analysis
+- Plan backwards. Adding carbon: KCN or HCN, or Friedel–Crafts on a ring.
+- TLC: Rf = spot ÷ solvent front. GLC: retention time, and peak area gives the %.
+- ¹³C NMR: number of peaks = number of carbon environments. ¹H NMR: shift gives the type, area the number, splitting n + 1 the neighbours. TMS is the zero. CDCl₃ gives no peak. D₂O removes O–H and N–H peaks.
+! Forgetting HCl as the other product from an acyl chloride.
+? Describe the ¹H NMR of ethyl ethanoate. | Three peaks, 3 : 2 : 3. CH₃CO singlet, OCH₂ quartet, CH₃ triplet.
+? Why does phenol need no catalyst with bromine? | Oxygen's lone pair goes into the ring, raises electron density, and polarises Br₂ well enough.
