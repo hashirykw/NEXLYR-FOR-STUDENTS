@@ -6,6 +6,10 @@ Newest first. Every change that goes live is added here. No passwords, keys, ban
 
 ### Live
 
+**Admin: saving payment accounts is safer (20:36)**
+- Settings no longer clears a payment row when its number is missing. It says so and puts the cursor in the right box. The number box now comes first, right after the method.
+- The admin home page counts papers sent in, not papers marked, and "AI key" is ticked only when automatic marking is on. "Email sending" is ticked after a test email is sent.
+
 **Ready for Easypaisa and JazzCash (20:28)**
 - The fees page, sign-up and help answers now say you pay to our Easypaisa or JazzCash account, from a wallet or any bank app.
 - In the admin panel, Settings opens with an Easypaisa row and a JazzCash row ready to fill in.
