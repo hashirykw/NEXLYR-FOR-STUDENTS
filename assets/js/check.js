@@ -127,6 +127,7 @@
     soon: () => `Sending opens very soon. Your answer stays saved on this device. Until then, sit a <a class="link" href="/past-papers">past paper</a> and mark it with its own mark scheme.`,
     quota: (r) => r.needs > 1 && r.used < r.limit ? `This one counts as ${r.needs} papers, and you have ${r.limit - r.used} left this month. ${plans}` : `You've used all ${r.limit} papers on the ${esc(r.plan)} plan this month. ${plans}`,
     deep: (r) => r.limit ? `You've used this month's Balanced and Deep papers. Move the bar to Quick to send this one, or wait for next month.` : `Balanced and Deep are on the Student and Pro plans. Move the bar to Quick to send this one free. ${plans}`,
+    pages: (r) => `A paper can be up to ${r.limit} pages on ${esc(r.plan)}. Send fewer pages, or pick a bigger plan. ${plans}`,
     photos: () => `Handwritten answers are on the Student and Pro plans. Type your answer instead, or pick a plan. ${plans}`,
     paused: (r) => esc(r.message || "Paper checking is paused for a short while. Try again soon."),
     suspended: () => "Your account is paused. Message us on WhatsApp to sort it out.",

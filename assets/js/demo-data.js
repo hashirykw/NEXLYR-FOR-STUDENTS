@@ -547,14 +547,15 @@ window.NX_DEMO = {
   "checks_per_month": 3,
   "max_marks_per_check": null,
   "lectures": false,
-  "photo_answers": false,
+  "photo_answers": true,
   "members_notes": false,
   "features": [
    "3 papers checked a month",
+   "Up to 4 pages a paper",
+   "Handwriting, photos and PDFs",
    "Quick marking",
-   "Typed answers",
-   "One-page notes for every subject",
-   "Examiner-style report"
+   "Examiner-style report",
+   "One-page notes for every subject"
   ],
   "sort": 1,
   "deep_per_month": 0

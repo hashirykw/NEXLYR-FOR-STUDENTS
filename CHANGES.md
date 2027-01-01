@@ -5,6 +5,13 @@ Newest first. Every change that goes live is added here. No passwords, keys, ban
 ## 1 January 2027
 
 ### Live
+**Plans and fees (12:55)**
+- The Free plan now takes handwriting, photos and PDFs, up to 4 pages a paper. It still has 3 papers a month, the examiner-style report and one-page notes.
+- The cost of each paper is no longer shown anywhere: not in the plans table, not beside the slider.
+- Flat red and dark cards have a printed finish: soft light, an engraved pattern and paper grain.
+- The big slider number on the home page can't cover the words beside it any more.
+- Words no longer show through the top bar while you scroll.
+
 **Home page**
 - Hero: old design put back. Only two changes kept: smaller background shapes so they don't cut through the words, and a proper space in "TOPPERS USE".
 - The message card in the hero has a close button. It stays closed for the rest of the day.
