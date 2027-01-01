@@ -111,7 +111,7 @@ Newest first. Every change that goes live is added here. No passwords, keys, ban
 - Teacher demo removed everywhere. Two portals now: student and parent.
 - Subjects are chosen from a dropdown with search, on the demo form, the home form and in Courses.
 - Student portal: Recordings and Live classes removed. Courses shows your chosen subjects with every past paper practised. Home shows all graphs.
-- Parent portal: Attendance removed. Home and Marks show graphs and practice. New Updates page: every 2, 3 or 4 days, week, 2 weeks (default), month, or never. In the real portal this starts once the database step is run.
+- Parent portal: Attendance removed. Home and Marks show graphs and practice. New Updates page: every 2, 3 or 4 days, week, 2 weeks (default), month, or never. The real portal shows the page, but sending is not connected yet.
 - Better demo page and FAQs.
 
 **Past papers stay on our site**
@@ -173,6 +173,7 @@ Newest first. Every change that goes live is added here. No passwords, keys, ban
 - Visitor and area reports.
 
 ### Next
+- Connect the parent Updates page, so parents really get messages.
 - Write the mock exam papers before April.
 - More chapters: A Level Further Maths, Psychology and Sociology, then the rest of each syllabus.
 
