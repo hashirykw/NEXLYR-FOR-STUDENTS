@@ -43,6 +43,7 @@ Newest first. Every change that goes live is added here. No passwords, keys, ban
 - O Level Sociology 2251: both papers.
 - O Level Commerce 7100: both papers.
 - O Level Statistics 4040: both papers, with the graphs drawn.
+- O Level Environmental Management 5014: both papers, for exams from 2027.
 - Every question, number and drawing is our own, written for the current syllabus. Nothing is copied from Cambridge.
 - Each paper has a full mark scheme, a print version with answer lines, and a print version with the mark scheme. Paper 1 marks itself.
 - Estimated grade thresholds on every paper, marked "Our estimate, not official" and based on the June 2026 thresholds. Type a mark to see the estimated grade.
