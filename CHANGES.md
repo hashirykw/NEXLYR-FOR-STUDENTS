@@ -6,6 +6,13 @@ Newest first. Every change that goes live is added here. No passwords, keys, ban
 
 ### Live
 
+**Accounts open only after payment (22:00)**
+- The Free plan is gone from the join form, the fees page and the home page. A new student chooses Student, Pro or the season pass, sends the slip, and gets the login by email after approval.
+- Visitors still get their first 3 papers free, with no account. Past papers, notes, flashcards and practice questions stay free.
+- "Start free" is now "Get started". Every page, answer and share picture that promised a free account or 3 papers a month was changed.
+- When a paid plan ends, the reports stay and the student can renew.
+- Parents still join free with their child's code.
+
 **Home page sections blend (21:12)**
 - Where a dark section meets a light one, the colour now fades on both sides instead of stopping at a line. The engraved grid runs across the join and is printed on both colours. Same in light and dark mode, and into the footer.
 - The white line above "See it working." is gone.

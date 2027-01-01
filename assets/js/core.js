@@ -188,7 +188,7 @@
   const api = {
     live,
     subjects: () => once("subjects", async () => live ? pub("subjects?select=id,level,code,name,papers,sort&active=eq.true&order=level.desc,sort", 0, D.subjects) : D.subjects),
-    plans: () => once("plans", async () => { if (!live) return D.plans; const L = await pub("plans?select=*&active=eq.true&order=sort", 0, D.plans); return (L[0] && "deep_per_month" in L[0] ? L : D.plans).filter((p) => p.audience === "student").map((p) => ({ ...p, features: (p.features || []).filter((f) => !/lecture|class/i.test(f)) })); }),
+    plans: () => once("plans", async () => { const P = D.plans.filter((p) => p.active !== false); if (!live) return P; const L = await pub("plans?select=*&active=eq.true&order=sort", 0, P); return (L[0] && "deep_per_month" in L[0] ? L : P).filter((p) => p.audience === "student").map((p) => ({ ...p, features: (p.features || []).filter((f) => !/lecture|class/i.test(f)) })); }),
     settings: () => once("settings", async () => live ? pub("rpc/public_settings", {}) : D.settings),
     async notes(f = {}) {
       if (!live) { await wait(200); const subs = await api.subjects();
@@ -247,7 +247,7 @@
       if (r.ok && !r.waiting) await api.signIn(form.get("email"), form.get("password"));
       return r;
     },
-    // a random id this browser keeps, so one device gets one free account
+    // a random id this browser keeps, so one device gets one account
     device() { const K = "nx-device"; let v = null; try { v = localStorage.getItem(K); } catch (e) {} v = v || (document.cookie.match(/(?:^|; )nx-device=([a-z0-9-]{16,60})/) || [])[1]; if (!v) v = crypto.randomUUID ? crypto.randomUUID() : Array.from(crypto.getRandomValues(new Uint8Array(16)), (b) => b.toString(16).padStart(2, "0")).join(""); try { localStorage.setItem(K, v); } catch (e) {} document.cookie = `${K}=${v}; max-age=34560000; path=/; samesite=lax${location.protocol === "https:" ? "; secure" : ""}`; return v; },
     async verify(b) { if (!live) { await wait(500); return b.send ? { ok: true, sent: true } : { ok: true, done: true }; } return fn("verify", b); },
     async emailOk() { if (!live) return true; try { return must(await (await DB()).rpc("email_ok")); } catch (e) { return true; } },

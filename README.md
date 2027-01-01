@@ -10,7 +10,7 @@ Static multi-page site, no build step needed to deploy. Every page sits in its o
 
 | URL | What it is |
 |---|---|
-| `/` | Home: engraved 3D hero, an answer marked as you scroll, the four character cards, a working sample planner, plans, FAQ. "Start free" picks level, session and subjects, builds a sample week, then hands over to `/join`. |
+| `/` | Home: engraved 3D hero, an answer marked as you scroll, the four character cards, a working sample planner, plans, FAQ. "Get started" picks level, session and subjects, builds a sample week, then hands over to `/join`. |
 | `/check` | The paper checker (Y-Star). Subject, question, answer, then the marking depth bar (Quick to 40%, Balanced to 70%, Deep above). Papers are sent one after another and show their real stage in "Your papers". |
 | `/report?id=…` | One examiner report, printable. `?id=sample` is the public sample. |
 | `/notes` | Notes library: search, level and subject filters; PDFs open page by page in the browser (PDF.js, works on phones). Members-only notes show a lock. |

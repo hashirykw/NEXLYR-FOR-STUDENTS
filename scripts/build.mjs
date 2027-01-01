@@ -34,7 +34,7 @@ const blocks = {
   sample: el.innerHTML.trim(),
   count: String(D.subjects.length),
   subjects: K.subjectLists(D.subjects),
-  plans: D.plans.filter((p) => p.audience === "student").map((p) => K.planCard(p)).join("\n"),
+  plans: D.plans.filter((p) => p.audience === "student" && p.active !== false).map((p) => K.planCard(p)).join("\n"),
 };
 
 hubs();

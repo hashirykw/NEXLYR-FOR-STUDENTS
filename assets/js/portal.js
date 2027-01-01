@@ -113,7 +113,7 @@
     async billing() {
       const p = acct.plan;
       $("#bPlan").textContent = p.name + (p.source === "class" ? "" : "");
-      $("#bPlanSub").textContent = p.ends_at ? `Active until ${date(p.ends_at)}. ${p.whole_period ? `${p.checks_limit} papers in all. Use them whenever you like.` : "Want another month? Pay for it any time. It starts when this one ends, so you never lose a day."}` : p.id === "free" ? "3 papers a month, up to 4 pages each." : "";
+      $("#bPlanSub").textContent = p.ends_at ? `Active until ${date(p.ends_at)}. ${p.whole_period ? `${p.checks_limit} papers in all. Use them whenever you like.` : "Want another month? Pay for it any time. It starts when this one ends, so you never lose a day."}` : p.id === "free" ? "No plan at the moment. You can send 3 papers a month, up to 4 pages each. Choose a plan below for more." : "";
       paintFriend();
       const refreshPays = async () => { const pays = await api.payments().catch(() => []);
       $("#payList").innerHTML = pays.length ? `<div class="table-wrap"><table class="table"><thead><tr><th>Date</th><th>Plan</th><th>Amount</th><th>Status</th></tr></thead><tbody>${pays.map((x) => `<tr><td>${esc(date(x.created_at, { day: "numeric", month: "short" }))}</td><td>${esc(x.plan_id.charAt(0).toUpperCase() + x.plan_id.slice(1))}${x.plan_id === "season" ? " pass" : ` × ${esc(x.months)}`}</td><td class="num">${esc(rs(x.amount_pkr))}</td><td>${x.status === "approved" ? '<span class="tag tag-good">Confirmed</span>' : x.status === "rejected" ? `<span class="tag tag-bad" title="${esc(x.reject_reason || "")}">Not accepted</span>` : '<span class="tag tag-warn">Under review</span>'}</td></tr>`).join("")}</tbody></table></div>`

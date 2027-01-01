@@ -37,14 +37,14 @@ const DAY = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday',
 {
 const POP = ['4024', '5054', '5070', '5090', '1123', '2210', '2058', '2059', '7115', '2281', '9709', '9702', '9701', '9700', '9618', '9708', '9609', '9706'];
 const dl = $('#join'), J = { step: 0, lv: '', ss: '', sj: [] };
-const HD = [['What are you sitting?', 'Two taps. You can change this later.'], ['Pick your subjects.', 'Tap every one you want help with.'], ['Your first week.', 'Built from your subjects. Save it to a free account, or try it out first.']];
+const HD = [['What are you sitting?', 'Two taps. You can change this later.'], ['Pick your subjects.', 'Tap every one you want help with.'], ['Your first week.', 'Built from your subjects. Save it to your account, or try it out first.']];
 const LV = [['O', 'O Level'], ['A', 'A Level'], ['O+A', 'Both']], y = new Date().getFullYear(), m = new Date().getMonth();
 const SS = [['May/June', m > 5 ? y + 1 : y], ['Oct/Nov', m > 10 ? y + 1 : y], ['May/June', m > 5 ? y + 2 : y + 1]].map(a => a.join(' ')).sort((a, b) => a.slice(-4) - b.slice(-4) || (a < b ? -1 : 1));
 const go = $('#jg'), esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 const ok = () => [J.lv && J.ss, J.sj.length, 1][J.step];
 const pick = (v, on, html) => `<button class="pk" type="button" data-v="${v}" aria-pressed="${on}">${html}</button>`;
 const list = () => { const q = $('#sq').value.trim().toLowerCase(), rk = c => { const i = POP.indexOf(c); return i < 0 ? 99 : i; }; const L = NX_SUBJECTS.filter(s => J.lv.includes(s[0]) && (!q || (s[1] + ' ' + s[2]).toLowerCase().includes(q))).sort((a, b) => rk(a[1]) - rk(b[1])); $('#sj').innerHTML = L.map(s => pick(s[1], J.sj.includes(s[1]), `<img class="${NX_ART.get(s[0], s[1]).tone}" src="${NX_ART.get(s[0], s[1]).s}" alt="" loading="lazy" decoding="async" width="56" height="56"><span>${esc(s[2])}<small>${J.lv === 'O+A' ? s[0] + ' Level ' : ''}${s[1]}</small></span>`)).join('') || '<p>No subject matches that. Try the syllabus code.</p>'; };
-const lab = () => ['Next', J.sj.length ? `Build my week, ${J.sj.length} picked` : 'Build my week', 'Save it, free'][J.step];
+const lab = () => ['Next', J.sj.length ? `Build my week, ${J.sj.length} picked` : 'Build my week', 'Save it'][J.step];
 const PICK = () => { $('#jp').innerHTML = J.sj.map(c => { const s = NX_SUBJECTS.find(x => x[1] === c); return `<button type="button" data-c="${c}" aria-label="Remove ${esc(s[2])}">${esc(s[2])}<b>×</b></button>`; }).join(''); $('#jp').hidden = J.step !== 1 || !J.sj.length; };
 const nav = () => { go.innerHTML = ''; go.textContent = lab(); dress(go); go.disabled = !ok(); };
 const show = () => { [$('#jh').textContent, $('#js').textContent] = HD[J.step]; $$('[data-s]', dl).forEach(e => e.hidden = +e.dataset.s !== J.step); $$('#stp b').forEach((b, i) => b.classList.toggle('on', i <= J.step)); $('#jk').style.visibility = J.step ? '' : 'hidden'; $('#jk').textContent = J.step === 2 ? 'Try it first' : 'Back';

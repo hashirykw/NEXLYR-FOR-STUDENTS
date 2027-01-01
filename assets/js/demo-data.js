@@ -539,6 +539,7 @@ window.NX_DEMO = {
   {
    "id": "free",
    "name": "Free",
+   "active": false,
    "tagline": "Try it on a few answers.",
    "audience": "student",
    "price_pkr": 0,
