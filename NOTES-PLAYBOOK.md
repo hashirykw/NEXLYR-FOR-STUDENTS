@@ -7,9 +7,11 @@ Since 1 January 2027 Hashir wants finished work live: push to `main` once the ch
 - Notes: `scripts/chapters/O5054.mjs` (Physics 5054, Motion). One file for each syllabus, one entry in `chapters` for each topic.
 - Cards: `assets/decks/O5054.json`. `{"topics":[["Title",[["front","back","where the mark goes"]]]]}`. The deck topic title must equal the chapter title.
 - Shapes and boxes come from `scripts/chap-kit.mjs`. Cards can sit beside the chapter as `cards: [...]`; the build writes the deck.
-- Build, in this order: `cd scripts && npm install && node papers.mjs && node services.mjs && node extra.mjs && node guides.mjs && node chapters.mjs && node own.mjs && node full.mjs && node more.mjs && node notes.mjs && node build.mjs`, then delete `scripts/package-lock.json`. Commit the built files.
+- Build, in this order: `cd scripts && npm install && node papers.mjs && node services.mjs && node extra.mjs && node guides.mjs && node chapters.mjs && node keynotes.mjs && node own.mjs && node full.mjs && node more.mjs && node notes.mjs && node build.mjs`, then delete `scripts/package-lock.json`. Commit the built files.
 - `chapters.mjs` makes the pages, the links on the subject page, the sitemap lines and the deck counts.
 - New look needed? Add to `assets/css/chapter.css`. Keep the page design as it is.
+
+- Key notes (the whole syllabus of a subject in short points, one page): `scripts/key/O5054.txt`, made by `keynotes.mjs`. The file format is at the top of that script. Write the syllabus topics in syllabus order and our own words.
 
 ## Rules for the writing
 1. Original wording, original questions, original numbers and drawings. Never copy a book, a teacher's notes, a website, a past paper question or a mark scheme. Sources are for checking coverage and facts only.

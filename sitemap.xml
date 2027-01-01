@@ -1,158 +1,159 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://yourexaminer.com/</loc><lastmod>2027-01-01</lastmod><priority>1</priority></url>
-  <url><loc>https://yourexaminer.com/past-papers</loc><lastmod>2027-01-01</lastmod><priority>0.9</priority></url>
-  <url><loc>https://yourexaminer.com/check</loc><lastmod>2027-01-01</lastmod><priority>0.9</priority></url>
+  <url><loc>https://yourexaminer.com/</loc><lastmod>2026-12-22</lastmod><priority>1</priority></url>
+  <url><loc>https://yourexaminer.com/past-papers</loc><lastmod>2026-12-22</lastmod><priority>0.9</priority></url>
+  <url><loc>https://yourexaminer.com/check</loc><lastmod>2026-12-22</lastmod><priority>0.9</priority></url>
   <url><loc>https://yourexaminer.com/practice</loc><lastmod>2026-12-22</lastmod><priority>0.8</priority></url>
-  <url><loc>https://yourexaminer.com/example</loc><lastmod>2027-01-01</lastmod><priority>0.7</priority></url>
-  <url><loc>https://yourexaminer.com/notes</loc><lastmod>2027-01-01</lastmod><priority>0.8</priority></url>
-  <url><loc>https://yourexaminer.com/for-students</loc><lastmod>2027-01-01</lastmod><priority>0.8</priority></url>
-  <url><loc>https://yourexaminer.com/for-parents</loc><lastmod>2027-01-01</lastmod><priority>0.8</priority></url>
-  <url><loc>https://yourexaminer.com/plans</loc><lastmod>2027-01-01</lastmod><priority>0.7</priority></url>
-  <url><loc>https://yourexaminer.com/mock-exam</loc><lastmod>2027-01-01</lastmod><priority>0.7</priority></url>
-  <url><loc>https://yourexaminer.com/specs</loc><lastmod>2027-01-01</lastmod><priority>0.7</priority></url>
-  <url><loc>https://yourexaminer.com/demo</loc><lastmod>2027-01-01</lastmod><priority>0.6</priority></url>
-  <url><loc>https://yourexaminer.com/join</loc><lastmod>2027-01-01</lastmod><priority>0.6</priority></url>
-  <url><loc>https://yourexaminer.com/past-papers/o-level-mathematics-d-4024</loc><lastmod>2027-01-01</lastmod><priority>0.8</priority></url>
-  <url><loc>https://yourexaminer.com/past-papers/o-level-physics-5054</loc><lastmod>2027-01-01</lastmod><priority>0.8</priority></url>
-  <url><loc>https://yourexaminer.com/past-papers/o-level-computer-science-2210</loc><lastmod>2027-01-01</lastmod><priority>0.8</priority></url>
-  <url><loc>https://yourexaminer.com/past-papers/o-level-chemistry-5070</loc><lastmod>2027-01-01</lastmod><priority>0.8</priority></url>
-  <url><loc>https://yourexaminer.com/past-papers/o-level-english-language-1123</loc><lastmod>2027-01-01</lastmod><priority>0.8</priority></url>
-  <url><loc>https://yourexaminer.com/past-papers/o-level-pakistan-studies-2059</loc><lastmod>2027-01-01</lastmod><priority>0.8</priority></url>
-  <url><loc>https://yourexaminer.com/past-papers/o-level-islamiyat-2058</loc><lastmod>2027-01-01</lastmod><priority>0.8</priority></url>
-  <url><loc>https://yourexaminer.com/past-papers/o-level-second-language-urdu-3248</loc><lastmod>2027-01-01</lastmod><priority>0.8</priority></url>
-  <url><loc>https://yourexaminer.com/past-papers/o-level-business-studies-7115</loc><lastmod>2027-01-01</lastmod><priority>0.8</priority></url>
-  <url><loc>https://yourexaminer.com/past-papers/o-level-commerce-7100</loc><lastmod>2027-01-01</lastmod><priority>0.8</priority></url>
-  <url><loc>https://yourexaminer.com/past-papers/o-level-accounting-7707</loc><lastmod>2027-01-01</lastmod><priority>0.8</priority></url>
-  <url><loc>https://yourexaminer.com/past-papers/o-level-economics-2281</loc><lastmod>2027-01-01</lastmod><priority>0.8</priority></url>
-  <url><loc>https://yourexaminer.com/past-papers/o-level-sociology-2251</loc><lastmod>2027-01-01</lastmod><priority>0.8</priority></url>
-  <url><loc>https://yourexaminer.com/past-papers/o-level-biology-5090</loc><lastmod>2027-01-01</lastmod><priority>0.8</priority></url>
-  <url><loc>https://yourexaminer.com/past-papers/o-level-additional-mathematics-4037</loc><lastmod>2027-01-01</lastmod><priority>0.8</priority></url>
-  <url><loc>https://yourexaminer.com/past-papers/o-level-history-2147</loc><lastmod>2027-01-01</lastmod><priority>0.8</priority></url>
-  <url><loc>https://yourexaminer.com/past-papers/o-level-geography-2217</loc><lastmod>2027-01-01</lastmod><priority>0.8</priority></url>
-  <url><loc>https://yourexaminer.com/past-papers/o-level-literature-in-english-2010</loc><lastmod>2027-01-01</lastmod><priority>0.8</priority></url>
-  <url><loc>https://yourexaminer.com/past-papers/o-level-global-perspectives-2069</loc><lastmod>2027-01-01</lastmod><priority>0.8</priority></url>
-  <url><loc>https://yourexaminer.com/past-papers/o-level-combined-science-5129</loc><lastmod>2027-01-01</lastmod><priority>0.8</priority></url>
-  <url><loc>https://yourexaminer.com/past-papers/o-level-statistics-4040</loc><lastmod>2027-01-01</lastmod><priority>0.8</priority></url>
-  <url><loc>https://yourexaminer.com/past-papers/o-level-environmental-management-5014</loc><lastmod>2027-01-01</lastmod><priority>0.8</priority></url>
-  <url><loc>https://yourexaminer.com/past-papers/o-level-arabic-3180</loc><lastmod>2027-01-01</lastmod><priority>0.8</priority></url>
-  <url><loc>https://yourexaminer.com/past-papers/o-level-french-3015</loc><lastmod>2027-01-01</lastmod><priority>0.8</priority></url>
-  <url><loc>https://yourexaminer.com/past-papers/a-level-mathematics-9709</loc><lastmod>2027-01-01</lastmod><priority>0.8</priority></url>
-  <url><loc>https://yourexaminer.com/past-papers/a-level-physics-9702</loc><lastmod>2027-01-01</lastmod><priority>0.8</priority></url>
-  <url><loc>https://yourexaminer.com/past-papers/a-level-computer-science-9618</loc><lastmod>2027-01-01</lastmod><priority>0.8</priority></url>
-  <url><loc>https://yourexaminer.com/past-papers/a-level-chemistry-9701</loc><lastmod>2027-01-01</lastmod><priority>0.8</priority></url>
-  <url><loc>https://yourexaminer.com/past-papers/a-level-english-language-9093</loc><lastmod>2027-01-01</lastmod><priority>0.8</priority></url>
-  <url><loc>https://yourexaminer.com/past-papers/a-level-islamic-studies-9488</loc><lastmod>2027-01-01</lastmod><priority>0.8</priority></url>
-  <url><loc>https://yourexaminer.com/past-papers/a-level-urdu-9686</loc><lastmod>2027-01-01</lastmod><priority>0.8</priority></url>
-  <url><loc>https://yourexaminer.com/past-papers/a-level-business-9609</loc><lastmod>2027-01-01</lastmod><priority>0.8</priority></url>
-  <url><loc>https://yourexaminer.com/past-papers/a-level-accounting-9706</loc><lastmod>2027-01-01</lastmod><priority>0.8</priority></url>
-  <url><loc>https://yourexaminer.com/past-papers/a-level-economics-9708</loc><lastmod>2027-01-01</lastmod><priority>0.8</priority></url>
-  <url><loc>https://yourexaminer.com/past-papers/a-level-sociology-9699</loc><lastmod>2027-01-01</lastmod><priority>0.8</priority></url>
-  <url><loc>https://yourexaminer.com/past-papers/a-level-biology-9700</loc><lastmod>2027-01-01</lastmod><priority>0.8</priority></url>
-  <url><loc>https://yourexaminer.com/past-papers/a-level-psychology-9990</loc><lastmod>2027-01-01</lastmod><priority>0.8</priority></url>
-  <url><loc>https://yourexaminer.com/past-papers/a-level-further-mathematics-9231</loc><lastmod>2027-01-01</lastmod><priority>0.8</priority></url>
-  <url><loc>https://yourexaminer.com/past-papers/a-level-history-9489</loc><lastmod>2027-01-01</lastmod><priority>0.8</priority></url>
-  <url><loc>https://yourexaminer.com/past-papers/a-level-geography-9696</loc><lastmod>2027-01-01</lastmod><priority>0.8</priority></url>
-  <url><loc>https://yourexaminer.com/past-papers/a-level-literature-in-english-9695</loc><lastmod>2027-01-01</lastmod><priority>0.8</priority></url>
-  <url><loc>https://yourexaminer.com/past-papers/a-level-law-9084</loc><lastmod>2027-01-01</lastmod><priority>0.8</priority></url>
-  <url><loc>https://yourexaminer.com/past-papers/a-level-information-technology-9626</loc><lastmod>2027-01-01</lastmod><priority>0.8</priority></url>
-  <url><loc>https://yourexaminer.com/past-papers/a-level-global-perspectives-and-research-9239</loc><lastmod>2027-01-01</lastmod><priority>0.8</priority></url>
-  <url><loc>https://yourexaminer.com/past-papers/a-level-media-studies-9607</loc><lastmod>2027-01-01</lastmod><priority>0.8</priority></url>
-  <url><loc>https://yourexaminer.com/past-papers/a-level-travel-and-tourism-9395</loc><lastmod>2027-01-01</lastmod><priority>0.8</priority></url>
-  <url><loc>https://yourexaminer.com/notes/o-level-mathematics-d-4024</loc><lastmod>2027-01-01</lastmod><priority>0.7</priority></url>
-  <url><loc>https://yourexaminer.com/notes/o-level-physics-5054</loc><lastmod>2027-01-01</lastmod><priority>0.7</priority></url>
-  <url><loc>https://yourexaminer.com/notes/o-level-computer-science-2210</loc><lastmod>2027-01-01</lastmod><priority>0.7</priority></url>
-  <url><loc>https://yourexaminer.com/notes/o-level-chemistry-5070</loc><lastmod>2027-01-01</lastmod><priority>0.7</priority></url>
-  <url><loc>https://yourexaminer.com/notes/o-level-english-language-1123</loc><lastmod>2027-01-01</lastmod><priority>0.7</priority></url>
-  <url><loc>https://yourexaminer.com/notes/o-level-pakistan-studies-2059</loc><lastmod>2027-01-01</lastmod><priority>0.7</priority></url>
-  <url><loc>https://yourexaminer.com/notes/o-level-islamiyat-2058</loc><lastmod>2027-01-01</lastmod><priority>0.7</priority></url>
-  <url><loc>https://yourexaminer.com/notes/o-level-second-language-urdu-3248</loc><lastmod>2027-01-01</lastmod><priority>0.7</priority></url>
-  <url><loc>https://yourexaminer.com/notes/o-level-business-studies-7115</loc><lastmod>2027-01-01</lastmod><priority>0.7</priority></url>
-  <url><loc>https://yourexaminer.com/notes/o-level-commerce-7100</loc><lastmod>2027-01-01</lastmod><priority>0.7</priority></url>
-  <url><loc>https://yourexaminer.com/notes/o-level-accounting-7707</loc><lastmod>2027-01-01</lastmod><priority>0.7</priority></url>
-  <url><loc>https://yourexaminer.com/notes/o-level-economics-2281</loc><lastmod>2027-01-01</lastmod><priority>0.7</priority></url>
-  <url><loc>https://yourexaminer.com/notes/o-level-sociology-2251</loc><lastmod>2027-01-01</lastmod><priority>0.7</priority></url>
-  <url><loc>https://yourexaminer.com/notes/o-level-biology-5090</loc><lastmod>2027-01-01</lastmod><priority>0.7</priority></url>
-  <url><loc>https://yourexaminer.com/notes/o-level-additional-mathematics-4037</loc><lastmod>2027-01-01</lastmod><priority>0.7</priority></url>
-  <url><loc>https://yourexaminer.com/notes/o-level-history-2147</loc><lastmod>2027-01-01</lastmod><priority>0.7</priority></url>
-  <url><loc>https://yourexaminer.com/notes/o-level-geography-2217</loc><lastmod>2027-01-01</lastmod><priority>0.7</priority></url>
-  <url><loc>https://yourexaminer.com/notes/o-level-literature-in-english-2010</loc><lastmod>2027-01-01</lastmod><priority>0.7</priority></url>
-  <url><loc>https://yourexaminer.com/notes/o-level-global-perspectives-2069</loc><lastmod>2027-01-01</lastmod><priority>0.7</priority></url>
-  <url><loc>https://yourexaminer.com/notes/o-level-combined-science-5129</loc><lastmod>2027-01-01</lastmod><priority>0.7</priority></url>
-  <url><loc>https://yourexaminer.com/notes/o-level-statistics-4040</loc><lastmod>2027-01-01</lastmod><priority>0.7</priority></url>
-  <url><loc>https://yourexaminer.com/notes/o-level-environmental-management-5014</loc><lastmod>2027-01-01</lastmod><priority>0.7</priority></url>
-  <url><loc>https://yourexaminer.com/notes/o-level-arabic-3180</loc><lastmod>2027-01-01</lastmod><priority>0.7</priority></url>
-  <url><loc>https://yourexaminer.com/notes/o-level-french-3015</loc><lastmod>2027-01-01</lastmod><priority>0.7</priority></url>
-  <url><loc>https://yourexaminer.com/notes/a-level-mathematics-9709</loc><lastmod>2027-01-01</lastmod><priority>0.7</priority></url>
-  <url><loc>https://yourexaminer.com/notes/a-level-physics-9702</loc><lastmod>2027-01-01</lastmod><priority>0.7</priority></url>
-  <url><loc>https://yourexaminer.com/notes/a-level-computer-science-9618</loc><lastmod>2027-01-01</lastmod><priority>0.7</priority></url>
-  <url><loc>https://yourexaminer.com/notes/a-level-chemistry-9701</loc><lastmod>2027-01-01</lastmod><priority>0.7</priority></url>
-  <url><loc>https://yourexaminer.com/notes/a-level-english-language-9093</loc><lastmod>2027-01-01</lastmod><priority>0.7</priority></url>
-  <url><loc>https://yourexaminer.com/notes/a-level-islamic-studies-9488</loc><lastmod>2027-01-01</lastmod><priority>0.7</priority></url>
-  <url><loc>https://yourexaminer.com/notes/a-level-urdu-9686</loc><lastmod>2027-01-01</lastmod><priority>0.7</priority></url>
-  <url><loc>https://yourexaminer.com/notes/a-level-business-9609</loc><lastmod>2027-01-01</lastmod><priority>0.7</priority></url>
-  <url><loc>https://yourexaminer.com/notes/a-level-accounting-9706</loc><lastmod>2027-01-01</lastmod><priority>0.7</priority></url>
-  <url><loc>https://yourexaminer.com/notes/a-level-economics-9708</loc><lastmod>2027-01-01</lastmod><priority>0.7</priority></url>
-  <url><loc>https://yourexaminer.com/notes/a-level-sociology-9699</loc><lastmod>2027-01-01</lastmod><priority>0.7</priority></url>
-  <url><loc>https://yourexaminer.com/notes/a-level-biology-9700</loc><lastmod>2027-01-01</lastmod><priority>0.7</priority></url>
-  <url><loc>https://yourexaminer.com/notes/a-level-psychology-9990</loc><lastmod>2027-01-01</lastmod><priority>0.7</priority></url>
-  <url><loc>https://yourexaminer.com/notes/a-level-further-mathematics-9231</loc><lastmod>2027-01-01</lastmod><priority>0.7</priority></url>
-  <url><loc>https://yourexaminer.com/notes/a-level-history-9489</loc><lastmod>2027-01-01</lastmod><priority>0.7</priority></url>
-  <url><loc>https://yourexaminer.com/notes/a-level-geography-9696</loc><lastmod>2027-01-01</lastmod><priority>0.7</priority></url>
-  <url><loc>https://yourexaminer.com/notes/a-level-literature-in-english-9695</loc><lastmod>2027-01-01</lastmod><priority>0.7</priority></url>
-  <url><loc>https://yourexaminer.com/notes/a-level-law-9084</loc><lastmod>2027-01-01</lastmod><priority>0.7</priority></url>
-  <url><loc>https://yourexaminer.com/notes/a-level-information-technology-9626</loc><lastmod>2027-01-01</lastmod><priority>0.7</priority></url>
-  <url><loc>https://yourexaminer.com/notes/a-level-global-perspectives-and-research-9239</loc><lastmod>2027-01-01</lastmod><priority>0.7</priority></url>
-  <url><loc>https://yourexaminer.com/notes/a-level-media-studies-9607</loc><lastmod>2027-01-01</lastmod><priority>0.7</priority></url>
-  <url><loc>https://yourexaminer.com/notes/a-level-travel-and-tourism-9395</loc><lastmod>2027-01-01</lastmod><priority>0.7</priority></url>
-  <url><loc>https://yourexaminer.com/o-level-past-papers</loc><lastmod>2027-01-01</lastmod><priority>.5</priority></url>
-  <url><loc>https://yourexaminer.com/a-level-past-papers</loc><lastmod>2027-01-01</lastmod><priority>.5</priority></url>
-  <url><loc>https://yourexaminer.com/papa-cambridge-past-papers</loc><lastmod>2027-01-01</lastmod><priority>.5</priority></url>
+  <url><loc>https://yourexaminer.com/example</loc><lastmod>2026-12-22</lastmod><priority>0.7</priority></url>
+  <url><loc>https://yourexaminer.com/notes</loc><lastmod>2026-12-22</lastmod><priority>0.8</priority></url>
+  <url><loc>https://yourexaminer.com/for-students</loc><lastmod>2026-12-22</lastmod><priority>0.8</priority></url>
+  <url><loc>https://yourexaminer.com/for-parents</loc><lastmod>2026-12-22</lastmod><priority>0.8</priority></url>
+  <url><loc>https://yourexaminer.com/plans</loc><lastmod>2026-12-22</lastmod><priority>0.7</priority></url>
+  <url><loc>https://yourexaminer.com/mock-exam</loc><lastmod>2026-12-22</lastmod><priority>0.7</priority></url>
+  <url><loc>https://yourexaminer.com/specs</loc><lastmod>2026-12-22</lastmod><priority>0.7</priority></url>
+  <url><loc>https://yourexaminer.com/demo</loc><lastmod>2026-12-22</lastmod><priority>0.6</priority></url>
+  <url><loc>https://yourexaminer.com/join</loc><lastmod>2026-12-22</lastmod><priority>0.6</priority></url>
+  <url><loc>https://yourexaminer.com/past-papers/o-level-mathematics-d-4024</loc><lastmod>2026-12-22</lastmod><priority>0.8</priority></url>
+  <url><loc>https://yourexaminer.com/past-papers/o-level-physics-5054</loc><lastmod>2026-12-22</lastmod><priority>0.8</priority></url>
+  <url><loc>https://yourexaminer.com/past-papers/o-level-computer-science-2210</loc><lastmod>2026-12-22</lastmod><priority>0.8</priority></url>
+  <url><loc>https://yourexaminer.com/past-papers/o-level-chemistry-5070</loc><lastmod>2026-12-22</lastmod><priority>0.8</priority></url>
+  <url><loc>https://yourexaminer.com/past-papers/o-level-english-language-1123</loc><lastmod>2026-12-22</lastmod><priority>0.8</priority></url>
+  <url><loc>https://yourexaminer.com/past-papers/o-level-pakistan-studies-2059</loc><lastmod>2026-12-22</lastmod><priority>0.8</priority></url>
+  <url><loc>https://yourexaminer.com/past-papers/o-level-islamiyat-2058</loc><lastmod>2026-12-22</lastmod><priority>0.8</priority></url>
+  <url><loc>https://yourexaminer.com/past-papers/o-level-second-language-urdu-3248</loc><lastmod>2026-12-22</lastmod><priority>0.8</priority></url>
+  <url><loc>https://yourexaminer.com/past-papers/o-level-business-studies-7115</loc><lastmod>2026-12-22</lastmod><priority>0.8</priority></url>
+  <url><loc>https://yourexaminer.com/past-papers/o-level-commerce-7100</loc><lastmod>2026-12-22</lastmod><priority>0.8</priority></url>
+  <url><loc>https://yourexaminer.com/past-papers/o-level-accounting-7707</loc><lastmod>2026-12-22</lastmod><priority>0.8</priority></url>
+  <url><loc>https://yourexaminer.com/past-papers/o-level-economics-2281</loc><lastmod>2026-12-22</lastmod><priority>0.8</priority></url>
+  <url><loc>https://yourexaminer.com/past-papers/o-level-sociology-2251</loc><lastmod>2026-12-22</lastmod><priority>0.8</priority></url>
+  <url><loc>https://yourexaminer.com/past-papers/o-level-biology-5090</loc><lastmod>2026-12-22</lastmod><priority>0.8</priority></url>
+  <url><loc>https://yourexaminer.com/past-papers/o-level-additional-mathematics-4037</loc><lastmod>2026-12-22</lastmod><priority>0.8</priority></url>
+  <url><loc>https://yourexaminer.com/past-papers/o-level-history-2147</loc><lastmod>2026-12-22</lastmod><priority>0.8</priority></url>
+  <url><loc>https://yourexaminer.com/past-papers/o-level-geography-2217</loc><lastmod>2026-12-22</lastmod><priority>0.8</priority></url>
+  <url><loc>https://yourexaminer.com/past-papers/o-level-literature-in-english-2010</loc><lastmod>2026-12-22</lastmod><priority>0.8</priority></url>
+  <url><loc>https://yourexaminer.com/past-papers/o-level-global-perspectives-2069</loc><lastmod>2026-12-22</lastmod><priority>0.8</priority></url>
+  <url><loc>https://yourexaminer.com/past-papers/o-level-combined-science-5129</loc><lastmod>2026-12-22</lastmod><priority>0.8</priority></url>
+  <url><loc>https://yourexaminer.com/past-papers/o-level-statistics-4040</loc><lastmod>2026-12-22</lastmod><priority>0.8</priority></url>
+  <url><loc>https://yourexaminer.com/past-papers/o-level-environmental-management-5014</loc><lastmod>2026-12-22</lastmod><priority>0.8</priority></url>
+  <url><loc>https://yourexaminer.com/past-papers/o-level-arabic-3180</loc><lastmod>2026-12-22</lastmod><priority>0.8</priority></url>
+  <url><loc>https://yourexaminer.com/past-papers/o-level-french-3015</loc><lastmod>2026-12-22</lastmod><priority>0.8</priority></url>
+  <url><loc>https://yourexaminer.com/past-papers/a-level-mathematics-9709</loc><lastmod>2026-12-22</lastmod><priority>0.8</priority></url>
+  <url><loc>https://yourexaminer.com/past-papers/a-level-physics-9702</loc><lastmod>2026-12-22</lastmod><priority>0.8</priority></url>
+  <url><loc>https://yourexaminer.com/past-papers/a-level-computer-science-9618</loc><lastmod>2026-12-22</lastmod><priority>0.8</priority></url>
+  <url><loc>https://yourexaminer.com/past-papers/a-level-chemistry-9701</loc><lastmod>2026-12-22</lastmod><priority>0.8</priority></url>
+  <url><loc>https://yourexaminer.com/past-papers/a-level-english-language-9093</loc><lastmod>2026-12-22</lastmod><priority>0.8</priority></url>
+  <url><loc>https://yourexaminer.com/past-papers/a-level-islamic-studies-9488</loc><lastmod>2026-12-22</lastmod><priority>0.8</priority></url>
+  <url><loc>https://yourexaminer.com/past-papers/a-level-urdu-9686</loc><lastmod>2026-12-22</lastmod><priority>0.8</priority></url>
+  <url><loc>https://yourexaminer.com/past-papers/a-level-business-9609</loc><lastmod>2026-12-22</lastmod><priority>0.8</priority></url>
+  <url><loc>https://yourexaminer.com/past-papers/a-level-accounting-9706</loc><lastmod>2026-12-22</lastmod><priority>0.8</priority></url>
+  <url><loc>https://yourexaminer.com/past-papers/a-level-economics-9708</loc><lastmod>2026-12-22</lastmod><priority>0.8</priority></url>
+  <url><loc>https://yourexaminer.com/past-papers/a-level-sociology-9699</loc><lastmod>2026-12-22</lastmod><priority>0.8</priority></url>
+  <url><loc>https://yourexaminer.com/past-papers/a-level-biology-9700</loc><lastmod>2026-12-22</lastmod><priority>0.8</priority></url>
+  <url><loc>https://yourexaminer.com/past-papers/a-level-psychology-9990</loc><lastmod>2026-12-22</lastmod><priority>0.8</priority></url>
+  <url><loc>https://yourexaminer.com/past-papers/a-level-further-mathematics-9231</loc><lastmod>2026-12-22</lastmod><priority>0.8</priority></url>
+  <url><loc>https://yourexaminer.com/past-papers/a-level-history-9489</loc><lastmod>2026-12-22</lastmod><priority>0.8</priority></url>
+  <url><loc>https://yourexaminer.com/past-papers/a-level-geography-9696</loc><lastmod>2026-12-22</lastmod><priority>0.8</priority></url>
+  <url><loc>https://yourexaminer.com/past-papers/a-level-literature-in-english-9695</loc><lastmod>2026-12-22</lastmod><priority>0.8</priority></url>
+  <url><loc>https://yourexaminer.com/past-papers/a-level-law-9084</loc><lastmod>2026-12-22</lastmod><priority>0.8</priority></url>
+  <url><loc>https://yourexaminer.com/past-papers/a-level-information-technology-9626</loc><lastmod>2026-12-22</lastmod><priority>0.8</priority></url>
+  <url><loc>https://yourexaminer.com/past-papers/a-level-global-perspectives-and-research-9239</loc><lastmod>2026-12-22</lastmod><priority>0.8</priority></url>
+  <url><loc>https://yourexaminer.com/past-papers/a-level-media-studies-9607</loc><lastmod>2026-12-22</lastmod><priority>0.8</priority></url>
+  <url><loc>https://yourexaminer.com/past-papers/a-level-travel-and-tourism-9395</loc><lastmod>2026-12-22</lastmod><priority>0.8</priority></url>
+  <url><loc>https://yourexaminer.com/notes/o-level-mathematics-d-4024</loc><lastmod>2026-12-22</lastmod><priority>0.7</priority></url>
+  <url><loc>https://yourexaminer.com/notes/o-level-physics-5054</loc><lastmod>2026-12-22</lastmod><priority>0.7</priority></url>
+  <url><loc>https://yourexaminer.com/notes/o-level-computer-science-2210</loc><lastmod>2026-12-22</lastmod><priority>0.7</priority></url>
+  <url><loc>https://yourexaminer.com/notes/o-level-chemistry-5070</loc><lastmod>2026-12-22</lastmod><priority>0.7</priority></url>
+  <url><loc>https://yourexaminer.com/notes/o-level-english-language-1123</loc><lastmod>2026-12-22</lastmod><priority>0.7</priority></url>
+  <url><loc>https://yourexaminer.com/notes/o-level-pakistan-studies-2059</loc><lastmod>2026-12-22</lastmod><priority>0.7</priority></url>
+  <url><loc>https://yourexaminer.com/notes/o-level-islamiyat-2058</loc><lastmod>2026-12-22</lastmod><priority>0.7</priority></url>
+  <url><loc>https://yourexaminer.com/notes/o-level-second-language-urdu-3248</loc><lastmod>2026-12-22</lastmod><priority>0.7</priority></url>
+  <url><loc>https://yourexaminer.com/notes/o-level-business-studies-7115</loc><lastmod>2026-12-22</lastmod><priority>0.7</priority></url>
+  <url><loc>https://yourexaminer.com/notes/o-level-commerce-7100</loc><lastmod>2026-12-22</lastmod><priority>0.7</priority></url>
+  <url><loc>https://yourexaminer.com/notes/o-level-accounting-7707</loc><lastmod>2026-12-22</lastmod><priority>0.7</priority></url>
+  <url><loc>https://yourexaminer.com/notes/o-level-economics-2281</loc><lastmod>2026-12-22</lastmod><priority>0.7</priority></url>
+  <url><loc>https://yourexaminer.com/notes/o-level-sociology-2251</loc><lastmod>2026-12-22</lastmod><priority>0.7</priority></url>
+  <url><loc>https://yourexaminer.com/notes/o-level-biology-5090</loc><lastmod>2026-12-22</lastmod><priority>0.7</priority></url>
+  <url><loc>https://yourexaminer.com/notes/o-level-additional-mathematics-4037</loc><lastmod>2026-12-22</lastmod><priority>0.7</priority></url>
+  <url><loc>https://yourexaminer.com/notes/o-level-history-2147</loc><lastmod>2026-12-22</lastmod><priority>0.7</priority></url>
+  <url><loc>https://yourexaminer.com/notes/o-level-geography-2217</loc><lastmod>2026-12-22</lastmod><priority>0.7</priority></url>
+  <url><loc>https://yourexaminer.com/notes/o-level-literature-in-english-2010</loc><lastmod>2026-12-22</lastmod><priority>0.7</priority></url>
+  <url><loc>https://yourexaminer.com/notes/o-level-global-perspectives-2069</loc><lastmod>2026-12-22</lastmod><priority>0.7</priority></url>
+  <url><loc>https://yourexaminer.com/notes/o-level-combined-science-5129</loc><lastmod>2026-12-22</lastmod><priority>0.7</priority></url>
+  <url><loc>https://yourexaminer.com/notes/o-level-statistics-4040</loc><lastmod>2026-12-22</lastmod><priority>0.7</priority></url>
+  <url><loc>https://yourexaminer.com/notes/o-level-environmental-management-5014</loc><lastmod>2026-12-22</lastmod><priority>0.7</priority></url>
+  <url><loc>https://yourexaminer.com/notes/o-level-arabic-3180</loc><lastmod>2026-12-22</lastmod><priority>0.7</priority></url>
+  <url><loc>https://yourexaminer.com/notes/o-level-french-3015</loc><lastmod>2026-12-22</lastmod><priority>0.7</priority></url>
+  <url><loc>https://yourexaminer.com/notes/a-level-mathematics-9709</loc><lastmod>2026-12-22</lastmod><priority>0.7</priority></url>
+  <url><loc>https://yourexaminer.com/notes/a-level-physics-9702</loc><lastmod>2026-12-22</lastmod><priority>0.7</priority></url>
+  <url><loc>https://yourexaminer.com/notes/a-level-computer-science-9618</loc><lastmod>2026-12-22</lastmod><priority>0.7</priority></url>
+  <url><loc>https://yourexaminer.com/notes/a-level-chemistry-9701</loc><lastmod>2026-12-22</lastmod><priority>0.7</priority></url>
+  <url><loc>https://yourexaminer.com/notes/a-level-english-language-9093</loc><lastmod>2026-12-22</lastmod><priority>0.7</priority></url>
+  <url><loc>https://yourexaminer.com/notes/a-level-islamic-studies-9488</loc><lastmod>2026-12-22</lastmod><priority>0.7</priority></url>
+  <url><loc>https://yourexaminer.com/notes/a-level-urdu-9686</loc><lastmod>2026-12-22</lastmod><priority>0.7</priority></url>
+  <url><loc>https://yourexaminer.com/notes/a-level-business-9609</loc><lastmod>2026-12-22</lastmod><priority>0.7</priority></url>
+  <url><loc>https://yourexaminer.com/notes/a-level-accounting-9706</loc><lastmod>2026-12-22</lastmod><priority>0.7</priority></url>
+  <url><loc>https://yourexaminer.com/notes/a-level-economics-9708</loc><lastmod>2026-12-22</lastmod><priority>0.7</priority></url>
+  <url><loc>https://yourexaminer.com/notes/a-level-sociology-9699</loc><lastmod>2026-12-22</lastmod><priority>0.7</priority></url>
+  <url><loc>https://yourexaminer.com/notes/a-level-biology-9700</loc><lastmod>2026-12-22</lastmod><priority>0.7</priority></url>
+  <url><loc>https://yourexaminer.com/notes/a-level-psychology-9990</loc><lastmod>2026-12-22</lastmod><priority>0.7</priority></url>
+  <url><loc>https://yourexaminer.com/notes/a-level-further-mathematics-9231</loc><lastmod>2026-12-22</lastmod><priority>0.7</priority></url>
+  <url><loc>https://yourexaminer.com/notes/a-level-history-9489</loc><lastmod>2026-12-22</lastmod><priority>0.7</priority></url>
+  <url><loc>https://yourexaminer.com/notes/a-level-geography-9696</loc><lastmod>2026-12-22</lastmod><priority>0.7</priority></url>
+  <url><loc>https://yourexaminer.com/notes/a-level-literature-in-english-9695</loc><lastmod>2026-12-22</lastmod><priority>0.7</priority></url>
+  <url><loc>https://yourexaminer.com/notes/a-level-law-9084</loc><lastmod>2026-12-22</lastmod><priority>0.7</priority></url>
+  <url><loc>https://yourexaminer.com/notes/a-level-information-technology-9626</loc><lastmod>2026-12-22</lastmod><priority>0.7</priority></url>
+  <url><loc>https://yourexaminer.com/notes/a-level-global-perspectives-and-research-9239</loc><lastmod>2026-12-22</lastmod><priority>0.7</priority></url>
+  <url><loc>https://yourexaminer.com/notes/a-level-media-studies-9607</loc><lastmod>2026-12-22</lastmod><priority>0.7</priority></url>
+  <url><loc>https://yourexaminer.com/notes/a-level-travel-and-tourism-9395</loc><lastmod>2026-12-22</lastmod><priority>0.7</priority></url>
+  <url><loc>https://yourexaminer.com/about</loc><lastmod>2027-01-01</lastmod><priority>0.9</priority></url>
+  <url><loc>https://yourexaminer.com/o-level-past-papers</loc><lastmod>2026-12-22</lastmod><priority>.5</priority></url>
+  <url><loc>https://yourexaminer.com/a-level-past-papers</loc><lastmod>2026-12-22</lastmod><priority>.5</priority></url>
+  <url><loc>https://yourexaminer.com/papa-cambridge-past-papers</loc><lastmod>2026-12-22</lastmod><priority>.5</priority></url>
   <url><loc>https://yourexaminer.com/ibcc-equivalence-calculator</loc><lastmod>2026-12-22</lastmod><priority>.5</priority></url>
   <url><loc>https://yourexaminer.com/o-level-subjects</loc><lastmod>2026-12-22</lastmod><priority>.5</priority></url>
   <url><loc>https://yourexaminer.com/a-level-subjects</loc><lastmod>2026-12-22</lastmod><priority>.5</priority></url>
-  <url><loc>https://yourexaminer.com/o-level-syllabus</loc><lastmod>2027-01-01</lastmod><priority>.5</priority></url>
+  <url><loc>https://yourexaminer.com/o-level-syllabus</loc><lastmod>2026-12-22</lastmod><priority>.5</priority></url>
   <url><loc>https://yourexaminer.com/a-level-syllabus</loc><lastmod>2026-12-22</lastmod><priority>.5</priority></url>
   <url><loc>https://yourexaminer.com/today</loc><lastmod>2026-12-22</lastmod><priority>.5</priority></url>
   <url><loc>https://yourexaminer.com/cards</loc><lastmod>2026-12-22</lastmod><priority>.5</priority></url>
   <url><loc>https://yourexaminer.com/target</loc><lastmod>2026-12-22</lastmod><priority>.5</priority></url>
   <url><loc>https://yourexaminer.com/mistakes</loc><lastmod>2026-12-22</lastmod><priority>.5</priority></url>
-  <url><loc>https://yourexaminer.com/privacy</loc><lastmod>2027-01-01</lastmod><priority>.5</priority></url>
-  <url><loc>https://yourexaminer.com/terms</loc><lastmod>2027-01-01</lastmod><priority>.5</priority></url>
-  <url><loc>https://yourexaminer.com/past-papers/igcse-mathematics-0580</loc><lastmod>2027-01-01</lastmod><priority>0.8</priority></url>
-  <url><loc>https://yourexaminer.com/past-papers/igcse-additional-mathematics-0606</loc><lastmod>2027-01-01</lastmod><priority>0.8</priority></url>
-  <url><loc>https://yourexaminer.com/past-papers/igcse-international-mathematics-0607</loc><lastmod>2027-01-01</lastmod><priority>0.8</priority></url>
-  <url><loc>https://yourexaminer.com/past-papers/igcse-physics-0625</loc><lastmod>2027-01-01</lastmod><priority>0.8</priority></url>
-  <url><loc>https://yourexaminer.com/past-papers/igcse-chemistry-0620</loc><lastmod>2027-01-01</lastmod><priority>0.8</priority></url>
-  <url><loc>https://yourexaminer.com/past-papers/igcse-biology-0610</loc><lastmod>2027-01-01</lastmod><priority>0.8</priority></url>
-  <url><loc>https://yourexaminer.com/past-papers/igcse-combined-science-0653</loc><lastmod>2027-01-01</lastmod><priority>0.8</priority></url>
-  <url><loc>https://yourexaminer.com/past-papers/igcse-coordinated-sciences-0654</loc><lastmod>2027-01-01</lastmod><priority>0.8</priority></url>
-  <url><loc>https://yourexaminer.com/past-papers/igcse-computer-science-0478</loc><lastmod>2027-01-01</lastmod><priority>0.8</priority></url>
-  <url><loc>https://yourexaminer.com/past-papers/igcse-ict-0417</loc><lastmod>2027-01-01</lastmod><priority>0.8</priority></url>
-  <url><loc>https://yourexaminer.com/past-papers/igcse-business-0264</loc><lastmod>2027-01-01</lastmod><priority>0.8</priority></url>
-  <url><loc>https://yourexaminer.com/past-papers/igcse-economics-0455</loc><lastmod>2027-01-01</lastmod><priority>0.8</priority></url>
-  <url><loc>https://yourexaminer.com/past-papers/igcse-accounting-0452</loc><lastmod>2027-01-01</lastmod><priority>0.8</priority></url>
-  <url><loc>https://yourexaminer.com/past-papers/igcse-first-language-english-0500</loc><lastmod>2027-01-01</lastmod><priority>0.8</priority></url>
-  <url><loc>https://yourexaminer.com/past-papers/igcse-english-as-a-second-language-0510</loc><lastmod>2027-01-01</lastmod><priority>0.8</priority></url>
-  <url><loc>https://yourexaminer.com/past-papers/igcse-literature-in-english-0475</loc><lastmod>2027-01-01</lastmod><priority>0.8</priority></url>
-  <url><loc>https://yourexaminer.com/past-papers/igcse-history-0470</loc><lastmod>2027-01-01</lastmod><priority>0.8</priority></url>
-  <url><loc>https://yourexaminer.com/past-papers/igcse-geography-0460</loc><lastmod>2027-01-01</lastmod><priority>0.8</priority></url>
-  <url><loc>https://yourexaminer.com/past-papers/igcse-sociology-0495</loc><lastmod>2027-01-01</lastmod><priority>0.8</priority></url>
-  <url><loc>https://yourexaminer.com/past-papers/igcse-environmental-management-0680</loc><lastmod>2027-01-01</lastmod><priority>0.8</priority></url>
-  <url><loc>https://yourexaminer.com/past-papers/igcse-islamiyat-0493</loc><lastmod>2027-01-01</lastmod><priority>0.8</priority></url>
-  <url><loc>https://yourexaminer.com/past-papers/igcse-pakistan-studies-0448</loc><lastmod>2027-01-01</lastmod><priority>0.8</priority></url>
-  <url><loc>https://yourexaminer.com/past-papers/igcse-urdu-0539</loc><lastmod>2027-01-01</lastmod><priority>0.8</priority></url>
-  <url><loc>https://yourexaminer.com/past-papers/igcse-travel-and-tourism-0471</loc><lastmod>2027-01-01</lastmod><priority>0.8</priority></url>
-  <url><loc>https://yourexaminer.com/past-papers/igcse-global-perspectives-0457</loc><lastmod>2027-01-01</lastmod><priority>0.8</priority></url>
-  <url><loc>https://yourexaminer.com/past-papers/igcse-french-0520</loc><lastmod>2027-01-01</lastmod><priority>0.8</priority></url>
-  <url><loc>https://yourexaminer.com/past-papers/igcse-arabic-as-a-foreign-language-0544</loc><lastmod>2027-01-01</lastmod><priority>0.8</priority></url>
-  <url><loc>https://yourexaminer.com/past-papers/igcse-first-language-arabic-0508</loc><lastmod>2027-01-01</lastmod><priority>0.8</priority></url>
-  <url><loc>https://yourexaminer.com/igcse-past-papers</loc><lastmod>2027-01-01</lastmod><priority>0.9</priority></url>
+  <url><loc>https://yourexaminer.com/privacy</loc><lastmod>2026-12-22</lastmod><priority>.5</priority></url>
+  <url><loc>https://yourexaminer.com/terms</loc><lastmod>2026-12-22</lastmod><priority>.5</priority></url>
+  <url><loc>https://yourexaminer.com/past-papers/igcse-mathematics-0580</loc><lastmod>2026-12-23</lastmod><priority>0.8</priority></url>
+  <url><loc>https://yourexaminer.com/past-papers/igcse-additional-mathematics-0606</loc><lastmod>2026-12-23</lastmod><priority>0.8</priority></url>
+  <url><loc>https://yourexaminer.com/past-papers/igcse-international-mathematics-0607</loc><lastmod>2026-12-23</lastmod><priority>0.8</priority></url>
+  <url><loc>https://yourexaminer.com/past-papers/igcse-physics-0625</loc><lastmod>2026-12-23</lastmod><priority>0.8</priority></url>
+  <url><loc>https://yourexaminer.com/past-papers/igcse-chemistry-0620</loc><lastmod>2026-12-23</lastmod><priority>0.8</priority></url>
+  <url><loc>https://yourexaminer.com/past-papers/igcse-biology-0610</loc><lastmod>2026-12-23</lastmod><priority>0.8</priority></url>
+  <url><loc>https://yourexaminer.com/past-papers/igcse-combined-science-0653</loc><lastmod>2026-12-23</lastmod><priority>0.8</priority></url>
+  <url><loc>https://yourexaminer.com/past-papers/igcse-coordinated-sciences-0654</loc><lastmod>2026-12-23</lastmod><priority>0.8</priority></url>
+  <url><loc>https://yourexaminer.com/past-papers/igcse-computer-science-0478</loc><lastmod>2026-12-23</lastmod><priority>0.8</priority></url>
+  <url><loc>https://yourexaminer.com/past-papers/igcse-ict-0417</loc><lastmod>2026-12-23</lastmod><priority>0.8</priority></url>
+  <url><loc>https://yourexaminer.com/past-papers/igcse-business-0264</loc><lastmod>2026-12-23</lastmod><priority>0.8</priority></url>
+  <url><loc>https://yourexaminer.com/past-papers/igcse-economics-0455</loc><lastmod>2026-12-23</lastmod><priority>0.8</priority></url>
+  <url><loc>https://yourexaminer.com/past-papers/igcse-accounting-0452</loc><lastmod>2026-12-23</lastmod><priority>0.8</priority></url>
+  <url><loc>https://yourexaminer.com/past-papers/igcse-first-language-english-0500</loc><lastmod>2026-12-23</lastmod><priority>0.8</priority></url>
+  <url><loc>https://yourexaminer.com/past-papers/igcse-english-as-a-second-language-0510</loc><lastmod>2026-12-23</lastmod><priority>0.8</priority></url>
+  <url><loc>https://yourexaminer.com/past-papers/igcse-literature-in-english-0475</loc><lastmod>2026-12-23</lastmod><priority>0.8</priority></url>
+  <url><loc>https://yourexaminer.com/past-papers/igcse-history-0470</loc><lastmod>2026-12-23</lastmod><priority>0.8</priority></url>
+  <url><loc>https://yourexaminer.com/past-papers/igcse-geography-0460</loc><lastmod>2026-12-23</lastmod><priority>0.8</priority></url>
+  <url><loc>https://yourexaminer.com/past-papers/igcse-sociology-0495</loc><lastmod>2026-12-23</lastmod><priority>0.8</priority></url>
+  <url><loc>https://yourexaminer.com/past-papers/igcse-environmental-management-0680</loc><lastmod>2026-12-23</lastmod><priority>0.8</priority></url>
+  <url><loc>https://yourexaminer.com/past-papers/igcse-islamiyat-0493</loc><lastmod>2026-12-23</lastmod><priority>0.8</priority></url>
+  <url><loc>https://yourexaminer.com/past-papers/igcse-pakistan-studies-0448</loc><lastmod>2026-12-23</lastmod><priority>0.8</priority></url>
+  <url><loc>https://yourexaminer.com/past-papers/igcse-urdu-0539</loc><lastmod>2026-12-23</lastmod><priority>0.8</priority></url>
+  <url><loc>https://yourexaminer.com/past-papers/igcse-travel-and-tourism-0471</loc><lastmod>2026-12-23</lastmod><priority>0.8</priority></url>
+  <url><loc>https://yourexaminer.com/past-papers/igcse-global-perspectives-0457</loc><lastmod>2026-12-23</lastmod><priority>0.8</priority></url>
+  <url><loc>https://yourexaminer.com/past-papers/igcse-french-0520</loc><lastmod>2026-12-23</lastmod><priority>0.8</priority></url>
+  <url><loc>https://yourexaminer.com/past-papers/igcse-arabic-as-a-foreign-language-0544</loc><lastmod>2026-12-23</lastmod><priority>0.8</priority></url>
+  <url><loc>https://yourexaminer.com/past-papers/igcse-first-language-arabic-0508</loc><lastmod>2026-12-23</lastmod><priority>0.8</priority></url>
+  <url><loc>https://yourexaminer.com/igcse-past-papers</loc><lastmod>2026-12-23</lastmod><priority>0.9</priority></url>
   <url><loc>https://yourexaminer.com/igcse</loc><lastmod>2026-12-23</lastmod><priority>0.8</priority></url>
-  <url><loc>https://yourexaminer.com/igcse-syllabus</loc><lastmod>2027-01-01</lastmod><priority>0.7</priority></url>
+  <url><loc>https://yourexaminer.com/igcse-syllabus</loc><lastmod>2026-12-23</lastmod><priority>0.7</priority></url>
   <url><loc>https://yourexaminer.com/edexcel-igcse-past-papers</loc><lastmod>2026-12-23</lastmod><priority>0.7</priority></url>
-  <url><loc>https://yourexaminer.com/exam-timetable-2027</loc><lastmod>2027-01-01</lastmod><priority>0.9</priority></url>
-  <url><loc>https://yourexaminer.com/o-level-result-date</loc><lastmod>2027-01-01</lastmod><priority>0.9</priority></url>
+  <url><loc>https://yourexaminer.com/exam-timetable-2027</loc><lastmod>2026-12-23</lastmod><priority>0.9</priority></url>
+  <url><loc>https://yourexaminer.com/o-level-result-date</loc><lastmod>2026-12-23</lastmod><priority>0.9</priority></url>
   <url><loc>https://yourexaminer.com/private-candidates</loc><lastmod>2026-12-23</lastmod><priority>0.7</priority></url>
   <url><loc>https://yourexaminer.com/o-level-means-which-class</loc><lastmod>2026-12-23</lastmod><priority>0.8</priority></url>
   <url><loc>https://yourexaminer.com/a-level-equivalence-calculator</loc><lastmod>2026-12-23</lastmod><priority>0.8</priority></url>
@@ -164,33 +165,33 @@
   <url><loc>https://yourexaminer.com/formula-sheets/a-level-physics-9702</loc><lastmod>2026-12-23</lastmod><priority>0.7</priority></url>
   <url><loc>https://yourexaminer.com/igcse-periodic-table</loc><lastmod>2026-12-23</lastmod><priority>0.9</priority></url>
   <url><loc>https://yourexaminer.com/o-level-english-writing</loc><lastmod>2026-12-23</lastmod><priority>0.7</priority></url>
-  <url><loc>https://yourexaminer.com/o-level-questions</loc><lastmod>2027-01-01</lastmod><priority>0.7</priority></url>
+  <url><loc>https://yourexaminer.com/o-level-questions</loc><lastmod>2026-12-23</lastmod><priority>0.7</priority></url>
   <url><loc>https://yourexaminer.com/a-level-questions</loc><lastmod>2026-12-23</lastmod><priority>0.7</priority></url>
-  <url><loc>https://yourexaminer.com/o-level-kya-hai</loc><lastmod>2027-01-01</lastmod><priority>0.7</priority></url>
-  <url><loc>https://yourexaminer.com/igcse-uae</loc><lastmod>2027-01-01</lastmod><priority>0.7</priority></url>
-  <url><loc>https://yourexaminer.com/igcse-saudi-arabia</loc><lastmod>2027-01-01</lastmod><priority>0.7</priority></url>
-  <url><loc>https://yourexaminer.com/igcse-qatar</loc><lastmod>2027-01-01</lastmod><priority>0.7</priority></url>
-  <url><loc>https://yourexaminer.com/igcse-kuwait</loc><lastmod>2027-01-01</lastmod><priority>0.7</priority></url>
-  <url><loc>https://yourexaminer.com/igcse-oman</loc><lastmod>2027-01-01</lastmod><priority>0.7</priority></url>
-  <url><loc>https://yourexaminer.com/igcse-bahrain</loc><lastmod>2027-01-01</lastmod><priority>0.7</priority></url>
+  <url><loc>https://yourexaminer.com/o-level-kya-hai</loc><lastmod>2026-12-23</lastmod><priority>0.7</priority></url>
+  <url><loc>https://yourexaminer.com/igcse-uae</loc><lastmod>2026-12-23</lastmod><priority>0.7</priority></url>
+  <url><loc>https://yourexaminer.com/igcse-saudi-arabia</loc><lastmod>2026-12-23</lastmod><priority>0.7</priority></url>
+  <url><loc>https://yourexaminer.com/igcse-qatar</loc><lastmod>2026-12-23</lastmod><priority>0.7</priority></url>
+  <url><loc>https://yourexaminer.com/igcse-kuwait</loc><lastmod>2026-12-23</lastmod><priority>0.7</priority></url>
+  <url><loc>https://yourexaminer.com/igcse-oman</loc><lastmod>2026-12-23</lastmod><priority>0.7</priority></url>
+  <url><loc>https://yourexaminer.com/igcse-bahrain</loc><lastmod>2026-12-23</lastmod><priority>0.7</priority></url>
   <url><loc>https://yourexaminer.com/university-guide</loc><lastmod>2026-12-23</lastmod><priority>0.7</priority></url>
-  <url><loc>https://yourexaminer.com/find-a-tutor</loc><lastmod>2027-01-01</lastmod><priority>0.7</priority></url>
-  <url><loc>https://yourexaminer.com/be-my-examiner-alternative</loc><lastmod>2027-01-01</lastmod><priority>0.7</priority></url>
-  <url><loc>https://yourexaminer.com/what-came-up/o-level-maths-4024</loc><lastmod>2027-01-01</lastmod><priority>0.8</priority></url>
-  <url><loc>https://yourexaminer.com/what-came-up/o-level-physics-5054</loc><lastmod>2027-01-01</lastmod><priority>0.8</priority></url>
-  <url><loc>https://yourexaminer.com/what-came-up/o-level-chemistry-5070</loc><lastmod>2027-01-01</lastmod><priority>0.8</priority></url>
-  <url><loc>https://yourexaminer.com/what-came-up/o-level-biology-5090</loc><lastmod>2027-01-01</lastmod><priority>0.8</priority></url>
-  <url><loc>https://yourexaminer.com/what-came-up/o-level-pakistan-studies-2059</loc><lastmod>2027-01-01</lastmod><priority>0.8</priority></url>
-  <url><loc>https://yourexaminer.com/what-came-up/o-level-islamiyat-2058</loc><lastmod>2027-01-01</lastmod><priority>0.8</priority></url>
-  <url><loc>https://yourexaminer.com/what-came-up/o-level-computer-science-2210</loc><lastmod>2027-01-01</lastmod><priority>0.8</priority></url>
-  <url><loc>https://yourexaminer.com/what-came-up/o-level-economics-2281</loc><lastmod>2027-01-01</lastmod><priority>0.8</priority></url>
-  <url><loc>https://yourexaminer.com/what-came-up/igcse-maths-0580</loc><lastmod>2027-01-01</lastmod><priority>0.8</priority></url>
-  <url><loc>https://yourexaminer.com/what-came-up/a-level-maths-9709</loc><lastmod>2027-01-01</lastmod><priority>0.8</priority></url>
-  <url><loc>https://yourexaminer.com/what-came-up/a-level-physics-9702</loc><lastmod>2027-01-01</lastmod><priority>0.8</priority></url>
-  <url><loc>https://yourexaminer.com/what-came-up/a-level-chemistry-9701</loc><lastmod>2027-01-01</lastmod><priority>0.8</priority></url>
-  <url><loc>https://yourexaminer.com/what-came-up</loc><lastmod>2027-01-01</lastmod><priority>0.9</priority></url>
-  <url><loc>https://yourexaminer.com/grade-thresholds</loc><lastmod>2027-01-01</lastmod><priority>0.9</priority></url>
-  <url><loc>https://yourexaminer.com/ar/igcse</loc><lastmod>2027-01-01</lastmod><priority>0.8</priority></url>
+  <url><loc>https://yourexaminer.com/find-a-tutor</loc><lastmod>2026-12-23</lastmod><priority>0.7</priority></url>
+  <url><loc>https://yourexaminer.com/be-my-examiner-alternative</loc><lastmod>2026-12-23</lastmod><priority>0.7</priority></url>
+  <url><loc>https://yourexaminer.com/what-came-up/o-level-maths-4024</loc><lastmod>2026-12-23</lastmod><priority>0.8</priority></url>
+  <url><loc>https://yourexaminer.com/what-came-up/o-level-physics-5054</loc><lastmod>2026-12-23</lastmod><priority>0.8</priority></url>
+  <url><loc>https://yourexaminer.com/what-came-up/o-level-chemistry-5070</loc><lastmod>2026-12-23</lastmod><priority>0.8</priority></url>
+  <url><loc>https://yourexaminer.com/what-came-up/o-level-biology-5090</loc><lastmod>2026-12-23</lastmod><priority>0.8</priority></url>
+  <url><loc>https://yourexaminer.com/what-came-up/o-level-pakistan-studies-2059</loc><lastmod>2026-12-23</lastmod><priority>0.8</priority></url>
+  <url><loc>https://yourexaminer.com/what-came-up/o-level-islamiyat-2058</loc><lastmod>2026-12-23</lastmod><priority>0.8</priority></url>
+  <url><loc>https://yourexaminer.com/what-came-up/o-level-computer-science-2210</loc><lastmod>2026-12-23</lastmod><priority>0.8</priority></url>
+  <url><loc>https://yourexaminer.com/what-came-up/o-level-economics-2281</loc><lastmod>2026-12-23</lastmod><priority>0.8</priority></url>
+  <url><loc>https://yourexaminer.com/what-came-up/igcse-maths-0580</loc><lastmod>2026-12-23</lastmod><priority>0.8</priority></url>
+  <url><loc>https://yourexaminer.com/what-came-up/a-level-maths-9709</loc><lastmod>2026-12-23</lastmod><priority>0.8</priority></url>
+  <url><loc>https://yourexaminer.com/what-came-up/a-level-physics-9702</loc><lastmod>2026-12-23</lastmod><priority>0.8</priority></url>
+  <url><loc>https://yourexaminer.com/what-came-up/a-level-chemistry-9701</loc><lastmod>2026-12-23</lastmod><priority>0.8</priority></url>
+  <url><loc>https://yourexaminer.com/what-came-up</loc><lastmod>2026-12-23</lastmod><priority>0.9</priority></url>
+  <url><loc>https://yourexaminer.com/grade-thresholds</loc><lastmod>2026-12-23</lastmod><priority>0.9</priority></url>
+  <url><loc>https://yourexaminer.com/ar/igcse</loc><lastmod>2026-12-23</lastmod><priority>0.8</priority></url>
   <url><loc>https://yourexaminer.com/notes/a-level-business-9609/investment-appraisal</loc><lastmod>2027-01-01</lastmod><priority>0.7</priority></url>
   <url><loc>https://yourexaminer.com/notes/a-level-business-9609/ratio-analysis</loc><lastmod>2027-01-01</lastmod><priority>0.7</priority></url>
   <url><loc>https://yourexaminer.com/notes/a-level-computer-science-9618/assembly-language</loc><lastmod>2027-01-01</lastmod><priority>0.7</priority></url>
@@ -278,6 +279,11 @@
   <url><loc>https://yourexaminer.com/notes/o-level-accounting-7707/depreciation-and-disposal</loc><lastmod>2027-01-01</lastmod><priority>0.7</priority></url>
   <url><loc>https://yourexaminer.com/notes/o-level-accounting-7707/bank-reconciliation</loc><lastmod>2027-01-01</lastmod><priority>0.7</priority></url>
   <url><loc>https://yourexaminer.com/notes/o-level-accounting-7707/irrecoverable-debts</loc><lastmod>2027-01-01</lastmod><priority>0.7</priority></url>
+  <url><loc>https://yourexaminer.com/notes/o-level-computer-science-2210/key-notes</loc><lastmod>2027-01-01</lastmod><priority>0.7</priority></url>
+  <url><loc>https://yourexaminer.com/notes/o-level-mathematics-d-4024/key-notes</loc><lastmod>2027-01-01</lastmod><priority>0.7</priority></url>
+  <url><loc>https://yourexaminer.com/notes/o-level-physics-5054/key-notes</loc><lastmod>2027-01-01</lastmod><priority>0.7</priority></url>
+  <url><loc>https://yourexaminer.com/notes/o-level-chemistry-5070/key-notes</loc><lastmod>2027-01-01</lastmod><priority>0.7</priority></url>
+  <url><loc>https://yourexaminer.com/notes/o-level-biology-5090/key-notes</loc><lastmod>2027-01-01</lastmod><priority>0.7</priority></url>
   <url><loc>https://yourexaminer.com/practice-papers/o-level-physics-5054</loc><lastmod>2027-01-01</lastmod><priority>0.8</priority></url>
   <url><loc>https://yourexaminer.com/practice-papers/o-level-chemistry-5070</loc><lastmod>2027-01-01</lastmod><priority>0.8</priority></url>
   <url><loc>https://yourexaminer.com/practice-papers/o-level-biology-5090</loc><lastmod>2027-01-01</lastmod><priority>0.8</priority></url>
@@ -325,6 +331,9 @@
   <url><loc>https://yourexaminer.com/practice-papers/o-level-arabic-3180</loc><lastmod>2027-01-01</lastmod><priority>0.8</priority></url>
   <url><loc>https://yourexaminer.com/practice-papers/o-level-french-3015</loc><lastmod>2027-01-01</lastmod><priority>0.8</priority></url>
   <url><loc>https://yourexaminer.com/practice-papers</loc><lastmod>2027-01-01</lastmod><priority>0.9</priority></url>
+  <url><loc>https://yourexaminer.com/practice-papers/o-level-physics-5054/paper-1</loc><lastmod>2027-01-01</lastmod><priority>0.9</priority></url>
+  <url><loc>https://yourexaminer.com/practice-papers/o-level-physics-5054/paper-2</loc><lastmod>2027-01-01</lastmod><priority>0.9</priority></url>
+  <url><loc>https://yourexaminer.com/practice-papers/o-level-physics-5054/paper-4</loc><lastmod>2027-01-01</lastmod><priority>0.9</priority></url>
   <url><loc>https://yourexaminer.com/past-papers/2026</loc><lastmod>2027-01-01</lastmod><priority>0.8</priority></url>
   <url><loc>https://yourexaminer.com/past-papers/2025</loc><lastmod>2027-01-01</lastmod><priority>0.8</priority></url>
   <url><loc>https://yourexaminer.com/past-papers/2024</loc><lastmod>2027-01-01</lastmod><priority>0.8</priority></url>
@@ -336,11 +345,7 @@
   <url><loc>https://yourexaminer.com/past-papers/2018</loc><lastmod>2027-01-01</lastmod><priority>0.6</priority></url>
   <url><loc>https://yourexaminer.com/cambridge-syllabus-changes</loc><lastmod>2027-01-01</lastmod><priority>0.8</priority></url>
   <url><loc>https://yourexaminer.com/revision-plan-2027</loc><lastmod>2027-01-01</lastmod><priority>0.8</priority></url>
-  <url><loc>https://yourexaminer.com/topical-past-papers</loc><lastmod>2027-01-01</lastmod><priority>0.9</priority></url>
-  <url><loc>https://yourexaminer.com/solved-past-papers</loc><lastmod>2027-01-01</lastmod><priority>0.9</priority></url>
-  <url><loc>https://yourexaminer.com/guess-papers</loc><lastmod>2027-01-01</lastmod><priority>0.9</priority></url>
-  <url><loc>https://yourexaminer.com/about</loc><lastmod>2027-01-01</lastmod><priority>0.9</priority></url>
-  <url><loc>https://yourexaminer.com/practice-papers/o-level-physics-5054/paper-1</loc><lastmod>2027-01-01</lastmod><priority>0.9</priority></url>
-  <url><loc>https://yourexaminer.com/practice-papers/o-level-physics-5054/paper-2</loc><lastmod>2027-01-01</lastmod><priority>0.9</priority></url>
-  <url><loc>https://yourexaminer.com/practice-papers/o-level-physics-5054/paper-4</loc><lastmod>2027-01-01</lastmod><priority>0.9</priority></url>
+  <url><loc>https://yourexaminer.com/topical-past-papers</loc><lastmod>2026-12-31</lastmod><priority>0.9</priority></url>
+  <url><loc>https://yourexaminer.com/solved-past-papers</loc><lastmod>2026-12-31</lastmod><priority>0.9</priority></url>
+  <url><loc>https://yourexaminer.com/guess-papers</loc><lastmod>2026-12-31</lastmod><priority>0.9</priority></url>
 </urlset>

@@ -1,0 +1,196 @@
+O5054 | 2026 to 2028
+## 1 Motion, forces and energy
+# 1.1 Measurement
+- Length: ruler, tape or micrometer. Volume: measuring cylinder, or displacement for an odd shape. Time: clock or digital timer.
+- For a small distance or a short time, measure many and divide. Example: time 20 swings of a pendulum, then divide by 20.
+- **Scalar**: size only (distance, speed, time, mass, energy, temperature). **Vector**: size and direction (displacement, velocity, acceleration, force, weight, momentum, field strength).
+- Two vectors at right angles: draw them to scale, or use Pythagoras for the size and tan for the direction.
+! Giving a vector answer without its direction.
+# 1.2 Motion
+= v = s ÷ t | speed = distance ÷ time
+= a = Δv ÷ Δt | acceleration, in m/s²
+= average speed | total distance ÷ total time
+- **Velocity** is the change in displacement per unit time. Deceleration is a negative acceleration.
+- Distance–time graph: the gradient is speed. Speed–time graph: the gradient is acceleration and the area is distance.
+- Near the Earth, free fall is about 9.8 m/s².
+! Averaging two speeds. Use total distance over total time.
+# 1.3 Mass and weight
+- **Mass** is the amount of matter in an object, in kg. It resists a change in motion and is the same everywhere.
+- **Weight** is the force of gravity on a mass, in newtons. Measure it with a force meter.
+= W = mg | g is in N/kg, and is the same number as the acceleration of free fall
+# 1.4 Density
+= ρ = m ÷ V | kg/m³ or g/cm³
+- Liquid: weigh an empty cylinder, add the liquid, weigh again, read the volume. Odd solid that sinks: find the volume by the water it pushes up.
+# 1.5 Forces
+= F = ma | resultant force = mass × acceleration
+= k = F ÷ x | spring constant = load ÷ extension
+= moment = F × d | d is the perpendicular distance from the pivot
+- No resultant force: the object stays at rest or keeps a steady speed in a straight line.
+- Newton's third law: when A pushes B, B pushes A with an equal and opposite force. The two forces act on **different** objects.
+- Falling in air: drag grows with speed. When drag equals weight, the speed stays constant. This is **terminal velocity**.
+- Stopping distance = thinking distance + braking distance. Tiredness, alcohol and speed change thinking. Speed, load, tyres, brakes and a wet road change braking.
+- The load–extension graph is a straight line up to the **limit of proportionality**.
+- In a circle the force points to the centre. More speed, more mass or a smaller radius needs more force.
+- Balanced object: total clockwise moment = total anticlockwise moment about the same point, and no resultant force.
+- **Centre of gravity**: the point where all the weight seems to act. Low centre and wide base means stable. Find it for a card by hanging it from several holes with a plumb line.
+! Using the spring's full length in place of its extension.
+# 1.6 Momentum
+= p = mv | kg m/s
+= FΔt = Δ(mv) | impulse = change in momentum
+= F = Δp ÷ Δt | resultant force = rate of change of momentum
+- Total momentum before = total momentum after, if no outside force acts. Give one direction a minus sign.
+- Airbags and crumple zones make the crash last longer, so the force is smaller.
+# 1.7 Energy, work and power
+= Eₖ = ½mv² | kinetic energy
+= ΔEₚ = mgΔh | change in gravitational potential energy
+= W = Fd | work done = energy transferred
+= P = W ÷ t = ΔE ÷ t | power, in watts
+= efficiency = useful output ÷ total input × 100% | works for energy or power
+- Energy is never made or destroyed. It moves between stores: kinetic, gravitational, chemical, elastic, nuclear, electrostatic and internal.
+- It is transferred by forces, by electric currents, by heating and by waves.
+- Fuel power station: boiler makes steam, steam turns a turbine, the turbine turns a generator.
+- Renewable: wind, waves, tides, hydroelectric, solar, geothermal, biofuel. Non-renewable: fossil fuels and nuclear fuel. Compare them on cost, reliability, size and harm to the environment.
+! Forgetting to square v in ½mv².
+# 1.8 Pressure
+= p = F ÷ A | pascals, N/m²
+= Δp = ρgΔh | change of pressure with depth in a liquid
+- Liquid pressure acts in all directions, at right angles to a surface. Deeper and denser both mean more pressure.
+- A mercury barometer: the height of the column shows atmospheric pressure. Above the mercury is a vacuum.
+? A 1200 kg car goes from 10 m/s to 25 m/s in 6.0 s. Find the resultant force. | a = 15 ÷ 6.0 = 2.5 m/s². F = 1200 × 2.5 = 3000 N.
+? Find the pressure from 4.0 m of water, density 1000 kg/m³. | 1000 × 9.8 × 4.0 = 39 200 Pa, about 39 kPa.
+## 2 Thermal physics
+# 2.1 Kinetic particle model
+- Solid: close, regular, vibrating. Liquid: close, random, sliding past each other. Gas: far apart, random and fast.
+- Higher temperature means the particles have more kinetic energy on average. At **absolute zero**, −273 °C, they have the least.
+- Gas pressure: particles hit the walls, and each hit gives a small force on the area.
+- Heat a gas in a fixed volume: faster particles, harder and more frequent hits, higher pressure.
+= p₁V₁ = p₂V₂ | fixed mass of gas at constant temperature
+= T (K) = θ (°C) + 273 | kelvin from Celsius
+# 2.2 Thermal properties
+- Things expand when heated because particles move further apart. Gases expand most, solids least. Leave gaps in bridges and rails. A liquid-in-glass thermometer uses expansion.
+= c = ΔE ÷ (mΔθ) | specific heat capacity, J/(kg °C)
+- Measure c with an electric heater, a joulemeter, a thermometer and a balance. Insulate the block, or the result is too high.
+- While a pure substance melts or boils the temperature stays the same. The energy, called **latent heat**, pulls particles apart.
+- **Boiling** happens at one temperature, all through the liquid, with bubbles. **Evaporation** happens at any temperature, only at the surface.
+- Evaporation cools: the fastest particles leave, so the average energy left is lower. It is faster when hot, windy or spread out.
+! Saying the particles themselves expand. Only the spaces grow.
+# 2.3 Transfer of thermal energy
+- **Conduction**: vibrations pass from particle to particle. Metals are best because free electrons carry energy too.
+- **Convection**: a heated fluid expands, becomes less dense and rises. Cooler fluid sinks to take its place.
+- **Radiation**: infrared waves. It needs no medium. Dull black surfaces absorb and emit best. Shiny white ones reflect best.
+- Hotter and larger surfaces emit more each second.
+- Uses: metal pan with a plastic handle, heater placed low in a room, trapped air as insulation.
+? How much energy heats 0.50 kg of water by 40 °C? c = 4200 J/(kg °C). | 0.50 × 4200 × 40 = 84 000 J.
+? 300 cm³ of gas at 100 kPa is squeezed to 120 cm³ at the same temperature. New pressure? | 100 × 300 ÷ 120 = 250 kPa.
+## 3 Waves
+# 3.1 General properties of waves
+= v = fλ | speed = frequency × wavelength
+- Waves carry energy, not matter. **Wavelength**: distance between two neighbouring crests. **Frequency**: waves each second, in hertz. **Amplitude**: greatest distance from the rest position.
+- **Transverse**: vibration at right angles to the travel (light, water, all electromagnetic waves). **Longitudinal**: vibration along the travel (sound).
+- Reflection, refraction (speed changes, so direction can change) and diffraction (spreading through a gap or round an edge). Diffraction is greatest when the gap is about one wavelength.
+! Measuring amplitude from trough to crest. That is twice the amplitude.
+# 3.2 Light
+- Reflection: angle of incidence = angle of reflection, both from the **normal**. A plane mirror image is the same size, the same distance behind, upright and virtual.
+= n = sin i ÷ sin r | refractive index, going from air into the material
+= sin c = 1 ÷ n | critical angle
+- **Total internal reflection** needs two things: light in the denser material, and an angle greater than the critical angle. Optical fibres use it.
+- A converging lens brings parallel rays to the focus. Draw two rays: one parallel to the axis then through the focus, one straight through the centre.
+- **Real image**: rays meet, can be shown on a screen. **Virtual image**: rays only seem to come from it. A magnifying glass has the object inside the focal length.
+= magnification = image length ÷ object length | no unit
+- Short sight: a diverging lens. Long sight: a converging lens.
+- A prism splits white light: red, orange, yellow, green, blue, indigo, violet. Red bends least and has the longest wavelength. Violet bends most.
+# 3.3 Electromagnetic spectrum
+- Longest wavelength to shortest: radio, microwave, infrared, visible, ultraviolet, X-ray, gamma. Frequency goes the other way.
+- All travel at 3.0 × 10⁸ m/s in a vacuum.
+- Uses: radio for broadcasts, microwaves for satellites and phones, infrared for heaters and remote controls, ultraviolet for security marking, X-rays for scans, gamma for sterilising and treating cancer.
+- Harm: microwaves heat tissue inside, infrared burns skin, ultraviolet damages skin and eyes, X-rays and gamma cause mutations.
+# 3.4 Sound
+- Made by something vibrating. It moves as **compressions** (particles close) and **rarefactions** (particles spread). It cannot cross a vacuum.
+- People hear about 20 Hz to 20 000 Hz. Above 20 kHz is **ultrasound**.
+- Larger amplitude is louder. Higher frequency is higher pitch.
+- About 330 to 350 m/s in air. Faster in liquids, fastest in solids.
+- Echo depth: the sound goes there and back, so halve the distance. Ultrasound is used for scans, cleaning and sonar.
+? Sonar hears an echo after 0.40 s. Sound travels at 1500 m/s in the sea. How deep is it? | 1500 × 0.40 = 600 m there and back, so the depth is 300 m.
+? Glass has n = 1.5. Find its critical angle. | sin c = 1 ÷ 1.5 = 0.667, so c = 42°.
+## 4 Electricity and magnetism
+# 4.1 Simple magnetism
+- Like poles repel, unlike poles attract. Only **repulsion** proves that both are magnets.
+- Soft iron is easy to magnetise and loses it easily: use it for electromagnets. Steel keeps its magnetism: use it for permanent magnets.
+- Field lines go from N to S. Closer lines mean a stronger field. Plot them with a small compass.
+# 4.2 Electrical quantities
+= I = Q ÷ t | current, in amperes
+= E = W ÷ Q | e.m.f.: work done by the source to move one coulomb round the whole circuit
+= V = W ÷ Q | p.d.: work done by one coulomb passing through a component
+= R = V ÷ I | resistance, in ohms
+- Rubbing moves **electrons** only. The object that gains them becomes negative.
+- Electric field: a region where a charge feels a force. Lines go from positive to negative.
+- Conventional current goes from + to −. Electrons go the other way.
+- Ammeter in series. Voltmeter in parallel.
+- A longer wire has more resistance. A thicker wire has less. R is proportional to length and inversely proportional to area.
+- I–V graphs: fixed resistor, a straight line through zero. Filament lamp, a curve that flattens because it gets hot. Diode, current one way only.
+! Saying positive charges moved when a rod is rubbed.
+# 4.3 Electric circuits
+- Series: the same current everywhere, and the p.d.s add to the supply. R = R₁ + R₂.
+- Parallel: the same p.d. across each branch, and the branch currents add up.
+= 1/R = 1/R₁ + 1/R₂ | two resistors in parallel
+= R₁ ÷ R₂ = V₁ ÷ V₂ | potential divider
+- Thermistor (NTC): hotter, less resistance. LDR: brighter, less resistance. Both work as input sensors in a potential divider.
+# 4.4 Practical electricity
+= P = IV | power
+= E = IVt | energy
+= energy in kWh = power in kW × time in hours | then multiply by the cost of one unit
+- Hazards: damaged insulation, hot cables, damp, too many plugs on one socket.
+- A fuse or trip switch cuts the circuit when the current is too large. Choose a fuse just above the normal current.
+- Switch and fuse go in the **live** wire, so the appliance is not live when off.
+- Earth wire: if the live touches a metal case, a large current flows to earth and blows the fuse. Double-insulated appliances do not need one.
+# 4.5 Electromagnetic effects
+- Move a wire or change a field through a coil and an e.m.f. is **induced**. Faster, stronger magnet or more turns gives more.
+- The induced current opposes the change that made it.
+- A.c. generator: a coil turns in a field, with **slip rings** and brushes. D.c. motor: a current-carrying coil turns, with a **split-ring commutator** that reverses the current every half turn.
+- Straight wire: circular field lines. Solenoid: a field like a bar magnet.
+- Force on a wire: left-hand rule. First finger field, second finger current, thumb motion.
+- More turning effect in a motor: more turns, more current, stronger field.
+= Vₚ ÷ Vₛ = Nₚ ÷ Nₛ | transformer: p.d. ratio = turns ratio
+- A transformer needs a.c.: a changing field in the core induces the output. High voltage in power lines means low current, so less energy is lost as heat.
+! Writing "the current goes through the core". The core carries the magnetic field.
+# 4.6 Oscilloscope
+- p.d. = height in divisions × Y-gain. Time = width in divisions × timebase. Frequency = 1 ÷ time of one wave.
+? A 2.0 kW heater runs for 3 hours. One unit costs Rs 50. Find the cost. | 2.0 × 3 = 6 kWh. 6 × 50 = Rs 300.
+? A transformer has 1000 primary turns and 50 secondary turns. The input is 240 V. Find the output. | 240 × 50 ÷ 1000 = 12 V.
+## 5 Nuclear physics
+# 5.1 The nuclear model of the atom
+- Alpha particles fired at thin foil: most went straight through (mostly empty space), a few turned (positive nucleus), very few came back (tiny, dense nucleus with most of the mass).
+- **Proton number Z**: protons. **Nucleon number A**: protons + neutrons. Neutrons = A − Z.
+- **Isotopes**: atoms of the same element with the same number of protons but different numbers of neutrons.
+# 5.2 Radioactivity
+- Background radiation comes from radon gas, rocks and buildings, food and drink, and cosmic rays. Take it away from every reading.
+- Decay is **random** and **spontaneous**: you cannot predict which nucleus or when, and nothing outside changes it.
+- **Alpha**: 2 protons and 2 neutrons. Most ionising. Stopped by paper.
+- **Beta**: a fast electron from the nucleus. Medium. Stopped by a few millimetres of aluminium.
+- **Gamma**: an electromagnetic wave. Least ionising. Reduced by thick lead. Not turned by fields, because it has no charge.
+- Alpha decay: A goes down 4, Z goes down 2. Beta decay: A stays, Z goes up 1.
+- **Fission**: a large nucleus such as uranium-235 takes in a neutron and splits, giving energy and more neutrons. Control rods absorb neutrons, the moderator slows them, the coolant takes heat away.
+- **Fusion**: small nuclei join. It powers stars.
+- **Half-life**: the time for half the nuclei of an isotope in a sample to decay.
+- Choosing an isotope: smoke alarm, alpha with a long half-life. Paper thickness, beta with a long half-life. Sterilising and cancer treatment, gamma.
+- Safety: short time, long distance, shielding.
+! Forgetting to subtract background before finding a half-life.
+? A count rate falls from 640 to 80 counts/min in 24 hours, background removed. Find the half-life. | 640 to 320 to 160 to 80 is 3 half-lives. 24 ÷ 3 = 8 hours.
+? Radium-226 (Z = 88) gives out an alpha particle. What are the new A and Z? | A = 222, Z = 86.
+## 6 Space physics
+# 6.1 Earth and the Solar System
+- Earth spins once in about 24 hours: day and night. It goes round the Sun in about 365 days, and its tilt gives the seasons. The Moon goes round Earth in about a month.
+- Order: Mercury, Venus, Earth, Mars, Jupiter, Saturn, Uranus, Neptune. The inner four are small and rocky. The outer four are large and gaseous.
+= v = 2πr ÷ T | average orbital speed
+- The Sun's gravity keeps planets in orbit. Further out, its gravity is weaker and planets move more slowly.
+- Sunlight takes about 500 s to reach Earth.
+# 6.2 Stars and the Universe
+- The Sun is a medium star, mostly hydrogen and helium. Hydrogen fuses into helium and gives out energy.
+- **Light-year**: the distance light travels in a vacuum in one year.
+- Birth of a star: gas and dust pulled in by gravity, then a protostar, then a stable star where the inward pull of gravity balances the outward pressure of the hot gas.
+- Small star: red giant, planetary nebula, white dwarf. Large star: red supergiant, supernova, then a neutron star or black hole.
+- Our galaxy, the Milky Way, is about 100 000 light-years across.
+- **Redshift**: light from a galaxy moving away has a longer wavelength. Further galaxies show more, so the Universe is expanding. This supports the Big Bang.
+! Calling a light-year a time. It is a distance.
+? Why does a stable star not collapse? | The outward pressure of its hot gas balances the inward pull of gravity.
+? Earth's orbit has a radius of 1.5 × 10¹¹ m and takes 3.2 × 10⁷ s. Find its speed. | 2π × 1.5 × 10¹¹ ÷ 3.2 × 10⁷ = 2.9 × 10⁴ m/s.

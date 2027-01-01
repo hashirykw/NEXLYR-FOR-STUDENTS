@@ -1,0 +1,173 @@
+O4024 | 2025 to 2027
+## 1 Number
+# 1.1 Types of number
+- **Prime**: exactly two factors. 1 is not prime, 2 is the only even one. **Irrational**: cannot be written as a fraction, such as π and √2. The **reciprocal** of a is 1/a.
+- Write both numbers as products of primes. HCF: lowest power of each shared prime. LCM: highest power of every prime.
+# 1.2 Sets
+- A ∪ B: in A or B or both. A ∩ B: in both. A′: not in A. ∈: is a member. ⊆: is a subset. ∅: empty. n(A): how many.
+= n(A ∪ B) = n(A) + n(B) − n(A ∩ B) | so the overlap is not counted twice
+- Fill a Venn diagram from the middle outwards.
+# 1.3 Powers and roots
+- Know squares and roots up to 15² = 225, and the cubes of 1, 2, 3, 4, 5 and 10.
+# 1.4 Fractions, decimals and percentages
+- Recurring decimal: let x = 0.1818..., so 100x = 18.1818..., 99x = 18, x = 2/11.
+# 1.5 and 1.6 Ordering and the four operations
+- To compare, change everything to decimals. Order of working: brackets, powers, × and ÷, + and −.
+- To divide by a fraction, multiply by its reciprocal. Change mixed numbers to improper fractions first.
+# 1.7 Indices
+= aᵐ × aⁿ = aᵐ⁺ⁿ | add the powers
+= aᵐ ÷ aⁿ = aᵐ⁻ⁿ | subtract
+= (aᵐ)ⁿ = aᵐⁿ | multiply
+= a⁰ = 1, a⁻ⁿ = 1/aⁿ | zero and negative
+= a^{m/n} = (ⁿ√a)ᵐ | root first, then power
+# 1.8 Standard form
+- A × 10ⁿ with 1 ≤ A < 10. To add, make the powers the same first.
+# 1.9 and 1.10 Estimation and limits of accuracy
+- To estimate, round each number to 1 significant figure.
+- Bounds: go half a unit each way. 8.4 cm to 1 d.p. means 8.35 ≤ x < 8.45.
+- Largest a ÷ b is upper a ÷ lower b. Largest a − b is upper a − lower b.
+# 1.11 and 1.12 Ratio, proportion and rates
+- Share in a ratio: add the parts, find one part, multiply.
+= speed = distance ÷ time | change minutes to hours by ÷ 60
+# 1.13 Percentages
+= % change = change ÷ original × 100 | always over the original
+= simple interest I = PRT ÷ 100 | same each year
+= compound: total = P(1 + r/100)ⁿ | interest on interest
+- Reverse: a price after 15% off is 85% of the original, so divide by 0.85.
+# 1.14 to 1.16 Calculator, time and money
+- 2 h 30 min is 2.5 h, not 2.3 h. Keep full figures until the last line. Paper 1 has no calculator.
+# 1.17 Exponential growth and decay
+- Multiply by (1 + r/100) each time for growth, (1 − r/100) for decay.
+# 1.18 Surds
+- √(ab) = √a × √b. Simplify with the largest square factor: √72 = 6√2. Rationalise by multiplying top and bottom: 1/(3 + √2) needs (3 − √2).
+! Taking a reverse percentage off the new price.
+? A shirt costs Rs 2040 after a 15% discount. Find the original price. | 2040 ÷ 0.85 = Rs 2400.
+? Simplify 6/√3. | 6√3 ÷ 3 = 2√3.
+? Find 27^{2/3}. | Cube root is 3, squared is 9.
+## 2 Algebra and graphs
+# 2.1 and 2.2 Expressions, expanding and factorising
+- Put negative numbers in brackets when you substitute.
+- Factorise in this order: common factor, difference of squares, then quadratic or grouping.
+= a² − b² = (a + b)(a − b) | difference of two squares
+= (a + b)² = a² + 2ab + b² | perfect square
+= x² + bx + c = (x + b/2)² − (b/2)² + c | completing the square
+# 2.3 Algebraic fractions
+- Factorise before you cancel. Cancel factors, never single terms. To add, use a common denominator.
+# 2.4 Indices
+- Same base on both sides: make the powers equal. 2ˣ = 32 gives x = 5.
+# 2.5 Equations
+= x = (−b ± √(b² − 4ac)) ÷ 2a | the quadratic formula, given in the paper
+- Simultaneous: match the coefficients, then add or subtract.
+- Subject appears twice: collect those terms on one side, factorise, divide.
+# 2.6 Inequalities
+- Solve like an equation, but **turn the sign round** when you multiply or divide by a negative. Open circle for < or >, filled for ≤ or ≥. On a graph, broken line for < or >, solid for ≤ or ≥.
+# 2.7 Sequences
+- Same first difference d: nth term is dn + (first term − d). Same second difference: an² with a = half of it. Same ratio: a power.
+# 2.8 Proportion
+- y ∝ x² means y = kx². y inversely proportional to x means y = k/x. Find k first.
+# 2.9 Graphs in practical situations
+- Distance–time: gradient is speed. Speed–time: gradient is acceleration, area is distance.
+# 2.10 and 2.11 Graphs and sketches
+- Draw a smooth curve through the points. For a gradient on a curve, draw a tangent and use two points far apart on it.
+- y = ax² + bx + c: U shape if a > 0. y = a(x − h)² + k turns at (h, k). y = a/x never touches the axes. y = aˣ goes through (0, 1).
+- To solve with a graph, rearrange so one side is the curve you drew, then draw the other side as a line.
+# 2.12 Functions
+- fg(x) means do g first, then f. Inverse: write y = f(x), make x the subject, swap the letter.
+! Cancelling across a plus sign, such as (x + 3)/3.
+? Solve 7 − 2x < 1. | −2x < −6, so x > 3.
+? Find the nth term of 5, 8, 11, 14. | 3n + 2.
+? f(x) = 3x − 4. Find f⁻¹(x). | (x + 4) ÷ 3.
+## 3 Coordinate geometry
+# 3.1 to 3.3 Coordinates, lines and gradient
+= m = (y₂ − y₁) ÷ (x₂ − x₁) | gradient
+# 3.4 Length and midpoint
+= length = √((x₂ − x₁)² + (y₂ − y₁)²) | learn it, it is not given
+= midpoint = ((x₁ + x₂)/2, (y₁ + y₂)/2) | the average of each
+# 3.5 Equation of a line
+- y = mx + c: gradient m, crosses the y-axis at c. Find m, put in one point, find c.
+# 3.6 and 3.7 Parallel and perpendicular
+- Parallel: same gradient. Perpendicular: m₁ × m₂ = −1, so turn it over and change the sign.
+- Perpendicular bisector: through the midpoint, with the perpendicular gradient.
+! Reading the gradient of 2y = 6x + 1 as 6. Divide by 2 first.
+? Find the line perpendicular to y = 2x + 1 through (4, 3). | Gradient −½. 3 = −2 + c, c = 5. y = −½x + 5.
+## 4 Geometry
+# 4.1 to 4.3 Terms, constructions and scale drawings
+- Use compasses to draw a triangle from three sides and leave the arcs showing.
+- **Bearing**: three figures, clockwise from north. The way back is 180° more or less.
+# 4.4 Similarity
+- Same angles, sides in the same ratio. Length factor k, area factor k², volume factor k³.
+# 4.5 Symmetry
+- Order of rotation: how many times a shape fits itself in one full turn. Solids have planes and axes of symmetry.
+# 4.6 Angles
+- On a line 180°. At a point 360°. Triangle 180°. Quadrilateral 360°. Parallel lines: corresponding equal, alternate equal, co-interior add to 180°.
+= sum of interior angles = (n − 2) × 180° | polygon with n sides
+= exterior angle = 360° ÷ n | regular polygon
+# 4.7 and 4.8 Circle theorems
+- Angle in a semicircle is 90°. Tangent and radius meet at 90°. Angle at the centre is twice the angle at the circumference. Angles in the same segment are equal. Opposite angles of a cyclic quadrilateral add to 180°. Alternate segment theorem.
+- Equal chords are the same distance from the centre. The perpendicular bisector of a chord goes through the centre. Tangents from one point are equal.
+! Giving the angle without the reason. The reason has its own mark.
+? Two similar bottles are 10 cm and 15 cm high. The small one holds 240 ml. What does the large one hold? | k = 1.5, k³ = 3.375. 240 × 3.375 = 810 ml.
+? The interior angle of a regular polygon is 156°. How many sides? | Exterior is 24°. 360 ÷ 24 = 15.
+## 5 Mensuration
+# 5.1 Units
+- 1 m² = 10 000 cm². 1 m³ = 1 000 000 cm³. 1 litre = 1000 cm³. 1 cm³ = 1 ml.
+# 5.2 Area and perimeter
+= parallelogram = bh | height at right angles
+= trapezium = ½(a + b)h | learn this one
+# 5.3 Circles, arcs and sectors
+= arc = θ/360 × 2πr | part of the circumference
+= sector = θ/360 × πr² | part of the area
+- Perimeter of a sector is the arc plus **two radii**.
+# 5.4 Surface area and volume
+= prism or cylinder = area of cross-section × length | volume
+= pyramid or cone = ⅓ × base area × height | volume
+= sphere: V = 4/3 πr³, A = 4πr² | given in the paper
+= cone curved area = πrl | l is the slant height
+# 5.5 Compound shapes
+- Split into simple parts. Frustum: big cone take away small cone. Do not count faces that are stuck together.
+! Using the vertical height of a cone for the slant height.
+? Find the perimeter of a sector with radius 6 cm and angle 60°. | Arc = 2π cm. Perimeter = 12 + 2π = 18.3 cm.
+## 6 Trigonometry
+# 6.1 and 6.2 Right-angled triangles
+= a² + b² = c² | c is the longest side
+= sin = opp/hyp, cos = adj/hyp, tan = opp/adj | learn these
+- Elevation is up from the horizontal, depression is down from it. Angles to 1 decimal place.
+# 6.3 Any triangle
+= a/sin A = b/sin B = c/sin C | a side and its opposite angle are known
+= a² = b² + c² − 2bc cos A | two sides and the angle between, or three sides
+= area = ½ab sin C | C is between a and b
+- The sine rule can give two angles: θ and 180° − θ.
+# 6.4 Trigonometry in 3D
+- Draw the right-angled triangle on its own. Angle between a line and a plane: between the line and its shadow on the plane.
+! Calculator in radians. Check for a small D.
+? In a triangle b = 7, c = 5, A = 60°. Find a. | 49 + 25 − 35 = 39. a = 6.24.
+## 7 Transformations and vectors
+# 7.1 Transformations
+- Reflection: the mirror line. Rotation: angle, direction, centre. Translation: a vector. Enlargement: scale factor and centre. Negative factor: the other side of the centre and upside down.
+# 7.2 and 7.3 Vectors and magnitude
+= |a| = √(x² + y²) | length of a vector
+# 7.4 Vector geometry
+- AB = b − a, from position vectors. One vector is a multiple of another: they are parallel. Parallel and sharing a point: the points are on one straight line.
+! Describing a rotation without its centre.
+? A is (1, 2) and B is (7, 10). Find |AB|. | (6, 8), so √(36 + 64) = 10.
+## 8 Probability
+# 8.1 and 8.2 Basics and expected frequency
+- From 0 to 1. P(not A) = 1 − P(A). Relative frequency = times it happened ÷ number of trials. Expected = probability × trials.
+# 8.3 Combined events
+- Along the branches multiply, between branches add. Without replacement the second denominator goes down by 1.
+! Forgetting that "one of each" can happen in two orders.
+? A bag has 5 red and 3 blue. Two are taken without replacement. Find P(one of each). | 2 × 5/8 × 3/7 = 30/56 = 15/28.
+## 9 Statistics
+# 9.1 and 9.2 Data and reading charts
+- To compare two sets, give one average and one spread, and say what each means in the story.
+# 9.3 Averages and spread
+- Mean: total ÷ how many. Median: middle when in order. Mode: most common. Range: largest − smallest.
+= estimated mean = Σ(midpoint × frequency) ÷ Σfrequency | grouped data
+# 9.4 and 9.5 Charts and scatter diagrams
+- Pie chart angle = frequency ÷ total × 360°. The line of best fit follows the trend with points on both sides. Do not trust it outside the data.
+# 9.6 Cumulative frequency
+- Plot at the **upper end** of each class. Median at n/2, quartiles at n/4 and 3n/4. Interquartile range = upper − lower quartile.
+# 9.7 Histograms
+= frequency density = frequency ÷ class width | area of the bar is the frequency
+! Plotting cumulative frequency at the midpoint.
+? A class 20 < t ≤ 35 has frequency 24. Find the frequency density. | 24 ÷ 15 = 1.6.
