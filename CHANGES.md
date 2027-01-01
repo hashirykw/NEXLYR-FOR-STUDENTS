@@ -6,6 +6,9 @@ Newest first. Every change that goes live is added here. No passwords, keys, ban
 
 ### Live
 
+**Sign-up is faster (20:43)**
+- The site no longer waits for the welcome email to finish sending, which took about 7 seconds. The email still goes out right away.
+
 **Payment accounts are live (20:40)**
 - The fees page, sign-up and student billing show the two payment accounts, Easypaisa first, then JazzCash, each with a Copy button.
 - The admin home page now shows papers waiting to be marked by hand.
