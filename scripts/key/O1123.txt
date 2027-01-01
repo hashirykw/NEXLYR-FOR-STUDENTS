@@ -2,7 +2,7 @@ O1123 | 2027 to 2028
 ## Paper 1, Section A: one story
 # What the paper asks
 - Paper 1 Reading: 2 hours, 50 marks, half of the whole grade. Text A is a story of about 900 words, Text B is about 550 to 600 words. No dictionary.
-- Question 1 is comprehension (16), question 2 is the writer's language (9), question 3a is the summary (10), question 3b is a short response (5).
+- Question 1 is comprehension (16), question 2 is the writer's language (9), question 3a is the summary (20: 10 for the points, 10 for the writing), question 3b is a short response (5).
 # Explicit and implicit meaning
 - **Explicit**: it is written there. Find it and give it.
 - **Implicit**: it is hinted. Look at what people do, say and notice, then say what it shows.
@@ -16,7 +16,7 @@ O1123 | 2027 to 2028
 # Summary, no more than 150 words
 - Underline the exact focus in the question. Number each point in the text that fits it. Leave out examples, repeats and opinions that were not asked for.
 - Write it in continuous sentences, in your own words, in an order that makes sense. Join points: "as well as", "which", "while".
-- 10 marks: the right points, and clear, well-ordered writing.
+- 20 marks: 10 for the right points, and 10 for clear, well-ordered writing in your own words.
 # Short response
 - It asks what the writer feels or thinks. Give the attitude, and prove it with a detail from the text.
 ! Going over 150 words, or starting with "In this passage the writer says".
