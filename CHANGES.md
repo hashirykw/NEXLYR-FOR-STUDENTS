@@ -54,6 +54,7 @@ Newest first. Every change that goes live is added here. No passwords, keys, ban
 - Global Perspectives: O Level 2069 and A Level 9239, the written paper of each.
 - O Level Literature in English 2010: both papers for the 2027 set texts. Old texts are printed, and for modern texts the student uses their own copy.
 - A Level Literature in English 9695: all four papers for the 2027 set texts, with two unseen texts that we wrote.
+- A Level Travel and Tourism 9395: papers 1, 3 and 4, with our own places, campaigns and data. Paper 2 is coursework.
 - Every question, number and drawing is our own, written for the current syllabus. Nothing is copied from Cambridge.
 - Each paper has a full mark scheme, a print version with answer lines, and a print version with the mark scheme. Paper 1 marks itself.
 - Estimated grade thresholds on every paper, marked "Our estimate, not official" and based on the June 2026 thresholds. Type a mark to see the estimated grade.
