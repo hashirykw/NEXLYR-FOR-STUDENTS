@@ -41,6 +41,7 @@ Finish a syllabus topic by topic in syllabus order. Do 2 chapters with their car
 - Keep the April mock exam papers out of here until the mock is over.
 
 ## Log (newest first)
+- 2 Jan 2027: A9702 1, 4 to 7, 11 to 16, 18 to 25. Physics 9702 is now complete. Checked against the 2025 to 2027 syllabus file. Next: A9618, then the order above.
 - 2 Jan 2027: A9709 1.2 to 1.4, 1.6, 2 and 3 (Papers 2 and 3 share chapters), 4.2, 4.3, 4.5, 5.1 to 5.4, 6. Maths 9709 is now complete. Checked against the 2026 to 2027 syllabus file. Mock papers are kept in a private repository, never here.
 - 2 Jan 2027: O2210 2, 3, 4, 5, 6. Computer Science 2210 is now complete. Checked against the 2026 to 2028 syllabus file. Next: A9709, A9702, then the order above.
 - 2 Jan 2027: O4024 1, 2.1 to 2.4, 2.6 to 2.12, 3, 4.1 to 4.5, 6.1, 6.4, 7, 9. Maths 4024 is now complete. Checked against the 2025 to 2027 syllabus file. Look at every drawing: a quadratic was upside down and only the eye caught it. In `eqs`, wrap a line that has sup or sub in a span, or a gap shows.
