@@ -41,6 +41,7 @@ Finish a syllabus topic by topic in syllabus order. Do 2 chapters with their car
 - Keep the April mock exam papers out of here until the mock is over.
 
 ## Log (newest first)
+- 2 Jan 2027: O4024 1, 2.1 to 2.4, 2.6 to 2.12, 3, 4.1 to 4.5, 6.1, 6.4, 7, 9. Maths 4024 is now complete. Checked against the 2025 to 2027 syllabus file. Look at every drawing: a quadratic was upside down and only the eye caught it. In `eqs`, wrap a line that has sup or sub in a span, or a gap shows.
 - 2 Jan 2027: O5090 1, 2, 4, 7, 8, 12 to 16, 18, 19. Biology 5090 is now complete. Checked against the 2026 to 2028 syllabus file.
 - 2 Jan 2027: O5070 1, 2.1 to 2.3, 5, 6.1, 6.3, 6.4, 8, 10, 11, 12. Chemistry 5070 is now complete. Checked against the 2026 to 2028 syllabus file.
 - 2 Jan 2027: O5054 1.1, 1.3, 3.2, 3.3, 3.4, 4.1, 4.4, 4.6, 5, 6. Physics 5054 is now complete. Checked against the 2026 to 2028 syllabus file. `byN` in chap-kit puts chapters in syllabus order, `curve` draws a graph from a function.
