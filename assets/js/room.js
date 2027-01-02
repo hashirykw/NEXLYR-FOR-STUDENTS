@@ -28,7 +28,8 @@
     $$("textarea", room).forEach((t) => { t.value = M.a[t.dataset.i] || ""; grow(t); }); nav(); side(); if (M.done) reveal(); return; }
 
   // ── a Cambridge paper. Nothing is copied to this site or passed through it. PastPapers.co lets its files show inside other pages, so those sit in a frame here, with credit.
-  // PapaCambridge refuses to be framed (it answers 403), so what only it has opens there in a new tab. Don't try to get round that.
+  // PapaCambridge refuses to be framed (it answers 403), so a file only it has opens there straight from the press: no in-between screen (HASHIR, 2 Jan 2027). Don't try to get round that.
+  // PastPapers.co names: 2018 to 2025 "2023-May-June/5054_s23_qp_22.pdf", up to 2017 "2015/2015 Jun/5054_s15_qp_22.pdf", 2026 "2026-May-June/5054 Physics June 2026 Question Paper  22.pdf" with two spaces. D.t is the subject's name in the 2026 files.
   // assets/papers/<subject>.json says which files exist. To stop showing papers in the page, set PAPERS_INSIDE: false in config.js: every paper becomes a link.
   const INSIDE = (window.NX_CONFIG || {}).PAPERS_INSIDE !== false, PAPA = "https://pastpapers.papacambridge.com/", BACK = "https://pastpapers.co/caie/", ses0 = ses || sub.x[0], K = ses0[0], yy = K.slice(2, 4), sea = { m: "s", o: "w", f: "m" }[K[4]];
   const ua = navigator.userAgent, phone = /Android|iPhone|iPad|iPod/i.test(ua) || (/Mac/.test(ua) && navigator.maxTouchPoints > 1) || navigator.pdfViewerEnabled === false;
@@ -46,30 +47,40 @@
     const hasMs = DOCS.some((d) => d[0] === "ms"); let view = ["read", "both", "sit"].includes(qs("v")) ? qs("v") : "read"; if (view === "both" && !hasMs) view = "read";
     document.title = `${name} ${code} Paper ${cur.n}, ${ses0[1]} · YourExaminer`; $("#rmH p").textContent = `${ses0[1]}, Paper ${cur.n}`;
     // ── one window onto a file
-    const y = +K.slice(0, 4), inside = INSIDE && D.b && y > 2017 && y < 2026 && K !== "2020f", dir = D.b ? `${D.b}/${y}-${{ m: "May-June", o: "Oct-Nov", f: y === 2022 ? "Feb-March" : "March" }[K[4]]}/` : "";
+    const y = +K.slice(0, 4), inside = INSIDE && !!D.b && K !== "2020f" && (y < 2026 || !!D.t), dir = !inside ? "" : y < 2018 ? `${D.b}/${y}/${y} ${{ m: "Jun", o: "Nov", f: "Mar" }[K[4]]}/` : `${D.b}/${y}-${{ m: "May-June", o: "Oct-Nov", f: y === 2022 ? "Feb-March" : "March" }[K[4]]}/`;
+    const LONG = { qp: "Question Paper", ms: "Mark Scheme", er: "Examiner Report", gt: "Grade Thresholds", in: "Insert", ci: "Confidential Instructions" }, long = (x) => (inside && y > 2025 && LONG[x.t] ? `${D.f} ${D.t} ${K[4] === "f" ? "March" : "June"} ${y} ${LONG[x.t]}${x.n ? "  " + x.n : ""}.pdf` : "");
     const papa = (f) => PAPA + "directories/CAIE/CAIE-pastpapers/upload/" + encodeURIComponent(f), goog = (u) => "https://docs.google.com/viewer?embedded=true&url=" + encodeURIComponent(u), up = {};
     // phones can't draw a PDF inside a page by themselves, so Google's viewer draws it there
     const ways = (u) => (phone ? [goog(u)] : [u + "#navpanes=0&view=FitH", goog(u)]);
-    const ask = (f) => up[f] || (up[f] = Promise.race([fetch(`/api/paper?f=${encodeURIComponent(f)}${inside ? "&d=" + encodeURIComponent(dir) : ""}`).then((r) => r.json()).catch(() => ({})), new Promise((ok) => setTimeout(ok, 4000, {}))]));
+    const ask = (x, f = x.f, g = long(x)) => up[f] || (up[f] = Promise.race([fetch(`/api/paper?f=${encodeURIComponent(f)}${inside ? "&d=" + encodeURIComponent(dir) : ""}${g ? "&g=" + encodeURIComponent(g) : ""}`).then((r) => r.json()).catch(() => ({})), new Promise((ok) => setTimeout(ok, 4000, {}))]).then((z) => { up[f].b = z.b; return z; }));
+    const out_ = (x) => !inside || (up[x.f] || {}).b === 0, away = (u) => { const w = window.open(u, "_blank"); if (w) w.opener = null; else location.href = u; };
     const pane = (el, first) => {
-      let d = DOCS.find((x) => x[0] === first) || DOCS[0], at = 0, run = 0; el.className = "pdf"; el.innerHTML = `<div class="pdf-t" role="group" aria-label="Choose a document">${DOCS.map((x, i) => `<button type="button" data-d="${i}">${x[1]}</button>`).join("")}</div><div class="pdf-b full"></div><p class="pf-by"></p>`;
-      const body = $(".pdf-b", el), by = $(".pf-by", el);
-      const card = (h, p, u) => { body.innerHTML = u ? `<div class="pf"><a class="pf-c" href="${u}" target="_blank" rel="noopener"><span>${esc(name)} ${code}</span><h2>${h}</h2><p>${p}</p><em>${d[2].n ? `Paper ${esc(cur.n)}, ` : ""}${esc(ses0[1])}<i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></em></a></div>` : `<div class="pf"><div class="pf-c"><span>${esc(name)} ${code}</span><h2>${h}</h2><p>${p}</p></div></div>`; };
-      const draw = async () => { const me = ++run, f = d[2].f; $$("[data-d]", el).forEach((b) => b.setAttribute("aria-pressed", DOCS[+b.dataset.d] === d)); by.hidden = true;
-        if (view === "sit" && d[0] === "ms" && !M.done) { card("Not yet.", "The mark scheme opens once you finish. It works better that way."); $(".pf", body).insertAdjacentHTML("beforeend", `<p><a class="link" href="${href(cur.n, "both")}">Show the mark scheme beside the paper instead</a></p>`); return; }
-        body.innerHTML = '<p class="pf-w">Opening the file.</p>'; const r = await ask(f); if (me !== run) return; by.hidden = false;
-        const u = BACK + dir + encodeURIComponent(f), W = inside && r.b !== 0 ? ways(u) : [];
-        if (at < W.length) { by.innerHTML = `<span>${d[1]} shown from <a href="https://pastpapers.co/" target="_blank" rel="noopener">PastPapers.co</a>. It belongs to Cambridge.</span><a href="${papa(f)}" target="_blank" rel="noopener">Open on PapaCambridge</a><button type="button" data-nx>Not showing?</button>`;
-          const i = document.createElement("iframe"); i.title = `${name} ${code}, ${d[1]} ${d[2].n}, ${ses0[1]}`; i.src = W[at]; i.allow = "fullscreen"; i.onload = () => i.classList.add("in"); body.append(i); return; }
-        by.innerHTML = `<span>${d[1]} from <a href="${PAPA}papers/caie/${D.u}" target="_blank" rel="noopener">PapaCambridge</a>. It belongs to Cambridge.</span>${W.length ? '<button type="button" data-nx>Show it here again</button>' : ""}`;
-        if (r.a === 0) card("This file is down.", "Neither site has it right now. Try another paper from the list, or come back later."); else card(`Open the ${d[1].toLowerCase()}`, `It opens on PapaCambridge in a new tab.${view === "sit" ? " Your clock and answers stay here." : ""}`, papa(f)); };
-      const open = (x) => { d = x; at = 0; draw(); };
-      el.addEventListener("click", (e) => { const t = e.target.closest("[data-d]"); if (t) open(DOCS[+t.dataset.d]); if (e.target.closest("[data-nx]")) { at = at >= (phone ? 1 : 2) ? 0 : at + 1; draw(); } if (view === "sit" && e.target.closest("a.pf-c") && d[0] === "qp") go(); }); open(d); return { open: (t) => open(DOCS.find((x) => x[0] === t) || DOCS[0]) };
+      let d = DOCS.find((x) => x[0] === first) || DOCS[0], at = 0, run = 0; el.className = "pdf"; el.innerHTML = '<div class="pdf-t" role="group" aria-label="Choose a document"></div><div class="pdf-b full"></div><p class="pf-by"></p>';
+      const body = $(".pdf-b", el), by = $(".pf-by", el), wait = (x) => view === "sit" && x[0] === "ms" && !M.done;
+      // a file that can't show here is a plain link, so the press itself opens it
+      const tabs = () => { $(".pdf-t", el).innerHTML = DOCS.map((x, i) => (out_(x[2]) && !wait(x) ? `<a href="${papa(x[2].f)}" target="_blank" rel="noopener" data-o="${x[0]}">${x[1]}</a>` : `<button type="button" data-d="${i}" aria-pressed="${x === d}">${x[1]}</button>`)).join(""); };
+      const card = (h, p) => { el.classList.add("sm"); body.innerHTML = `<div class="pf"><div class="pf-c"><span>${esc(name)} ${code}</span><h2>${h}</h2><p>${p}</p></div></div>`; };
+      const bare = () => { el.classList.add("sm", "bare"); body.innerHTML = ""; by.hidden = false; by.innerHTML = `<span>These open on <a href="${PAPA}papers/caie/${D.u}" target="_blank" rel="noopener">PapaCambridge</a> in a new tab. They belong to Cambridge.</span>`; };
+      const draw = async (pressed) => { const me = ++run, x = d[2]; el.classList.remove("sm", "bare"); by.hidden = true; tabs();
+        if (wait(d)) { card("Not yet.", "The mark scheme opens once you finish. It works better that way."); if (canBoth()) $(".pf", body).insertAdjacentHTML("beforeend", `<p><a class="link" href="${href(cur.n, "both")}">Show the mark scheme beside the paper instead</a></p>`); return; }
+        body.innerHTML = '<p class="pf-w">Opening the file.</p>'; if (!inside) { if (view === "sit") bare(); else location.replace(papa(x.f)); return; }
+        const r = await ask(x); if (me !== run) return; tabs();
+        if (inside && r.b !== 0) { const u = BACK + (dir + (long(x) || x.f)).split("/").map(encodeURIComponent).join("/"), W = ways(u); by.hidden = false; by.innerHTML = `<span>${d[1]} shown from <a href="https://pastpapers.co/" target="_blank" rel="noopener">PastPapers.co</a>. It belongs to Cambridge.</span><a href="${papa(x.f)}" target="_blank" rel="noopener">Open on PapaCambridge</a>${W.length > 1 ? '<button type="button" data-nx>Not showing?</button>' : ""}`;
+          const i = document.createElement("iframe"); i.title = `${name} ${code}, ${d[1]} ${x.n}, ${ses0[1]}`; i.src = W[at % W.length]; i.allow = "fullscreen"; i.onload = () => i.classList.add("in"); body.append(i); return; }
+        if (r.a === 0) { card("This file is down.", "Neither site has it right now. Try another paper from the list, or come back later."); return; }
+        if (view === "sit") { bare(); if (pressed) away(papa(x.f)); return; }
+        // the paper itself isn't here: go to it, so Back returns to the list. In the two-window view keep the window that works.
+        if (pressed) { away(papa(x.f)); d = DOCS.find((z) => !out_(z[2])) || d; if (!out_(d[2])) draw(); } else if (x === cur) location.replace(papa(x.f)); else { view = "read"; history.replaceState(null, "", href(cur.n, view)); show(); } };
+      const open = (x, p) => { d = x; at = 0; draw(p); };
+      el.addEventListener("click", (e) => { const t = e.target.closest("[data-d]"); if (t) open(DOCS[+t.dataset.d], 1); if (e.target.closest("[data-nx]")) { at++; draw(); } if (view === "sit" && e.target.closest('[data-o="qp"]')) go(); }); open(d);
+      if (inside) DOCS.forEach((x) => { if (x !== d) ask(x[2]).then((r) => { if (r.b === 0 && el.isConnected) { tabs(); paintBar(); } }); });
+      return { open: (t) => { const x = DOCS.find((z) => z[0] === t) || DOCS[0]; if (out_(x[2])) { tabs(); if (!el.classList.contains("bare")) { const k = DOCS.find((z) => !out_(z[2])); k ? open(k) : bare(); } } else open(x); } };
     };
     // ── the three ways to use a paper
-    const V = [["read", "Read"], ...(hasMs ? [["both", "With mark scheme"]] : []), ["sit", "Sit it"]];
+    const msD = DOCS.find((d) => d[0] === "ms"), canBoth = () => hasMs && !out_(cur) && !out_(msD[2]), V = () => [...(out_(cur) ? [] : [["read", "Read"]]), ...(canBoth() ? [["both", "With mark scheme"]] : []), ["sit", "Sit it"]];
+    if (view === "both" && !canBoth()) view = "read";
     const bar = document.createElement("nav"); bar.className = "rm-bar"; bar.setAttribute("aria-label", "Paper and view"); room.before(bar);
-    const paintBar = () => { bar.innerHTML = `<a class="bk" href="${sub.h || "/past-papers"}#${K}">All papers</a><div role="group" aria-label="Paper">${L.map((x) => `<a href="${href(x.n, view)}"${x === cur ? ' aria-current="page"' : ""}>${esc(x.n || "1")}</a>`).join("")}</div><div class="vw" role="group" aria-label="View">${V.map(([k, t]) => `<button type="button" data-v="${k}" aria-pressed="${k === view}">${t}</button>`).join("")}</div>`; const c = $("[aria-current]", bar); if (c) c.parentNode.scrollLeft = c.offsetLeft - c.parentNode.offsetLeft - 60; };
+    const paintBar = () => { bar.innerHTML = `<a class="bk" href="${sub.h || "/past-papers"}#${K}">All papers</a><div role="group" aria-label="Paper">${L.map((x) => `<a href="${href(x.n, view)}"${x === cur ? ' aria-current="page"' : ""}>${esc(x.n || "1")}</a>`).join("")}</div><div class="vw" role="group" aria-label="View">${V().map(([k, t]) => `<button type="button" data-v="${k}" aria-pressed="${k === view}">${t}</button>`).join("")}</div>`; const c = $("[aria-current]", bar); if (c) c.parentNode.scrollLeft = c.offsetLeft - c.parentNode.offsetLeft - 60; };
     bar.onclick = (e) => { const b = e.target.closest("[data-v]"); if (b && b.dataset.v !== view) { view = b.dataset.v; history.replaceState(null, "", href(cur.n, view)); show(); } };
     let side = () => {}, left_ = null;
     const show = () => { paintBar(); $("#clk").hidden = view !== "sit"; room.className = "rm " + { read: "one", both: "two", sit: "sitp" }[view];

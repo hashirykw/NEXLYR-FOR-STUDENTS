@@ -6,6 +6,11 @@ Newest first. Every change that goes live is added here. No passwords, keys, ban
 
 ### Live
 
+**Papers open on the first press (2 January, 11:45)**
+- The orange "Open the paper" screen is gone. A press on Paper, Mark scheme or any other file opens it.
+- Papers from 2026 and from 2017 and older now show in our page too, and so do Computer Science 9618, Islamiyat 0493, English 0510 and Global Perspectives 2069. They load from PastPapers.co, with credit.
+- A file PastPapers.co does not have opens straight on PapaCambridge. Islamic Studies 9488 and the 2026 papers of International Maths 0607 are the main ones.
+
 **Every past paper linked, and papers open inside the site (2 January, 03:40)**
 - Each subject page has a picker: year, session, then every paper in it, with "Paper", "With mark scheme" and "Sit it". 46 O and A Level subjects and 28 IGCSE subjects, back to 2001 where papers exist. Free, no sign in.
 - The paper room shows the file in our own page for most papers from 2018 to 2025: read it, put it beside its mark scheme, or sit it with a clock and answer sheet. Examiner report, grade thresholds and inserts are tabs beside it. A bar names PastPapers.co and PapaCambridge with links.
