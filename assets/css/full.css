@@ -22,3 +22,6 @@ body.pms .fp .ms{display:block;background:none;padding:0}body.pms .fp .ms summar
 
 /* Urdu papers */
 .fp .ur,.fp .urb{font-family:"Noto Nastaliq Urdu","Jameel Noori Nastaleeq","Urdu Typesetting",Tahoma,sans-serif;letter-spacing:0;word-spacing:normal}.fp .ur{line-height:2.1;unicode-bidi:isolate}.fp .ur.qb{display:block;text-align:right;font-size:1.06rem}.fp .urb{text-align:right;line-height:2.35;margin:10px 0}.fp .urb p{margin:0 0 8px;max-width:none;line-height:2.35}.fp .urb.src{border-left:0;border-right:4px solid #F0382B;padding:14px 20px}.fq table.ut{font-family:"Noto Nastaliq Urdu",Tahoma,sans-serif}.fq table.ut td{line-height:2;padding:4px 20px}.fq table.ut th{font-family:inherit}
+
+/* Arabic papers: a plain Naskh hand, not the Urdu one */
+.fp .ur.ar,.fp .urb.ar{font-family:"Noto Naskh Arabic","Geeza Pro","Traditional Arabic","Times New Roman",Tahoma,serif}.fp .ur.ar{line-height:1.9;font-size:1.08em}.fp .urb.ar,.fp .urb.ar p{line-height:2;font-size:1.08rem}

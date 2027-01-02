@@ -211,4 +211,5 @@ export default (near, S, A) => { const C = (d) => S(90 - d), pi = Math.PI, k = (
   // Global Perspectives 2069 and 9239
   near("2069 waste", 14 + 86, 100, 0); near("2069 waste2", 11 + 89, 100, 0); near("2069 survey", 68 / 80 * 100, 85, 1e-9); near("9239 shifts", 140 * 5 / 4 - 140, 35, 0); near("9239 missing", 61 - 23, 38, 0);
   near("9395 complaints", 2.4e6 / 1e4 * 9, 2160, 0); near("9395 rise", (420 - 120) / 120 * 100, 250, 1e-9); near("9395 before", 150000 * 5 * 120, 90e6, 0); near("9395 after", 195000 * 4 * 130, 101.4e6, 1e-9); near("9395 nights", (780 - 750) / 750 * 100, 4, 1e-9); near("9395 arrivals", 45 / 150 * 100, 30, 1e-9); near("9395 weavers", 48 / 6, 8, 0); near("9395 ratio", 95 / 30, 3.2, .02);
+  near("3180 comp", 1 + 3 + 1 + 2 * 7 + 6, 25, 0);
 };

@@ -58,6 +58,7 @@ Newest first. Every change that goes live is added here. No passwords, keys, ban
 - A Level Media Studies 9607: papers 2 and 4. The drama extract is our own, written out shot by shot.
 - A Level Islamic Studies 9488: all four papers. Quran and Hadith are given as references only.
 - A Level Urdu Language and Literature 9866 (new code from June 2027): three papers, with model answers in Urdu. Three famous old poems are printed, and the prose questions work with any set book.
+- O Level Arabic 3180: both papers, with a model answer in Arabic for each composition and a line by line mark scheme for the translations.
 - Every question, number and drawing is our own, written for the current syllabus. Nothing is copied from Cambridge.
 - Each paper has a full mark scheme, a print version with answer lines, and a print version with the mark scheme. Paper 1 marks itself.
 - Estimated grade thresholds on every paper, marked "Our estimate, not official" and based on the June 2026 thresholds. Type a mark to see the estimated grade.
