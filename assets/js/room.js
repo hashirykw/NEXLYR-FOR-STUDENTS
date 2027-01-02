@@ -54,11 +54,17 @@
     const ways = (u) => (phone ? [goog(u)] : [u + "#navpanes=0&view=FitH", goog(u)]);
     const ask = (x, f = x.f, g = long(x)) => up[f] || (up[f] = Promise.race([fetch(`/api/paper?f=${encodeURIComponent(f)}${inside ? "&d=" + encodeURIComponent(dir) : ""}${g ? "&g=" + encodeURIComponent(g) : ""}`).then((r) => r.json()).catch(() => ({})), new Promise((ok) => setTimeout(ok, 4000, {}))]).then((z) => { up[f].b = z.b; return z; }));
     const out_ = (x) => !inside || (up[x.f] || {}).b === 0, away = (u) => { const w = window.open(u, "_blank"); if (w) w.opener = null; else location.href = u; };
+    // full screen: the paper (or both windows, or paper and answer sheet) fills the whole screen. Where the browser has no full screen, as on iPhone, it still fills the page.
+    const big = document.documentElement; let top_ = 0;
+    const full = (on) => { if (on === big.classList.contains("pfull")) return; if (on) top_ = scrollY; big.classList.toggle("pfull", on); $$("[data-fs]", room).forEach((b) => { b.innerHTML = fsB(); });
+      if (on) { if (big.requestFullscreen) big.requestFullscreen({ navigationUI: "hide" }).catch(() => {}); } else { if (document.fullscreenElement) document.exitFullscreen().catch(() => {}); scrollTo(0, top_); } };
+    const fsB = () => { const on = big.classList.contains("pfull"); return `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${on ? "M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5" : "M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"}"/></svg><span>${on ? "Exit full screen" : "Full screen"}</span>`; };
+    document.addEventListener("fullscreenchange", () => { if (!document.fullscreenElement) full(false); }); addEventListener("keydown", (e) => { if (e.key === "Escape") full(false); });
     const pane = (el, first) => {
       let d = DOCS.find((x) => x[0] === first) || DOCS[0], at = 0, run = 0; el.className = "pdf"; el.innerHTML = '<div class="pdf-t" role="group" aria-label="Choose a document"></div><div class="pdf-b full"></div><p class="pf-by"></p>';
       const body = $(".pdf-b", el), by = $(".pf-by", el), wait = (x) => view === "sit" && x[0] === "ms" && !M.done;
       // a file that can't show here is a plain link, so the press itself opens it
-      const tabs = () => { $(".pdf-t", el).innerHTML = DOCS.map((x, i) => (out_(x[2]) && !wait(x) ? `<a href="${papa(x[2].f)}" target="_blank" rel="noopener" data-o="${x[0]}">${x[1]}</a>` : `<button type="button" data-d="${i}" aria-pressed="${x === d}">${x[1]}</button>`)).join(""); };
+      const tabs = () => { $(".pdf-t", el).innerHTML = DOCS.map((x, i) => (out_(x[2]) && !wait(x) ? `<a href="${papa(x[2].f)}" target="_blank" rel="noopener" data-o="${x[0]}">${x[1]}</a>` : `<button type="button" data-d="${i}" aria-pressed="${x === d}">${x[1]}</button>`)).join("") + (view === "both" && first === "qp" ? "" : `<button type="button" class="fs" data-fs>${fsB()}</button>`); };
       const card = (h, p) => { el.classList.add("sm"); body.innerHTML = `<div class="pf"><div class="pf-c"><span>${esc(name)} ${code}</span><h2>${h}</h2><p>${p}</p></div></div>`; };
       const bare = () => { el.classList.add("sm", "bare"); body.innerHTML = ""; by.hidden = false; by.innerHTML = `<span>These open on <a href="${PAPA}papers/caie/${D.u}" target="_blank" rel="noopener">PapaCambridge</a> in a new tab. They belong to Cambridge.</span>`; };
       const draw = async (pressed) => { const me = ++run, x = d[2]; el.classList.remove("sm", "bare"); by.hidden = true; tabs();
@@ -72,7 +78,7 @@
         // the paper itself isn't here: go to it, so Back returns to the list. In the two-window view keep the window that works.
         if (pressed) { away(papa(x.f)); d = DOCS.find((z) => !out_(z[2])) || d; if (!out_(d[2])) draw(); } else if (x === cur) location.replace(papa(x.f)); else { view = "read"; history.replaceState(null, "", href(cur.n, view)); show(); } };
       const open = (x, p) => { d = x; at = 0; draw(p); };
-      el.addEventListener("click", (e) => { const t = e.target.closest("[data-d]"); if (t) open(DOCS[+t.dataset.d], 1); if (e.target.closest("[data-nx]")) { at++; draw(); } if (view === "sit" && e.target.closest('[data-o="qp"]')) go(); }); open(d);
+      el.addEventListener("click", (e) => { const t = e.target.closest("[data-d]"); if (t) open(DOCS[+t.dataset.d], 1); if (e.target.closest("[data-fs]")) full(!big.classList.contains("pfull")); if (e.target.closest("[data-nx]")) { at++; draw(); } if (view === "sit" && e.target.closest('[data-o="qp"]')) go(); }); open(d);
       if (inside) DOCS.forEach((x) => { if (x !== d) ask(x[2]).then((r) => { if (r.b === 0 && el.isConnected) { tabs(); paintBar(); } }); });
       return { open: (t) => { const x = DOCS.find((z) => z[0] === t) || DOCS[0]; if (out_(x[2])) { tabs(); if (!el.classList.contains("bare")) { const k = DOCS.find((z) => !out_(z[2])); k ? open(k) : bare(); } } else open(x); } };
     };

@@ -6,6 +6,9 @@ Newest first. Every change that goes live is added here. No passwords, keys, ban
 
 ### Live
 
+**Full screen papers (2 January, 11:55)**
+- A "Full screen" button in the black bar above every paper. It fills the screen with the paper, the paper beside its mark scheme, or the paper with your answer sheet and clock. "Exit full screen" or the Esc key goes back.
+
 **Papers open on the first press (2 January, 11:45)**
 - The orange "Open the paper" screen is gone. A press on Paper, Mark scheme or any other file opens it.
 - Papers from 2026 and from 2017 and older now show in our page too, and so do Computer Science 9618, Islamiyat 0493, English 0510 and Global Perspectives 2069. They load from PastPapers.co, with credit.
