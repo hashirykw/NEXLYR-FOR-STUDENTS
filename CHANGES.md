@@ -6,6 +6,9 @@ Newest first. Every change that goes live is added here. No passwords, keys, ban
 
 ### Live
 
+**"Sit it" clock uses the paper's own time (2 January)**
+- The clock started at 1 hour for every Cambridge paper. It now starts at the time printed on the front of the paper, and follows the years a subject changed it (Maths 0580 Paper 2: 1 h 30 min to 2024, 2 h from 2025). Checked against 218 random papers, all right. Ten paper types with no printed time, mostly speaking tests, still start at 1 hour, and "Set time" changes it.
+
 **Phone navbar fixed (2 January, 12:30)**
 - "Start free" no longer runs off the bar, and the menu button is back on every page. The Demo link sits in the menu on phones and tablets. Checked on 22 pages, student and parent side, at 13 screen widths.
 - Paper page on phones: the full screen button sits beside the tabs and no longer covers one. "Opening the file." goes away once the paper is there.
