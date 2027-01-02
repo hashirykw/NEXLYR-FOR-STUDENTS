@@ -41,6 +41,7 @@ Finish a syllabus topic by topic in syllabus order. Do 2 chapters with their car
 - Keep the April mock exam papers out of here until the mock is over.
 
 ## Log (newest first)
+- 2 Jan 2027: O5070 1, 2.1 to 2.3, 5, 6.1, 6.3, 6.4, 8, 10, 11, 12. Chemistry 5070 is now complete. Checked against the 2026 to 2028 syllabus file.
 - 2 Jan 2027: O5054 1.1, 1.3, 3.2, 3.3, 3.4, 4.1, 4.4, 4.6, 5, 6. Physics 5054 is now complete. Checked against the 2026 to 2028 syllabus file. `byN` in chap-kit puts chapters in syllabus order, `curve` draws a graph from a function.
 - 1 Jan 2027, 2 pm: O3248, all 6 chapters for the 2027 to 2029 papers (Reading and writing; Grammar, writing and translation). Format and marks checked against the syllabus file. Cambridge does not print a content and language split there, so none is given. Urdu goes in `u()` inside a line and `U()` for a block; the Nastaliq font is in `assets/fonts` and loads only when Urdu is on the page.
 - 1 Jan 2027, 2 pm: O2058, all 10 chapters for Papers 1 and 2. Passages and Hadiths checked against the 2026 to 2027 syllabus file and described, never quoted. Collection of the Quran checked on sunnah.com. No other Quran or Hadith references are given.

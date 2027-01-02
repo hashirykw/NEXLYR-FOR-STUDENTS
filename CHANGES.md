@@ -7,6 +7,7 @@ Newest first. Every change that goes live is added here. No passwords, keys, ban
 ### Live
 
 **New full chapters (2 January)**
+- O Level Chemistry is complete too. New: States of matter; Atoms, elements and isotopes; Chemical energetics; Chemical change and redox; Reversible reactions and equilibrium; The Periodic Table; Chemistry of the environment; Fuels, alkanes and alkenes; Alcohols, acids and polymers; Experiments and chemical tests.
 - O Level Physics is complete: every topic in the 2027 syllabus now has a full chapter. New: Measurement, mass and weight; Light; Electromagnetic spectrum; Sound; Magnetism; Practical electricity; Nuclear physics; Space physics. Each has drawings or tables, worked examples, exam questions with marks, and flashcards.
 
 **"Quick revision notes" (2 January)**
