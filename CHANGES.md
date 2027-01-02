@@ -7,6 +7,7 @@ Newest first. Every change that goes live is added here. No passwords, keys, ban
 ### Live
 
 **New full chapters (2 January)**
+- O Level Computer Science is complete too. New: Data transmission; Computer architecture; Devices, storage and network hardware; Software; The internet and cyber security; Automated and emerging technologies.
 - O Level Maths (Syllabus D) is complete too. New: Types of number and sets; Indices, standard form and surds; Fractions, estimation and bounds; Ratio, rates and percentages; Algebraic manipulation; Inequalities and sequences; Proportion, graphs and sketches; Functions; Coordinate geometry; Constructions, similarity and symmetry; Pythagoras and 3D problems; Transformations and vectors; Statistics.
 - O Level Biology is complete too. New: Cells; Classification; Biological molecules; Transport in plants; Human nutrition; Disease and immunity; Excretion; Coordination and control; Plant responses; Cell division and plant reproduction; Human reproduction; Biotechnology and genetic modification; Organisms and the environment.
 - O Level Chemistry is complete too. New: States of matter; Atoms, elements and isotopes; Chemical energetics; Chemical change and redox; Reversible reactions and equilibrium; The Periodic Table; Chemistry of the environment; Fuels, alkanes and alkenes; Alcohols, acids and polymers; Experiments and chemical tests.
