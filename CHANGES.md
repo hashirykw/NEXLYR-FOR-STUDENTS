@@ -6,6 +6,12 @@ Newest first. Every change that goes live is added here. No passwords, keys, ban
 
 ### Live
 
+**Easier for Google to find every page (2 January)**
+- Every subject page now ends with "Everything for ...": links to that subject's past papers, notes, key notes, practice papers and formula sheet. 64 pages had only 0 to 2 links leading to them; now 2 do.
+- IGCSE subjects link to the notes of the matching O Level where the content is close.
+- Google no longer spends its visits on thousands of "sit this paper" addresses that hold nothing to show in search.
+- The site map gives the real day each page's words last changed. Most pages said 22 December before.
+
 **Notes page cards fixed (2 January)**
 - The subject cards on /notes could open without their styles: one huge card in each row and a big black triangle. Every update gave the page's style file a new name and removed the old one, so a page opened just before an update could not find its styles.
 - The file now keeps one name. Old files stay for 30 days, and the ones removed in the last days are back. If a style file still does not load, the page gets it again, or opens the new page once, by itself. The practice papers page had the same risk and is covered too.

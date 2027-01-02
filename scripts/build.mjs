@@ -9,6 +9,7 @@ import crypto from "node:crypto";
 import { fileURLToPath } from "node:url";
 import { bundle, tidy } from "./bundle.mjs";
 import { seo, hubs } from "./seo.mjs";
+import { links, dates } from "./links.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const read = (p) => fs.readFileSync(path.join(root, p), "utf8");
@@ -61,6 +62,7 @@ for (const p of pages) {
     name in blocks ? `<!-- nx:${name} -->\n${blocks[name]}\n<!-- /nx:${name} -->` : m);
   // more answers for the searches students really make
   after = seo("/" + p.replace(/\\/g, "/").replace(/\/?index\.html$/, ""), after);
+  after = links("/" + p.replace(/\\/g, "/").replace(/\/?index\.html$/, ""), after);
   // the card people see when a page is shared: one picture per page, drawn by scripts/og.mjs
   const url = "/" + p.replace(/\\/g, "/").replace(/\/?index\.html$/, "").replace(/\.html$/, ""), key = url === "/" ? "home" : /^\/(past-papers|notes|practice-papers)\/./.test(url) && fs.existsSync(path.join(root, `assets/img/og/pp-${url.split("/")[2]}.jpg`)) ? "pp-" + url.split("/")[2] : url.split("/")[1], pic = `assets/img/og/${key}.jpg`;
   if (after.includes("</head>") && fs.existsSync(path.join(root, pic))) {
@@ -83,3 +85,4 @@ for (const p of pages) {
 const small = tidy();
 console.log(`files: ${small.length} in assets/dist`);
 console.log(`build: ${pages.length} pages, ${changed} updated`);
+console.log(`site map: ${dates()} pages with new words today`);

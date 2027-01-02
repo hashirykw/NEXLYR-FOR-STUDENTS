@@ -13,6 +13,8 @@ Since 1 January 2027 Hashir wants finished work live: push to `main` once the ch
 
 - Key notes (the whole syllabus of a subject in short points, one page): `scripts/key/O5054.txt`, made by `keynotes.mjs`. The file format is at the top of that script. Write the syllabus topics in syllabus order and our own words.
 
+- `build.mjs` also adds the links between a subject's past papers, notes and practice papers, and the real "last changed" days in `sitemap.xml` (both in `scripts/links.mjs`). Commit `scripts/lastmod.json` with the pages.
+
 ## Rules for the writing
 1. Original wording, original questions, original numbers and drawings. Never copy a book, a teacher's notes, a website, a past paper question or a mark scheme. Sources are for checking coverage and facts only.
 2. First find the official Cambridge syllabus for the 2027 exam. Cover every point in the topic at that depth, and nothing from another syllabus. If the syllabus cannot be opened, write that in the log and do not guess the topic list.

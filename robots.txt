@@ -3,4 +3,5 @@ Allow: /
 Disallow: /portal
 Disallow: /report
 Disallow: /parent
+Disallow: /room
 Sitemap: https://yourexaminer.com/sitemap.xml
