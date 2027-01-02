@@ -206,4 +206,6 @@ export default (near, S, A) => { const C = (d) => S(90 - d), pi = Math.PI, k = (
   // Geography 9696
   near("9696 flood", 20 / 2, 10, 0); near("9696 growth", 26 - 8 - 4, 14, 0); near("9696 nat", 41 - 17, 24, 0); near("9696 tot1", 84 / 112 * 100, 75, 1e-9); near("9696 tot2", 105 / 125 * 100, 84, 1e-9); near("9696 mix", 52 + 12 + 18 + 10 + 7 + 1, 100, 0); near("9696 mix2", 22 + 2 + 30 + 9 + 8 + 29, 100, 0); near("9696 fossil", 52 + 12 + 18, 82, 0); near("9696 fossil2", 22 + 2 + 30, 54, 0);
   near("9696 stores", 74 + 4 + 22, 100, 0); near("9696 stores2", 31 + 10 + 59, 100, 0); near("9696 share", 24 / .1, 240, 1e-9); near("9696 cross", 8 + 2 * (12 - 9) / ((15 - 9) - (14 - 12)), 9.5, .01);
+  // Information Technology 9626 (the spreadsheet answers were also worked out in a real spreadsheet program)
+  near("9626 tax", 45 * 1.15, 51.75, 1e-9); near("9626 pert", 3 + 5 + 4 + 2, 14, 0); near("9626 float", 12 - (3 + 2 + 6), 1, 0); near("9626 bytes", 2000 * 1000 * 24 / 8, 6e6, 0); near("9626 swim", 200 * 25, 5000, 0); near("9626 film", 4 + 5 + 6 + 5 + 4, 24, 0);
 };
