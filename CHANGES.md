@@ -59,6 +59,7 @@ Newest first. Every change that goes live is added here. No passwords, keys, ban
 - A Level Islamic Studies 9488: all four papers. Quran and Hadith are given as references only.
 - A Level Urdu Language and Literature 9866 (new code from June 2027): three papers, with model answers in Urdu. Three famous old poems are printed, and the prose questions work with any set book.
 - O Level Arabic 3180: both papers, with a model answer in Arabic for each composition and a line by line mark scheme for the translations.
+- O Level French 3015: all four papers. The listening paper has a Play button that reads each recording aloud in French on phones and computers that can do it, and the text is there for the others. All 46 subjects now have full-length practice papers.
 - Every question, number and drawing is our own, written for the current syllabus. Nothing is copied from Cambridge.
 - Each paper has a full mark scheme, a print version with answer lines, and a print version with the mark scheme. Paper 1 marks itself.
 - Estimated grade thresholds on every paper, marked "Our estimate, not official" and based on the June 2026 thresholds. Type a mark to see the estimated grade.
