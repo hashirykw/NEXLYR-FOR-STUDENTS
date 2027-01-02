@@ -7,6 +7,7 @@ Newest first. Every change that goes live is added here. No passwords, keys, ban
 ### Live
 
 **New full chapters (2 January)**
+- A Level Maths 9709 is complete: 25 new chapters, so every topic in Pure 1, 2 and 3, Mechanics, and Statistics 1 and 2 now has full notes, worked examples and cards.
 - O Level Computer Science is complete too. New: Data transmission; Computer architecture; Devices, storage and network hardware; Software; The internet and cyber security; Automated and emerging technologies.
 - O Level Maths (Syllabus D) is complete too. New: Types of number and sets; Indices, standard form and surds; Fractions, estimation and bounds; Ratio, rates and percentages; Algebraic manipulation; Inequalities and sequences; Proportion, graphs and sketches; Functions; Coordinate geometry; Constructions, similarity and symmetry; Pythagoras and 3D problems; Transformations and vectors; Statistics.
 - O Level Biology is complete too. New: Cells; Classification; Biological molecules; Transport in plants; Human nutrition; Disease and immunity; Excretion; Coordination and control; Plant responses; Cell division and plant reproduction; Human reproduction; Biotechnology and genetic modification; Organisms and the environment.
