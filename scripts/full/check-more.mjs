@@ -208,4 +208,6 @@ export default (near, S, A) => { const C = (d) => S(90 - d), pi = Math.PI, k = (
   near("9696 stores", 74 + 4 + 22, 100, 0); near("9696 stores2", 31 + 10 + 59, 100, 0); near("9696 share", 24 / .1, 240, 1e-9); near("9696 cross", 8 + 2 * (12 - 9) / ((15 - 9) - (14 - 12)), 9.5, .01);
   // Information Technology 9626 (the spreadsheet answers were also worked out in a real spreadsheet program)
   near("9626 tax", 45 * 1.15, 51.75, 1e-9); near("9626 pert", 3 + 5 + 4 + 2, 14, 0); near("9626 float", 12 - (3 + 2 + 6), 1, 0); near("9626 bytes", 2000 * 1000 * 24 / 8, 6e6, 0); near("9626 swim", 200 * 25, 5000, 0); near("9626 film", 4 + 5 + 6 + 5 + 4, 24, 0);
+  // Global Perspectives 2069 and 9239
+  near("2069 waste", 14 + 86, 100, 0); near("2069 waste2", 11 + 89, 100, 0); near("2069 survey", 68 / 80 * 100, 85, 1e-9); near("9239 shifts", 140 * 5 / 4 - 140, 35, 0); near("9239 missing", 61 - 23, 38, 0);
 };

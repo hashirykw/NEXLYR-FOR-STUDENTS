@@ -51,6 +51,8 @@ Newest first. Every change that goes live is added here. No passwords, keys, ban
 - A Level Geography 9696: all four papers for the new 2027 syllabus.
 - A Level History 9489: all four papers for 2027, with our own sources and extracts.
 - A Level Information Technology 9626: two theory papers and two practical papers, with worked answers.
+- Global Perspectives: O Level 2069 and A Level 9239, the written paper of each.
+- O Level Literature in English 2010: both papers for the 2027 set texts. Old texts are printed, and for modern texts the student uses their own copy.
 - Every question, number and drawing is our own, written for the current syllabus. Nothing is copied from Cambridge.
 - Each paper has a full mark scheme, a print version with answer lines, and a print version with the mark scheme. Paper 1 marks itself.
 - Estimated grade thresholds on every paper, marked "Our estimate, not official" and based on the June 2026 thresholds. Type a mark to see the estimated grade.
