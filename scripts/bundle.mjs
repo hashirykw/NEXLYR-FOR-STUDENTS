@@ -1,6 +1,6 @@
 // Turns the readable files in assets/css and assets/js into the small ones visitors download (assets/dist).
 // A page's run of <link> or <script defer> tags becomes one tag. data-src remembers the originals, so building again always starts from them.
-import fs from "node:fs"; import path from "node:path"; import crypto from "node:crypto"; import * as esbuild from "esbuild"; import { createRequire } from "node:module"; import { fileURLToPath } from "node:url";
+import fs from "node:fs"; import path from "node:path"; import crypto from "node:crypto"; import * as esbuild from "esbuild"; import { createRequire } from "node:module"; import { fileURLToPath } from "node:url"; import { execFileSync } from "node:child_process";
 const here = path.dirname(fileURLToPath(import.meta.url)), root = path.resolve(here, ".."), D = path.join(root, "assets/dist"); fs.mkdirSync(D, { recursive: true });
 const sha = (s) => crypto.createHash("sha1").update(s).digest("hex").slice(0, 8), used = new Set(), memo = new Map(), read = (f) => fs.readFileSync(path.join(root, "assets", f), "utf8");
 const save = (name, code) => { used.add(name); const f = path.join(D, name); if (!fs.existsSync(f) || fs.readFileSync(f, "utf8") !== code) fs.writeFileSync(f, code); return `/assets/dist/${name}?v=${sha(code)}`; };
@@ -19,7 +19,11 @@ export const bundle = (html) => {
     .replace(/\n?<!-- boot -->[\s\S]*?<!-- \/boot -->/g, "").replace(/\n?<link rel="preload" as="script"[^>]*>/g, "").replace(/<script (?:defer|type="text\/nx") src="\/assets\/dist\/[^"]+" data-src="([^"]+)"><\/script>/g, (m, l) => l.split(",").map((f) => `<script defer src="/assets/js/${f}"></script>`).join("\n"));
   const css = /<link rel="stylesheet" href="\/assets\/css\/([\w.-]+\.css)(?:\?v=\w+)?">/, js = /<script defer src="\/assets\/js\/([\w./-]+\.js)(?:\?v=\w+)?"><\/script>/;
   const run = (re, kind, tag) => { html = html.replace(new RegExp(`(?:${re.source}\\s*)+`, "g"), (m) => { const L = [...m.matchAll(new RegExp(re.source, "g"))].map((x) => x[1]); return tag(pack(kind, L), L.join()) + (/\n\s*$/.test(m) ? "\n" : ""); }); };
+  // The same style sheet asked for twice on a page counts once. Without this the list grew on every build, and the file got a new name each time.
+  const seen = new Set(); html = html.replace(new RegExp(css.source + "\\n?", "g"), (m, f) => (seen.has(f) ? "" : (seen.add(f), m)));
   run(css, "css", (u, l) => `<link rel="stylesheet" href="${u}" data-src="${l}">`); run(js, "js", (u, l) => `<script type="text/nx" src="${u}" data-src="${l}"></script>`);
   const U = [...html.matchAll(/<script type="text\/nx" src="([^"]+)"/g)].map((m) => m[1]); if (U.length) html = html.replace("</head>", () => U.map((u) => `<link rel="preload" as="script" href="${u}">`).join("\n") + "\n</head>").replace("</body>", () => `<!-- boot --><script>${BOOT}</script><!-- /boot -->\n</body>`); return html;
 };
-export const tidy = () => { for (const f of fs.readdirSync(D)) if (!used.has(f)) fs.unlinkSync(path.join(D, f)); return [...used]; };
+// Old files stay for 30 days: a page opened before an update (a tab left open, the back button, a page loaded early) still asks for them by name, and without its styles it falls apart.
+const shipped = (f) => { try { return +execFileSync("git", ["log", "-1", "--format=%ct", "--", `assets/dist/${f}`], { cwd: root, encoding: "utf8" }) || 0; } catch { return 0; } };
+export const tidy = () => { for (const f of fs.readdirSync(D)) if (!used.has(f) && Date.now() / 1000 - shipped(f) > 30 * 86400) fs.unlinkSync(path.join(D, f)); return [...used]; };

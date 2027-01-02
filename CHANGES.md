@@ -6,6 +6,10 @@ Newest first. Every change that goes live is added here. No passwords, keys, ban
 
 ### Live
 
+**Notes page cards fixed (2 January)**
+- The subject cards on /notes could open without their styles: one huge card in each row and a big black triangle. Every update gave the page's style file a new name and removed the old one, so a page opened just before an update could not find its styles.
+- The file now keeps one name. Old files stay for 30 days, and the ones removed in the last days are back. If a style file still does not load, the page gets it again, or opens the new page once, by itself. The practice papers page had the same risk and is covered too.
+
 **"Sit it" clock uses the paper's own time (2 January)**
 - The clock started at 1 hour for every Cambridge paper. It now starts at the time printed on the front of the paper, and follows the years a subject changed it (Maths 0580 Paper 2: 1 h 30 min to 2024, 2 h from 2025). Checked against 218 random papers, all right. Ten paper types with no printed time, mostly speaking tests, still start at 1 hour, and "Set time" changes it.
 
