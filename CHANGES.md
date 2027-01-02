@@ -6,6 +6,9 @@ Newest first. Every change that goes live is added here. No passwords, keys, ban
 
 ### Live
 
+**New full chapters (2 January)**
+- O Level Physics is complete: every topic in the 2027 syllabus now has a full chapter. New: Measurement, mass and weight; Light; Electromagnetic spectrum; Sound; Magnetism; Practical electricity; Nuclear physics; Space physics. Each has drawings or tables, worked examples, exam questions with marks, and flashcards.
+
 **"Quick revision notes" (2 January)**
 - "Key notes" are now called "Quick revision notes" everywhere: the Notes page, each subject page, search and the links under each subject. Page addresses are the same, so old links still work.
 

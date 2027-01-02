@@ -12,3 +12,7 @@ export const tr = (t) => `<div class="tr"><h4>Where the mark goes</h4><p>${t}</p
 export const stp = (L) => `<ol class="stp">${L.map(([a, b]) => `<li><b>${a}</b> ${b}</li>`).join("")}</ol>`;
 export const tab = (H, R) => `<div class="cmp2"><table style="--c:${H.length}"><thead><tr>${H.map((h) => `<th>${h}</th>`).join("")}</tr></thead><tbody>${R.map((r) => `<tr>${r.map((c, i) => (i ? `<td>${c}</td>` : `<th>${c}</th>`)).join("")}</tr>`).join("")}</tbody></table></div>`;
 export const lab = (k) => `<div data-lab="${k}"></div>`;
+// arrow head at x, y pointing deg degrees clockwise from right; chapters in syllabus order; a smooth curve through f(x)
+export const ah = (x, y, deg = 0) => `<path d="M5 0L-6 -5V5z" class="hd" transform="translate(${x} ${y}) rotate(${deg})"/>`;
+export const byN = (L) => L.sort((a, b) => { const q = (c) => c.n.replace(/^Paper /, "").split(/[ ,]/)[0].split(".").map(Number), x = q(a), y = q(b); return x[0] - y[0] || (x[1] || 0) - (y[1] || 0); });
+export const curve = (f, a, b, s = 4) => { const P = []; for (let x = a; x <= b + 1e-9; x += s) P.push(`${+x.toFixed(1)} ${+f(x).toFixed(1)}`); return "M" + P.join("L"); };
