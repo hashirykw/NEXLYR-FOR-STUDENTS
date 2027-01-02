@@ -23,7 +23,7 @@ let S = null; const load = () => { S = new Map(); const at = (c) => S.get(c) || 
 const list = (h, L) => `<section class="sxln"><h2>${h}</h2><nav class="sxl" aria-label="${h}">${L.map(([u, t]) => `<a href="${u}">${t}</a>`).join("")}</nav></section>`;
 
 export const links = (url, html) => { if (!S) load(); html = html.replace(/\n?<!-- ln -->[\s\S]*?<!-- \/ln -->/g, ""); if (!html.includes("</main>")) return html; let h = ""; const m = url.match(/^\/(past-papers|notes|practice-papers|what-came-up)\/[^/]*?(\d{4})(\/.+)?$/);
-  if (m && S.has(m[2]) && S.get(m[2]).n) { const s = S.get(m[2]), N = `${s.n} ${s.c}`, near = S.get(NEAR[s.c]), L = [[s.past, `${N} past papers`], [s.notes, `${N} notes`], [s.key, `${N} key notes`], [s.prac, `${N} practice papers`], ...(m[1] === "practice-papers" && !m[3] ? [] : s.pp || []), [s.came, `What came up in June 2026`], [s.f && "/formula-sheets/" + s.f, "Formula sheet"]];
+  if (m && S.has(m[2]) && S.get(m[2]).n) { const s = S.get(m[2]), N = `${s.n} ${s.c}`, near = S.get(NEAR[s.c]), L = [[s.past, `${N} past papers`], [s.notes, `${N} notes`], [s.key, `${N} quick revision notes`], [s.prac, `${N} practice papers`], ...(m[1] === "practice-papers" && !m[3] ? [] : s.pp || []), [s.came, `What came up in June 2026`], [s.f && "/formula-sheets/" + s.f, "Formula sheet"]];
     if (near && near.notes) L.push([near.notes, `Notes for the matching ${near.n} ${near.c}`], [near.prac, `Practice papers for ${near.n} ${near.c}`]);
     const K = L.filter(([u]) => u && u !== url); if (K.length) h += list(`Everything for ${N}`, K);
     const ch = (s.ch || []).filter(([u]) => u !== url); if (ch.length && m[1] !== "practice-papers" && !(m[1] === "notes" && !m[3])) h += list(`${N} notes by topic`, ch); }

@@ -11,7 +11,7 @@ Since 1 January 2027 Hashir wants finished work live: push to `main` once the ch
 - `chapters.mjs` makes the pages, the links on the subject page, the sitemap lines and the deck counts.
 - New look needed? Add to `assets/css/chapter.css`. Keep the page design as it is.
 
-- Key notes (the whole syllabus of a subject in short points, one page): `scripts/key/O5054.txt`, made by `keynotes.mjs`. The file format is at the top of that script. Write the syllabus topics in syllabus order and our own words.
+- Quick revision notes (called "key notes" until 2 January 2027; the address is still /key-notes. The whole syllabus of a subject in short points, one page): `scripts/key/O5054.txt`, made by `keynotes.mjs`. The file format is at the top of that script. Write the syllabus topics in syllabus order and our own words.
 
 - `build.mjs` also adds the links between a subject's past papers, notes and practice papers, and the real "last changed" days in `sitemap.xml` (both in `scripts/links.mjs`). Commit `scripts/lastmod.json` with the pages.
 

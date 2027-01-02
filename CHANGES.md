@@ -6,6 +6,9 @@ Newest first. Every change that goes live is added here. No passwords, keys, ban
 
 ### Live
 
+**"Quick revision notes" (2 January)**
+- "Key notes" are now called "Quick revision notes" everywhere: the Notes page, each subject page, search and the links under each subject. Page addresses are the same, so old links still work.
+
 **Easier for Google to find every page (2 January)**
 - Every subject page now ends with "Everything for ...": links to that subject's past papers, notes, key notes, practice papers and formula sheet. 64 pages had only 0 to 2 links leading to them; now 2 do.
 - IGCSE subjects link to the notes of the matching O Level where the content is close.
