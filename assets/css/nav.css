@@ -119,3 +119,5 @@ html[data-role=parent] .rs,html:not([data-role=parent]) .rp{display:none!importa
 @media(min-width:1081px){.nb :is(.nb-t,.nb-l){padding-inline:10px}.nb :is(.nb-t,.nb-l)::after{left:10px;right:10px}}
 @media(min-width:1081px) and (max-width:1279px){.nb :is(.nb-d,.nb-pd){display:none}}
 @media(max-width:560px){.nb-a>.nb-q{display:none}.nb .nb-sw{padding:0 11px 0 9px;margin:0;gap:6px;font-size:.92rem}.nb-sw svg{width:18px;height:18px}.nb-a>.nb-go{flex:none;padding-inline:12px!important;font-size:.92rem}}@media(max-width:430px){.nb-sw svg{display:none}.nb .nb-sw{padding:0 12px}}@media(max-width:380px){.nb .nb-a>.nb-go{display:none}.nb-sw svg{display:block}.nb .nb-sw{padding:0 14px 0 11px}}@media(max-width:340px){.nb .nb-sw{padding:0 11px}.nb-sw svg{display:none}}
+/* phones and tablets: the demo link lives in the menu, so the bar always has room for the menu button */
+@media(max-width:1080px){html .nb .nb-d{display:none!important}.nb-a>.nb-m{flex:none}}@media(min-width:561px) and (max-width:760px){.nb-a>.nb-go i,.nb-a>.nb-go::before{display:none}.nb-a>.nb-go{padding-inline:16px!important}}

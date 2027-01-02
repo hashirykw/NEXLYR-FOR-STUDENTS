@@ -6,6 +6,14 @@ Newest first. Every change that goes live is added here. No passwords, keys, ban
 
 ### Live
 
+**Phone navbar fixed (2 January, 12:30)**
+- "Start free" no longer runs off the bar, and the menu button is back on every page. The Demo link sits in the menu on phones and tablets. Checked on 22 pages, student and parent side, at 13 screen widths.
+- Paper page on phones: the full screen button sits beside the tabs and no longer covers one. "Opening the file." goes away once the paper is there.
+
+**Year dropdown in our own style (2 January, 12:10)**
+- On every subject page the year list opened as the browser's plain blue and grey box. It now opens in the site's style, light and dark, short, four years to a row.
+- The paper page has a year and a session dropdown too, so you can change year without going back. It keeps the same paper number when that year has it.
+
 **Full screen papers (2 January, 11:55)**
 - A "Full screen" button in the black bar above every paper. It fills the screen with the paper, the paper beside its mark scheme, or the paper with your answer sheet and clock. "Exit full screen" or the Esc key goes back.
 
