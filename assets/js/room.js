@@ -29,7 +29,7 @@
 
   // ── a Cambridge paper. Nothing is copied to this site or passed through it. PastPapers.co lets its files show inside other pages, so those sit in a frame here, with credit.
   // PapaCambridge refuses to be framed (it answers 403), so a file only it has opens there straight from the press: no in-between screen (HASHIR, 2 Jan 2027). Don't try to get round that.
-  // PastPapers.co names: 2018 to 2025 "2023-May-June/5054_s23_qp_22.pdf", up to 2017 "2015/2015 Jun/5054_s15_qp_22.pdf", 2026 "2026-May-June/5054 Physics June 2026 Question Paper  22.pdf" with two spaces. D.t is the subject's name in the 2026 files.
+  // PastPapers.co names: 2018 to 2025 "2023-May-June/5054_s23_qp_22.pdf", up to 2017 "2015/2015 Jun/5054_s15_qp_22.pdf", 2026 "2026-May-June/5054 Physics June 2026 Question Paper  22.pdf" with two spaces. D.t is the subject's name in the 2026 files, D.x the first year they have, when it isn't all of them.
   // assets/papers/<subject>.json says which files exist. To stop showing papers in the page, set PAPERS_INSIDE: false in config.js: every paper becomes a link.
   const INSIDE = (window.NX_CONFIG || {}).PAPERS_INSIDE !== false, PAPA = "https://pastpapers.papacambridge.com/", BACK = "https://pastpapers.co/caie/", ses0 = ses || sub.x[0], K = ses0[0], yy = K.slice(2, 4), sea = { m: "s", o: "w", f: "m" }[K[4]];
   const ua = navigator.userAgent, phone = /Android|iPhone|iPad|iPod/i.test(ua) || (/Mac/.test(ua) && navigator.maxTouchPoints > 1) || navigator.pdfViewerEnabled === false;
@@ -47,7 +47,7 @@
     const hasMs = DOCS.some((d) => d[0] === "ms"); let view = ["read", "both", "sit"].includes(qs("v")) ? qs("v") : "read"; if (view === "both" && !hasMs) view = "read";
     document.title = `${name} ${code} Paper ${cur.n}, ${ses0[1]} · YourExaminer`; $("#rmH p").textContent = `${ses0[1]}, Paper ${cur.n}`;
     // ── one window onto a file
-    const y = +K.slice(0, 4), inside = INSIDE && !!D.b && K !== "2020f" && (y < 2026 || !!D.t), dir = !inside ? "" : y < 2018 ? `${D.b}/${y}/${y} ${{ m: "Jun", o: "Nov", f: "Mar" }[K[4]]}/` : `${D.b}/${y}-${{ m: "May-June", o: "Oct-Nov", f: y === 2022 ? "Feb-March" : "March" }[K[4]]}/`;
+    const y = +K.slice(0, 4), inside = INSIDE && !!D.b && K !== "2020f" && (y < 2026 || !!D.t) && y >= (D.x || 0), dir = !inside ? "" : y < (D.x === 2017 ? 2017 : 2018) ? `${D.b}/${y}/${y} ${{ m: "Jun", o: "Nov", f: "Mar" }[K[4]]}/` : `${D.b}/${y}-${{ m: "May-June", o: "Oct-Nov", f: y === 2022 ? "Feb-March" : "March" }[K[4]]}/`;
     const LONG = { qp: "Question Paper", ms: "Mark Scheme", er: "Examiner Report", gt: "Grade Thresholds", in: "Insert", ci: "Confidential Instructions" }, long = (x) => (inside && y > 2025 && LONG[x.t] ? `${D.f} ${D.t} ${K[4] === "f" ? "March" : "June"} ${y} ${LONG[x.t]}${x.n ? "  " + x.n : ""}.pdf` : "");
     const papa = (f) => PAPA + "directories/CAIE/CAIE-pastpapers/upload/" + encodeURIComponent(f), goog = (u) => "https://docs.google.com/viewer?embedded=true&url=" + encodeURIComponent(u), up = {};
     // phones can't draw a PDF inside a page by themselves, so Google's viewer draws it there
